@@ -79,6 +79,8 @@
     .table-scroll { overflow-x:auto; }
     .src-list { font-size:13px; color:#4b5563; }
     .src-list li { margin-bottom:5px; }
+    main, .disclaimer-box, .summary, .prog, .card { word-break:keep-all; }
+    .prog .note, .reqs li { overflow-wrap:break-word; }
   </style>
 </head>
 <body>
@@ -718,8 +720,10 @@ function render(ratio) {
 
 function renderPrograms() {
   var box = document.getElementById('programs');
+  var order = { likely: 0, check: 1, unlikely: 2 };
+  var sorted = programs.slice().sort(function (a, b) { return order[a.status] - order[b.status]; });
   var html = '';
-  programs.forEach(function (p) {
+  sorted.forEach(function (p) {
     if (filterMode !== 'all' && p.status !== filterMode) return;
     html += '<article class="prog">' +
       '<div class="head">' +

@@ -69,6 +69,8 @@
     }
     .disclaimer-box strong { display:block; color:#8a5a06; font-size:14px; margin-bottom:3px; }
     .disclaimer-box span { display:block; margin-top:6px; font-size:12.5px; color:#7a6a45; }
+    main, .disclaimer-box, .result-hero, .tool, .card { word-break:keep-all; }
+    a, .formula { overflow-wrap:break-word; }
   </style>
 </head>
 <body>
@@ -535,7 +537,7 @@ function calc() {
 
   // 연간 요약
   var y = [
-    ['연간 총급여 (세전)', WON(r.gross * 12), '월 세전 급여 × 12'],
+    ['연간 총급여 (세전)', WON(state.mode === 'year' ? state.amount : r.gross * 12), state.mode === 'year' ? '입력한 연봉' : '월 세전 급여 × 12'],
     ['연간 과세 급여', WON(r.taxable * 12), '비과세 ' + WON(r.nontax) + '/월 제외'],
     ['연간 4대보험 (근로자)', WON(r.ins * 12), '국민연금 ' + WON(r.np * 12) + ' 포함'],
     ['연간 소득세·지방소득세', WON(r.tax * 12), '원천징수 ' + (state.rate * 100) + '% 기준'],
