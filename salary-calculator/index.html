@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 연봉 실수령액 계산기 | 4대보험·소득세 공제 후 월급 계산 (식대·부양가족 반영)</title>
+  <meta name="description" content="2026년 요율로 세전 연봉·월급을 넣으면 국민연금 4.75%, 건강보험 3.595%, 장기요양, 고용보험과 근로소득세·지방소득세를 뺀 월 실수령액을 바로 계산합니다. 비과세 식대 20만원, 부양가족 수, 8~20세 자녀 공제까지 반영." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/salary-calculator/" />
+  <meta property="og:title" content="2026 연봉 실수령액 계산기 | 4대보험·소득세 공제 후 월급" />
+  <meta property="og:description" content="세전 연봉만 넣으면 2026년 4대보험료와 근로소득세를 뺀 월 실수령액과 공제 내역을 한 번에 확인할 수 있습니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freebunker93-lab.github.io/salary-calculator/" />
+  <meta property="og:site_name" content="희철리서치랩 생활·재테크 계산기" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6977259248859342" crossorigin="anonymous"></script>
+  <style>
+    .tool { background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow); margin-bottom:18px; }
+    .tool h2 { margin-top:0; }
+    .field { margin-bottom:14px; }
+    .field label.lbl { display:block; font-size:13px; font-weight:700; color:#374151; margin-bottom:6px; }
+    .hint { font-size:12px; color:var(--muted); margin-top:5px; line-height:1.55; }
+    .seg { display:inline-flex; border:1px solid #d1d5db; border-radius:11px; overflow:hidden; }
+    .seg label { padding:9px 16px; font-size:14px; font-weight:700; color:var(--muted); cursor:pointer; background:#fff; }
+    .seg input { position:absolute; opacity:0; width:0; height:0; }
+    .seg input:checked + span { color:#fff; }
+    .seg label:has(input:checked) { background:var(--primary); color:#fff; }
+    .money { position:relative; }
+    .money input { width:100%; padding:12px 44px 12px 13px; border:1px solid #d1d5db; border-radius:11px; font-size:17px; font-weight:700; letter-spacing:-0.01em; }
+    .money .unit { position:absolute; right:13px; top:50%; transform:translateY(-50%); font-size:14px; color:var(--muted); font-weight:600; }
+    input[type="text"], input[type="number"], select { width:100%; padding:11px 12px; border:1px solid #d1d5db; border-radius:11px; font-size:15px; background:#fff; color:var(--text); }
+    input:focus, select:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(29,78,216,.12); }
+    .chips { display:flex; gap:8px; flex-wrap:wrap; margin-top:9px; }
+    .chip { border:1px solid #c7d5ee; background:#fff; color:var(--primary); font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:999px; cursor:pointer; }
+    .chip:hover { background:var(--primary-soft); }
+    .grid3 { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; }
+    .grid2 { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px; }
+    @media (max-width:720px){ .grid3, .grid2 { grid-template-columns:1fr; } }
+    .result-hero { background:linear-gradient(135deg,#1e3a8a,#2563eb); color:#fff; border-radius:16px; padding:22px; margin-bottom:16px; }
+    .result-hero .cap { font-size:13px; opacity:.85; }
+    .result-hero .big { font-size:36px; font-weight:800; letter-spacing:-0.03em; line-height:1.2; margin:2px 0 4px; }
+    .result-hero .sub { font-size:13.5px; opacity:.9; }
+    .result-hero .mini { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:16px; }
+    .result-hero .mini div { background:rgba(255,255,255,.13); border-radius:11px; padding:10px 12px; }
+    .result-hero .mini .k { font-size:11.5px; opacity:.85; }
+    .result-hero .mini .v { font-size:16px; font-weight:800; margin-top:2px; }
+    @media (max-width:620px){ .result-hero .big { font-size:30px; } .result-hero .mini { grid-template-columns:1fr 1fr; } }
+    .bar { display:flex; height:26px; border-radius:8px; overflow:hidden; margin:4px 0 10px; background:#eef2f7; }
+    .bar span { display:flex; align-items:center; justify-content:center; font-size:10.5px; color:#fff; font-weight:700; white-space:nowrap; overflow:hidden; }
+    .legend { display:flex; gap:14px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
+    .legend i { display:inline-block; width:9px; height:9px; border-radius:3px; margin-right:5px; }
+    table.detail th:first-child, table.detail td:first-child { width:34%; }
+    table.detail td.num { text-align:right; font-weight:700; white-space:nowrap; }
+    .formula { display:block; font-size:11.5px; color:var(--muted); font-weight:400; margin-top:2px; }
+    .note-mini { font-size:12.5px; color:var(--muted); margin-top:12px; }
+    .kpi-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:16px; }
+    @media (max-width:620px){ .kpi-row { grid-template-columns:1fr 1fr; } }
+    .faq h3 { font-size:15.5px; margin:16px 0 5px; }
+    .faq p { font-size:14px; color:#4b5563; margin:0; }
+    .rel { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    @media (max-width:620px){ .rel { grid-template-columns:1fr; } }
+    .rel a { display:block; background:#fff; border:1px solid var(--border); border-radius:14px; padding:16px; }
+    .rel a:hover { border-color:#c7d5ee; text-decoration:none; }
+    .rel strong { display:block; font-size:15px; margin-bottom:3px; }
+    .rel span { font-size:13px; color:var(--muted); }
+    .updated { font-size:13px; color:var(--muted); margin:0 0 18px; }
+    .disclaimer-box {
+      border:1px solid #f3d9a4; border-left:5px solid var(--warn); background:var(--warn-soft);
+      border-radius:0 12px 12px 0; padding:14px 16px; margin:0 0 18px; font-size:13.5px; color:#5b4a20;
+    }
+    .disclaimer-box strong { display:block; color:#8a5a06; font-size:14px; margin-bottom:3px; }
+    .disclaimer-box span { display:block; margin-top:6px; font-size:12.5px; color:#7a6a45; }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>희철리서치랩</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/salary-calculator/" aria-current="page">연봉 계산기</a>
+      <a href="/loan-calculator/">대출 계산기</a>
+      <a href="/subsidy-check/">지원금 진단</a>
+      <a href="/us-stock-tax-calculator/">양도세 계산기</a>
+      <a href="/guide-capital-gains-tax.html">양도세 가이드</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">2026년 요율 기준 · 무료</span>
+    <h1>연봉 실수령액 계산기</h1>
+    <p class="lead">
+      세전 연봉(또는 월급)을 넣으면 국민연금·건강보험·장기요양·고용보험과 근로소득세·지방소득세를 뺀
+      <strong>월 실수령액</strong>과 항목별 공제 내역을 바로 보여 드립니다.
+      비과세 식대 월 20만 원과 부양가족 수, 8~20세 자녀 공제까지 반영합니다.
+    </p>
+  </section>
+
+  <div class="disclaimer-box" role="note">
+    <strong>⚠ 참고용 모의 계산입니다</strong>
+    본 계산 및 진단 결과는 참고용 모의 계산이며, 실제 세액·대출 금리·지원금 수급 자격은 국세청·금융기관·정부24 등 공식 기관 기준을 확인해야 합니다.
+    <span>계산식과 설명은 공개된 법령·고시(소득세법 시행령 별표 2, 국민연금법·국민건강보험법 시행령, 보건복지부 고시)를 근거로 이 사이트에서 직접 작성했습니다.</span>
+  </div>
+
+  <div class="ad-slot">광고 영역 (상단)</div>
+
+  <section class="tool">
+    <h2>1. 급여 정보 입력</h2>
+
+    <div class="field">
+      <label class="lbl">입력 기준</label>
+      <div class="seg" role="radiogroup" aria-label="입력 기준">
+        <label><input type="radio" name="base" value="year" checked onchange="switchBase()" /><span>연봉</span></label>
+        <label><input type="radio" name="base" value="month" onchange="switchBase()" /><span>월급</span></label>
+      </div>
+      <div class="hint">퇴직금은 별도라고 보고 계산합니다. 상여·수당이 있다면 연간 합계로 넣어 주세요.</div>
+    </div>
+
+    <div class="field">
+      <label class="lbl" id="amount-label" for="amount">세전 연봉</label>
+      <div class="money">
+        <input type="text" id="amount" inputmode="numeric" value="40,000,000" oninput="onAmountInput()" aria-describedby="amount-hint" />
+        <span class="unit">원</span>
+      </div>
+      <div class="chips" id="presets">
+        <button class="chip" type="button" data-v="30000000">3,000만</button>
+        <button class="chip" type="button" data-v="40000000">4,000만</button>
+        <button class="chip" type="button" data-v="50000000">5,000만</button>
+        <button class="chip" type="button" data-v="60000000">6,000만</button>
+        <button class="chip" type="button" data-v="80000000">8,000만</button>
+        <button class="chip" type="button" data-v="100000000">1억</button>
+      </div>
+      <div class="hint" id="amount-hint">숫자만 입력해도 천 단위 쉼표가 자동으로 붙습니다.</div>
+    </div>
+
+    <div class="grid3">
+      <div class="field">
+        <label class="lbl" for="meal">비과세 식대 (월)</label>
+        <div class="money">
+          <input type="text" id="meal" inputmode="numeric" value="200,000" oninput="onMealInput()" />
+          <span class="unit">원</span>
+        </div>
+        <div class="hint">식사를 제공받지 않는 근로자의 식대는 월 20만 원까지 비과세입니다. 한도를 넘겨 입력하면 20만 원까지만 반영합니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="family">부양가족 수 (본인 포함)</label>
+        <select id="family" onchange="onFamilyChange()"></select>
+        <div class="hint">본인과 배우자를 각각 1명으로 셉니다. 연 소득금액 100만 원 이하인 배우자·자녀·부모가 대상입니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="kids">8~20세 자녀 수</label>
+        <select id="kids" onchange="calc()"></select>
+        <div class="hint">간이세액표의 자녀 공제(1명 20,830원, 2명 45,830원)가 적용됩니다.</div>
+      </div>
+    </div>
+
+    <div class="field" style="margin-bottom:0">
+      <label class="lbl" for="whRate">소득세 원천징수 비율</label>
+      <select id="whRate" onchange="calc()" style="max-width:260px">
+        <option value="0.8">80%</option>
+        <option value="1" selected>100% (기본)</option>
+        <option value="1.2">120%</option>
+      </select>
+      <div class="hint">회사에 따로 신청하지 않았다면 100%입니다. 연말정산에서 정산되므로 많아도 적어도 최종 세금은 같아집니다.</div>
+    </div>
+  </section>
+
+  <section id="result">
+    <div class="result-hero">
+      <div class="cap">예상 월 실수령액</div>
+      <div class="big" id="netMonthly">0원</div>
+      <div class="sub" id="netSub">세전 월급 0원 − 공제 0원</div>
+      <div class="mini">
+        <div><div class="k">월 공제 합계</div><div class="v" id="dedTotal">0원</div></div>
+        <div><div class="k">공제율</div><div class="v" id="dedRate">0%</div></div>
+        <div><div class="k">연 실수령액 (×12)</div><div class="v" id="netYear">0원</div></div>
+      </div>
+    </div>
+
+    <div class="tool">
+      <h2 style="font-size:17px;margin-bottom:12px">공제 비중</h2>
+      <div class="bar" id="barChart">
+        <span id="barNet" style="background:#059669"></span>
+        <span id="barIns" style="background:#2563eb"></span>
+        <span id="barTax" style="background:#dc2626"></span>
+      </div>
+      <div class="legend">
+        <span><i style="background:#059669"></i>실수령</span>
+        <span><i style="background:#2563eb"></i>4대보험</span>
+        <span><i style="background:#dc2626"></i>소득세·지방소득세</span>
+        <span id="nontaxNote"></span>
+      </div>
+
+      <h2 style="font-size:17px;margin:22px 0 12px">월 공제 내역</h2>
+      <div class="table-scroll">
+        <table class="detail">
+          <thead>
+            <tr><th>항목</th><th class="num">월 공제액</th><th>계산 기준</th></tr>
+          </thead>
+          <tbody id="dedBody"></tbody>
+          <tfoot>
+            <tr><th>공제 합계</th><td class="num" id="dedFoot">0원</td><td>월 실수령액 = 세전 월급 − 공제 합계</td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="note-mini" id="taxNote"></p>
+    </div>
+
+    <div class="tool">
+      <h2 style="font-size:17px;margin-bottom:12px">연간 기준 요약</h2>
+      <div class="table-scroll">
+        <table class="detail">
+          <thead><tr><th>항목</th><th class="num">금액</th><th>설명</th></tr></thead>
+          <tbody id="yearBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <div class="ad-slot">광고 영역 (중간)</div>
+
+  <section class="tool">
+    <h2 style="font-size:17px;margin-bottom:6px">연봉별 월 실수령액 표</h2>
+    <p class="note-mini" style="margin-top:0">위에서 입력한 조건(식대·부양가족·자녀·원천징수 비율)을 그대로 적용한 값입니다.</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>연봉</th><th class="num">세전 월급</th><th class="num">4대보험</th><th class="num">소득세+지방세</th><th class="num">월 실수령액</th></tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0">2026년 4대보험료율 (근로자 부담)</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>보험</th><th>전체 요율</th><th>근로자 부담</th><th>기준</th></tr></thead>
+        <tbody>
+          <tr><td>국민연금</td><td>9.5%</td><td><strong>4.75%</strong></td><td>기준소득월액 (2026.7~2027.6 하한 41만·상한 659만 원)</td></tr>
+          <tr><td>건강보험</td><td>7.19%</td><td><strong>3.595%</strong></td><td>보수월액 (비과세 제외)</td></tr>
+          <tr><td>장기요양보험</td><td>건강보험료의 13.14%</td><td><strong>건강보험료의 13.14%</strong></td><td>소득 대비 0.9448%</td></tr>
+          <tr><td>고용보험 (실업급여)</td><td>1.8%</td><td><strong>0.9%</strong></td><td>보수월액 (고용안정·직능개발분은 사업주 부담)</td></tr>
+          <tr><td>산재보험</td><td>업종별</td><td>없음</td><td>사업주 전액 부담</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul style="font-size:13.5px;color:#4b5563">
+      <li><strong>소득세</strong>는 소득세법 시행령 별표 2 <strong>근로소득 간이세액표(2026.2.27. 개정, 2026.3.1. 이후 원천징수분)</strong> 산식을 재현해 계산했습니다. 월급여와 공제대상가족 수로 정해지며, 급여 구간을 나눈 표라 실제 표와 수백 원 정도 차이가 날 수 있습니다.</li>
+      <li><strong>지방소득세</strong>는 소득세의 10%입니다. 소득세가 1,000원 미만이면 떼지 않습니다.</li>
+      <li>보험료와 세금은 10원 미만을 버립니다. 식대 등 비과세 소득은 4대보험 기준 금액에서도 빠집니다.</li>
+      <li>국민연금·건강보험은 회사가 신고한 기준소득월액·보수월액으로 부과되므로, 연봉이 막 바뀐 해에는 실제 공제액과 차이가 생길 수 있습니다.</li>
+    </ul>
+  </section>
+
+  <section class="card faq">
+    <h2 style="margin-top:0">자주 묻는 질문</h2>
+    <h3>Q. 실수령액이 회사 급여명세서와 조금 다른 이유는?</h3>
+    <p>회사는 신고된 보수월액과 간이세액표, 회사 규정의 비과세 항목으로 공제합니다. 이 계산기는 입력한 급여가 매달 같다고 보고 계산하므로 상여·수당이 있는 달, 식대 외 비과세 항목, 건강보험 정산 시점에 따라 차이가 납니다.</p>
+    <h3>Q. 식대 20만 원은 왜 비과세인가요?</h3>
+    <p>소득세법 제12조 제3호 러목에 따라 사내급식 등 식사를 제공받지 않는 근로자가 받는 월 20만 원 이하의 식사대는 비과세입니다. 급여 규정에 식대 지급 기준이 있어야 하고, 구내식당 등 현물 식사를 함께 제공받으면 현금 식대는 과세됩니다.</p>
+    <h3>Q. 부양가족 수는 어떻게 세나요?</h3>
+    <p>본인과 배우자를 각각 1명으로 세고, 연 소득금액 100만 원 이하인 부양가족(자녀는 20세 이하, 부모는 60세 이상 등)을 더합니다. 8~20세 자녀는 가족 수에 포함한 뒤 자녀 수 칸에 한 번 더 넣으면 자녀 공제가 적용됩니다.</p>
+    <h3>Q. 80%·120%로 바꾸면 세금이 달라지나요?</h3>
+    <p>매달 미리 떼는 금액만 달라집니다. 1년 세금은 다음 해 연말정산에서 확정되므로, 적게 뗀 만큼 돌려주거나(환급) 더 내게 됩니다.</p>
+    <h3>Q. 연봉에 퇴직금이 포함되어 있으면?</h3>
+    <p>이 계산기는 퇴직금 별도 기준입니다. 연봉에 퇴직금이 포함된 계약(연봉 ÷ 13)이라면 퇴직금을 뺀 금액을 월급 기준으로 넣어 주세요.</p>
+  </section>
+
+  <section>
+    <h2>함께 쓰면 좋은 계산기</h2>
+    <div class="rel">
+      <a href="/loan-calculator/">
+        <strong>대출 이자·원리금 상환 계산기 →</strong>
+        <span>원리금균등·원금균등·만기일시 방식별 월 납입금과 총 이자를 회차별로 확인하세요.</span>
+      </a>
+      <a href="/subsidy-check/">
+        <strong>2026 정부지원금 자가진단 →</strong>
+        <span>나이·소득·고용형태만 넣으면 받을 수 있는 지원금과 환급금을 정리해 드립니다.</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="ad-slot">광고 영역 (하단)</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="푸터 메뉴">
+      <a href="/">홈</a>
+      <a href="/salary-calculator/">연봉 계산기</a>
+      <a href="/loan-calculator/">대출 계산기</a>
+      <a href="/subsidy-check/">지원금 진단</a>
+      <a href="/us-stock-tax-calculator/">양도세 계산기</a>
+      <a href="/about.html">사이트 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </nav>
+    <p>© 2026 희철리서치랩 · 생활·재테크 계산기</p>
+    <p class="disclaimer">
+      <strong>본 계산 및 진단 결과는 참고용 모의 계산이며, 실제 세액·대출 금리·지원금 수급 자격은 국세청·금융기관·정부24 등 공식 기관 기준을 확인해야 합니다.</strong>
+      이 계산기는 2026년 공개된 법령·고시 요율을 기준으로 한 참고용 추정치이며 법적 효력이 없습니다.
+      실제 공제액은 회사가 신고한 보수월액·비과세 항목, 상여 지급 방식, 연말정산 결과에 따라 달라질 수 있습니다.
+      정확한 금액은 급여 담당자, 국세청(126), 국민연금공단(1355), 국민건강보험공단(1577-1000)에 확인하세요.
+    </p>
+    <p class="disclaimer">
+      이 페이지의 계산식·설명·화면은 100% 자체 제작한 것이며, 다른 사이트의 코드나 문구를 복제하지 않았습니다. 인용한 법령·고시 수치는 공개 자료를 근거로 직접 확인해 반영했습니다.
+    </p>
+  </div>
+</footer>
+
+<script>
+/* ===== 유틸 ===== */
+var WON = function (n) { return Math.round(n).toLocaleString('ko-KR') + '원'; };
+var f10 = function (v) { return Math.floor(v / 10) * 10; };
+var f1000 = function (v) { return Math.floor(v / 1000) * 1000; };
+var digits = function (s) { return String(s).replace(/[^0-9]/g, ''); };
+var comma = function (s) { var d = digits(s); return d ? Number(d).toLocaleString('ko-KR') : ''; };
+
+/* ===== 2026년 요율 ===== */
+var RATE = {
+  np: 0.0475,           // 국민연금 근로자
+  npLo: 410000, npHi: 6590000,
+  hi: 0.03595,          // 건강보험 근로자
+  lt: 0.9448 / 7.19,    // 장기요양 (건강보험료 대비)
+  ei: 0.009,            // 고용보험 실업급여 근로자
+  local: 0.1,
+  mealLimit: 200000
+};
+
+/* ===== 근로소득 간이세액표 산식 재현 ===== */
+function earnedDed(s) {
+  var d;
+  if (s <= 5000000) d = 0.7 * s;
+  else if (s <= 15000000) d = 3500000 + 0.4 * (s - 5000000);
+  else if (s <= 45000000) d = 7500000 + 0.15 * (s - 15000000);
+  else if (s <= 100000000) d = 12000000 + 0.05 * (s - 45000000);
+  else d = 14750000 + 0.02 * (s - 100000000);
+  return Math.min(d, 20000000, s);
+}
+var TAX_BRACKETS = [
+  [14000000, 0.06, 0], [50000000, 0.15, 840000], [88000000, 0.24, 6240000],
+  [150000000, 0.35, 15360000], [300000000, 0.38, 25760000],
+  [500000000, 0.40, 35760000], [1000000000, 0.42, 69760000], [Infinity, 0.45, 109760000]
+];
+var TAX_BASE = [0, 14000000, 50000000, 88000000, 150000000, 300000000, 500000000, 1000000000];
+function nationalTax(ti) {
+  for (var i = 0; i < TAX_BRACKETS.length; i++) {
+    if (ti <= TAX_BRACKETS[i][0]) return TAX_BRACKETS[i][2] + TAX_BRACKETS[i][1] * (ti - TAX_BASE[i]);
+  }
+  return 0;
+}
+function specialDed(fam, s) {
+  var b, r1, r3, r4;
+  if (fam === 1) { b = 3100000; r1 = 0.04; r3 = 0.015; r4 = 0.005; }
+  else if (fam === 2) { b = 3600000; r1 = 0.04; r3 = 0.02; r4 = 0.01; }
+  else { b = 5000000; r1 = 0.07; r3 = 0.05; r4 = 0.03; }
+  var v;
+  if (s <= 30000000) v = b + r1 * s;
+  else if (s <= 45000000) v = b + r1 * s - 0.05 * (s - 30000000);
+  else if (s <= 70000000) v = b + r3 * s;
+  else v = b + r4 * s;
+  if (fam >= 3) v += 0.04 * Math.max(0, s - 40000000);
+  return v;
+}
+function creditLimit(s) {
+  if (s <= 55000000) return 660000;
+  if (s <= 70000000) return Math.max(630000, 660000 - (s - 55000000) / 2);
+  return Math.max(500000, 630000 - (s - 70000000) / 2);
+}
+/* 월 과세급여 m, 공제대상가족 fam → 월 소득세 */
+function withholding(m, fam) {
+  if (m <= 0) return 0;
+  var lo = Math.floor(m / 10000) * 10;
+  var mid = (lo + lo + 10) * 500;            // 표 행의 중간값
+  var s = 12 * mid;
+  var ed = earnedDed(s);
+  var base = f1000(mid);
+  var pen = 0.045 * 12 * Math.min(base, 4490000);   // 간이세액표 반영 국민연금(4.5%, 2017년 상한)
+  var ti = Math.max(0, s - ed - 1500000 * fam - pen - specialDed(fam, s));
+  var calc = nationalTax(ti);
+  var raw = 0.55 * Math.min(calc, 500000) + 0.30 * Math.max(0, calc - 500000);
+  var a = Math.max(0, calc - Math.min(raw, creditLimit(s))) / 12;
+  var a10 = f10(a);
+  return a10 < 1000 ? 0 : a10;
+}
+function childCredit(kids) {
+  if (kids <= 0) return 0;
+  if (kids === 1) return 20830;
+  return 45830 + (kids - 2) * 33330;
+}
+
+/* ===== 상태 ===== */
+var state = { mode: 'year', amount: 40000000, meal: 200000, fam: 1, kids: 0, rate: 1 };
+
+/* ===== DOM 준비 ===== */
+(function init() {
+  var famSel = document.getElementById('family');
+  for (var i = 1; i <= 11; i++) {
+    var o = document.createElement('option');
+    o.value = i; o.textContent = i + '명' + (i === 1 ? ' (본인만)' : '');
+    famSel.appendChild(o);
+  }
+  document.getElementById('amount').value = comma(state.amount);
+  document.getElementById('meal').value = comma(state.meal);
+  Array.prototype.forEach.call(document.querySelectorAll('#presets .chip'), function (b) {
+    b.addEventListener('click', function () {
+      var v = Number(b.getAttribute('data-v'));
+      state.amount = state.mode === 'month' ? Math.floor(v / 12) : v;
+      document.getElementById('amount').value = comma(state.amount);
+      calc();
+    });
+  });
+  buildKids();
+  calc();
+})();
+
+function buildKids() {
+  var sel = document.getElementById('kids');
+  var max = Math.max(0, state.fam - 1);
+  var prev = Math.min(state.kids, max);
+  sel.innerHTML = '';
+  for (var i = 0; i <= max; i++) {
+    var o = document.createElement('option');
+    o.value = i; o.textContent = i + '명';
+    if (i === prev) o.selected = true;
+    sel.appendChild(o);
+  }
+  state.kids = prev;
+}
+function switchBase() {
+  var next = document.querySelector('input[name="base"]:checked').value;
+  if (state.mode !== next) {
+    state.amount = next === 'month' ? Math.floor(state.amount / 12) : state.amount * 12;
+    document.getElementById('amount').value = comma(state.amount);
+  }
+  state.mode = next;
+  document.getElementById('amount-label').textContent = state.mode === 'year' ? '세전 연봉' : '세전 월급';
+  calc();
+}
+function onAmountInput() {
+  var el = document.getElementById('amount');
+  el.value = comma(el.value);
+  state.amount = Number(digits(el.value) || 0);
+  calc();
+}
+function onMealInput() {
+  var el = document.getElementById('meal');
+  el.value = comma(el.value);
+  state.meal = Number(digits(el.value) || 0);
+  calc();
+}
+function onFamilyChange() {
+  state.fam = Number(document.getElementById('family').value);
+  buildKids();
+  calc();
+}
+
+/* ===== 계산 ===== */
+function compute(grossMonthly, meal, fam, kids, rate) {
+  var nontax = Math.min(Math.max(meal, 0), RATE.mealLimit);
+  var taxable = Math.max(0, grossMonthly - nontax);
+  var npBase = Math.min(Math.max(f1000(taxable), RATE.npLo), RATE.npHi);
+  var np = f10(npBase * RATE.np);
+  var hi = f10(taxable * RATE.hi);
+  var lt = f10(hi * RATE.lt);
+  var ei = f10(taxable * RATE.ei);
+  var base = withholding(taxable, fam);
+  var afterKids = Math.max(0, base - childCredit(kids));
+  var incTax = afterKids > 0 ? f10(afterKids * rate) : 0;
+  var local = incTax > 0 ? f10(incTax * RATE.local) : 0;
+  var ins = np + hi + lt + ei;
+  var tax = incTax + local;
+  var ded = ins + tax;
+  return {
+    nontax: nontax, taxable: taxable, npBase: npBase, np: np, hi: hi, lt: lt, ei: ei,
+    base: base, kidsCredit: childCredit(kids), afterKids: afterKids,
+    incTax: incTax, local: local, ins: ins, tax: tax, ded: ded,
+    net: Math.max(0, grossMonthly - ded), gross: grossMonthly
+  };
+}
+
+function calc() {
+  var grossMonthly = state.mode === 'year' ? Math.floor(state.amount / 12) : state.amount;
+  var r = compute(grossMonthly, state.meal, state.fam, state.kids, state.rate);
+
+  document.getElementById('netMonthly').textContent = WON(r.net);
+  document.getElementById('netSub').textContent =
+    '세전 월급 ' + WON(r.gross) + ' − 공제 ' + WON(r.ded) + (r.nontax ? ' (비과세 ' + WON(r.nontax) + ' 제외)' : '');
+  document.getElementById('dedTotal').textContent = WON(r.ded);
+  document.getElementById('dedRate').textContent = (r.gross ? (r.ded / r.gross * 100).toFixed(1) : '0.0') + '%';
+  document.getElementById('netYear').textContent = WON(r.net * 12);
+
+  // 비중 막대
+  var g = r.gross || 1;
+  var pNet = Math.max(0, r.net / g * 100), pIns = r.ins / g * 100, pTax = r.tax / g * 100;
+  var barNet = document.getElementById('barNet'), barIns = document.getElementById('barIns'), barTax = document.getElementById('barTax');
+  barNet.style.width = pNet + '%'; barIns.style.width = pIns + '%'; barTax.style.width = pTax + '%';
+  barNet.textContent = pNet > 18 ? pNet.toFixed(0) + '%' : '';
+  barIns.textContent = pIns > 12 ? pIns.toFixed(0) + '%' : '';
+  barTax.textContent = pTax > 12 ? pTax.toFixed(0) + '%' : '';
+  document.getElementById('nontaxNote').textContent = r.nontax ? '비과세 식대 ' + WON(r.nontax) + ' 반영' : '비과세 없음';
+
+  // 월 공제 내역
+  var rows = [
+    ['국민연금', r.np, '기준소득월액 ' + WON(r.npBase) + ' × 4.75%'],
+    ['건강보험', r.hi, '과세 급여 ' + WON(r.taxable) + ' × 3.595%'],
+    ['장기요양보험', r.lt, '건강보험료 ' + WON(r.hi) + ' × 13.14%'],
+    ['고용보험', r.ei, '과세 급여 ' + WON(r.taxable) + ' × 0.9% (실업급여분)'],
+    ['근로소득세', r.incTax, '간이세액표(가족 ' + state.fam + '명)' + (r.kidsCredit ? ' − 자녀 공제 ' + WON(r.kidsCredit) : '') + (state.rate !== 1 ? ' × ' + (state.rate * 100) + '%' : '')],
+    ['지방소득세', r.local, '소득세 ' + WON(r.incTax) + ' × 10%']
+  ];
+  var tb = document.getElementById('dedBody');
+  tb.innerHTML = '';
+  rows.forEach(function (row) {
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td>' + row[0] + '</td><td class="num">' + WON(row[1]) +
+      '</td><td><span class="formula">' + row[2] + '</span></td>';
+    tb.appendChild(tr);
+  });
+  document.getElementById('dedFoot').textContent = WON(r.ded);
+
+  // 안내 문구
+  var note = document.getElementById('taxNote');
+  if (r.incTax === 0) {
+    note.textContent = '✅ 이 급여 수준에서는 매달 떼는 근로소득세가 없습니다(공제 후 세액 0원). 4대보험료는 소득과 관계없이 부과됩니다.';
+  } else {
+    note.textContent = '💡 소득세는 간이세액표로 매달 미리 떼는 금액입니다. 연말정산에서 카드·의료비·교육비·연금저축 공제를 받으면 돌려받거나 더 낼 수 있습니다.';
+  }
+
+  // 연간 요약
+  var y = [
+    ['연간 총급여 (세전)', WON(r.gross * 12), '월 세전 급여 × 12'],
+    ['연간 과세 급여', WON(r.taxable * 12), '비과세 ' + WON(r.nontax) + '/월 제외'],
+    ['연간 4대보험 (근로자)', WON(r.ins * 12), '국민연금 ' + WON(r.np * 12) + ' 포함'],
+    ['연간 소득세·지방소득세', WON(r.tax * 12), '원천징수 ' + (state.rate * 100) + '% 기준'],
+    ['연간 공제 합계', WON(r.ded * 12), '4대보험 + 세금'],
+    ['연간 실수령액', WON(r.net * 12), '월 실수령액 × 12 (퇴직금·상여 제외)']
+  ];
+  var yb = document.getElementById('yearBody');
+  yb.innerHTML = '';
+  y.forEach(function (row) {
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td>' + row[0] + '</td><td class="num">' + row[1] + '</td><td><span class="formula">' + row[2] + '</span></td>';
+    yb.appendChild(tr);
+  });
+
+  renderTable();
+}
+
+function renderTable() {
+  var list = [2000, 2400, 2800, 3000, 3200, 3400, 3600, 4000, 4500, 5000, 6000, 7000, 8000, 10000];
+  var tb = document.getElementById('tableBody');
+  tb.innerHTML = '';
+  list.forEach(function (man) {
+    var grossMonthly = Math.floor(man * 10000 / 12);
+    var r = compute(grossMonthly, state.meal, state.fam, state.kids, state.rate);
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td>' + man.toLocaleString('ko-KR') + '만원</td>' +
+      '<td class="num">' + WON(grossMonthly) + '</td>' +
+      '<td class="num">' + WON(r.ins) + '</td>' +
+      '<td class="num">' + WON(r.tax) + '</td>' +
+      '<td class="num"><strong>' + WON(r.net) + '</strong></td>';
+    tb.appendChild(tr);
+  });
+}
+</script>
+</body>
+</html>
