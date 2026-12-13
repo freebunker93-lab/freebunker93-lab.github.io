@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>미국주식 양도소득세 완벽 가이드 (2026) | 250만 원 공제·22% 세율·환율 기준</title>
+  <meta name="description" content="미국주식 양도소득세의 과세 대상, 250만 원 기본공제, 22% 세율, 취득가액과 필요경비, 환율 적용 기준일, 선입선출과 이동평균 차이를 예시와 함께 정리했습니다." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/guide-capital-gains-tax.html" />
+  <meta property="og:title" content="미국주식 양도소득세 완벽 가이드 (2026)" />
+  <meta property="og:description" content="250만 원 공제, 22% 세율, 환율 적용 기준일, 선입선출 vs 이동평균까지 예시로 확인하세요." />
+  <meta property="og:type" content="article" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "미국주식 양도소득세 완벽 가이드 (2026)",
+    "description": "미국주식 양도소득세의 과세 대상, 기본공제, 세율, 취득가액, 환율 기준일, 취득단가 계산 방식을 정리한 안내",
+    "inLanguage": "ko",
+    "datePublished": "2026-12-14",
+    "dateModified": "2026-12-14",
+    "author": { "@type": "Organization", "name": "희철리서치랩" },
+    "mainEntityOfPage": "https://freebunker93-lab.github.io/guide-capital-gains-tax.html"
+  }
+  </script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>미국주식 절세 허브</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/us-stock-tax-calculator/">양도세 계산기</a>
+      <a href="/guide-capital-gains-tax.html" aria-current="page">양도세 가이드</a>
+      <a href="/guide-loss-harvesting.html">손익통산</a>
+      <a href="/guide-may-tax-filing.html">5월 신고</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <article>
+    <p style="margin:22px 0 8px"><a class="back-link" href="/">← 홈으로</a></p>
+    <span class="eyebrow">기본편 · 양도소득세</span>
+    <h1>미국주식 양도소득세 완벽 가이드</h1>
+    <p class="updated">2026년 12월 14일 기준 · 읽는 시간 약 8분</p>
+
+    <div class="note">
+      <p><strong>세 줄 요약</strong></p>
+      <p>① 미국주식 양도차익은 다른 소득과 합산하지 않고 <strong>연 250만 원 공제 후 22%</strong>로 과세됩니다.<br />
+      ② 세금은 <strong>판 날(체결일)의 연도</strong>에 귀속되고, 다음 해 <strong>5월</strong>에 신고합니다.<br />
+      ③ 같은 해 해외주식 손실과는 통산되지만, 국내주식 손실·배당·이자와는 통산되지 않습니다.</p>
+    </div>
+
+    <div class="toc">
+      <strong>목차</strong>
+      <ol>
+        <li><a href="#who">누가, 무엇에 세금을 내나</a></li>
+        <li><a href="#rate">세율 구조: 왜 22%인가</a></li>
+        <li><a href="#flow">계산 흐름 5단계와 예시</a></li>
+        <li><a href="#cost">취득가액과 필요경비</a></li>
+        <li><a href="#fx">환율은 언제 기준으로 적용하나</a></li>
+        <li><a href="#fifo">선입선출과 이동평균, 무엇이 다른가</a></li>
+        <li><a href="#myth">자주 하는 오해 5가지</a></li>
+        <li><a href="#save">절세로 이어지는 세 가지 지점</a></li>
+      </ol>
+    </div>
+
+    <div class="ad-slot">광고 영역 (본문 상단)</div>
+
+    <h2 id="who">1. 누가, 무엇에 세금을 내나</h2>
+    <p>
+      국내 상장주식은 대주주가 아니면 양도차익이 비과세입니다. 그래서 "주식은 세금 없다"는 기억을 가진 분이 많습니다.
+      그런데 <strong>해외주식은 다릅니다.</strong> 미국·일본·홍콩 등 해외 거래소에 상장된 주식은 보유 금액이나 지분율과 관계없이,
+      연간 양도차익이 250만 원을 넘으면 그 초과분에 세금이 붙습니다. 소액 투자자도 대상이라는 점이 국내주식과 가장 큰 차이입니다.
+    </p>
+    <p>과세 대상이 되는 것은 다음과 같습니다.</p>
+    <ul>
+      <li><strong>해외 상장주식의 매도 차익</strong> — 미국 나스닥·뉴욕증권거래소 상장 종목, ETF 일부, 해외 상장 ADR 등</li>
+      <li><strong>해외 상장주식의 평가손실을 반영한 손익통산</strong> — 같은 해 안에서만 가능</li>
+      <li>양도차익이 발생한 <strong>해외주식형 펀드의 환매 차익</strong> 중 주식형으로 분류되는 것 (펀드 형태는 별도 확인 필요)</li>
+    </ul>
+    <p>반대로 다음은 양도소득세 대상이 아닙니다.</p>
+    <ul>
+      <li><strong>미국 배당금</strong> — 배당소득으로 분류되어 현지에서 15%가 원천징수되고, 국내에서는 금융소득 종합과세 대상이 됩니다.</li>
+      <li><strong>국내 상장주식 매매차익</strong> — 대주주가 아닌 일반 투자자는 비과세입니다.</li>
+      <li><strong>평가이익</strong> — 팔지 않고 보유만 하면 아무리 올라도 과세되지 않습니다. 세금은 실현된 이익에만 붙습니다.</li>
+    </ul>
+    <div class="warn">
+      <p><strong>주의:</strong> 해외주식 양도손실은 <strong>이월되지 않습니다.</strong> 올해 손실이 났다고 내년 이익에서 빼주지 않습니다.
+      손실은 반드시 <em>같은 해</em>의 이익과 통산해야 효과가 있습니다. 이 점이 연말 절세 계획이 중요한 이유입니다
+      (<a href="/guide-loss-harvesting.html">연말 손익통산 전략</a> 참고).</p>
+    </div>
+
+    <h2 id="rate">2. 세율 구조: 왜 22%인가</h2>
+    <p>
+      해외주식 양도차익은 <strong>양도소득</strong>으로 분류되어 근로소득이나 사업소득과 합산되지 않습니다.
+      금융소득 종합과세(연 2천만 원 초과 시 다른 소득과 합산)와도 별개로 계산됩니다. 즉, 직장인의 근로소득이 얼마든
+      양도차익에 대해서는 정해진 세율이 그대로 적용됩니다.
+    </p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>구분</th><th class="num">세율</th><th>설명</th></tr></thead>
+        <tbody>
+          <tr><td>소득세</td><td class="num">20%</td><td>양도소득 기본세율 (과세표준 3억 원 이하)</td></tr>
+          <tr><td>지방소득세</td><td class="num">2%</td><td>소득세액의 10%</td></tr>
+          <tr><td><strong>합계</strong></td><td class="num"><strong>22%</strong></td><td>250만 원 초과분에 적용</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      과세표준이 3억 원을 넘는 경우에는 초과분에 25%가 적용되고, 여기에 지방소득세 10%가 더해져 실효세율이 27.5%가 됩니다.
+      개인 투자자 대부분은 22% 구간에 해당하지만, 큰 규모의 매도가 있었다면 이 구간도 확인해 두는 것이 좋습니다.
+    </p>
+    <p>
+      그리고 흔히 놓치는 사실 하나. <strong>미국은 외국인 투자자의 주식 양도차익에 세금을 부과하지 않습니다.</strong>
+      그래서 미국에 세금을 내고 한국에 또 내는 이중과세 문제는 일반적으로 발생하지 않습니다. 배당금에만 미국에서 15%가 원천징수됩니다.
+    </p>
+
+    <h2 id="flow">3. 계산 흐름 5단계와 예시</h2>
+    <p>계산 순서는 생각보다 단순합니다. 아래 다섯 단계만 기억하면 됩니다.</p>
+    <ol>
+      <li><strong>종목별 양도차익 계산</strong> — (매도금액 − 매수금액 − 필요경비)</li>
+      <li><strong>연간 합산</strong> — 그해 모든 해외주식의 이익과 손실을 하나로 더함 (손익통산)</li>
+      <li><strong>기본공제 250만 원 차감</strong> — 합산 금액에서 250만 원을 뺌</li>
+      <li><strong>과세표준 확정</strong> — 남은 금액. 0 이하이면 세금 없음</li>
+      <li><strong>세액 계산</strong> — 과세표준 × 22%</li>
+    </ol>
+
+    <h3>예시: 이익 1,500만 원, 손실 600만 원인 경우</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>단계</th><th>계산</th><th class="num">금액</th></tr></thead>
+        <tbody>
+          <tr><td>① 이익 합계</td><td>A주식 +900만, B주식 +600만</td><td class="num">1,500만 원</td></tr>
+          <tr><td>② 손실 통산</td><td>C주식 −600만</td><td class="num">900만 원</td></tr>
+          <tr><td>③ 기본공제</td><td>900만 − 250만</td><td class="num">650만 원</td></tr>
+          <tr><td>④ 세액</td><td>650만 × 22%</td><td class="num"><strong>143만 원</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      같은 이익이라도 손실 600만 원을 통산하지 않았다면 과세표준은 1,250만 원, 세액은 275만 원이 됩니다.
+      <strong>손실 600만 원이 실제로는 세금 132만 원을 줄여준 셈</strong>입니다. 손실 종목을 그냥 두는 것과
+      연말에 정리하는 것의 차이가 여기서 생깁니다.
+    </p>
+
+    <div class="cta">
+      <div class="cta-text">
+        <strong>내 숫자로 바로 계산해 보기</strong>
+        <span>이익·손실·수수료를 넣으면 공제 후 세액과 손절 절세액을 즉시 보여줍니다.</span>
+      </div>
+      <a class="btn" href="/us-stock-tax-calculator/">계산기 열기 →</a>
+    </div>
+
+    <h2 id="cost">4. 취득가액과 필요경비</h2>
+    <p>
+      세금은 "번 돈" 전체에 붙는 것이 아니라 <strong>순수하게 남은 차익</strong>에 붙습니다. 그래서 무엇을 비용으로 인정받느냐가
+      세액을 가릅니다. 해외주식에서 인정되는 항목은 다음과 같습니다.
+    </p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>구분</th><th>인정 여부</th><th>설명</th></tr></thead>
+        <tbody>
+          <tr><td>매수·매도 수수료</td><td>인정</td><td>증권사가 받은 위탁 수수료</td></tr>
+          <tr><td>미국 SEC Fee 등 거래 부과금</td><td>인정</td><td>매도 시 부과되는 규제 수수료</td></tr>
+          <tr><td>해외 금융기관 수수료</td><td>인정</td><td>현지 브로커가 받은 수수료</td></tr>
+          <tr><td>환전 수수료</td><td>사실상 환율에 반영</td><td>별도 경비로 빼지 않고 적용환율로 처리</td></tr>
+          <tr><td>증권사 앱 이용료·이자</td><td>불인정</td><td>양도와 직접 관련 없는 비용</td></tr>
+          <tr><td>세무사 상담료</td><td>불인정</td><td>신고 준비 비용은 양도 필요경비가 아님</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      증권사가 발급하는 <strong>해외주식 양도내역서</strong>에는 통상 이 항목들이 반영된 금액이 정리되어 있습니다.
+      다만 증권사마다 표시 방식이 조금씩 다르므로, 직접 계산할 때는 "총 매도금액", "총 매수금액", "수수료·제세금" 항목을 분리해서 확인하는 것이 안전합니다.
+    </p>
+    <div class="note">
+      <p><strong>실무 팁:</strong> 연말에 매도할 때는 수수료가 큰 소액 거래보다, 수수료 비중이 낮은 거래가 세무상 유리합니다.
+      수수료를 경비로 인정받는다 해도 그만큼 차익이 줄어드는 구조이므로, 세금만 보고 불필요한 매매를 늘리는 것은 권하지 않습니다.</p>
+    </div>
+
+    <h2 id="fx">5. 환율은 언제 기준으로 적용하나</h2>
+    <p>
+      미국주식은 달러로 사고팔지만 세금은 원화로 계산합니다. 이때 <strong>기준환율(매매기준율)</strong>을 적용하는데,
+      문제는 "어느 날의 환율"이냐입니다. 원칙은 다음과 같습니다.
+    </p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>항목</th><th>적용 환율</th></tr></thead>
+        <tbody>
+          <tr><td>매수(취득) 금액</td><td>취득일 현재 기준환율</td></tr>
+          <tr><td>매도(양도) 금액</td><td>양도일 현재 기준환율</td></tr>
+          <tr><td>필요경비</td><td>해당 비용이 발생한 날의 기준환율</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      여기서 자주 발생하는 착각이 "달러가 올랐으니 세금도 늘겠지"라는 생각입니다. 실제로는 <strong>주가와 환율이 함께 움직인 결과</strong>가
+      원화 차익이 됩니다. 예를 들어 1만 달러에 매수한 주식이 2만 달러가 되었더라도, 매수 시 환율이 1,400원이고 매도 시 환율이 1,300원이면
+      원화 차익은 1,400만 원에서 1,300만 원으로 줄어듭니다. 반대로 달러가 오르면 주가가 제자리여도 원화 차익이 생깁니다.
+    </p>
+    <p>
+      어떤 환율을 쓰는지는 증권사 양도내역서에 이미 반영되어 있는 경우가 대부분입니다. 직접 계산할 때 기준환율은
+      서울외국환중개가 고시하는 매매기준율을 확인하면 됩니다. 날짜가 주말·공휴일이면 직전 영업일 고시 환율이 적용되는 것이 일반적입니다.
+    </p>
+
+    <h2 id="fifo">6. 선입선출과 이동평균, 무엇이 다른가</h2>
+    <p>
+      같은 종목을 여러 번 나눠서 샀다면 "어느 주식을 팔았는가"에 따라 취득가액이 달라지고, 세금도 달라집니다.
+      증권사 앱에는 보통 <strong>평균단가</strong> 하나만 보이지만, 세법상 계산은 그것과 다를 수 있습니다.
+    </p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>방식</th><th>계산</th><th>특징</th></tr></thead>
+        <tbody>
+          <tr><td>개별법</td><td>실제로 판 주식의 매수단가</td><td>어떤 주식을 팔았는지 특정 가능할 때 우선 적용</td></tr>
+          <tr><td>선입선출법</td><td>먼저 산 주식부터 팔았다고 봄</td><td>특정이 어려울 때 세법상 원칙</td></tr>
+          <tr><td>이동평균법</td><td>전체 매입을 평균 낸 단가</td><td>증권사 편의 표시. 세법상 그대로 인정되는 것은 아님</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>예시: 단가가 다른 두 번의 매수</h3>
+    <p>
+      1월에 100주를 주당 100달러에, 6월에 100주를 주당 200달러에 샀다고 합시다. 12월에 100주를 250달러에 팔았습니다.
+    </p>
+    <ul>
+      <li><strong>선입선출:</strong> 먼저 산 100주(100달러)를 판 것으로 보아 차익은 주당 150달러 → 총 15,000달러</li>
+      <li><strong>이동평균:</strong> 평균단가 150달러로 보아 차익은 주당 100달러 → 총 10,000달러</li>
+    </ul>
+    <p>
+      차익이 5,000달러 차이 나므로 세금도 달라집니다. 그래서 매도 주문을 낼 때 <strong>어떤 매수분을 매도하는지 지정할 수 있는지</strong>
+      증권사에 확인해 두는 것이 좋습니다. 지정이 불가능한 구조라면 선입선출로 계산될 가능성이 높습니다.
+    </p>
+    <div class="warn">
+      <p><strong>주의:</strong> 증권사가 보여주는 "평균단가 기준 수익률"은 투자 성과를 보기 위한 숫자입니다.
+      세금 계산은 그 숫자와 다를 수 있으므로, 신고 전에는 양도내역서의 취득가액을 기준으로 확인하세요.</p>
+    </div>
+
+    <h2 id="myth">7. 자주 하는 오해 5가지</h2>
+    <ol>
+      <li><strong>"250만 원까지는 종목마다 공제된다"</strong> — 아닙니다. 그해 모든 해외주식 양도소득을 합친 금액에서 <strong>한 번만</strong> 250만 원을 뺍니다.</li>
+      <li><strong>"국내주식 손실과도 합칠 수 있다"</strong> — 안 됩니다. 해외주식 손실은 해외주식 이익과만 통산됩니다. 국내주식은 대주주가 아닌 이상 과세 자체가 없어 통산 개념이 적용되지 않습니다.</li>
+      <li><strong>"배당금도 양도세로 신고한다"</strong> — 아닙니다. 배당은 배당소득입니다. 미국에서 15% 원천징수된 뒤 국내에서 금융소득으로 잡히며, 연 2천만 원을 넘으면 종합과세됩니다.</li>
+      <li><strong>"손실은 다음 해로 넘어간다"</strong> — 넘어가지 않습니다. 해외주식 양도손실은 이월공제가 없습니다.</li>
+      <li><strong>"미국에도 세금을 낸다"</strong> — 일반적으로 미국은 비거주자의 주식 양도차익에 과세하지 않습니다. 양도세는 한국에서만 냅니다.</li>
+    </ol>
+
+    <h2 id="save">8. 절세로 이어지는 세 가지 지점</h2>
+    <p><strong>첫째, 연말 손익통산입니다.</strong> 12월에 평가손실 종목을 정리하면 그해 이익과 상계되어 세금이 줄어듭니다.
+    다만 결제일이 아니라 체결일 기준으로 연도가 갈리고, 12월 마지막 거래일의 시간대가 함정이 될 수 있습니다.
+    자세한 내용은 <a href="/guide-loss-harvesting.html">연말 손익통산 절세 전략</a>에서 다룹니다.</p>
+    <p><strong>둘째, 절세 계좌의 활용입니다.</strong> 연금저축·IRP·ISA는 계좌 안에서 발생한 운용수익에 대한 과세가 이연되거나 비과세됩니다.
+    다만 ISA는 해외주식 직접 투자가 제한되고, 연금계좌는 납입한도(연 1,800만 원, 합산 한도)와 중도인출 제약이 있습니다.
+    계좌별로 담을 수 있는 상품이 다르므로, 장기 보유 종목은 절세 계좌에, 단기 매매는 일반 계좌에 두는 식의 구분이 실무적입니다.</p>
+    <p><strong>셋째, 신고 자체를 놓치지 않는 것입니다.</strong> 세금이 0원이어도 신고 의무가 있는 경우가 있고,
+    무신고에는 가산세가 붙습니다. 신고 절차는 <a href="/guide-may-tax-filing.html">5월 신고·납부 가이드</a>에 정리해 두었습니다.</p>
+
+    <div class="note">
+      <p><strong>마지막으로.</strong> 이 글은 2026년 12월 기준 공개 자료를 바탕으로 작성한 일반 안내입니다.
+      세법 개정, 거래 구조, 계좌 유형에 따라 결과가 달라질 수 있으니 실제 신고 전에는
+      <a href="/us-stock-tax-calculator/">계산기</a>로 숫자를 확인하고 국세청(126) 또는 세무 전문가의 확인을 받으세요.</p>
+    </div>
+
+    <div class="ad-slot">광고 영역 (본문 하단)</div>
+
+    <h2>다음에 읽을 글</h2>
+    <div class="grid">
+      <a class="guide-card" href="/guide-loss-harvesting.html">
+        <span class="tag">절세 실전</span>
+        <h3>연말 손익통산 전략</h3>
+        <p>12월에 손실을 정리할 때의 계산 예시와 주의사항.</p>
+        <span class="more">읽기 →</span>
+      </a>
+      <a class="guide-card" href="/guide-may-tax-filing.html">
+        <span class="tag">신고 안내</span>
+        <h3>5월 신고·납부</h3>
+        <p>홈택스 셀프 신고와 증권사 대행 비교.</p>
+        <span class="more">읽기 →</span>
+      </a>
+      <a class="guide-card" href="/us-stock-tax-calculator/">
+        <span class="tag">무료 도구</span>
+        <h3>양도세 계산기</h3>
+        <p>내 거래로 예상 세액을 바로 확인.</p>
+        <span class="more">열기 →</span>
+      </a>
+    </div>
+  </article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="푸터 메뉴">
+      <a href="/">홈</a>
+      <a href="/us-stock-tax-calculator/">양도세 계산기</a>
+      <a href="/guide-capital-gains-tax.html">양도소득세 가이드</a>
+      <a href="/guide-loss-harvesting.html">손익통산 전략</a>
+      <a href="/guide-may-tax-filing.html">5월 신고 안내</a>
+      <a href="/about.html">사이트 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </nav>
+    <p>© 2026 희철리서치랩 · 미국주식 절세 가이드 허브</p>
+    <p class="disclaimer">
+      본 사이트의 내용은 일반적인 정보 제공을 목적으로 하며, 특정인의 세무·투자 판단을 대신하지 않습니다.
+      실제 신고 전에는 국세청(126) 또는 세무 전문가의 확인을 받으시기 바랍니다.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
