@@ -126,7 +126,7 @@
       <div class="field">
         <label class="lbl" for="age">만 나이</label>
         <div class="money">
-          <input type="number" id="age" min="15" max="100" value="33" oninput="calc()" />
+          <input type="number" id="age" min="15" max="100" value="29" oninput="calc()" />
           <span class="unit">세</span>
         </div>
         <div class="hint">청년 기준(19~34세) 판정에 쓰입니다. 병역기간은 반영하지 않았습니다.</div>
@@ -134,10 +134,10 @@
       <div class="field">
         <label class="lbl" for="household">가구원 수</label>
         <select id="household" onchange="calc()">
-          <option value="1">1인</option>
+          <option value="1" selected>1인</option>
           <option value="2">2인</option>
           <option value="3">3인</option>
-          <option value="4" selected>4인</option>
+          <option value="4">4인</option>
           <option value="5">5인</option>
           <option value="6">6인</option>
         </select>
@@ -146,8 +146,8 @@
       <div class="field">
         <label class="lbl" for="hhType">가구 형태</label>
         <select id="hhType" onchange="calc()">
-          <option value="single">단독 (배우자·자녀 없음)</option>
-          <option value="one" selected>홑벌이 (배우자 소득 300만 미만)</option>
+          <option value="single" selected>단독 (배우자·자녀 없음)</option>
+          <option value="one">홑벌이 (배우자 소득 300만 미만)</option>
           <option value="dual">맞벌이 (부부 각 300만 이상)</option>
         </select>
         <div class="hint">근로장려금의 가구 유형 판정에 쓰입니다.</div>
@@ -159,7 +159,7 @@
       <div class="field">
         <label class="lbl" for="myIncome">본인 연 총급여</label>
         <div class="money">
-          <input type="text" id="myIncome" inputmode="numeric" value="3,600" oninput="onNum('myIncome')" />
+          <input type="text" id="myIncome" inputmode="numeric" value="1,900" oninput="onNum('myIncome')" />
           <span class="unit">만원</span>
         </div>
         <div class="hint">세전 연봉(비과세 제외). 청년미래적금·내일배움카드 판정에 쓰입니다.</div>
@@ -167,7 +167,7 @@
       <div class="field">
         <label class="lbl" for="hhIncome">가구 연 총소득 (부부합산)</label>
         <div class="money">
-          <input type="text" id="hhIncome" inputmode="numeric" value="3,600" oninput="onNum('hhIncome')" />
+          <input type="text" id="hhIncome" inputmode="numeric" value="1,900" oninput="onNum('hhIncome')" />
           <span class="unit">만원</span>
         </div>
         <div class="hint">근로·사업·이자·배당·연금소득 합계. 근로장려금·중위소득 판정에 쓰입니다.</div>
@@ -175,10 +175,10 @@
       <div class="field">
         <label class="lbl" for="asset">가구 재산 합계</label>
         <select id="asset" onchange="calc()">
-          <option value="low">1억 7,000만 원 미만</option>
+          <option value="low" selected>1억 7,000만 원 미만</option>
           <option value="mid">1억 7,000만 ~ 2억 4,000만 원</option>
           <option value="high">2억 4,000만 원 이상</option>
-          <option value="unknown" selected>잘 모르겠음</option>
+          <option value="unknown">잘 모르겠음</option>
         </select>
         <div class="hint">주택·전세금·예금·주식·자동차 등 가구원 합산(부채 차감 없음).</div>
       </div>
