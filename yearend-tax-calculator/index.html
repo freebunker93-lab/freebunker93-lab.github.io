@@ -205,7 +205,7 @@
     <div class="field">
       <label class="lbl" for="gross">총급여 (연간, 비과세 제외)</label>
       <div class="money">
-        <input type="text" id="gross" inputmode="numeric" value="50,000,000" aria-describedby="grossHint" />
+        <input type="text" id="gross" inputmode="numeric" value="45,000,000" aria-describedby="grossHint" />
         <span class="unit">원</span>
       </div>
       <input type="range" class="rng" id="grossR" min="15000000" max="150000000" step="1000000" aria-label="총급여 슬라이더" />
@@ -242,12 +242,12 @@
     <div class="grid2">
       <div class="field">
         <label class="lbl" for="credit">신용카드 (일반 결제)</label>
-        <div class="money"><input type="text" id="credit" inputmode="numeric" value="12,000,000" /><span class="unit">원</span></div>
+        <div class="money"><input type="text" id="credit" inputmode="numeric" value="10,000,000" /><span class="unit">원</span></div>
         <input type="range" class="rng" id="creditR" min="0" max="40000000" step="500000" aria-label="신용카드 사용액" />
       </div>
       <div class="field">
         <label class="lbl" for="debit">체크카드·현금영수증 (일반 결제)</label>
-        <div class="money"><input type="text" id="debit" inputmode="numeric" value="5,000,000" /><span class="unit">원</span></div>
+        <div class="money"><input type="text" id="debit" inputmode="numeric" value="6,000,000" /><span class="unit">원</span></div>
         <input type="range" class="rng" id="debitR" min="0" max="30000000" step="500000" aria-label="체크카드 사용액" />
       </div>
       <div class="field">
@@ -270,7 +270,7 @@
     <div class="grid2">
       <div class="field">
         <label class="lbl" for="pension">연금저축 납입액</label>
-        <div class="money"><input type="text" id="pension" inputmode="numeric" value="0" /><span class="unit">원</span></div>
+        <div class="money"><input type="text" id="pension" inputmode="numeric" value="3,000,000" /><span class="unit">원</span></div>
         <input type="range" class="rng" id="pensionR" min="0" max="10000000" step="500000" aria-label="연금저축 납입액" />
         <div class="hint">세액공제 대상은 연 600만 원까지입니다.</div>
       </div>
@@ -726,10 +726,10 @@ var comma = function (s) { var d = digits(s); return d ? Number(d).toLocaleStrin
 var pct = function (r) { return (r * 100).toFixed(r * 100 % 1 === 0 ? 0 : 1) + '%'; };
 
 var state = {
-  gross: 50000000, fam: 1, kids: 0, marriage: false,
+  gross: 45000000, fam: 2, kids: 0, marriage: false,
   rentOn: false, rentMonthly: 0,
-  credit: 12000000, debit: 5000000, market: 0, transit: 0,
-  pension: 0, irp: 0, otherCredit: 0
+  credit: 10000000, debit: 6000000, market: 0, transit: 0,
+  pension: 3000000, irp: 0, otherCredit: 0
 };
 
 var MONEY = {
@@ -782,7 +782,7 @@ function bindMoney(key) {
     o.value = i; o.textContent = i + '명' + (i === 1 ? ' (본인만)' : '');
     famSel.appendChild(o);
   }
-  famSel.value = '1';
+  famSel.value = '2';
 
   buildKids();
 
@@ -813,6 +813,7 @@ function bindMoney(key) {
   });
 
   Object.keys(MONEY).forEach(bindMoney);
+  Object.keys(MONEY).forEach(function (k) { syncUI(k); });
 
   Array.prototype.forEach.call(document.querySelectorAll('#grossPresets .chip'), function (b) {
     b.addEventListener('click', function () {
@@ -873,21 +874,22 @@ function calc() {
   function row(name, value, basis, cls) {
     rows.push('<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + name + '</td><td class="num">' + value + '</td><td><span class="formula">' + basis + '</span></td></tr>');
   }
+  function ded(v) { return v > 0 ? '−' + WON(v) : '0원'; }
   row('총급여', WON(r.gross), '입력한 연간 급여 (비과세 제외)');
-  row('근로소득공제', '−' + WON(r.earnedDed), '총급여 구간별 70·40·15·5·2% (최대 2,000만 원)');
+  row('근로소득공제', ded(r.earnedDed), '총급여 구간별 70·40·15·5·2% (최대 2,000만 원)');
   row('근로소득금액', WON(r.laborIncome), '총급여 − 근로소득공제');
-  row('기본공제', '−' + WON(r.basic), state.fam + '명 × 150만 원');
-  row('연금보험료공제', '−' + WON(r.np), '국민연금 4.75% × 12개월 (상한 월 659만 원)');
-  row('특별소득공제(보험료)', '−' + WON(r.socialExtra), '건강 3.595% + 장기요양 13.14% + 고용 0.9%');
-  row('신용카드 등 소득공제', '−' + WON(r.card.amount),
+  row('기본공제', ded(r.basic), state.fam + '명 × 150만 원');
+  row('연금보험료공제', ded(r.np), '국민연금 4.75% × 12개월 (상한 월 659만 원)');
+  row('특별소득공제(보험료)', ded(r.socialExtra), '건강 3.595% + 장기요양 13.14% + 고용 0.9%');
+  row('신용카드 등 소득공제', ded(r.card.amount),
     '문턱 ' + WON(r.card.threshold) + ' 초과분 · ' + (r.card.amount >= r.card.limit ? '한도의 ' + Math.round(r.card.amount / r.card.limit * 100) + '%' : '한도 ' + WON(r.card.limit) + ' 이내'));
   row('과세표준', WON(r.taxBase), '근로소득금액 − 소득공제 합계', 'total-row');
   row('산출세액', WON(r.tax), '과세표준 × ' + pct(r.taxRate) + ' − 누진공제');
-  row('근로소득세액공제', '−' + WON(r.credit.work), r.credit.raw.work > r.credit.work ? '총급여 한도 적용' : '산출세액의 55% (130만 원 초과분 30%)');
-  row('자녀세액공제', '−' + WON(r.credit.child), state.kids ? state.kids + '명 기준' : '자녀 없음');
-  row('연금계좌 세액공제', '−' + WON(r.credit.pension), r.pension.base ? WON(r.pension.base) + ' × ' + pct(r.pension.rate) : '납입액 없음');
-  row('월세 세액공제', '−' + WON(r.credit.rent), r.rent.base ? WON(r.rent.base) + ' × ' + pct(r.rent.rate) : '해당 없음');
-  row('그 밖의 세액공제', '−' + WON(r.credit.other + r.credit.marriage), '보험료·의료비·교육비·기부금' + (state.marriage ? ' + 혼인 50만 원' : ''));
+  row('근로소득세액공제', ded(r.credit.work), r.credit.raw.work > r.credit.work ? '총급여 한도 적용' : '산출세액의 55% (130만 원 초과분 30%)');
+  row('자녀세액공제', ded(r.credit.child), state.kids ? state.kids + '명 기준' : '자녀 없음');
+  row('연금계좌 세액공제', ded(r.credit.pension), r.pension.base ? WON(r.pension.base) + ' × ' + pct(r.pension.rate) : '납입액 없음');
+  row('월세 세액공제', ded(r.credit.rent), r.rent.base ? WON(r.rent.base) + ' × ' + pct(r.rent.rate) : '해당 없음');
+  row('그 밖의 세액공제', ded(r.credit.other + r.credit.marriage), '보험료·의료비·교육비·기부금' + (state.marriage ? ' + 혼인 50만 원' : ''));
   row('결정세액 (국세)', WON(r.national), '산출세액 − 세액공제 합계', 'total-row');
   row('지방소득세', WON(r.local), '결정세액 × 10%');
   row('결정세액 합계', WON(r.decision), '국세 + 지방소득세', 'total-row');
@@ -976,7 +978,7 @@ function renderSavings(r) {
       amt: Math.floor(10000000 * rentRate),
       zero: false,
       pct: 0,
-      pctLabel: '최대 ' + WON(Math.floor(10000000 * rentRate)),
+      pctLabel: '월세 입력 전',
       desc: '무주택 세대주이고 전입신고한 월세가 있다면 연 1,000만 원의 ' + pct(rentRate) + '를 세액공제 받을 수 있습니다. 위 입력란에서 월세를 켜면 정확히 계산됩니다.'
     });
   }
@@ -1026,7 +1028,8 @@ function renderSavings(r) {
     noteEl.innerHTML = '<p style="margin:0"><strong>이미 결정세액이 0원입니다.</strong> 추가로 공제를 늘려도 돌려받을 세금은 늘지 않습니다. 소득이 있는 배우자 명의로 공제를 옮기는 쪽을 검토해 보세요.</p>';
   } else if (totalGain > 0) {
     noteEl.innerHTML = '<p style="margin:0"><strong>위 항목을 모두 채우면 세액공제 여력이 약 ' + MAN(totalGain) + '입니다.</strong> ' +
-      '다만 세액공제는 이미 산출된 세금 범위 안에서만 효과가 있어, 결정세액(' + WON(r.decision) + ')을 넘는 공제는 소멸합니다. ' +
+      '(월세·부양가족 항목은 해당되는 경우에만 적용됩니다.) ' +
+      '세액공제는 이미 산출된 세금 범위 안에서만 효과가 있어, 결정세액(' + WON(r.decision) + ')을 넘는 공제는 소멸합니다. ' +
       '12월 31일이 지나면 2026년 귀속 공제는 되돌릴 수 없으니, 금액이 큰 항목부터 처리하세요.</p>';
   } else {
     noteEl.innerHTML = '<p style="margin:0">현재 입력한 조건에서는 남은 절세 여력이 크지 않습니다. 의료비·기부금 영수증처럼 아직 반영하지 않은 자료가 있는지 홈택스 간소화 서비스에서 확인해 보세요.</p>';
