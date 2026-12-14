@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 구독 관리 트래커 — 크롬 확장프로그램 (구독·고정비 월 환산·결제일 알림)</title>
+  <meta name="description" content="구독·고정비를 브라우저에만 저장하는 크롬 확장프로그램. 월 환산·연 환산 총액, 이번 달 남은 결제, 결제일 D-day와 툴바 알림, 원화·달러 통화별 합산, JSON·CSV 백업. 서버 전송·계정·추적 없음, Manifest V3." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/subs-tracker-extension/" />
+  <meta property="og:title" content="2026 구독 관리 트래커 — 크롬 확장프로그램" />
+  <meta property="og:description" content="구독·고정비를 한 팝업에. 월 환산·연 환산, 이번 달 남은 결제, 결제일 3일 전 툴바 알림. 데이터는 브라우저에만." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freebunker93-lab.github.io/subs-tracker-extension/" />
+  <meta property="og:image" content="https://freebunker93-lab.github.io/subs-tracker-extension/img/popup-en.png" />
+  <meta property="og:site_name" content="희철리서치랩 생활·재테크 계산기" />
+  <link rel="icon" href="/subs-tracker-extension/img/icon128.png" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6977259248859342" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "2026 구독 관리 트래커 (Subscription & Fixed-Cost Tracker)",
+    "url": "https://freebunker93-lab.github.io/subs-tracker-extension/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Chrome, Edge, Brave, Whale (Chromium)",
+    "softwareVersion": "1.0.0",
+    "inLanguage": ["ko", "en"],
+    "description": "구독·고정비를 브라우저에만 저장하고 월 환산·연 환산 총액, 이번 달 남은 결제, 결제일 D-day, 결제 3일 전 툴바 알림을 보여주는 크롬 확장프로그램. 원화·달러를 통화별로 합산하고 JSON·CSV로 백업한다.",
+    "featureList": "월 환산·연 환산 총액, 이번 달 남은 결제, 결제일 D-day와 지난 결제일 자동 이월, 툴바 배지 알림, 통화별 합산, 정렬, 한국어·영어 UI, JSON·CSV 백업, 오프라인 저장",
+    "offers": { "@type": "Offer", "price": "5", "priceCurrency": "USD", "url": "https://bunkerfree2.gumroad.com/l/subs-tracker-extension" },
+    "publisher": { "@type": "Organization", "name": "희철리서치랩" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "설치가 어렵지 않나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "ZIP 파일 압축을 푼 뒤 chrome://extensions 에서 개발자 모드를 켜고 '압축해제된 확장 프로그램을 로드'로 폴더를 고르면 끝입니다. 3분이면 됩니다. 크롬 웹스토어 배포본이 아니라서 자동 업데이트는 없고, 새 버전은 다시 내려받아 교체합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "구독 정보가 어디로 전송되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "어디에도 전송되지 않습니다. 요청하는 권한은 storage 하나뿐이고, 서버·계정·분석 도구·광고 SDK를 쓰지 않습니다. 웹페이지 내용을 읽거나 수정하지도 않습니다. 확장을 지우면 저장된 목록도 함께 사라집니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "월 환산 금액은 어떻게 계산하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "매월 결제는 금액 그대로, 매년 결제는 12로 나눈 값을 월 환산액으로 씁니다. 연 환산은 반대로 매월 결제에 12를 곱합니다. 반올림은 화면 표시에서만 적용됩니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "원화와 달러를 함께 넣으면 어떻게 되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "임의의 환율로 합치지 않고 통화별로 따로 합산해 '49,375원 · $50'처럼 함께 보여줍니다. 환율은 시시각각 달라지므로 확장이 임의로 정한 숫자를 총액에 섞지 않습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "결제일이 지나면 어떻게 되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "목록에 'D+5'처럼 지난 날짜로 표시되고 '다음 결제일로' 버튼이 나타납니다. 한 번 누르면 결제 주기만큼 날짜가 넘어가고, 1월 31일처럼 없는 날짜는 그 달 마지막 날로 맞춰집니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "결제를 대신 해주거나 해지해 주나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "아니요. 이 확장은 직접 관리하는 기록장입니다. 카드·은행·메일과 연결하지 않고 결제·해지를 실행하지 않습니다. 실제 청구 금액과 날짜는 각 서비스에서 확인하세요." }
+      },
+      {
+        "@type": "Question",
+        "name": "유료인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "검로드(Gumroad)에서 5달러에 판매합니다. 결제 후 ZIP을 바로 내려받아 설치합니다. 계산기 모음인 '2026 퀵 재테크 계산기' 확장은 같은 사이트에서 무료로 제공합니다." }
+      }
+    ]
+  }
+  </script>
+  <style>
+    .hero h1 { margin-bottom:6px; }
+    .screens { display:grid; grid-template-columns: 380px 1fr; gap:22px; align-items:start; }
+    @media (max-width: 820px){ .screens { grid-template-columns:1fr; } }
+    .shot img { border:1px solid var(--border); border-radius:14px; box-shadow:0 8px 24px rgba(20,28,74,.10); width:100%; height:auto; }
+    .shot figcaption { margin-top:8px; font-size:13px; color:var(--muted); }
+    .cta-row .small { font-size:12.5px; color:var(--muted); }
+    .faq details { background:#fff; border:1px solid var(--border); border-radius:12px; padding:14px 16px; margin-bottom:9px; }
+    .faq summary { cursor:pointer; font-weight:800; font-size:14.5px; }
+    .faq details p { margin:9px 0 0; }
+    main, p, li, td, th { word-break:keep-all; }
+    .steps { counter-reset: s; list-style:none; padding:0; }
+    .steps li { counter-increment:s; position:relative; padding-left:44px; margin-bottom:14px; }
+    .steps li::before { content:counter(s); position:absolute; left:0; top:-2px; width:28px; height:28px; display:grid; place-items:center;
+      border-radius:50%; background:#eef1fb; color:#2f4bd0; font-weight:800; font-size:13px; }
+    code.f { background:#f2f3f7; border:1px solid var(--border); border-radius:6px; padding:1px 6px; font-size:13px; }
+    table.calc { width:100%; border-collapse:collapse; }
+    table.calc th, table.calc td { border-bottom:1px solid var(--border); padding:9px 10px; text-align:left; font-size:14px; }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>희철리서치랩</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/yearend-tax-calculator/">연말정산</a>
+      <a href="/salary-calculator/">연봉 계산기</a>
+      <a href="/severance-pay-calculator/">퇴직금·실업급여</a>
+      <a href="/weekly-holiday-pay-calculator/">주휴수당</a>
+      <a href="/loan-calculator/">대출 계산기</a>
+      <a href="/quick-calc-extension/">퀵 계산기 확장</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">Chrome 확장프로그램 · v1.0.0 · Manifest V3</span>
+    <h1>2026 구독 관리 트래커</h1>
+    <p class="lead">
+      넷플릭스·유튜브 프리미엄·쿠팡 와우·ChatGPT Plus처럼 <strong>매달 빠져나가는 돈</strong>을 한 팝업에 모아
+      <strong>월 환산·연 환산 총액</strong>과 <strong>이번 달 남은 결제</strong>를 바로 보여줍니다.
+      결제일이 3일 안으로 다가오면 <strong>툴바 아이콘에 숫자</strong>가 뜨고, 지난 결제일은 버튼 한 번으로 다음 주기로 넘어갑니다.
+      모든 기록은 <strong>내 브라우저에만</strong> 저장되고 어디로도 전송되지 않습니다.
+    </p>
+    <div class="chips">
+      <span>월·연 환산 총액</span>
+      <span>결제일 D-day</span>
+      <span>3일 전 툴바 알림</span>
+      <span>₩ · $ 통화별 합산</span>
+      <span>JSON · CSV 백업</span>
+      <span>권한은 storage 하나</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn" href="https://bunkerfree2.gumroad.com/l/subs-tracker-extension" target="_blank" rel="noopener">Gumroad에서 내려받기 ($5)</a>
+      <a class="btn secondary" href="#install">설치 방법 보기</a>
+      <span class="small">ZIP 28.6KB · 한국어/영어 UI · 설치 후 계정 로그인 없음</span>
+    </div>
+  </section>
+
+  <div class="note" role="note">
+    <strong>직접 관리하는 기록장입니다.</strong> 카드·은행·메일과 연결하지 않고 결제나 해지를 대신하지 않습니다.
+    표시되는 금액·날짜는 사용자가 입력한 값이며, 실제 청구는 각 서비스에서 확인하세요.
+  </div>
+
+  <h2>화면 미리보기</h2>
+  <section class="screens">
+    <figure class="shot">
+      <img src="/subs-tracker-extension/img/popup-en.png" width="380" height="759" loading="lazy"
+           alt="확장 프로그램 팝업 — 월 환산 49,375원·$50, 연 환산 592,500원·$600, 이번 달 남은 결제 121,700원·$20, 구독 6개와 결제일 D-day 배지" />
+      <figcaption><strong>영어 UI</strong> — 월 환산·연 환산이 통화별로 나란히 표시되고, 지난 결제일은 <em>5d late</em>로 표시됩니다.</figcaption>
+    </figure>
+    <div>
+      <figure class="shot">
+        <img src="/subs-tracker-extension/img/popup-ko.png" width="380" height="777" loading="lazy"
+             alt="한국어 UI 팝업 — 월 환산 총액, 이번 달 남은 결제, D-day 배지, 수정·삭제·다음 결제일로 버튼" />
+        <figcaption><strong>한국어 UI</strong> — 목록은 결제일·금액·이름 순으로 정렬할 수 있고 항목마다 수정·삭제가 있습니다.</figcaption>
+      </figure>
+      <div class="card" style="margin-top:14px">
+        <h3>이럴 때 씁니다</h3>
+        <ul>
+          <li><strong>구독이 몇 개인지 셀 수 없을 때</strong> — 한 목록에 모으면 개수와 합계가 바로 나옵니다</li>
+          <li><strong>연간 결제를 월 비용으로 비교할 때</strong> — 78,900원짜리 연 결제가 월 6,575원이라는 걸 확인</li>
+          <li><strong>해외 결제가 섞여 있을 때</strong> — 달러 구독은 달러로, 원화는 원화로 따로 합산</li>
+          <li><strong>무료 체험을 깜빡할 때</strong> — 종료일을 결제일로 넣어두면 3일 전에 툴바에 표시</li>
+          <li><strong>결제일이 지났을 때</strong> — '다음 결제일로' 한 번으로 다음 주기 정리</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <h2>들어 있는 기능</h2>
+  <div class="tool-grid">
+    <div class="tool-card">
+      <span class="tagline">합계</span>
+      <h3>월 환산 · 연 환산</h3>
+      <p>매월 결제는 그대로, 매년 결제는 12로 나눠 <strong>월 환산액</strong>을 만듭니다. 연 환산은 반대로 계산해 1년에 실제로 나가는 돈을 한 줄로 보여줍니다.</p>
+      <p class="meta">반올림은 표시 단계에서만 적용됩니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">이번 달</span>
+      <h3>이번 달 남은 결제</h3>
+      <p>오늘부터 이번 달 마지막 날까지 예정된 결제만 더해 보여줍니다. 이미 지난 날짜는 합계에서 빠지고 목록에만 남습니다.</p>
+      <p class="meta">월말 결산할 때 실제로 더 나갈 금액을 미리 확인하는 용도입니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">알림</span>
+      <h3>D-day · 3일 전 툴바 배지</h3>
+      <p>항목마다 D-day, D-3, D-day 당일 표시가 붙고, 3일 안에 결제가 있으면 확장 아이콘에 건수를 표시합니다.</p>
+      <p class="meta">푸시 알림·메일 발송은 하지 않습니다. 브라우저를 열 때 아이콘 숫자로 확인하는 방식입니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">통화</span>
+      <h3>₩와 $를 섞지 않기</h3>
+      <p>항목마다 통화를 고르고, 총액은 통화별로 따로 표시합니다. 확장이 임의의 환율을 정해 숫자를 섞는 일이 없습니다.</p>
+      <p class="meta">환율을 직접 반영하고 싶다면 같은 통화로 입력해 두는 편이 정확합니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">정리</span>
+      <h3>지난 결제일 한 번에 이월</h3>
+      <p>결제일이 지난 항목은 <strong>D+n</strong>으로 표시되고 '다음 결제일로' 버튼이 나타납니다. 누르면 주기만큼 넘어가며, 31일처럼 다음 달에 없는 날짜는 그 달 마지막 날로 맞춥니다.</p>
+      <p class="meta">예: 1월 31일 매월 → 2월 28일</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">백업</span>
+      <h3>JSON 백업 · CSV 내보내기</h3>
+      <p>전체 목록을 JSON으로 백업하고 다른 브라우저에서 복원할 수 있습니다. CSV는 스프레드시트에서 바로 열립니다.</p>
+      <p class="meta">내려받기 파일은 사용자가 누를 때만 만들어지고 서버로 가지 않습니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">언어</span>
+      <h3>한국어 ↔ 영어</h3>
+      <p>우측 상단 버튼 한 번으로 UI 언어를 바꿀 수 있고, 선택은 다음에 열 때도 유지됩니다. 입력한 서비스 이름은 바뀌지 않습니다.</p>
+      <p class="meta">가격 표시기(₩·$)는 통화 설정을 따릅니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">프라이버시</span>
+      <h3>권한은 storage 하나</h3>
+      <p>요청 권한은 저장소 하나뿐입니다. 서버·계정·분석·광고가 없고 웹페이지를 읽지 않습니다. 설치할 때 로그인 화면도 나오지 않습니다.</p>
+      <p class="meta">확장을 지우면 저장된 목록도 함께 삭제됩니다.</p>
+    </div>
+  </div>
+
+  <h2 id="install">설치 방법 (3분)</h2>
+  <ol class="steps">
+    <li><strong>ZIP 내려받기</strong> — 결제 후 Gumroad 페이지에서 <code class="f">2026-subscription-tracker-chrome-extension-v1.0.0.zip</code>을 받습니다.</li>
+    <li><strong>압축 풀기</strong> — 폴더 안에 <code class="f">manifest.json</code>, <code class="f">popup.html</code>, <code class="f">icons/</code> 등이 들어 있는지 확인합니다.</li>
+    <li><strong>확장 프로그램 페이지 열기</strong> — 주소창에 <code class="f">chrome://extensions</code> 입력 (Edge는 <code class="f">edge://extensions</code>).</li>
+    <li><strong>개발자 모드 켜기</strong> — 오른쪽 위 스위치를 켜고 <strong>압축해제된 확장 프로그램을 로드</strong>를 누릅니다.</li>
+    <li><strong>폴더 선택</strong> — 압축을 푼 폴더를 고르면 목록에 추가됩니다. 퍼즐 조각 메뉴에서 핀을 고정하면 아이콘이 보입니다.</li>
+  </ol>
+  <p class="small" style="color:var(--muted)">크롬 웹스토어에 등록된 배포본이 아니므로 자동 업데이트는 없습니다. 새 버전은 ZIP을 다시 받아 폴더를 교체합니다. 설치·삭제에 관리자 권한이나 결제 정보는 필요하지 않습니다.</p>
+
+  <h2>계산 방식</h2>
+  <table class="calc">
+    <thead>
+      <tr><th>항목</th><th>계산</th><th>예</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>월 환산액</td><td>매월 결제 = 금액 / 매년 결제 = 금액 ÷ 12</td><td>78,900원 연 결제 → 월 6,575원</td></tr>
+      <tr><td>연 환산액</td><td>매월 결제 = 금액 × 12 / 매년 결제 = 금액</td><td>14,900원 매월 → 연 178,800원</td></tr>
+      <tr><td>이번 달 남은 결제</td><td>다음 결제일이 오늘~이번 달 말인 항목의 금액 합</td><td>12/15 기준 12/18 결제 + 12/31 결제</td></tr>
+      <tr><td>툴바 배지</td><td>결제일이 3일 이내(또는 지난) 항목 수</td><td>D-3·D-day·D+5 각 1건 → <strong>3</strong></td></tr>
+      <tr><td>통화 합산</td><td>통화별로 각각 합산, 섞지 않음</td><td>49,375원 · $50</td></tr>
+    </tbody>
+  </table>
+  <p class="small" style="color:var(--muted)">모든 값은 사용자가 입력한 금액·날짜로 브라우저 안에서 계산됩니다. 외부 시세·환율을 받아오지 않습니다.</p>
+
+  <h2>데이터·프라이버시</h2>
+  <div class="card">
+    <ul class="privacy-list">
+      <li><strong>저장 위치</strong> — 브라우저의 <code class="f">chrome.storage.local</code>. 서비스 이름·금액·통화·주기·결제일과 언어·정렬 설정만 저장합니다.</li>
+      <li><strong>전송 없음</strong> — 네트워크 요청, 계정, 분석 도구, 광고 SDK가 없습니다. <code class="f">host_permissions</code>를 요청하지 않습니다.</li>
+      <li><strong>수집하지 않는 것</strong> — 이름·연락처·카드·계좌·결제 자격증명, 방문 기록, 페이지 내용, 위치, 기기 식별자.</li>
+      <li><strong>지우는 방법</strong> — 항목 삭제 / <em>전체 삭제</em> / 확장 제거 세 가지 모두 가능합니다.</li>
+      <li><strong>적용 법령</strong> — 개인정보보호법상 개인정보 처리자가 없는 구조(모든 처리가 사용자 기기 안에서 완결)이며, 전자상거래법상 디지털 콘텐츠 고지(배송 없음·환불 조건)를 구매 페이지에 표기합니다.</li>
+    </ul>
+  </div>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="faq">
+    <details open>
+      <summary>설치가 어렵지 않나요?</summary>
+      <p>ZIP 압축을 푼 뒤 <code class="f">chrome://extensions</code>에서 개발자 모드를 켜고 '압축해제된 확장 프로그램을 로드'로 폴더를 고르면 끝입니다. 3분이면 됩니다. 크롬 웹스토어 배포본이 아니라서 자동 업데이트는 없습니다.</p>
+    </details>
+    <details>
+      <summary>구독 정보가 어디로 전송되나요?</summary>
+      <p>어디에도 전송되지 않습니다. 요청 권한은 <code class="f">storage</code> 하나뿐이고, 서버·계정·분석·광고를 쓰지 않으며 웹페이지 내용을 읽지 않습니다.</p>
+    </details>
+    <details>
+      <summary>월 환산 금액은 어떻게 계산하나요?</summary>
+      <p>매월 결제는 금액 그대로, 매년 결제는 12로 나눈 값을 월 환산액으로 씁니다. 연 환산은 반대로 매월 결제에 12를 곱합니다.</p>
+    </details>
+    <details>
+      <summary>원화와 달러를 함께 넣으면 어떻게 되나요?</summary>
+      <p>임의의 환율로 합치지 않고 통화별로 따로 합산해 <strong>49,375원 · $50</strong>처럼 보여줍니다. 확장이 정한 환율을 총액에 섞지 않습니다.</p>
+    </details>
+    <details>
+      <summary>결제일이 지나면 어떻게 되나요?</summary>
+      <p>'D+5'처럼 표시되고 <strong>다음 결제일로</strong> 버튼이 나타납니다. 한 번 누르면 주기만큼 넘어가고, 1월 31일처럼 다음 달에 없는 날짜는 그 달 마지막 날로 맞춰집니다.</p>
+    </details>
+    <details>
+      <summary>결제를 대신 해주거나 해지해 주나요?</summary>
+      <p>아니요. 직접 관리하는 기록장입니다. 카드·은행·메일과 연결하지 않고 결제·해지를 실행하지 않습니다. 실제 청구는 각 서비스에서 확인하세요.</p>
+    </details>
+    <details>
+      <summary>유료인가요?</summary>
+      <p>검로드(Gumroad)에서 <strong>5달러</strong>에 판매합니다. 결제 후 ZIP을 바로 받아 설치합니다. 계산기 모음인 <a href="/quick-calc-extension/">2026 퀵 재테크 계산기</a> 확장은 이 사이트에서 무료로 제공합니다.</p>
+    </details>
+  </div>
+
+  <h2>함께 쓰면 좋은 계산기</h2>
+  <div class="tool-grid">
+    <div class="tool-card">
+      <span class="tagline">고정비</span>
+      <h3><a href="/heating-bill-calculator/">난방비 계산기</a></h3>
+      <p>겨울철 관리비에서 가장 크게 흔들리는 난방비를 사용량으로 계산해 봅니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">월급</span>
+      <h3><a href="/salary-calculator/">연봉 실수령액 계산기</a></h3>
+      <p>세전 연봉에서 4대보험·소득세를 뺀 월 실수령액을 확인하고 구독 예산을 잡습니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">고정지출</span>
+      <h3><a href="/loan-calculator/">대출 이자 계산기</a></h3>
+      <p>월 상환액까지 더해 매달 나가는 고정지출 전체를 파악합니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">확장</span>
+      <h3><a href="/quick-calc-extension/">2026 퀵 재테크 계산기 (무료)</a></h3>
+      <p>양도세·3.3%·부가세·적립 복리·환율을 툴바에서 계산하는 무료 확장 프로그램입니다.</p>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>© 2026 희철리서치랩 · <a href="/about.html">소개</a> · <a href="/privacy.html">개인정보처리방침</a></p>
+    <p class="small">이 페이지의 확장 프로그램은 자체 제작이며 외부 이미지·아이콘 세트·타사 템플릿을 사용하지 않았습니다. 아이콘과 화면은 모두 코드로 그렸고, 폰트는 OFL 라이선스(DM Serif Display·Lato·Noto Sans CJK KR)만 사용했습니다. 화면 미리보기의 서비스 이름과 금액은 설명용 예시입니다.</p>
+  </div>
+</footer>
+
+</body>
+</html>
