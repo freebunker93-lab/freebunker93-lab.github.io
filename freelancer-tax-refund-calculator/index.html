@@ -937,6 +937,8 @@ function render() {
     note = '✅ 이 조건에서는 결정세액이 0원입니다. 미리 낸 3.3% 전액이 환급 대상이지만, 신고해야 지급됩니다.';
   } else if (r.taxBase <= 0) {
     note = '소득공제만으로 과세표준이 0원이 되어 소득세가 발생하지 않았습니다.';
+  } else if (r.refund < 0) {
+    note = '⚠ 추가 납부 ' + fmt(Math.abs(r.refund)) + '이 예상됩니다. 2027년 5월 31일까지 홈택스에서 신고·납부하고, 위택스로 개인지방소득세도 신고하세요. 기한을 넘기면 무신고가산세 20%와 납부지연가산세가 붙습니다.';
   } else {
     note = '💡 환급액은 신고해야 받을 수 있습니다. 2027년 5월 1일~31일 홈택스에서 신고한 뒤 위택스로 지방소득세도 신고하세요.';
   }
@@ -954,13 +956,17 @@ function renderSavings(r) {
   // 1) 노란우산
   var yRoom = Math.max(0, r.yLimit - Math.min(state.ybs, r.yLimit));
   if (yRoom > 0) {
+    var yGainRaw = Math.floor(yRoom * mRate);
+    var yGain = Math.min(yGainRaw, r.nationalTax);
     items.push({
       name: '노란우산공제 한도 채우기',
-      amt: Math.min(Math.floor(yRoom * mRate), r.nationalTax),
+      amt: yGain,
       zero: r.nationalTax === 0,
       pct: (Math.min(state.ybs, r.yLimit) / Math.max(1, r.yLimit)) * 100,
       pctLabel: fmt(Math.min(state.ybs, r.yLimit)) + ' / ' + fmt(r.yLimit),
-      desc: fmt(yRoom) + '을 더 납입하면 소득공제가 그만큼 늘어 세금이 약 ' + fmt(Math.floor(yRoom * mRate)) + ' 줄어듭니다(현재 구간 ' + pct(r.taxRate) + ', 지방세 포함). 2026년 12월 31일까지 납입해야 2026년 귀속입니다.'
+      desc: fmt(yRoom) + '을 더 납입하면 소득공제가 그만큼 늘어 세금이 약 ' + fmt(yGain) + ' 줄어듭니다(현재 구간 ' + pct(r.taxRate) + ', 지방세 포함).' +
+        (yGain < yGainRaw ? ' 낼 세금보다 공제 효과가 커서 실제 감소액은 ' + fmt(yGain) + '까지만 반영됩니다.' : '') +
+        ' 2026년 12월 31일까지 납입해야 2026년 귀속입니다.'
     });
   } else {
     items.push({
@@ -973,13 +979,16 @@ function renderSavings(r) {
   var penRoom = Math.max(0, 9000000 - r.pensionBase);
   if (penRoom > 0) {
     var extra = Math.floor(penRoom * r.pensionRate);
+    var penGain = Math.min(extra, r.nationalTax);
     items.push({
       name: '연금저축·IRP 한도 채우기',
-      amt: Math.min(extra, r.nationalTax),
+      amt: penGain,
       zero: r.nationalTax === 0,
       pct: (r.pensionBase / 9000000) * 100,
       pctLabel: fmt(r.pensionBase) + ' / 900만원',
-      desc: fmt(penRoom) + '을 더 납입하면 세액공제 ' + fmt(extra) + '. 공제율 ' + pct(r.pensionRate) + ' 기준이며, 연금저축 600만 원 + IRP 300만 원 구조로 채우면 됩니다.'
+      desc: fmt(penRoom) + '을 더 납입하면 세액공제 ' + fmt(extra) + '이 생깁니다(공제율 ' + pct(r.pensionRate) + ').' +
+        (penGain < extra ? ' 다만 결정세액이 ' + fmt(r.nationalTax) + '이라 실제 감소액은 ' + fmt(penGain) + '입니다.' : '') +
+        ' 연금저축 600만 원 + IRP 300만 원 구조로 채우면 됩니다.'
     });
   } else {
     items.push({
@@ -990,13 +999,15 @@ function renderSavings(r) {
 
   // 3) 부양가족
   if (state.fam < 4) {
+    var famRaw = Math.floor(1500000 * mRate);
+    var famGain = Math.min(famRaw, r.nationalTax);
     items.push({
       name: '부양가족 기본공제',
-      amt: Math.floor(1500000 * mRate),
+      amt: famGain,
       zero: false,
       pct: 0,
       pctLabel: '1명당 150만원',
-      desc: '배우자·부모·자녀를 1명 추가하면 소득공제 150만 원이 늘어 세금이 약 ' + fmt(Math.floor(1500000 * mRate)) + ' 줄어듭니다(지방세 포함). 연 소득금액 요건을 충족해야 하고, 다른 가족이 이미 공제받고 있으면 중복은 안 됩니다.'
+      desc: '배우자·부모·자녀를 1명 추가하면 소득공제 150만 원이 늘어 세금이 약 ' + fmt(famGain) + ' 줄어듭니다(지방세 포함). 연 소득금액 요건을 충족해야 하고, 다른 가족이 이미 공제받고 있으면 중복은 안 됩니다.'
     });
   }
 
