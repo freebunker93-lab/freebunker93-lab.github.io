@@ -1038,8 +1038,7 @@ function renderSavings(r) {
 
 function renderChecklist(r) {
   var now = new Date();
-  var year = now.getFullYear();
-  var end = new Date(year, 11, 31);
+  var end = new Date(2026, 11, 31, 23, 59, 59);
   var days = Math.ceil((end - now) / 86400000);
   var dday = days > 0 ? 'D-' + days : (days === 0 ? 'D-DAY' : '마감');
   var intro = document.getElementById('checkIntro');
