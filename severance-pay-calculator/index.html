@@ -279,6 +279,7 @@
         <select id="yearSelect">
           <option value="2026" selected>2026년 이직 — 상한 68,100원 · 하한 66,048원</option>
           <option value="2027">2027년 이직(예상) — 하한 68,480원 · 상한 고시 전</option>
+          <option value="2025">2025년 이하 이직 — 상한 66,000원 · 하한 64,192원</option>
         </select>
         <div class="hint">2027년은 최저임금 10,700원 기준입니다. 상한액은 2026년 말 고시 예정이라 지금은 하한 기준 최소 예상액으로 보여 줍니다.</div>
       </div>
@@ -577,7 +578,7 @@
     var d = el.quit.value;
     if (!d) return;
     var y = Number(d.slice(0, 4));
-    el.year.value = (y >= 2027) ? '2027' : '2026';
+    el.year.value = (y >= 2027) ? '2027' : (y >= 2026 ? '2026' : '2025');
   }
   syncYear();
 
@@ -652,7 +653,7 @@
     if (u.over50 && u.age < 50) sub2 += ' (장애인 적용)';
     $('rvUnempSub').textContent = sub2;
 
-    $('rvYearBadge').textContent = u.year === '2027' ? '2027 예상 · 최소' : '2026 확정';
+    $('rvYearBadge').textContent = u.year === '2027' ? '2027 예상 · 최소' : u.year + ' 확정';
     $('rvYearBadge').className = 'badge ' + (u.year === '2027' ? 'warn2' : 'ok');
 
     $('rvBasis').textContent = money(u.basis) + '원' + (u.capped ? ' (상한 적용)' : '');
@@ -663,6 +664,7 @@
     if (u.capped) notes.push('1일 평균임금이 ' + money(C.RULES[u.year].upperBase) + '원을 넘어 실업급여 기초일액 상한이 적용되었습니다.');
     if (u.floored) notes.push('기초일액의 60%인 ' + money(u.dailyCapped60) + '원이 하한액 ' + money(u.lowestDaily) + '원보다 낮아 하한액이 적용되었습니다. 그래서 1일 평균임금이 약 ' + money(u.lowestDaily / 0.6) + '원 이하이면 거의 모두 하한액을 받습니다.');
     if (u.year === '2027') notes.push('2027년 상한액은 아직 고시되지 않았습니다. 표시된 금액은 하한액(최저임금 10,700원 × 80%) 기준 최소 예상액이며, 상한이 인상되면 더 늘어날 수 있습니다.');
+    if (u.year === '2025') notes.push('2025년 12월 31일 이전 이직자는 상한 66,000원 · 하한 64,192원(2025년 최저임금 10,030원 기준)이 적용됩니다. 2024년 이전 이직자는 최저임금이 더 낮아 금액도 낮아집니다.');
     $('rvApplyNote').textContent = notes.join(' ');
 
     var bp = '피보험단위기간 180일 요건: 가입 ' + Math.floor(insuredMonths / 12) + '년 ' + (insuredMonths % 12) + '개월(' + insuredMonths + '개월)';
