@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>전월세 전환율 계산기 2026 | 법정 상한 5.25%로 전세↔월세·5% 증액 한도 계산</title>
+  <meta name="description" content="전세 보증금을 월세로, 월세를 전세로 바꿀 때 적용되는 법정 전환율 상한은 2026년 기준 연 5.25%입니다(기준금리 3.25%+2%, 시행령 1할보다 낮은 비율). 보증금·월세만 넣으면 법정 상한 월세, 실제 전환율 초과 여부, 계약갱신 5% 증액 한도까지 바로 계산합니다." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/jeonse-wolse-conversion-calculator/" />
+  <meta property="og:title" content="전월세 전환율 계산기 2026 (법정 상한 5.25%)" />
+  <meta property="og:description" content="전세↔월세 전환, 역산, 전환율 초과 검사, 갱신 5% 상한을 한 페이지에서. 주택임대차보호법 제7조의2·시행령 제9조와 한국은행 기준금리 3.25% 기준." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freebunker93-lab.github.io/jeonse-wolse-conversion-calculator/" />
+  <meta property="og:site_name" content="희철리서치랩 생활·재테크 계산기" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Cpath d='M9 17l7-7 7 7v8h-5v-5h-4v5H9z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6977259248859342" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2026 전월세 전환율 계산기",
+    "url": "https://freebunker93-lab.github.io/jeonse-wolse-conversion-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko",
+    "description": "전세 보증금을 월세로 전환하거나 월세를 전세로 역산할 때 주택임대차보호법 제7조의2와 시행령 제9조의 법정 전환율 상한(2026년 5.25%)으로 월세·보증금을 계산하고, 제시된 조건이 상한을 넘는지와 계약갱신 5% 증액 한도까지 확인하는 무료 계산기",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "publisher": { "@type": "Organization", "name": "희철리서치랩" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "전월세 전환율이란 무엇인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "보증금의 전부 또는 일부를 월세로 바꿀 때 적용하는 연 단위 비율입니다. 전환금액에 전환율을 곱해 1년치 차임을 구하고 12로 나눠 월세를 냅니다. 예를 들어 전환금액 2억 원에 연 5.25%를 적용하면 연 1,050만 원, 월 875,000원입니다. 실제 전환율은 월세 × 12 ÷ 전환금액 × 100으로 역산합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "2026년 법정 전환율 상한은 몇 퍼센트인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "연 5.25%입니다. 주택임대차보호법 제7조의2는 다음 두 비율 중 낮은 비율을 곱한 월차임을 넘지 못하게 합니다. 첫째 시행령 제9조제1항이 정한 연 1할(10%), 둘째 한국은행 기준금리에 시행령 제9조제2항이 정한 연 2퍼센트를 더한 비율입니다. 2026년 11월 26일 기준금리가 3.25%로 인상되어 3.25 + 2 = 5.25%가 되고, 이 값이 10%보다 낮으므로 상한은 5.25%입니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "기준금리가 바뀌면 전환율 상한도 바뀌나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "네. 상한이 기준금리에 연동되어 있어 금융통화위원회가 기준금리를 바꾸면 상한도 함께 바뀝니다. 2026년 7월 16일 2.75%, 8월 27일 3.00%, 11월 26일 3.25%로 세 차례 인상되면서 상한도 4.75%, 5.00%, 5.25%로 올라갔습니다. 다만 기준금리가 8%를 넘지 않는 한 시행령의 10%보다 낮으므로 실제 상한은 기준금리 + 2%가 됩니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "법정 상한을 넘는 월세를 계약하면 어떻게 되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "주택임대차보호법 제10조는 이 법에 위반된 약정으로서 임차인에게 불리한 것은 효력이 없다고 정하고 있습니다. 또 같은 법 제10조의2는 임차인이 제7조의2의 월차임 산정률을 초과해 차임을 지급한 경우 초과 지급된 차임 상당액의 반환을 청구할 수 있다고 정하고 있습니다. 그래서 상한을 넘겨 합의했더라도 그 초과 부분은 임차인이 돌려받을 수 있습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "시장에서 실제 전환율은 얼마인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "법정 상한은 넘을 수 없는 최대치이고, 실제 거래에서는 보통 그보다 낮게 정해집니다. 지역별 실제 전환율은 한국부동산원 R-ONE의 전월세전환율 통계에서 확인할 수 있습니다. 이 계산기는 상한과 입력한 전환율을 나란히 보여 주므로, 시장 전환율을 넣으면 협상 기준으로 쓸 수 있습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "계약갱신 때 5% 상한은 무엇인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "주택임대차보호법 제7조제2항은 증액청구를 약정한 차임이나 보증금의 20분의 1(5%)을 초과하지 못하게 합니다. 다만 특별시·광역시·도는 지역 임대차 시장 여건을 고려해 이 범위 안에서 조례로 상한을 달리 정할 수 있습니다. 또 제7조제1항은 계약을 맺거나 증액한 후 1년 이내에는 다시 증액을 청구하지 못하게 하고, 제6조의3은 임차인의 계약갱신요구권을 1회·2년으로 정하고 있습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "오피스텔이나 상가에도 이 계산기가 적용되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "이 계산기는 주택임대차보호법이 적용되는 주택의 전세·월세를 기준으로 합니다. 상가·사무실은 상가건물임대차보호법이 적용되어 전환율 규정이 다르고, 오피스텔은 주거용인지 업무용인지에 따라 적용 법률이 달라질 수 있습니다. 계약 종류가 주택이 아니라면 이 결과를 그대로 쓰지 말고 계약서와 관할 지자체, 법률구조공단(132) 상담으로 확인하세요." }
+      }
+    ]
+  }
+  </script>
+  <style>
+    .tool, .card { word-break: keep-all; }
+    .tool { background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow); margin-bottom:18px; }
+    .tool h2 { margin-top:0; }
+    .field { margin-bottom:16px; }
+    .field label.lbl { display:block; font-size:13px; font-weight:700; color:#374151; margin-bottom:6px; }
+    .hint { font-size:12px; color:var(--muted); margin-top:5px; line-height:1.55; }
+    .money { position:relative; }
+    .money input { width:100%; padding:12px 44px 12px 13px; border:1px solid #d1d5db; border-radius:11px; font-size:17px; font-weight:700; letter-spacing:-0.01em; }
+    .money .unit { position:absolute; right:13px; top:50%; transform:translateY(-50%); font-size:14px; color:var(--muted); font-weight:600; }
+    input[type="text"], input[type="number"], select { width:100%; padding:11px 12px; border:1px solid #d1d5db; border-radius:11px; font-size:15px; background:#fff; color:var(--text); }
+    input:focus, select:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(29,78,216,.12); }
+    .chips { display:flex; gap:8px; flex-wrap:wrap; margin-top:9px; }
+    .hero .chips { margin-top:14px; }
+    .hero .chips span { background:#fff; border:1px solid #c7d5ee; color:#1d4ed8; font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:999px; }
+    .chip { border:1px solid #c7d5ee; background:#fff; color:var(--primary); font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:999px; cursor:pointer; }
+    .chip:hover { background:var(--primary-soft); }
+    .grid2 { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; }
+    .grid3 { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; }
+    @media (max-width:720px){ .grid2, .grid3 { grid-template-columns:1fr; } }
+    .subhead { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:800; color:var(--primary-dark); margin:22px 0 12px; padding-top:16px; border-top:1px dashed var(--border); }
+    .subhead:first-of-type { margin-top:4px; padding-top:0; border-top:0; }
+    .subhead .no { width:22px; height:22px; border-radius:50%; background:var(--primary); color:#fff; font-size:12px; display:inline-flex; align-items:center; justify-content:center; flex:none; }
+    .result-hero { background:linear-gradient(135deg,#1e3a8a,#2563eb); color:#fff; border-radius:16px; padding:24px; margin-bottom:16px; }
+    .result-hero.alt { background:linear-gradient(135deg,#065f46,#059669); }
+    .result-hero.warm { background:linear-gradient(135deg,#7c2d12,#c2410c); }
+    .result-hero .cap { font-size:13px; opacity:.85; }
+    .result-hero .big { font-size:38px; font-weight:800; letter-spacing:-0.035em; line-height:1.15; margin:2px 0 6px; }
+    .result-hero .sub { font-size:13.5px; opacity:.92; }
+    .result-hero .mini { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:18px; }
+    .result-hero .mini div { background:rgba(255,255,255,.13); border-radius:11px; padding:10px 12px; }
+    .result-hero .mini .k { font-size:11.5px; opacity:.85; }
+    .result-hero .mini .v { font-size:16px; font-weight:800; margin-top:2px; }
+    @media (max-width:620px){ .result-hero .big { font-size:29px; } .result-hero .mini { grid-template-columns:1fr 1fr; } }
+    table.detail th:first-child, table.detail td:first-child { width:46%; }
+    table.detail td.num { text-align:right; font-weight:700; white-space:nowrap; }
+    .formula { display:block; font-size:11.5px; color:var(--muted); font-weight:400; margin-top:2px; }
+    tr.total-row th, tr.total-row td { background:#f3f6fb; font-weight:800; }
+    .note-mini { font-size:12.5px; color:var(--muted); margin-top:12px; }
+    .faq h3 { font-size:15.5px; margin:18px 0 5px; }
+    .faq p { font-size:14px; color:#4b5563; margin:0; }
+    .rel { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    @media (max-width:620px){ .rel { grid-template-columns:1fr; } }
+    .rel a { display:block; background:#fff; border:1px solid var(--border); border-radius:14px; padding:16px; }
+    .rel a:hover { border-color:#c7d5ee; text-decoration:none; }
+    .rel strong { display:block; font-size:15px; margin-bottom:3px; }
+    .rel span { font-size:13px; color:var(--muted); }
+    .disclaimer-box {
+      border:1px solid #f3d9a4; border-left:5px solid var(--warn); background:var(--warn-soft);
+      border-radius:0 12px 12px 0; padding:14px 16px; margin:0 0 18px; font-size:13.5px; color:#5b4a20;
+    }
+    .disclaimer-box strong { display:block; color:#8a5a06; font-size:14px; margin-bottom:3px; }
+    .disclaimer-box span { display:block; margin-top:6px; font-size:12.5px; color:#7a6a45; }
+    .badge { display:inline-block; font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:999px; background:#eef2ff; color:#3730a3; margin-left:6px; vertical-align:middle; }
+    .badge.warn2 { background:#fff1dd; color:#a15c00; }
+    .badge.ok { background:#e7f7ef; color:#047857; }
+    .warnbox { border:1px solid #f5c2c7; background:#fdf2f3; border-radius:12px; padding:13px 15px; font-size:13.5px; color:#8a1c26; margin:0 0 14px; }
+    .warnbox strong { display:block; margin-bottom:3px; }
+    .service-box { border:1px solid #dbe4f5; background:linear-gradient(135deg,#f7faff,#ffffff); border-radius:16px; padding:20px; margin:0 0 18px; }
+    .service-box h3 { margin:0 0 6px; font-size:16px; }
+    .service-box p { font-size:13.5px; color:var(--muted); margin:0 0 10px; }
+    .service-box .tiers { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:10px 0 14px; }
+    @media (max-width:620px){ .service-box .tiers { grid-template-columns:1fr; } }
+    .service-box .tiers div { background:#fff; border:1px solid var(--border); border-radius:11px; padding:10px 12px; font-size:12.5px; }
+    .service-box .tiers b { display:block; font-size:13.5px; margin-bottom:2px; }
+    .toggle { display:flex; align-items:center; gap:9px; font-size:14px; font-weight:600; color:#374151; cursor:pointer; user-select:none; }
+    .toggle input { width:18px; height:18px; accent-color:var(--primary); }
+    .big-pct { font-size:40px; font-weight:800; letter-spacing:-0.04em; }
+    .stat-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:16px; }
+    @media (max-width:620px){ .stat-row { grid-template-columns:1fr 1fr; } }
+    .stat { background:#fff; border:1px solid var(--border); border-radius:12px; padding:12px 14px; }
+    .stat .k { font-size:11.5px; color:var(--muted); font-weight:700; }
+    .stat .v { font-size:17px; font-weight:800; margin-top:3px; letter-spacing:-0.02em; }
+    a, .formula { overflow-wrap:break-word; }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>희철리서치랩</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/jeonse-wolse-conversion-calculator/" aria-current="page">전월세 전환율</a>
+      <a href="/yearend-tax-calculator/">연말정산</a>
+      <a href="/salary-calculator/">연봉 계산기</a>
+      <a href="/loan-calculator/">대출 계산기</a>
+      <a href="/severance-pay-calculator/">퇴직금·실업급여</a>
+      <a href="/weekly-holiday-pay-calculator/">주휴수당</a>
+      <a href="/subsidy-check/">지원금 진단</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">기준금리 3.25%(2026.11.26) → 법정 전환율 상한 연 5.25% · 주택임대차보호법 제7조의2 · 무료</span>
+    <h1>전월세 전환율 계산기</h1>
+    <p class="lead">
+      전세 보증금을 월세로 돌리거나 월세를 전세로 되돌릴 때 적용되는 비율이 <strong>전월세 전환율</strong>입니다.
+      법이 정한 상한은 <strong>두 기준 중 낮은 비율</strong>이라, 2026년 11월 26일 기준금리 3.25%에 시행령이 정한 연 2%를 더한
+      <strong>연 5.25%</strong>가 상한입니다. 보증금과 월세만 넣으면 <strong>법정 상한 월세</strong>,
+      <strong>실제 전환율이 상한을 넘는지</strong>, <strong>계약갱신 때 5% 증액 한도</strong>까지 한 번에 계산합니다.
+    </p>
+    <div class="chips">
+      <span>전세 → 월세</span>
+      <span>월세 → 전세 역산</span>
+      <span>상한 초과 검사</span>
+      <span>갱신 5% 상한</span>
+    </div>
+  </section>
+
+  <div class="disclaimer-box" role="note">
+    <strong>⚠ 참고용 모의 계산입니다</strong>
+    실제 월세와 보증금은 <strong style="display:inline">임대인·임차인의 합의로 정한 계약 내용</strong>과 주택 종류, 지역 시장에 따라 달라집니다.
+    이 계산기는 2026년 12월 15일 기준 법령과 한국은행 기준금리로 계산한 추정치이며 법적 효력이 없습니다.
+    <span>계약서 작성이나 분쟁 전에는 주택임대차보호법 원문, 관할 지자체 조례, 법률구조공단(132) 상담으로 확인하세요.</span>
+  </div>
+
+  <div class="ad-slot">광고 영역 (상단)</div>
+
+  <section class="tool">
+    <h2 style="margin-top:0"><span class="badge">①</span> 전세 보증금을 월세로 돌릴 때</h2>
+    <p class="hint" style="margin-top:-6px;margin-bottom:16px">보증금 일부를 월세로 바꾸는 경우입니다. 입력한 값은 서버로 전송되지 않고 브라우저 안에서만 계산됩니다.</p>
+
+    <div class="grid2">
+      <div class="field">
+        <label class="lbl" for="c1Before">전환 전 보증금 (지금 전세 보증금)</label>
+        <div class="money">
+          <input type="text" id="c1Before" inputmode="numeric" value="300,000,000" />
+          <span class="unit">원</span>
+        </div>
+        <div class="chips">
+          <button type="button" class="chip" data-target="c1Before" data-value="500000000">5억</button>
+          <button type="button" class="chip" data-target="c1Before" data-value="300000000">3억</button>
+          <button type="button" class="chip" data-target="c1Before" data-value="200000000">2억</button>
+          <button type="button" class="chip" data-target="c1Before" data-value="100000000">1억</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="lbl" for="c1After">전환 후 남길 보증금</label>
+        <div class="money">
+          <input type="text" id="c1After" inputmode="numeric" value="100,000,000" />
+          <span class="unit">원</span>
+        </div>
+        <div class="chips">
+          <button type="button" class="chip" data-target="c1After" data-value="200000000">2억</button>
+          <button type="button" class="chip" data-target="c1After" data-value="100000000">1억</button>
+          <button type="button" class="chip" data-target="c1After" data-value="50000000">5천만</button>
+          <button type="button" class="chip" data-target="c1After" data-value="0">0원(전액 월세)</button>
+        </div>
+        <p class="hint">전환 전 보증금에서 이 금액을 뺀 부분이 월세로 바뀝니다.</p>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="field">
+        <label class="lbl" for="c1RateMode">적용할 전환율</label>
+        <select id="c1RateMode">
+          <option value="auto" selected>법정 상한 자동 적용 (연 5.25%)</option>
+          <option value="manual">직접 입력 (시장 전환율·협의한 비율)</option>
+        </select>
+        <p class="hint">상한은 기준금리 3.25% + 시행령 2% = 5.25%입니다. 실제 시장 전환율은 보통 이보다 낮습니다.</p>
+      </div>
+      <div class="field" id="c1RateField" style="display:none">
+        <label class="lbl" for="c1Rate">전환율 직접 입력</label>
+        <div class="money">
+          <input type="text" id="c1Rate" inputmode="decimal" value="5.25" />
+          <span class="unit">%</span>
+        </div>
+        <div class="chips">
+          <button type="button" class="chip" data-target="c1Rate" data-value="5.25" data-decimal="1">상한 5.25%</button>
+          <button type="button" class="chip" data-target="c1Rate" data-value="5" data-decimal="1">5.0%</button>
+          <button type="button" class="chip" data-target="c1Rate" data-value="4.5" data-decimal="1">4.5%</button>
+          <button type="button" class="chip" data-target="c1Rate" data-value="3.5" data-decimal="1">3.5%</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="warnbox" id="c1Warn" hidden></div>
+
+    <div class="result-hero" id="c1Hero">
+      <div class="cap">월세 (적용 전환율 기준)</div>
+      <div class="big" id="c1Big">-</div>
+      <div class="sub" id="c1Sub">-</div>
+      <div class="mini">
+        <div><div class="k">법정 상한 월세</div><div class="v" id="c1MiniCap">-</div></div>
+        <div><div class="k">월세로 전환되는 금액</div><div class="v" id="c1MiniConverted">-</div></div>
+        <div><div class="k">1년치 차임 상당</div><div class="v" id="c1MiniYearly">-</div></div>
+      </div>
+    </div>
+
+    <div class="subhead"><span class="no">1</span>계산 내역</div>
+    <table class="detail">
+      <tbody>
+        <tr><td>전환 전 보증금</td><td class="num" id="c1dBefore">-</td></tr>
+        <tr><td>전환 후 보증금</td><td class="num" id="c1dAfter">-</td></tr>
+        <tr><td>월세로 전환되는 금액 <span class="formula">전환 전 − 전환 후</span></td><td class="num" id="c1dConverted">-</td></tr>
+        <tr><td>적용 전환율 (연)</td><td class="num" id="c1dRate">-</td></tr>
+        <tr><td>법정 상한 전환율 (연) <span class="formula">min(시행령 10%, 기준금리 3.25% + 2%)</span></td><td class="num" id="c1dCap">-</td></tr>
+        <tr class="total-row"><th>월세 (전환금액 × 전환율 ÷ 12)</th><td class="num" id="c1dMonthly">-</td></tr>
+        <tr><td>법정 상한으로 계산한 월세</td><td class="num" id="c1dMonthlyCap">-</td></tr>
+        <tr><td>1년치 차임 상당 (전환금액 × 전환율)</td><td class="num" id="c1dYearly">-</td></tr>
+        <tr><td>보증금 1,000만 원당 월세</td><td class="num" id="c1dPer10m">-</td></tr>
+      </tbody>
+    </table>
+    <p class="note-mini" id="c1Note">-</p>
+  </section>
+
+  <section class="tool">
+    <h2 style="margin-top:0"><span class="badge">②</span> 월세를 전세로 되돌릴 때 (역산)</h2>
+    <p class="hint" style="margin-top:-6px;margin-bottom:16px">월세를 보증금으로 바꾸면 보증금이 얼마나 올라가는지 계산합니다. 환산 보증금 = 월세 × 12 ÷ 전환율.</p>
+
+    <div class="grid3">
+      <div class="field">
+        <label class="lbl" for="c2Keep">지금 보증금 (없으면 0)</label>
+        <div class="money">
+          <input type="text" id="c2Keep" inputmode="numeric" value="100,000,000" />
+          <span class="unit">원</span>
+        </div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="c2Monthly">지금 월세</label>
+        <div class="money">
+          <input type="text" id="c2Monthly" inputmode="numeric" value="875,000" />
+          <span class="unit">원</span>
+        </div>
+        <div class="chips">
+          <button type="button" class="chip" data-target="c2Monthly" data-value="500000">50만</button>
+          <button type="button" class="chip" data-target="c2Monthly" data-value="700000">70만</button>
+          <button type="button" class="chip" data-target="c2Monthly" data-value="1000000">100만</button>
+        </div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="c2Rate">적용 전환율 (연)</label>
+        <div class="money">
+          <input type="text" id="c2Rate" inputmode="decimal" value="5.25" />
+          <span class="unit">%</span>
+        </div>
+        <p class="hint">법정 상한은 연 5.25%입니다. 시장 전환율을 알면 그 값을 넣어 보세요.</p>
+      </div>
+    </div>
+
+    <div class="warnbox" id="c2Warn" hidden></div>
+
+    <div class="result-hero alt">
+      <div class="cap">전세로 환산한 총 보증금</div>
+      <div class="big" id="c2Big">-</div>
+      <div class="sub" id="c2Sub">-</div>
+      <div class="mini">
+        <div><div class="k">월세가 보증금으로 바뀌는 금액</div><div class="v" id="c2MiniDeposit">-</div></div>
+        <div><div class="k">연 월세 합계</div><div class="v" id="c2MiniYearly">-</div></div>
+        <div><div class="k">법정 상한 기준 환산액</div><div class="v" id="c2MiniAtCap">-</div></div>
+      </div>
+    </div>
+
+    <table class="detail">
+      <tbody>
+        <tr><td>지금 보증금</td><td class="num" id="c2dKeep">-</td></tr>
+        <tr><td>지금 월세</td><td class="num" id="c2dMonthly">-</td></tr>
+        <tr><td>적용 전환율 (연)</td><td class="num" id="c2dRate">-</td></tr>
+        <tr><td>연 월세 합계 (월세 × 12)</td><td class="num" id="c2dYearly">-</td></tr>
+        <tr class="total-row"><th>월세를 보증금으로 바꾼 금액 (연 월세 ÷ 전환율)</th><td class="num" id="c2dDeposit">-</td></tr>
+        <tr><td>전세로 환산한 총 보증금 (지금 보증금 + 환산액)</td><td class="num" id="c2dTotal">-</td></tr>
+        <tr><td>법정 상한(5.25%)으로 계산한 환산액</td><td class="num" id="c2dAtCap">-</td></tr>
+        <tr><td>보증금 1,000만 원당 월세</td><td class="num" id="c2dPer10m">-</td></tr>
+      </tbody>
+    </table>
+    <p class="note-mini" id="c2Note">-</p>
+  </section>
+
+  <div class="ad-slot">광고 영역 (중단)</div>
+
+  <section class="tool">
+    <h2 style="margin-top:0"><span class="badge">③</span> 제시된 조건이 법정 상한을 넘는지 검사</h2>
+    <p class="hint" style="margin-top:-6px;margin-bottom:16px">임대인이 제안한 보증금·월세가 법이 정한 상한 안에 있는지 확인합니다. 실제 전환율 = 월세 × 12 ÷ 전환금액 × 100.</p>
+
+    <div class="grid2">
+      <div class="field">
+        <label class="lbl" for="c3Converted">월세로 전환되는 금액 (보증금을 줄인 금액)</label>
+        <div class="money">
+          <input type="text" id="c3Converted" inputmode="numeric" value="200,000,000" />
+          <span class="unit">원</span>
+        </div>
+        <p class="hint">예: 보증금 3억에서 1억으로 줄였다면 2억입니다.</p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="c3Monthly">제안받은 월세</label>
+        <div class="money">
+          <input type="text" id="c3Monthly" inputmode="numeric" value="900,000" />
+          <span class="unit">원</span>
+        </div>
+        <p class="hint">이 금액이 법정 상한(5.25%)으로 계산한 월세보다 큰지 비교합니다.</p>
+      </div>
+    </div>
+
+    <div class="result-hero warm" id="c3Hero">
+      <div class="cap">실제 전환율 (연)</div>
+      <div class="big" id="c3Big">-</div>
+      <div class="sub" id="c3Sub">-</div>
+      <div class="mini">
+        <div><div class="k">법정 상한 월세</div><div class="v" id="c3MiniCap">-</div></div>
+        <div><div class="k">상한 초과 월세</div><div class="v" id="c3MiniExcess">-</div></div>
+        <div><div class="k">1년 초과 지급액</div><div class="v" id="c3MiniExcessYear">-</div></div>
+      </div>
+    </div>
+
+    <div class="warnbox" id="c3Warn" hidden></div>
+
+    <table class="detail">
+      <tbody>
+        <tr><td>월세로 전환되는 금액</td><td class="num" id="c3dConverted">-</td></tr>
+        <tr><td>제안받은 월세</td><td class="num" id="c3dMonthly">-</td></tr>
+        <tr><td>연 차임 (월세 × 12)</td><td class="num" id="c3dYearly">-</td></tr>
+        <tr class="total-row"><th>실제 전환율 (연 차임 ÷ 전환금액 × 100)</th><td class="num" id="c3dActual">-</td></tr>
+        <tr><td>법정 상한 전환율 (연)</td><td class="num" id="c3dCap">-</td></tr>
+        <tr><td>법정 상한으로 계산한 월세</td><td class="num" id="c3dCapMonthly">-</td></tr>
+        <tr><td>상한 초과 월세 (월)</td><td class="num" id="c3dExcess">-</td></tr>
+        <tr><td>상한 초과 지급액 (1년)</td><td class="num" id="c3dExcessYear">-</td></tr>
+      </tbody>
+    </table>
+    <p class="note-mini" id="c3Note">-</p>
+  </section>
+
+  <section class="tool">
+    <h2 style="margin-top:0"><span class="badge">④</span> 계약갱신·증액 청구의 5% 상한</h2>
+    <p class="hint" style="margin-top:-6px;margin-bottom:16px">주택임대차보호법 제7조제2항은 증액청구를 약정한 차임이나 보증금의 20분의 1(5%)로 제한합니다. 보증금과 월세를 각각 계산합니다.</p>
+
+    <div class="grid2">
+      <div class="field">
+        <label class="lbl" for="c4Deposit">지금 보증금</label>
+        <div class="money">
+          <input type="text" id="c4Deposit" inputmode="numeric" value="100,000,000" />
+          <span class="unit">원</span>
+        </div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="c4Monthly">지금 월세</label>
+        <div class="money">
+          <input type="text" id="c4Monthly" inputmode="numeric" value="875,000" />
+          <span class="unit">원</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat"><div class="k">보증금 증액 한도</div><div class="v" id="c4DepositCap">-</div></div>
+      <div class="stat"><div class="k">보증금 상한액</div><div class="v" id="c4DepositMax">-</div></div>
+      <div class="stat"><div class="k">월세 증액 한도</div><div class="v" id="c4MonthlyCap">-</div></div>
+      <div class="stat"><div class="k">월세 상한액</div><div class="v" id="c4MonthlyMax">-</div></div>
+    </div>
+
+    <table class="detail">
+      <tbody>
+        <tr><td>지금 보증금</td><td class="num" id="c4dDeposit">-</td></tr>
+        <tr><td>지금 월세</td><td class="num" id="c4dMonthly">-</td></tr>
+        <tr><td>증액 상한 비율 <span class="formula">법 제7조② — 약정액의 20분의 1</span></td><td class="num" id="c4dPct">-</td></tr>
+        <tr class="total-row"><th>보증금을 5% 올릴 때 상한액</th><td class="num" id="c4dDepositMax">-</td></tr>
+        <tr><td>보증금 증액 가능액</td><td class="num" id="c4dDepositCap">-</td></tr>
+        <tr class="total-row"><th>월세를 5% 올릴 때 상한액</th><td class="num" id="c4dMonthlyMax">-</td></tr>
+        <tr><td>월세 증액 가능액</td><td class="num" id="c4dMonthlyCap">-</td></tr>
+      </tbody>
+    </table>
+    <p class="note-mini">
+      보증금과 월세를 함께 올리는 경우에도 <strong>각각</strong> 20분의 1을 넘을 수 없습니다. 특별시·광역시·도는 지역 임대차 시장 여건을 고려해 이 범위 안에서 조례로 상한을 달리 정할 수 있고(법 제7조② 단서),
+      계약을 맺거나 증액한 뒤 1년 이내에는 다시 증액을 청구하지 못하며(법 제7조①), 임차인의 계약갱신요구권은 1회·2년입니다(법 제6조의3②).
+      보증금을 줄이고 월세를 올리는 방식으로 사실상 인상하는 경우에는 ①~③의 전환율 상한이 함께 적용됩니다.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0">계산 예시 4가지 (2026년 12월 기준)</h2>
+    <p class="hint" style="margin-top:-4px">아래 숫자는 이 페이지의 계산식으로 그대로 재현되는 값입니다. 원 단위는 반올림했습니다.</p>
+    <div style="overflow-x:auto">
+      <table class="detail" style="min-width:660px">
+        <thead>
+          <tr><th>조건</th><th>전환금액</th><th>전환율</th><th>월세</th><th>1년치 차임</th><th>판정</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>보증금 3억 → 1억 (법정 상한)</td><td class="num">200,000,000원</td><td class="num">5.25%</td><td class="num">875,000원</td><td class="num">10,500,000원</td><td>상한과 같음</td></tr>
+          <tr><td>보증금 3억 → 1억 (시장 4.5%)</td><td class="num">200,000,000원</td><td class="num">4.50%</td><td class="num">750,000원</td><td class="num">9,000,000원</td><td>상한 이내</td></tr>
+          <tr><td>보증금 5억 → 2억 (법정 상한)</td><td class="num">300,000,000원</td><td class="num">5.25%</td><td class="num">1,312,500원</td><td class="num">15,750,000원</td><td>상한과 같음</td></tr>
+          <tr><td>보증금 3억 → 1억인데 월세 90만 원</td><td class="num">200,000,000원</td><td class="num">5.40%</td><td class="num">900,000원</td><td class="num">10,800,000원</td><td><strong>상한 초과 25,000원/월</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">마지막 줄은 법정 상한(5.25%, 월 875,000원)을 넘는 조건입니다. 초과분은 1년에 300,000원이고, 임차인은 주택임대차보호법 제10조의2에 따라 초과 지급분의 반환을 청구할 수 있습니다.</p>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0">계산 방법과 근거</h2>
+
+    <div class="subhead"><span class="no">1</span>법정 상한은 “두 비율 중 낮은 쪽”</div>
+    <p style="font-size:14px;color:#4b5563;margin:0 0 8px">
+      주택임대차보호법 제7조의2는 보증금의 전부 또는 일부를 월 단위 차임으로 전환할 때
+      <strong>다음 두 비율 중 낮은 비율</strong>을 곱한 월차임을 초과할 수 없다고 정하고 있습니다.
+    </p>
+    <ul style="font-size:14px;color:#4b5563;margin:0 0 8px;padding-left:20px;line-height:1.7">
+      <li>① 「은행법」에 따른 은행의 대출금리와 지역 경제 여건 등을 고려해 <strong>대통령령으로 정하는 비율</strong> — 시행령 제9조제1항은 <strong>연 1할(10%)</strong>로 정하고 있습니다.</li>
+      <li>② <strong>한국은행 기준금리에 대통령령으로 정하는 이율을 더한 비율</strong> — 시행령 제9조제2항은 <strong>연 2퍼센트</strong>로 정하고 있습니다.</li>
+    </ul>
+    <p style="font-size:14px;color:#4b5563;margin:0">
+      2026년 11월 26일 금융통화위원회가 기준금리를 연 3.25%로 올렸으므로 ②는 <strong>3.25 + 2 = 5.25%</strong>이고,
+      10%보다 낮아 실제 상한은 <strong>연 5.25%</strong>가 됩니다. 기준금리가 바뀌면 이 값도 함께 바뀝니다.
+    </p>
+
+    <div class="subhead"><span class="no">2</span>월세와 보증금을 구하는 식</div>
+    <ul style="font-size:14px;color:#4b5563;margin:0;padding-left:20px;line-height:1.7">
+      <li><strong>전세 → 월세</strong>: 월세 = (전환 전 보증금 − 전환 후 보증금) × 전환율 ÷ 12</li>
+      <li><strong>월세 → 전세</strong>: 환산 보증금 = 월세 × 12 ÷ 전환율</li>
+      <li><strong>실제 전환율 검사</strong>: 전환율(%) = 월세 × 12 ÷ 전환금액 × 100</li>
+      <li><strong>갱신 증액 한도</strong>: 보증금·월세 각각 × 5% (약정액의 20분의 1)</li>
+    </ul>
+    <p class="note-mini">
+      예: 보증금 3억 원을 1억 원으로 줄이고 전환금액 2억 원에 상한 5.25%를 적용하면
+      2억 × 0.0525 = 10,500,000원(연), ÷ 12 = <strong>875,000원(월)</strong>입니다.
+    </p>
+
+    <div class="subhead"><span class="no">3</span>상한을 넘긴 약정의 효력</div>
+    <p style="font-size:14px;color:#4b5563;margin:0">
+      주택임대차보호법 제10조는 이 법에 위반된 약정으로서 <strong>임차인에게 불리한 것은 효력이 없다</strong>고 정하고,
+      제10조의2는 임차인이 월차임 산정률을 초과해 차임을 지급한 경우 <strong>초과 지급분의 반환을 청구</strong>할 수 있다고 정하고 있습니다.
+      상한을 넘겨 합의했더라도 초과 부분은 임차인이 돌려받을 수 있으므로, 계약 전에 이 계산기로 확인하는 것이 좋습니다.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0">법정 상한과 시장 전환율은 다릅니다</h2>
+    <p style="font-size:14px;color:#4b5563;margin:0 0 8px">
+      법정 상한은 <strong>넘을 수 없는 최대치</strong>이고, 실제 시장에서 합의되는 전환율은 대개 그보다 낮습니다.
+      지역별 실제 전환율은 <a href="https://www.r-one.co.kr" target="_blank" rel="noopener">한국부동산원 R-ONE</a>의 전월세전환율 통계에서 확인할 수 있습니다.
+      이 계산기의 ①에서 “직접 입력”을 골라 시장 전환율을 넣으면, 상한 기준 금액과 나란히 비교되어 협상에 쓸 수 있습니다.
+    </p>
+    <ul style="font-size:14px;color:#4b5563;margin:0;padding-left:20px;line-height:1.7">
+      <li><strong>기준금리 인상 = 상한 인상</strong>: 2026년 7월 2.75%, 8월 3.00%, 11월 3.25%로 오르면서 상한도 4.75% → 5.00% → 5.25%로 올랐습니다.</li>
+      <li><strong>전환은 합의 사항</strong>: 임대인이 보증금을 월세로 바꾸자고 하고 임차인이 동의하는 경우에 적용됩니다. 계약갱신 시 일방적으로 바꿀 수는 없습니다.</li>
+      <li><strong>주택이 아닌 계약</strong>: 상가·사무실은 상가건물임대차보호법이 적용되어 전환율 규정이 다릅니다.</li>
+    </ul>
+  </section>
+
+  <section class="card faq">
+    <h2 style="margin-top:0">자주 묻는 질문</h2>
+    <h3>전월세 전환율이란 무엇인가요?</h3>
+    <p>보증금의 전부 또는 일부를 월세로 바꿀 때 적용하는 연 단위 비율입니다. 전환금액 × 전환율로 1년치 차임을 구하고 12로 나눠 월세를 냅니다. 전환금액 2억 원에 연 5.25%면 연 1,050만 원, 월 875,000원입니다.</p>
+    <h3>2026년 법정 전환율 상한은 몇 퍼센트인가요?</h3>
+    <p>연 5.25%입니다. 시행령이 정한 연 1할(10%)과 기준금리 + 2%(3.25 + 2 = 5.25%) 중 낮은 비율을 적용하기 때문입니다(주택임대차보호법 제7조의2, 시행령 제9조).</p>
+    <h3>기준금리가 바뀌면 상한도 바뀌나요?</h3>
+    <p>네. 상한이 기준금리에 연동되어 있어 금통위 결정에 따라 달라집니다. 2026년 7월 2.75% → 8월 3.00% → 11월 3.25%로 오르면서 상한도 4.75% → 5.00% → 5.25%가 되었습니다.</p>
+    <h3>상한을 넘는 월세를 계약하면 어떻게 되나요?</h3>
+    <p>법 제10조에 따라 임차인에게 불리한 약정은 효력이 없고, 제10조의2에 따라 초과 지급한 차임의 반환을 청구할 수 있습니다. 이 계산기 ③에서 초과 금액을 확인할 수 있습니다.</p>
+    <h3>시장에서 실제 전환율은 얼마인가요?</h3>
+    <p>법정 상한은 최대치이고 실제 거래는 보통 그보다 낮습니다. 지역별 실제 전환율은 한국부동산원 R-ONE 통계에서 확인하고, ①의 “직접 입력”에 넣어 비교해 보세요.</p>
+    <h3>계약갱신 때 5% 상한은 무엇인가요?</h3>
+    <p>법 제7조제2항이 증액청구를 약정한 차임·보증금의 20분의 1(5%)로 제한합니다. 지자체는 조례로 이 범위 안에서 상한을 달리 정할 수 있고, 증액 후 1년 이내에는 다시 증액을 청구할 수 없습니다.</p>
+    <h3>오피스텔이나 상가에도 적용되나요?</h3>
+    <p>이 계산기는 주택임대차보호법이 적용되는 주택의 전세·월세 기준입니다. 상가는 상가건물임대차보호법이 적용되고, 오피스텔은 주거용인지에 따라 달라질 수 있으므로 계약서와 전문가 상담으로 확인하세요.</p>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0">함께 쓰면 좋은 계산기</h2>
+    <div class="rel">
+      <a href="/loan-calculator/"><strong>대출 이자 계산기</strong><span>전세자금대출·월 상환액 비교</span></a>
+      <a href="/yearend-tax-calculator/"><strong>연말정산 계산기</strong><span>월세 세액공제로 돌려받는 금액</span></a>
+      <a href="/heating-bill-calculator/"><strong>난방비 계산기</strong><span>겨울 관리비에서 난방비 비중 확인</span></a>
+      <a href="/salary-calculator/"><strong>연봉 실수령액 계산기</strong><span>월세를 감당할 수 있는 실수령액</span></a>
+    </div>
+  </section>
+
+  <section class="service-box">
+    <h3>계약 전 시세·지역 자료가 필요하시면</h3>
+    <p>원출처를 확인한 시장조사·경쟁사 분석 보고서를 작성해 드립니다. 지역 임대 시장 조사도 같은 방식으로 진행합니다.</p>
+    <div class="tiers">
+      <div><b>STANDARD 15,000원</b>시장 규모·경쟁사 3곳 요약 · 1일</div>
+      <div><b>DELUXE 45,000원</b>시장 동향 + 경쟁사 10곳 심층 · 2일</div>
+      <div><b>PREMIUM 79,000원</b>국내외 15곳+ 풀 리서치 · 3일</div>
+    </div>
+    <a class="btn secondary" href="https://kmong.com/gig/914578" target="_blank" rel="noopener">크몽에서 서비스 보기 →</a>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0">전월세 계약에 도움이 되는 책</h2>
+    <div class="books">
+      <a class="book-card" href="https://link.coupang.com/a/jufUU7WYOy" target="_blank" rel="noopener sponsored">
+        <span class="tag">전월세 계약서</span>
+        <h3>전월세 계약·계약서 관련 도서</h3>
+        <p class="book-meta">쿠팡 검색 결과</p>
+        <p>표준 계약서와 특약 사항, 보증금 반환 조건을 사례 중심으로 정리한 책을 찾을 때 유용합니다.</p>
+        <span class="more">쿠팡에서 검색하기 →</span>
+      </a>
+      <a class="book-card" href="https://link.coupang.com/a/jtN88TNnMa" target="_blank" rel="noopener sponsored">
+        <span class="tag">퇴직·실업급여</span>
+        <h3>퇴직금·실업급여 관련 도서</h3>
+        <p class="book-meta">쿠팡 검색 결과</p>
+        <p>이사·계약 만료로 직장을 옮길 때 확인할 퇴직금과 구직급여 절차를 정리한 책입니다.</p>
+        <span class="more">쿠팡에서 검색하기 →</span>
+      </a>
+    </div>
+    <p class="affiliate-disclosure">
+      이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0">출처와 기준일</h2>
+    <ul style="font-size:12.5px;color:#4b5563">
+      <li>주택임대차보호법 [시행 2026. 1. 2.] [법률 제21065호] 제7조의2(월차임 전환 시 산정률의 제한) — 두 비율 중 낮은 비율을 곱한 월차임 초과 금지 (2026-12-15 확인)</li>
+      <li>주택임대차보호법 시행령 [시행 2026. 7. 1.] [대통령령 제36423호] 제9조(월차임 전환 시 산정률) — 제1항 연 1할, 제2항 연 2퍼센트 (2026-12-15 확인)</li>
+      <li>주택임대차보호법 제7조(차임 등의 증감청구권) — 제1항 1년 이내 증액 금지, 제2항 20분의 1(5%) 상한과 조례 단서 (2026-12-15 확인)</li>
+      <li>주택임대차보호법 제6조의3(계약갱신 요구 등) — 갱신요구권 1회, 갱신 기간 2년 (2026-12-15 확인)</li>
+      <li>주택임대차보호법 제10조(강행규정), 제10조의2(초과 차임 등의 반환청구) (2026-12-15 확인)</li>
+      <li>한국은행 기준금리 추이 — 2026. 11. 26. 3.25%(직전 2026. 8. 27. 3.00%, 2026. 7. 16. 2.75%) (2026-12-15 확인)</li>
+      <li>국토교통부·법무부 「주택임대차보호법 해설집」(2020. 9.) 및 국가법령정보센터 중앙부처 1차 해석 — 계약갱신 시 5% 범위 증액, 조례에 따른 상한 변경 (2026-12-15 확인)</li>
+      <li>한국부동산원 R-ONE 전월세전환율 통계 — 지역별 실제 전환율 확인용 (2026-12-15 확인)</li>
+    </ul>
+    <p class="note-mini" style="margin-bottom:0">
+      ※ 법정 상한은 기준금리에 연동되므로 금융통화위원회가 기준금리를 바꾸면 값이 달라집니다. 계약서 작성 전에는 기준금리 최신 값과 함께 주택임대차보호법 원문을 다시 확인하세요.
+      상가·오피스텔 등 주택이 아닌 계약, 지자체 조례로 상한이 다른 지역은 이 계산 결과와 다를 수 있습니다.
+    </p>
+  </section>
+
+  <div class="ad-slot">광고 영역 (하단)</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="푸터 메뉴">
+      <a href="/">홈</a>
+      <a href="/jeonse-wolse-conversion-calculator/">전월세 전환율 계산기</a>
+      <a href="/yearend-tax-calculator/">연말정산 계산기</a>
+      <a href="/salary-calculator/">연봉 계산기</a>
+      <a href="/loan-calculator/">대출 계산기</a>
+      <a href="/severance-pay-calculator/">퇴직금·실업급여 계산기</a>
+      <a href="/weekly-holiday-pay-calculator/">주휴수당 계산기</a>
+      <a href="/heating-bill-calculator/">난방비 계산기</a>
+      <a href="/subsidy-check/">지원금 진단</a>
+      <a href="/about.html">사이트 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </nav>
+    <p>© 2026 희철리서치랩 · 생활·재테크 계산기</p>
+    <p class="disclaimer">
+      <strong>본 계산 결과는 참고용 모의 계산이며, 실제 월세·보증금은 당사자가 합의한 계약 내용과 지역 시장에 따라 정해집니다.</strong>
+      이 계산기는 2026년 12월 15일 기준 법령과 한국은행 기준금리(3.25%)를 적용한 추정치이며 법적 효력이 없습니다.
+      계약서 작성이나 분쟁 전에는 법률구조공단(132) 또는 관할 지자체에서 확인하시기 바랍니다.
+    </p>
+    <p class="disclaimer">
+      이 페이지의 계산식·설명·화면은 100% 직접 작성·제작한 것이며, 다른 사이트의 코드나 문구를 복제하지 않았습니다.
+    </p>
+  </div>
+</footer>
+
+<script src="/jeonse-wolse-conversion-calculator/calc.js"></script>
+<script>
+(function () {
+  'use strict';
+  var C = window.JWCALC;
+  var $ = function (id) { return document.getElementById(id); };
+  var won = function (n) { return Math.round(n).toLocaleString('ko-KR') + '원'; };
+  var num = function (n) { return Number(n).toLocaleString('ko-KR'); };
+  var pct = function (n) {
+    var r = Math.round(n * 100) / 100;
+    return (Number.isInteger(r) ? r.toString() : r.toFixed(2)) + '%';
+  };
+
+  function digits(el) {
+    var v = String(el.value || '').replace(/[^\d]/g, '');
+    return v === '' ? 0 : Number(v);
+  }
+  function decimal(el) {
+    var v = String(el.value || '').replace(/[^\d.]/g, '');
+    var x = Number(v);
+    return isFinite(x) ? x : 0;
+  }
+  function fmtMoney(el) {
+    var raw = digits(el);
+    el.value = raw ? raw.toLocaleString('ko-KR') : '';
+  }
+
+  var cap = C.legalCap();
+
+  /* ① 전세 → 월세 */
+  var c1Before = $('c1Before'), c1After = $('c1After'), c1Mode = $('c1RateMode'), c1Rate = $('c1Rate');
+  function render1() {
+    var manual = c1Mode.value === 'manual';
+    $('c1RateField').style.display = manual ? '' : 'none';
+    var rate = manual ? decimal(c1Rate) : cap;
+    var r = C.toMonthly({ depositBefore: digits(c1Before), depositAfter: digits(c1After), rate: rate });
+
+    var warn = $('c1Warn');
+    warn.hidden = true;
+    warn.innerHTML = '';
+
+    if (!r.valid) {
+      ['c1Big','c1Sub','c1MiniCap','c1MiniConverted','c1MiniYearly',
+       'c1dBefore','c1dAfter','c1dConverted','c1dRate','c1dCap','c1dMonthly','c1dMonthlyCap','c1dYearly','c1dPer10m'].forEach(function (id) { $(id).textContent = '-'; });
+      $('c1Note').textContent = r.depositOver
+        ? '전환 후 보증금이 전환 전 보증금보다 큽니다. 두 값을 확인해 주세요.'
+        : '보증금과 전환율을 입력하면 계산됩니다.';
+      if (r.depositOver) { warn.hidden = false; warn.innerHTML = '<strong>입력 확인</strong>전환 후 보증금이 전환 전 보증금보다 큽니다.'; }
+      return;
+    }
+
+    $('c1Big').textContent = won(r.monthly);
+    $('c1Sub').textContent = won(r.converted) + ' × ' + pct(r.rate) + ' ÷ 12 · 법정 상한은 ' + pct(cap);
+    $('c1MiniCap').textContent = won(r.monthlyCap);
+    $('c1MiniConverted').textContent = won(r.converted);
+    $('c1MiniYearly').textContent = won(r.yearly);
+
+    $('c1dBefore').textContent = won(digits(c1Before));
+    $('c1dAfter').textContent = won(digits(c1After));
+    $('c1dConverted').textContent = won(r.converted);
+    $('c1dRate').textContent = pct(r.rate);
+    $('c1dCap').textContent = pct(cap);
+    $('c1dMonthly').textContent = won(r.monthly);
+    $('c1dMonthlyCap').textContent = won(r.monthlyCap);
+    $('c1dYearly').textContent = won(r.yearly);
+    $('c1dPer10m').textContent = won(r.per10m);
+
+    var notes = [];
+    if (r.overCap) {
+      notes.push('입력한 전환율 ' + pct(r.rate) + '이 법정 상한 ' + pct(cap) + '을 넘습니다. 상한으로 계산하면 월 ' + won(r.monthlyCap) + '이므로, 초과분 월 ' + won(r.monthly - r.monthlyCap) + '은 임차인이 반환을 청구할 수 있습니다(제10조의2).');
+      warn.hidden = false;
+      warn.innerHTML = '<strong>법정 상한 초과</strong>' + notes.join('<br />');
+    }
+    $('c1Note').textContent = notes.length
+      ? notes.join(' ')
+      : '법정 상한 ' + pct(cap) + ' 안에서 계산했습니다. 상한은 기준금리 3.25% + 시행령 2%로 정해집니다.';
+  }
+
+  /* ② 월세 → 전세 */
+  var c2Keep = $('c2Keep'), c2Monthly = $('c2Monthly'), c2Rate = $('c2Rate');
+  function render2() {
+    var r = C.toDeposit({ depositKeep: digits(c2Keep), monthly: digits(c2Monthly), rate: decimal(c2Rate) });
+    var warn = $('c2Warn');
+    warn.hidden = true;
+    warn.innerHTML = '';
+
+    if (!r.valid) {
+      ['c2Big','c2Sub','c2MiniDeposit','c2MiniYearly','c2MiniAtCap','c2dKeep','c2dMonthly','c2dRate','c2dYearly','c2dDeposit','c2dTotal','c2dAtCap','c2dPer10m'].forEach(function (id) { $(id).textContent = '-'; });
+      $('c2Note').textContent = '월세와 전환율을 입력하면 계산됩니다.';
+      return;
+    }
+
+    $('c2Big').textContent = won(r.total);
+    $('c2Sub').textContent = '보증금 ' + won(r.keep) + ' + 월세 ' + won(r.monthly) + ' × 12 ÷ ' + pct(r.rate);
+    $('c2MiniDeposit').textContent = won(r.deposit);
+    $('c2MiniYearly').textContent = won(r.yearly);
+    $('c2MiniAtCap').textContent = won(r.depositAtCap);
+
+    $('c2dKeep').textContent = won(r.keep);
+    $('c2dMonthly').textContent = won(r.monthly);
+    $('c2dRate').textContent = pct(r.rate);
+    $('c2dYearly').textContent = won(r.yearly);
+    $('c2dDeposit').textContent = won(r.deposit);
+    $('c2dTotal').textContent = won(r.total);
+    $('c2dAtCap').textContent = won(r.depositAtCap);
+    $('c2dPer10m').textContent = won(r.per10m);
+
+    var notes = [];
+    if (r.overCap) {
+      notes.push('입력한 전환율 ' + pct(r.rate) + '이 법정 상한 ' + pct(cap) + '을 넘습니다. 상한 기준으로는 월세 ' + won(r.monthly) + '이 보증금 ' + won(r.depositAtCap) + '에 해당합니다.');
+      warn.hidden = false;
+      warn.innerHTML = '<strong>법정 상한 초과</strong>' + notes.join('<br />');
+    }
+    $('c2Note').textContent = notes.length ? notes.join(' ') : '월세를 보증금으로 되돌릴 때의 환산액입니다. 실제 반환 시점의 합의 금액과 다를 수 있습니다.';
+  }
+
+  /* ③ 상한 검사 */
+  var c3Converted = $('c3Converted'), c3Monthly = $('c3Monthly');
+  function render3() {
+    var r = C.checkRate({ converted: digits(c3Converted), monthly: digits(c3Monthly) });
+    var warn = $('c3Warn');
+    warn.hidden = true;
+    warn.innerHTML = '';
+
+    if (!r.valid) {
+      ['c3Big','c3Sub','c3MiniCap','c3MiniExcess','c3MiniExcessYear','c3dConverted','c3dMonthly','c3dYearly','c3dActual','c3dCap','c3dCapMonthly','c3dExcess','c3dExcessYear'].forEach(function (id) { $(id).textContent = '-'; });
+      $('c3Note').textContent = '전환금액과 월세를 입력하면 검사합니다.';
+      return;
+    }
+
+    $('c3Big').textContent = pct(r.actual);
+    $('c3Hero').className = 'result-hero ' + (r.overCap ? 'warm' : 'alt');
+    $('c3Sub').textContent = r.overCap
+      ? '법정 상한 ' + pct(cap) + '을 넘습니다 — 초과 월 ' + won(r.excessMonthly)
+      : '법정 상한 ' + pct(cap) + ' 이내입니다';
+    $('c3MiniCap').textContent = won(r.capMonthly);
+    $('c3MiniExcess').textContent = won(r.excessMonthly);
+    $('c3MiniExcessYear').textContent = won(r.excessYearly);
+
+    $('c3dConverted').textContent = won(r.converted);
+    $('c3dMonthly').textContent = won(r.monthly);
+    $('c3dYearly').textContent = won(r.monthly * 12);
+    $('c3dActual').textContent = pct(r.actual);
+    $('c3dCap').textContent = pct(cap);
+    $('c3dCapMonthly').textContent = won(r.capMonthly);
+    $('c3dExcess').textContent = won(r.excessMonthly);
+    $('c3dExcessYear').textContent = won(r.excessYearly);
+
+    if (r.overCap) {
+      warn.hidden = false;
+      warn.innerHTML = '<strong>법정 상한 초과</strong>상한 ' + pct(cap) + ' 기준 월세는 ' + won(r.capMonthly) + '입니다. 제시된 월세는 월 ' + won(r.excessMonthly) +
+        ', 1년 ' + won(r.excessYearly) + '을 더 내는 조건입니다. 주택임대차보호법 제10조에 따라 임차인에게 불리한 약정은 효력이 없고, 제10조의2에 따라 초과 지급분의 반환을 청구할 수 있습니다.';
+    }
+    $('c3Note').textContent = r.overCap
+      ? '임대인과 상한 이내로 다시 협의하거나, 이미 지급했다면 초과분 반환을 요구할 수 있습니다.'
+      : '제시된 조건은 법정 상한 이내입니다. 다만 실제 시장 전환율과 비교해 적정한지도 확인해 보세요.';
+  }
+
+  /* ④ 갱신 5% 상한 */
+  var c4Deposit = $('c4Deposit'), c4Monthly = $('c4Monthly');
+  function render4() {
+    var r = C.renewCap({ deposit: digits(c4Deposit), monthly: digits(c4Monthly) });
+    if (!r.valid) {
+      ['c4DepositCap','c4DepositMax','c4MonthlyCap','c4MonthlyMax','c4dDeposit','c4dMonthly','c4dPct','c4dDepositMax','c4dDepositCap','c4dMonthlyMax','c4dMonthlyCap'].forEach(function (id) { $(id).textContent = '-'; });
+      return;
+    }
+    $('c4DepositCap').textContent = won(r.depositCap);
+    $('c4DepositMax').textContent = won(r.depositMax);
+    $('c4MonthlyCap').textContent = won(r.monthlyCap);
+    $('c4MonthlyMax').textContent = won(r.monthlyMax);
+    $('c4dDeposit').textContent = won(r.deposit);
+    $('c4dMonthly').textContent = won(r.monthly);
+    $('c4dPct').textContent = r.pct + '%';
+    $('c4dDepositMax').textContent = won(r.depositMax);
+    $('c4dDepositCap').textContent = won(r.depositCap);
+    $('c4dMonthlyMax').textContent = won(r.monthlyMax);
+    $('c4dMonthlyCap').textContent = won(r.monthlyCap);
+  }
+
+  [c1Before, c1After].forEach(function (el) {
+    el.addEventListener('input', function () { fmtMoney(el); render1(); });
+  });
+  [c3Converted, c3Monthly, c2Keep, c2Monthly, c4Deposit, c4Monthly].forEach(function (el) {
+    el.addEventListener('input', function () { fmtMoney(el); render1(); render2(); render3(); render4(); });
+  });
+  [c1Mode].forEach(function (el) { el.addEventListener('change', render1); });
+  [c1Rate].forEach(function (el) { el.addEventListener('input', render1); });
+  [c2Rate].forEach(function (el) { el.addEventListener('input', render2); });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (btn) {
+    btn.addEventListener('click', function () {
+      var el = $(btn.dataset.target);
+      if (!el) return;
+      if (btn.dataset.decimal) {
+        el.value = btn.dataset.value;
+      } else {
+        el.value = Number(btn.dataset.value).toLocaleString('ko-KR');
+      }
+      render1(); render2(); render3(); render4();
+    });
+  });
+
+  render1(); render2(); render3(); render4();
+})();
+</script>
+</body>
+</html>
