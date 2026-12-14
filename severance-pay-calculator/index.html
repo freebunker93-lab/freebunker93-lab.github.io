@@ -601,6 +601,13 @@
     if (!s) {
       $('rvSeverance').textContent = '-';
       $('rvSeveranceSub').textContent = '입사일과 퇴사일을 확인해 주세요. (퇴사일이 입사일보다 빠를 수 없습니다)';
+      ['rvWorkDays', 'rvAvgDaily', 'rvMonthEq', 'rvPeriod', 'rvPeriodDays', 'rvThreeTotal', 'rvBonus',
+        'rvAvgDaily2', 'rvEffective', 'rvSeverance2', 'rvBasis', 'rvDaily2', 'rvTotal2',
+        'rvUnempTotal', 'rvUnempSub', 'rvDaily', 'rvPayDays', 'rvMonths'].forEach(function (id) {
+        $(id).textContent = '-';
+      });
+      $('rvApplyNote').textContent = '';
+      $('basePeriodNote').textContent = '';
       $('sevWarn').style.display = 'none';
       return;
     }
