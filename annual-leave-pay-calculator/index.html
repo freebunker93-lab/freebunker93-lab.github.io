@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 연차수당·미사용 연차 계산기 | 12월 31일 소멸 전 남은 연차·수당 한 번에</title>
+  <meta name="description" content="미사용 연차수당은 남은 연차일수 × 1일 통상임금(8시간 × 통상시급)입니다. 월급제는 월 통상임금 ÷ 209시간으로 통상시급을 구합니다. 내 연차 발생일수, 회계연도 기준 12월 31일 소멸까지 남은 일수, 연차수당 청구 가능 기간(3년)을 무료로 계산하세요. 근로기준법 제60조·제61조·제49조 기준." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/annual-leave-pay-calculator/" />
+  <meta property="og:title" content="2026 연차수당·미사용 연차 계산기 (12월 31일 소멸 전)" />
+  <meta property="og:description" content="남은 연차 수당, 연차 발생일수, 회계연도 12/31 D-day, 청구 가능 기간(3년)까지. 근로기준법 제60조·제61조, 고용노동부 1350 상담 기준." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freebunker93-lab.github.io/annual-leave-pay-calculator/" />
+  <meta property="og:site_name" content="희철리서치랩 생활·재테크 계산기" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Cpath d='M9 17l7-7 7 7v8h-5v-5h-4v5H9z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6977259248859342" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2026 연차수당·미사용 연차 계산기",
+    "url": "https://freebunker93-lab.github.io/annual-leave-pay-calculator/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko",
+    "description": "미사용 연차수당(남은 연차일수 × 1일 통상임금), 연차 발생일수, 회계연도 기준 12월 31일까지 남은 일수, 연차수당 청구 가능 기간을 근로기준법 제60조·제61조·제49조와 고용노동부 1350 상담 기준으로 계산하는 무료 계산기",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "publisher": { "@type": "Organization", "name": "희철리서치랩" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "연차수당은 언제 발생하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "연차 유급휴가는 원칙적으로 발생일로부터 1년 안에 사용하지 않으면 소멸하고, 그 다음 날에 미사용 연차수당 청구권이 생깁니다(근로기준법 제60조, 대법원 94다47155). 다만 사용자의 귀책사유로 사용하지 못한 경우에는 소멸하지 않습니다. 퇴직할 때는 남은 연차 전부가 퇴직일 다음 날 수당으로 정산됩니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "연차수당 계산 공식은 무엇인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "미사용 연차일수 × 1일 통상임금입니다. 1일 통상임금은 1일 소정근로시간(보통 8시간) × 통상시급이고, 월급제 근로자의 통상시급은 월 통상임금 ÷ 209시간입니다. 209시간은 주 40시간 근무에 유급주휴 8시간을 포함한 월 소정근로시간입니다(근로기준법 시행령 제6조, 고용노동부 1350 상담)." }
+      },
+      {
+        "@type": "Question",
+        "name": "12월 31일에 연차가 소멸되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "회사가 회계연도(1월 1일~12월 31일) 기준으로 연차를 부여하면 12월 31일이 사용기한이 되고, 입사일 기준이면 입사 기념일 전날이 사용기한입니다. 어느 쪽인지는 법이 아니라 취업규칙·근로계약으로 정해지므로, 사내 규정을 먼저 확인하는 것이 정확합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "회사가 연차 사용 촉진을 하지 않았으면 수당을 받을 수 있나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "근로기준법 제61조의 사용 촉진 절차(사용기한 6개월 전 기준 10일 이내 서면 촉구, 그에 응하지 않으면 2개월 전까지 사용 시기 서면 통보)를 회사가 실제로 이행하지 않았다면, 연차는 소멸되지 않고 미사용 수당을 지급해야 합니다. 촉구·통보를 서면으로 받은 적이 있는지가 핵심입니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "연차수당은 얼마 전까지 청구할 수 있나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "연차수당 청구권이 발생한 날부터 3년입니다(근로기준법 제49조). 3년이 지나면 소멸시효가 완성되어 청구할 수 없으므로, 오래된 미지급분이 있다면 발생 시점을 확인해 두는 것이 좋습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "5인 미만 사업장에서도 연차수당이 나오나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "근로기준법 제11조제1항에 따라 상시 5명 미만 사업장에는 연차 유급휴가 규정이 적용되지 않습니다. 다만 근로계약이나 취업규칙에서 연차를 주기로 정했다면 그 약정에 따라 청구할 수 있고, 주휴수당·최저임금 등 다른 규정은 별도로 적용됩니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "1년 미만 근로자의 연차는 며칠인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "1개월 개근하면 1일씩, 최대 11일이 발생합니다(근로기준법 제60조제2항). 이 연차는 입사일부터 1년이 되는 날 전까지 사용해야 하며, 남은 일수는 1년이 지난 다음 날 수당으로 청구할 수 있습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "상여금도 통상임금에 들어가 연차수당이 커지나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "2024년 12월 19일 대법원 전원합의체 판결로 통상임금의 '고정성' 요건이 폐지되어, 재직자 조건이 붙은 상여금도 통상임금에 포함될 수 있게 되었습니다. 다만 적용 시점(판결 선고일 이후 산정분부터)과 개별 임금협약에 따라 달라지므로, 이 계산기의 결과는 기본급·고정수당만 반영한 참고값으로 보고 회사 규정과 노무 전문가 확인을 거치세요." }
+      },
+      {
+        "@type": "Question",
+        "name": "퇴직하면 남은 연차는 어떻게 되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "퇴직일 다음 날에 미사용 연차 전부에 대한 수당 청구권이 발생합니다. 마지막 급여일에 함께 정산되는 것이 일반적이며, 지급되지 않았다면 퇴직 후 3년 안에 청구할 수 있습니다(근로기준법 제49조)." }
+      }
+    ]
+  }
+  </script>
+  <style>
+    .tool, .card { word-break: keep-all; }
+    .tool { background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow); margin-bottom:18px; }
+    .tool h2 { margin-top:0; }
+    .field { margin-bottom:16px; }
+    .field label.lbl { display:block; font-size:13px; font-weight:700; color:#374151; margin-bottom:6px; }
+    .hint { font-size:12px; color:var(--muted); margin-top:5px; line-height:1.55; }
+    .money { position:relative; }
+    .money input { width:100%; padding:12px 44px 12px 13px; border:1px solid #d1d5db; border-radius:11px; font-size:17px; font-weight:700; letter-spacing:-0.01em; }
+    .money .unit { position:absolute; right:13px; top:50%; transform:translateY(-50%); font-size:14px; color:var(--muted); font-weight:600; }
+    input[type="text"], input[type="number"], input[type="date"], select { width:100%; padding:11px 12px; border:1px solid #d1d5db; border-radius:11px; font-size:15px; background:#fff; color:var(--text); }
+    input:focus, select:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(29,78,216,.12); }
+    .chips { display:flex; gap:8px; flex-wrap:wrap; margin-top:9px; }
+    .hero .chips { margin-top:14px; }
+    .hero .chips span { background:#fff; border:1px solid #c7d5ee; color:#1d4ed8; font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:999px; }
+    .chip { border:1px solid #c7d5ee; background:#fff; color:var(--primary); font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:999px; cursor:pointer; }
+    .chip:hover { background:var(--primary-soft); }
+    .grid2 { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; }
+    .grid3 { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; }
+    @media (max-width:720px){ .grid2, .grid3 { grid-template-columns:1fr; } }
+    .subhead { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:800; color:var(--primary-dark); margin:22px 0 12px; padding-top:16px; border-top:1px dashed var(--border); }
+    .subhead:first-of-type { margin-top:4px; padding-top:0; border-top:0; }
+    .subhead .no { width:22px; height:22px; border-radius:50%; background:var(--primary); color:#fff; font-size:12px; display:inline-flex; align-items:center; justify-content:center; flex:none; }
+    .result-hero { background:linear-gradient(135deg,#1e3a8a,#2563eb); color:#fff; border-radius:16px; padding:24px; margin-bottom:16px; }
+    .result-hero.alt { background:linear-gradient(135deg,#065f46,#059669); }
+    .result-hero.warm { background:linear-gradient(135deg,#7c2d12,#c2410c); }
+    .result-hero .cap { font-size:13px; opacity:.85; }
+    .result-hero .big { font-size:38px; font-weight:800; letter-spacing:-0.035em; line-height:1.15; margin:2px 0 6px; }
+    .result-hero .sub { font-size:13.5px; opacity:.92; }
+    .result-hero .mini { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:18px; }
+    .result-hero .mini div { background:rgba(255,255,255,.13); border-radius:11px; padding:10px 12px; }
+    .result-hero .mini .k { font-size:11.5px; opacity:.85; }
+    .result-hero .mini .v { font-size:16px; font-weight:800; margin-top:2px; }
+    @media (max-width:620px){ .result-hero .big { font-size:29px; } .result-hero .mini { grid-template-columns:1fr 1fr; } }
+    table.detail th:first-child, table.detail td:first-child { width:46%; }
+    table.detail td.num { text-align:right; font-weight:700; white-space:nowrap; }
+    .formula { display:block; font-size:11.5px; color:var(--muted); font-weight:400; margin-top:2px; }
+    tr.total-row th, tr.total-row td { background:#f3f6fb; font-weight:800; }
+    .note-mini { font-size:12.5px; color:var(--muted); margin-top:12px; }
+    .faq h3 { font-size:15.5px; margin:18px 0 5px; }
+    .faq p { font-size:14px; color:#4b5563; margin:0; }
+    .rel { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    @media (max-width:620px){ .rel { grid-template-columns:1fr; } }
+    .rel a { display:block; background:#fff; border:1px solid var(--border); border-radius:14px; padding:16px; }
+    .rel a:hover { border-color:#c7d5ee; text-decoration:none; }
+    .rel strong { display:block; font-size:15px; margin-bottom:3px; }
+    .rel span { font-size:13px; color:var(--muted); }
+    .disclaimer-box {
+      border:1px solid #f3d9a4; border-left:5px solid var(--warn); background:var(--warn-soft);
+      border-radius:0 12px 12px 0; padding:14px 16px; margin:0 0 18px; font-size:13.5px; color:#5b4a20;
+    }
+    .disclaimer-box strong { display:block; color:#8a5a06; font-size:14px; margin-bottom:3px; }
+    .disclaimer-box span { display:block; margin-top:6px; font-size:12.5px; color:#7a6a45; }
+    .badge { display:inline-block; font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:999px; background:#eef2ff; color:#3730a3; margin-left:6px; vertical-align:middle; }
+    .warnbox { border:1px solid #f5c2c7; background:#fdf2f3; border-radius:12px; padding:13px 15px; font-size:13.5px; color:#8a1c26; margin:0 0 14px; }
+    .warnbox strong { display:block; margin-bottom:3px; }
+    .service-box { border:1px solid #dbe4f5; background:linear-gradient(135deg,#f7faff,#ffffff); border-radius:16px; padding:20px; margin:0 0 18px; }
+    .service-box h3 { margin:0 0 6px; font-size:16px; }
+    .service-box p { font-size:13.5px; color:var(--muted); margin:0 0 10px; }
+    .service-box .tiers { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:10px 0 14px; }
+    @media (max-width:620px){ .service-box .tiers { grid-template-columns:1fr; } }
+    .service-box .tiers div { background:#fff; border:1px solid var(--border); border-radius:11px; padding:10px 12px; font-size:12.5px; }
+    .service-box .tiers b { display:block; font-size:13.5px; margin-bottom:2px; }
+    .stat-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:16px; }
+    @media (max-width:620px){ .stat-row { grid-template-columns:1fr 1fr; } }
+    .stat { background:#fff; border:1px solid var(--border); border-radius:12px; padding:12px 14px; }
+    .stat .k { font-size:11.5px; color:var(--muted); font-weight:700; }
+    .stat .v { font-size:17px; font-weight:800; margin-top:3px; letter-spacing:-0.02em; }
+    a, .formula { overflow-wrap:break-word; }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>희철리서치랩</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/annual-leave-pay-calculator/" aria-current="page">연차수당</a>
+      <a href="/yearend-tax-calculator/">연말정산</a>
+      <a href="/weekly-holiday-pay-calculator/">주휴수당</a>
+      <a href="/severance-pay-calculator/">퇴직금·실업급여</a>
+      <a href="/vat-simple-tax-calculator/">부가세·간이과세</a>
+      <a href="/salary-calculator/">연봉 계산기</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">2026년 12월 31일 소멸 전 점검 · 근로기준법 제60조·제61조·제49조 · 무료</span>
+    <h1>연차수당·미사용 연차 계산기</h1>
+    <p class="lead">
+      연차수당은 <strong>남은 연차일수 × 1일 통상임금</strong>입니다. 1일 통상임금은 <strong>8시간 × 통상시급</strong>이고,
+      월급제라면 <strong>월 통상임금 ÷ 209시간</strong>으로 통상시급을 구합니다.
+      아래에서 <strong>내 연차수당</strong>, <strong>올해 발생한 연차일수</strong>, <strong>12월 31일까지 남은 일수</strong>,
+      <strong>수당을 청구할 수 있는 기간(3년)</strong>을 한 번에 확인하세요.
+    </p>
+    <div class="chips">
+      <span>미사용 연차수당</span>
+      <span>연차 발생일수</span>
+      <span>회계연도 12/31 D-day</span>
+      <span>청구 가능 기간 3년</span>
+      <span>사용 촉진 3단계</span>
+    </div>
+  </section>
+
+  <div class="disclaimer-box" role="note">
+    <strong>⚠ 참고용 모의 계산입니다</strong>
+    실제 지급액은 취업규칙·근로계약의 통상임금 범위(기본급·고정수당·상여금 포함 여부), 소정근로시간, 사용 촉진 이행 여부에 따라 달라집니다.
+    이 계산기는 <strong style="display:inline">2026년 12월 15일 기준</strong> 근로기준법·시행령과 고용노동부 상담 사례로 만든 추정치이며 <strong style="display:inline">노무·법률 자문이 아닙니다.</strong>
+    <span>분쟁이 있거나 금액이 크면 고용노동부 고객상담센터 1350, 관할 노동관서, 공인노무사 확인을 거치세요.</span>
+  </div>
+
+  <div class="ad-slot">광고 영역 (상단)</div>
+
+  <div class="stat-row">
+    <div class="stat"><div class="k">2026 최저임금(시급)</div><div class="v">10,320원</div></div>
+    <div class="stat"><div class="k">월 소정근로시간(주 40h)</div><div class="v">209시간</div></div>
+    <div class="stat"><div class="k">연차 총 한도</div><div class="v">25일</div></div>
+    <div class="stat"><div class="k">수당 청구 소멸시효</div><div class="v">3년</div></div>
+  </div>
+
+  <section class="tool">
+    <h2 style="margin-top:0"><span class="badge">①</span> 미사용 연차수당 계산</h2>
+    <p class="hint" style="margin-top:-6px;margin-bottom:16px">
+      입력한 값은 서버로 전송되지 않고 브라우저 안에서만 계산됩니다. 세전 금액이며, 실제 지급액에서는 근로소득세·4대보험료가 공제됩니다.
+    </p>
+
+    <div class="grid2">
+      <div class="field">
+        <label class="lbl" for="lMode">통상시급 산정 방식</label>
+        <select id="lMode">
+          <option value="monthly" selected>월급제 — 월 통상임금 ÷ 월 소정근로시간</option>
+          <option value="hourly">시급제 — 통상시급 직접 입력</option>
+        </select>
+        <p class="hint">월급제 근로자는 보통 월 통상임금을 209시간으로 나눕니다. 주 40시간 미만 근무자는 실제 월 소정근로시간을 넣으세요.</p>
+      </div>
+
+      <div class="field" id="wrapMonthly">
+        <label class="lbl" for="lMonthly">월 통상임금 (기본급 + 고정수당)</label>
+        <div class="money">
+          <input type="text" id="lMonthly" inputmode="numeric" value="2,500,000" />
+          <span class="unit">원</span>
+        </div>
+        <div class="chips">
+          <button type="button" class="chip" data-target="lMonthly" data-value="2156880">최저임금 월액</button>
+          <button type="button" class="chip" data-target="lMonthly" data-value="2500000">250만</button>
+          <button type="button" class="chip" data-target="lMonthly" data-value="3000000">300만</button>
+          <button type="button" class="chip" data-target="lMonthly" data-value="4000000">400만</button>
+        </div>
+        <p class="hint">연장·야간·휴일근로 수당과 실비 성격의 복리후생비는 통상임금에서 빠집니다(근로기준법 시행령 제6조).</p>
+      </div>
+
+      <div class="field" id="wrapHourly" hidden>
+        <label class="lbl" for="lHourly">통상시급</label>
+        <div class="money">
+          <input type="text" id="lHourly" inputmode="numeric" value="12,000" />
+          <span class="unit">원</span>
+        </div>
+        <p class="hint">시급제·일급제는 통상시급을 직접 입력하세요. 일급제라면 일급 ÷ 1일 소정근로시간입니다.</p>
+      </div>
+
+      <div class="field">
+        <label class="lbl" for="lDailyHours">1일 소정근로시간</label>
+        <input type="number" id="lDailyHours" min="1" max="12" step="0.5" value="8" />
+        <p class="hint">통상 8시간입니다. 단시간 근로자는 계약상 1일 근로시간을 넣으세요.</p>
+      </div>
+
+      <div class="field" id="wrapMonthHours">
+        <label class="lbl" for="lMonthHours">월 소정근로시간</label>
+        <input type="number" id="lMonthHours" min="1" max="300" step="0.1" value="209" />
+        <p class="hint">주 40시간제는 209시간입니다. 예: 주 25시간 근무 → (25+5)×365÷12÷7 ≈ 130.4시간.</p>
+      </div>
+
+      <div class="field">
+        <label class="lbl" for="lDays">남은(미사용) 연차일수</label>
+        <input type="text" id="lDays" inputmode="decimal" value="5" />
+        <div class="chips">
+          <button type="button" class="chip" data-target="lDays" data-value="1" data-raw="1">1일</button>
+          <button type="button" class="chip" data-target="lDays" data-value="0.5" data-raw="1">반차 0.5일</button>
+          <button type="button" class="chip" data-target="lDays" data-value="5" data-raw="1">5일</button>
+          <button type="button" class="chip" data-target="lDays" data-value="11" data-raw="1">11일</button>
+        </div>
+        <p class="hint">반차는 0.5일처럼 소수로 넣어도 됩니다. 연차휴가 관리대장(사내 그룹웨어)의 잔여일수를 확인하세요.</p>
+      </div>
+    </div>
+
+    <div class="warnbox" id="lWarn" hidden></div>
+
+    <div class="result-hero" id="lHero">
+      <div class="cap">미사용 연차수당 (세전)</div>
+      <div class="big" id="lBig">-</div>
+      <div class="sub" id="lSub">-</div>
+      <div class="mini">
+        <div><div class="k">통상시급</div><div class="v" id="lMiniHourly">-</div></div>
+        <div><div class="k">1일 통상임금</div><div class="v" id="lMiniDaily">-</div></div>
+        <div><div class="k">미사용 일수</div><div class="v" id="lMiniDays">-</div></div>
+      </div>
+    </div>
+
+    <div class="subhead"><span class="no">1</span>계산 내역</div>
+    <table class="detail">
+      <tbody>
+        <tr><td>월 통상임금 <span class="formula" id="ldMonthlyF">월급제 입력값</span></td><td class="num" id="ldMonthly">-</td></tr>
+        <tr><td>월 소정근로시간</td><td class="num" id="ldMonthHours">-</td></tr>
+        <tr><td>통상시급 <span class="formula">월 통상임금 ÷ 월 소정근로시간</span></td><td class="num" id="ldHourly">-</td></tr>
+        <tr><td>1일 통상임금 <span class="formula">통상시급 × 1일 소정근로시간</span></td><td class="num" id="ldDaily">-</td></tr>
+        <tr><td>미사용 연차일수</td><td class="num" id="ldDays">-</td></tr>
+        <tr class="total-row"><th>연차수당 합계 <span class="formula">1일 통상임금 × 미사용 일수</span></th><td class="num" id="ldTotal">-</td></tr>
+      </tbody>
+    </table>
+    <p class="note-mini" id="lNote">-</p>
+  </section>
+
+  <section class="tool">
+    <h2 style="margin-top:0"><span class="badge">②</span> 내 연차 발생일수 계산 (입사일 기준)</h2>
+    <p class="hint" style="margin-top:-6px;margin-bottom:16px">
+      입사일을 넣으면 지금까지의 근속과 <strong>법정 연차일수</strong>, 다음 발생일과 사용기한을 계산합니다. 1년 미만은 1개월 개근 시 1일(최대 11일)입니다.
+    </p>
+
+    <div class="grid3">
+      <div class="field">
+        <label class="lbl" for="eHire">입사일</label>
+        <input type="date" id="eHire" value="2019-03-04" />
+        <p class="hint">근로계약서·4대보험 취득일 기준입니다.</p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="eRef">기준일</label>
+        <input type="date" id="eRef" value="2026-12-15" />
+        <p class="hint">오늘 날짜로 두면 현재 기준입니다.</p>
+      </div>
+      <div class="field">
+        <label class="lbl">빠른 입력</label>
+        <div class="chips" style="margin-top:2px">
+          <button type="button" class="chip" data-hire="2026-11-20">1개월 미만</button>
+          <button type="button" class="chip" data-hire="2026-04-01">올해 입사</button>
+          <button type="button" class="chip" data-hire="2023-01-02">3년차</button>
+          <button type="button" class="chip" data-hire="2019-03-04">7년차</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="warnbox" id="eWarn" hidden></div>
+
+    <div class="result-hero alt" id="eHero">
+      <div class="cap">이번 연차연도 발생일수 (법정 기준)</div>
+      <div class="big" id="eBig">-</div>
+      <div class="sub" id="eSub">-</div>
+      <div class="mini">
+        <div><div class="k">근속</div><div class="v" id="eMiniTenure">-</div></div>
+        <div><div class="k">다음 발생일</div><div class="v" id="eMiniNext">-</div></div>
+        <div><div class="k">사용기한</div><div class="v" id="eMiniDeadline">-</div></div>
+      </div>
+    </div>
+
+    <div class="subhead"><span class="no">1</span>산정 내역</div>
+    <table class="detail">
+      <tbody>
+        <tr><td>입사일</td><td class="num" id="edHire">-</td></tr>
+        <tr><td>기준일</td><td class="num" id="edRef">-</td></tr>
+        <tr><td>재직일수</td><td class="num" id="edDays">-</td></tr>
+        <tr><td>근속 (년 / 개월)</td><td class="num" id="edTenure">-</td></tr>
+        <tr><td>적용 기준</td><td class="num" id="edBasis">-</td></tr>
+        <tr class="total-row"><th>발생 연차일수</th><td class="num" id="edLeave">-</td></tr>
+      </tbody>
+    </table>
+    <p class="note-mini" id="eNote">-</p>
+  </section>
+
+  <section class="tool">
+    <h2 style="margin-top:0"><span class="badge">③</span> 회계연도 기준 — 12월 31일까지 남은 연차</h2>
+    <p class="hint" style="margin-top:-6px;margin-bottom:16px">
+      회사가 <strong>1월 1일~12월 31일</strong>을 연차 산정 기간으로 쓰는 경우입니다. 회계연도 기준은 법이 정한 방식이 아니라 취업규칙·근로계약에 따른 약정이므로, 사내 규정과 함께 확인하세요.
+    </p>
+
+    <div class="grid3">
+      <div class="field">
+        <label class="lbl" for="fYear">회계연도</label>
+        <input type="number" id="fYear" min="2020" max="2030" step="1" value="2026" />
+      </div>
+      <div class="field">
+        <label class="lbl" for="fHire">입사일</label>
+        <input type="date" id="fHire" value="2026-07-01" />
+        <p class="hint">회계연도 중간에 입사했다면 재직일수에 비례해 부여합니다.</p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="fUsed">이번 연차연도에 사용한 일수</label>
+        <input type="text" id="fUsed" inputmode="decimal" value="3" />
+        <p class="hint">반차는 0.5일로 입력하세요.</p>
+      </div>
+    </div>
+
+    <div class="warnbox" id="fWarn" hidden></div>
+
+    <div class="result-hero warm" id="fHero">
+      <div class="cap">연차 사용기한까지 남은 기간</div>
+      <div class="big" id="fBig">-</div>
+      <div class="sub" id="fSub">-</div>
+      <div class="mini">
+        <div><div class="k">발생일수</div><div class="v" id="fMiniAccrued">-</div></div>
+        <div><div class="k">사용</div><div class="v" id="fMiniUsed">-</div></div>
+        <div><div class="k">남은 연차</div><div class="v" id="fMiniRemain">-</div></div>
+      </div>
+    </div>
+
+    <div class="subhead"><span class="no">1</span>사용 촉진 일정 (근로기준법 제61조)</div>
+    <p class="hint" style="margin-top:0">
+      회사가 아래 절차를 <strong>서면</strong>으로 이행하지 않았다면, 남은 연차는 소멸되지 않고 수당 지급 대상이 됩니다.
+    </p>
+    <table class="detail">
+      <tbody>
+        <tr><td>① 사용기한 6개월 전 기준 10일 이내 서면 촉구</td><td class="num" id="fdCue">-</td></tr>
+        <tr><td>② 촉구에 응하지 않을 때 기한 2개월 전까지 사용 시기 서면 통보</td><td class="num" id="fdNotice">-</td></tr>
+        <tr><td>연차 사용기한(소멸일)</td><td class="num" id="fdDeadline">-</td></tr>
+        <tr><td>수당 청구권 발생일(사용기한 다음 날)</td><td class="num" id="fdAccrual">-</td></tr>
+        <tr class="total-row"><th>청구 가능 기한 (발생일 + 3년)</th><td class="num" id="fdClaim">-</td></tr>
+      </tbody>
+    </table>
+    <p class="note-mini" id="fNote">-</p>
+  </section>
+
+  <div class="ad-slot">광고 영역 (중단)</div>
+
+  <section class="card">
+    <h2 style="margin-top:0">12월에 확인할 3가지 — 연차는 '쓰는 것'이 '받는 것'보다 큽니다</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>확인할 것</th><th>왜 중요한가</th><th>지금 할 일</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>① 내 연차 사용기한</strong></td>
+            <td>회계연도 기준이면 12월 31일, 입사일 기준이면 입사 기념일 전날이 사용기한입니다. 하루만 넘겨도 그해 연차는 소멸되고 수당으로 바뀝니다.</td>
+            <td>사내 그룹웨어에서 잔여 연차와 부여 기준(회계연도/입사일)을 확인합니다.</td>
+          </tr>
+          <tr>
+            <td><strong>② 사용 촉진 서면을 받았는지</strong></td>
+            <td>회사가 제61조 절차를 지켜야 연차가 소멸합니다. 촉구·통보가 없었다면 소멸되지 않아 수당을 청구할 수 있습니다.</td>
+            <td>메일·사내 공지로 받은 사용 촉구 기록을 찾아 두세요.</td>
+          </tr>
+          <tr>
+            <td><strong>③ 지난 미지급분 3년</strong></td>
+            <td>연차수당 청구권은 발생일부터 3년입니다(제49조). 오래된 미지급분부터 시효가 끝나갑니다.</td>
+            <td>퇴직자·이직 예정자라면 마지막 정산 내역과 연차수당 항목을 대조합니다.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-bottom:0">
+      연차수당은 <strong>세전 금액</strong>이고 실제 입금액은 근로소득세·지방소득세·4대보험료가 공제된 금액입니다.
+      지급 시점은 보통 수당 청구권이 발생한 다음 급여일이며, 회사 규정에 따라 다릅니다.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0">계산 방법과 근거</h2>
+
+    <h3>1) 통상시급과 1일 통상임금</h3>
+    <p>
+      연차수당의 기준이 되는 것은 <strong>통상임금</strong>입니다(근로기준법 제60조, 시행령 제6조).
+      월급제 근로자의 통상시급은 <strong>월 통상임금 ÷ 209시간</strong>으로 계산합니다. 209시간은
+      주 40시간 근로에 유급주휴 8시간을 더한 주 48시간을 1년 평균으로 환산한 값((40+8)×365÷12÷7 ≒ 208.6)입니다.
+      1일 통상임금은 여기에 <strong>1일 소정근로시간(보통 8시간)</strong>을 곱합니다.
+    </p>
+
+    <h3>2) 미사용 연차수당</h3>
+    <p>
+      <strong>미사용 연차수당 = 미사용 연차일수 × 1일 통상임금</strong>입니다.
+      연차휴가는 발생일부터 1년간 사용하지 않으면 소멸하고, 그 <strong>다음 날</strong>에 수당 청구권이 생깁니다.
+      사용자의 귀책사유로 사용하지 못한 경우에는 소멸하지 않습니다(제60조).
+    </p>
+
+    <h3>3) 연차 발생일수</h3>
+    <p>
+      1년간 80% 이상 출근하면 <strong>15일</strong>, 3년 이상 계속 근로하면 최초 1년을 초과하는 매 2년마다 <strong>1일을 가산</strong>해
+      최대 <strong>25일</strong>까지 발생합니다(제60조제1항·제4항). 1년 미만이거나 80% 미만 출근이면
+      <strong>1개월 개근 시 1일(최대 11일)</strong>입니다(제60조제2항). 가산휴가는 80% 출근율을 충족해야 발생합니다(법제처 26-0162, 2026.6.4.).
+    </p>
+
+    <h3>4) 근속별 연차일수 (입사일 기준)</h3>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>근속</th><th>1년 미만</th><th>1년</th><th>2년</th><th>3년</th><th>4년</th><th>5년</th><th>7년</th><th>10년</th><th>21년 이상</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>연차일수</strong></td><td>최대 11일</td><td>15일</td><td>15일</td><td>16일</td><td>16일</td><td>17일</td><td>18일</td><td>19일</td><td>25일(한도)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini" style="margin-top:8px">
+      15 + (최초 1년 초과 근속 ÷ 2, 버림) 일로 계산하며 25일에서 멈춥니다. 예: 7년 근속 → 15 + 3 = 18일.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0">예시로 보는 계산</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>조건</th><th>통상시급</th><th>1일 통상임금</th><th>연차수당</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>월 통상임금 250만 원 · 8시간 · 남은 5일</td><td>11,962원</td><td>95,694원</td><td><strong>478,469원</strong></td></tr>
+          <tr><td>월 통상임금 320만 원 · 8시간 · 남은 11일</td><td>15,311원</td><td>122,488원</td><td><strong>1,347,368원</strong></td></tr>
+          <tr><td>시급 12,000원 · 8시간 · 남은 3.5일(반차 포함)</td><td>12,000원</td><td>96,000원</td><td><strong>336,000원</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini" style="margin-top:8px">
+      모두 세전 금액입니다. 계산은 원 단위에서 반올림했습니다(예: 2,500,000 ÷ 209 = 11,961.72원 → × 8시간 = 95,694원).
+    </p>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0">함께 확인하면 좋은 점</h2>
+    <ul style="font-size:14px;line-height:1.85;color:#4b5563">
+      <li><strong>2026년 최저임금은 시급 10,320원</strong>(월 환산 2,156,880원, 209시간 기준)입니다. 계산된 통상시급이 이보다 낮으면 최저임금 미달 여부를 확인해야 합니다(고용노동부 고시 제2025-47호).</li>
+      <li><strong>2027년 최저임금은 시급 10,700원</strong>(월 환산 2,236,300원)입니다. 내년 인상분은 2027년 1월 1일부터 적용됩니다.</li>
+      <li>연차 규정은 <strong>상시 5인 이상 사업장</strong>에 적용됩니다(제11조제1항). 5인 미만은 근로계약·취업규칙에 정한 내용이 기준입니다.</li>
+      <li><strong>상여금이 통상임금에 포함되는지</strong>는 2024년 12월 19일 대법원 전원합의체 판결 이후 기준이 바뀌었습니다. 회사가 계산한 금액과 차이가 크면 노무 전문가 확인을 권합니다.</li>
+    </ul>
+  </section>
+
+  <section class="service-box">
+    <h3>12월 정산이 끝나면 — 다음은 연말정산입니다</h3>
+    <p>
+      연차수당을 정리했다면 1월 급여명세서의 원천징수와 2월 연말정산이 이어집니다. 카드 소득공제·연금계좌 세액공제·월세 공제를
+      미리 계산해 두면 12월 31일 전에 남은 한도를 채울 수 있습니다. 이 사이트 운영자가 직접 만든 인쇄용 PDF + 자동 계산 엑셀입니다.
+    </p>
+    <div class="tiers">
+      <div><b>PDF 8쪽</b>12월→1월→제출 3단계 체크리스트·워크시트</div>
+      <div><b>엑셀 8시트</b>입력만 하면 결정세액·환급액 자동 계산</div>
+      <div><b>$7</b>즉시 다운로드 · 30일 환불</div>
+    </div>
+    <a class="btn secondary" href="https://bunkerfree2.gumroad.com/l/2026-yearend-tax-planner-kr" target="_blank" rel="noopener">자세히 보기 →</a>
+    <p style="margin:12px 0 0;font-size:12.5px">이 안내는 이 사이트 운영자가 직접 제작·판매하는 디지털 상품이며 제휴 링크가 아닙니다. 세무 대리를 하지 않으며, 최종 신고는 국세청 안내와 회사 정산을 따르세요.</p>
+  </section>
+
+  <div class="ad-slot">광고 영역 (하단)</div>
+
+  <section class="faq">
+    <h2>자주 묻는 질문</h2>
+
+    <h3>Q. 연차수당은 언제 발생하나요?</h3>
+    <p>연차 유급휴가는 원칙적으로 발생일로부터 1년 안에 사용하지 않으면 소멸하고, 그 다음 날에 미사용 수당 청구권이 생깁니다(근로기준법 제60조, 대법원 94다47155). 사용자 귀책사유로 못 쓴 경우에는 소멸하지 않습니다. 퇴직 시에는 남은 연차 전부가 퇴직일 다음 날 수당으로 정산됩니다.</p>
+
+    <h3>Q. 연차수당 계산 공식은 무엇인가요?</h3>
+    <p>미사용 연차일수 × 1일 통상임금입니다. 1일 통상임금 = 1일 소정근로시간(보통 8시간) × 통상시급이고, 월급제의 통상시급은 월 통상임금 ÷ 209시간입니다(시행령 제6조, 고용노동부 1350 상담).</p>
+
+    <h3>Q. 12월 31일에 연차가 소멸되나요?</h3>
+    <p>회사가 회계연도(1월 1일~12월 31일) 기준으로 부여하면 12월 31일이 사용기한이고, 입사일 기준이면 입사 기념일 전날입니다. 어느 쪽인지는 취업규칙·근로계약으로 정해지므로 사내 규정을 먼저 확인하세요.</p>
+
+    <h3>Q. 사용 촉진을 하지 않았으면 수당을 받을 수 있나요?</h3>
+    <p>근로기준법 제61조의 절차(사용기한 6개월 전 기준 10일 이내 서면 촉구 → 응하지 않으면 기한 2개월 전까지 사용 시기 서면 통보)를 회사가 이행하지 않았다면 연차는 소멸되지 않고 수당 지급 대상입니다. 서면 촉구·통보를 받은 기록이 있는지가 판단 기준입니다.</p>
+
+    <h3>Q. 연차수당은 얼마 전까지 청구할 수 있나요?</h3>
+    <p>청구권이 발생한 날부터 3년입니다(근로기준법 제49조). 3년이 지나면 소멸시효가 완성됩니다.</p>
+
+    <h3>Q. 5인 미만 사업장에서도 연차수당이 나오나요?</h3>
+    <p>근로기준법상 연차 규정은 상시 5인 이상 사업장에 적용됩니다(제11조제1항). 다만 근로계약·취업규칙에서 연차를 주기로 정했다면 그 약정에 따라 청구할 수 있습니다.</p>
+
+    <h3>Q. 1년 미만 근로자의 연차는 며칠인가요?</h3>
+    <p>1개월 개근 시 1일, 최대 11일입니다(제60조제2항). 입사일부터 1년이 되는 날 전까지 사용하고, 남은 일수는 1년이 지난 다음 날 수당으로 청구합니다.</p>
+
+    <h3>Q. 상여금도 통상임금에 들어가나요?</h3>
+    <p>2024년 12월 19일 대법원 전원합의체 판결로 통상임금의 고정성 요건이 폐지되어 재직 조건부 상여금도 포함될 수 있습니다. 다만 적용 시점과 개별 임금협약에 따라 달라지므로, 이 계산기는 기본급·고정수당 기준의 참고값으로 보세요.</p>
+
+    <h3>Q. 퇴직하면 남은 연차는 어떻게 되나요?</h3>
+    <p>퇴직일 다음 날에 미사용 연차 전부에 대한 수당 청구권이 발생합니다. 마지막 급여일에 정산되는 것이 일반적이고, 지급되지 않았다면 퇴직 후 3년 안에 청구할 수 있습니다.</p>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0">함께 보면 좋은 계산기</h2>
+    <div class="rel">
+      <a href="/weekly-holiday-pay-calculator/">
+        <strong>주휴수당 계산기</strong>
+        <span>주 15시간 이상 근무 시 주휴수당과 최저임금 월 환산액</span>
+      </a>
+      <a href="/severance-pay-calculator/">
+        <strong>퇴직금·실업급여 계산기</strong>
+        <span>이직·계약만료 시 평균임금·퇴직금·구직급여</span>
+      </a>
+      <a href="/salary-calculator/">
+        <strong>연봉 실수령액 계산기</strong>
+        <span>4대보험·소득세 공제 후 월 실수령액</span>
+      </a>
+      <a href="/yearend-tax-calculator/">
+        <strong>연말정산 환급액 계산기</strong>
+        <span>카드·연금·월세 공제로 12월 31일 전 절세</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0">노동·근로 관련 책</h2>
+    <div class="books">
+      <a class="book-card" href="https://link.coupang.com/a/ju9A0FYMoK" target="_blank" rel="noopener sponsored">
+        <span class="tag">실무</span>
+        <h3>근로기준법·노동법 실무 도서 검색</h3>
+        <p class="book-meta">쿠팡 검색 「근로기준법」</p>
+        <p>연차·통상임금·퇴직금 계산 사례와 노동청 진정 절차를 사례 중심으로 정리한 실무서를 검색해 볼 수 있습니다.</p>
+        <span class="more">쿠팡에서 보기 →</span>
+      </a>
+      <a class="book-card" href="https://bunkerfree2.gumroad.com/l/2026-yearend-tax-planner-kr" target="_blank" rel="noopener">
+        <span class="tag">자체 제작</span>
+        <h3>2026 연말정산 절세 플래너 (PDF + 엑셀)</h3>
+        <p class="book-meta">검로드 · 희철리서치랩 · $7</p>
+        <p>12월 31일 전 남은 공제 한도를 채우는 체크리스트와 자동 계산 엑셀 8시트.</p>
+        <span class="more">자세히 보기 →</span>
+      </a>
+    </div>
+  </section>
+
+  <p class="affiliate-disclosure">
+    이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    위 검로드 상품은 이 사이트 운영자가 직접 제작·판매하는 상품이며 제휴 링크가 아닙니다.
+  </p>
+
+  <section class="card">
+    <h2 style="margin-top:0">기준·출처</h2>
+    <p style="margin-bottom:6px"><strong>기준일 2026년 12월 15일</strong> · 아래 자료를 직접 확인해 작성했습니다. 법령·행정해석은 개정될 수 있으므로 청구 전 원문을 확인하세요.</p>
+    <ol style="font-size:13.5px;line-height:1.8;color:#4b5563;margin:0">
+      <li>근로기준법 제60조(연차 유급휴가) — 15일·1개월 개근 1일·3년 이상 2년마다 1일 가산(총 25일 한도)·통상임금 지급·1년 미사용 시 소멸과 사용자 귀책 예외 — 국가법령정보센터 law.go.kr</li>
+      <li>근로기준법 제61조(연차 유급휴가의 사용 촉진) — 기한 6개월 전 기준 10일 이내 서면 촉구, 기한 2개월 전까지 사용 시기 서면 통보, 1년 미만은 3개월 전 기준 — law.go.kr</li>
+      <li>근로기준법 제49조(임금의 시효) — 이 법에 따른 임금채권은 3년간 행사하지 않으면 시효로 소멸 — law.go.kr</li>
+      <li>근로기준법 제11조제1항(적용 범위) — 상시 5명 이상 사업장에 적용 — law.go.kr</li>
+      <li>근로기준법 시행령 제6조(통상임금) — 시간급 통상임금 산정, 월급제는 209시간 — law.go.kr</li>
+      <li>고용노동부 1350 모바일 상담(2025.12.18·2026.1.7·2026.11.19) — 월급 ÷ 209시간, 1일 통상임금 = 소정근로시간 × 통상시급, 수당은 휴가청구권 소멸 다음 날 발생, 소멸시효 3년, 사용촉진 미실시 시 지급 — 1350.moel.go.kr</li>
+      <li>고용노동부 빠른인터넷상담 — 2024.12.19. 통상임금 전원합의체 판결의 장래효(선고일 이후 산정분부터 적용) — moel.go.kr</li>
+      <li>법제처 법령해석 26-0162(2026.6.4.) — 가산휴가는 80% 이상 출근율을 충족한 경우에만 발생 — law.go.kr</li>
+      <li>고용노동부 고시 제2025-47호(2025.8.5.) — 2026년 최저임금 시급 10,320원, 월 환산 2,156,880원(209시간) — moel.go.kr</li>
+      <li>고용노동부 고시 제2026-60호(2026.8.5.) — 2027년 최저임금 시급 10,700원 — moel.go.kr</li>
+    </ol>
+    <p class="note" style="margin-bottom:0">
+      이 페이지는 일반 정보 제공과 모의 계산을 위한 것이며 <strong>노무·법률 자문이 아닙니다.</strong>
+      실제 수당은 취업규칙·근로계약·임금협약과 사용 촉진 이행 여부에 따라 달라지므로, 지급·청구 전에 회사 규정과 고용노동부(1350)·공인노무사 확인을 거치세요.
+    </p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><a href="/">홈</a> · <a href="/about.html">사이트 소개</a> · <a href="/privacy.html">개인정보처리방침</a> · <a href="/guide-capital-gains-tax.html">양도세 가이드</a></p>
+    <p>© 2026 희철리서치랩. 본 사이트의 계산 결과와 안내는 참고용이며 법적 효력이 없습니다. 최종 확인일 2026-12-15.</p>
+  </div>
+</footer>
+
+<script src="/annual-leave-pay-calculator/calc.js"></script>
+<script>
+(function () {
+  "use strict";
+  var C = window.ALCALC;
+  if (!C) return;
+
+  function won(n) {
+    if (n === null || n === undefined || isNaN(n)) return "-";
+    return Math.round(n).toLocaleString("ko-KR") + "원";
+  }
+  function val(id) {
+    var el = document.getElementById(id);
+    return el ? el.value : "";
+  }
+  function setText(id, t) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = t;
+  }
+  function warn(id, msg) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    if (!msg) { el.hidden = true; el.innerHTML = ""; return; }
+    el.hidden = false;
+    el.innerHTML = msg;
+  }
+  function bindMoney(id, onChange) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    function clean() {
+      var digits = el.value.replace(/[^0-9]/g, "");
+      el.value = digits ? Number(digits).toLocaleString("ko-KR") : "";
+    }
+    el.addEventListener("input", function () { clean(); onChange(); });
+    el.addEventListener("blur", function () { clean(); onChange(); });
+  }
+
+  document.querySelectorAll(".chip[data-target]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var el = document.getElementById(btn.getAttribute("data-target"));
+      if (!el) return;
+      var v = btn.getAttribute("data-value");
+      el.value = btn.getAttribute("data-raw") === "1" ? v : Number(v).toLocaleString("ko-KR");
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+  });
+  document.querySelectorAll(".chip[data-hire]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var el = document.getElementById("eHire");
+      if (!el) return;
+      el.value = btn.getAttribute("data-hire");
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+  });
+
+  /* ① 연차수당 */
+  function calcLeavePay() {
+    var mode = val("lMode");
+    var w = C.wage({
+      mode: mode,
+      monthlyPay: C.num(val("lMonthly")),
+      hourlyWage: C.num(val("lHourly")),
+      dailyHours: C.num(val("lDailyHours")),
+      monthlyHours: C.num(val("lMonthHours"))
+    });
+    var r = C.leavePay({
+      mode: mode,
+      monthlyPay: C.num(val("lMonthly")),
+      hourlyWage: C.num(val("lHourly")),
+      dailyHours: C.num(val("lDailyHours")),
+      monthlyHours: C.num(val("lMonthHours")),
+      unusedDays: C.num(val("lDays"))
+    });
+
+    document.getElementById("wrapMonthly").hidden = mode === "hourly";
+    document.getElementById("wrapHourly").hidden = mode !== "hourly";
+    document.getElementById("wrapMonthHours").hidden = mode === "hourly";
+
+    setText("lMiniHourly", won(w.hourly));
+    setText("lMiniDaily", won(w.daily));
+    setText("lMiniDays", r.days + "일");
+    setText("ldMonthly", mode === "hourly" ? "-" : won(C.num(val("lMonthly"))));
+    setText("ldMonthlyF", mode === "hourly" ? "시급제 — 월 통상임금 입력 없음" : "월급제 입력값");
+    setText("ldMonthHours", mode === "hourly" ? "-" : w.monthlyHours + "시간");
+    setText("ldHourly", won(w.hourly));
+    setText("ldDaily", won(w.daily));
+    setText("ldDays", r.days + "일");
+    setText("ldTotal", won(r.total));
+
+    if (w.hourly <= 0 || r.days <= 0) {
+      setText("lBig", "-");
+      setText("lSub", "월 통상임금(또는 시급)과 남은 연차일수를 입력하세요.");
+    } else {
+      setText("lBig", won(r.total));
+      setText("lSub", "세전 금액 · 미사용 " + r.days + "일 × 1일 통상임금 " + won(r.daily));
+    }
+
+    var notes = [];
+    if (r.belowMinimum) notes.push("<strong>계산된 통상시급이 2026년 최저임금(10,320원)보다 낮습니다.</strong> 실제 급여 구성·수습 감액·주휴 포함 여부를 확인하고, 필요하면 임금체불 상담(1350)을 받아 보세요.");
+    if (r.days > 30) notes.push("연차는 1년에 최대 25일까지 발생하므로, 미사용일수가 30일을 넘으면 이월·저축 연차 등 사내 규정을 함께 확인하세요.");
+    warn("lWarn", notes.join(" "));
+    setText("lNote", notes.length
+      ? "세전 금액입니다. 실제 지급액은 근로소득세·4대보험료 공제 후 금액입니다."
+      : "기본급·고정수당만 반영한 참고값입니다. 상여금이 통상임금에 포함되면 금액이 달라질 수 있습니다. 세전 금액이며 실제 입금액은 근로소득세·4대보험료가 공제됩니다.");
+  }
+
+  /* ② 발생일수 */
+  function calcEntitlement() {
+    var r = C.entitlement({ hireDate: val("eHire"), refDate: val("eRef") });
+    if (!r.ok) {
+      setText("eBig", "-");
+      setText("eSub", "입사일을 기준일보다 앞선 날짜로 입력하세요.");
+      setText("eMiniTenure", "-");
+      setText("eMiniNext", "-");
+      setText("eMiniDeadline", "-");
+      setText("edHire", val("eHire") || "-");
+      setText("edRef", val("eRef") || "-");
+      setText("edDays", "-");
+      setText("edTenure", "-");
+      setText("edBasis", "-");
+      setText("edLeave", "-");
+      setText("eNote", "-");
+      warn("eWarn", "");
+      return;
+    }
+    setText("eBig", r.days + "일");
+    setText("eSub", r.basis);
+    setText("eMiniTenure", r.years + "년 " + (r.months % 12) + "개월");
+    setText("eMiniNext", r.nextAccrual);
+    setText("eMiniDeadline", r.useDeadline);
+    setText("edHire", r.hireDate);
+    setText("edRef", r.refDate);
+    setText("edDays", r.tenureDays.toLocaleString("ko-KR") + "일");
+    setText("edTenure", r.years + "년 / " + (r.months % 12) + "개월");
+    setText("edBasis", r.isFirstYear ? "1년 미만(제60조제2항)" : (r.years >= 3 ? "15일 + 가산(제60조제4항)" : "15일(제60조제1항)"));
+    setText("edLeave", r.days + "일");
+    setText("eNote", r.note + " 상시 5인 이상 사업장 기준이며, 출근율 80% 미만이면 1개월 개근 시 1일로 계산됩니다.");
+    warn("eWarn", r.days === 0 ? "<strong>아직 발생한 연차가 없습니다.</strong> 1개월을 개근해야 1일이 발생하므로, 다음 발생일(" + r.nextAccrual + ")을 확인하세요." : "");
+  }
+
+  /* ③ 회계연도 */
+  function calcFiscal() {
+    var r = C.fiscalYear({
+      hireDate: val("fHire"),
+      year: C.num(val("fYear")),
+      usedDays: C.num(val("fUsed")),
+      refDate: "2026-12-15"
+    });
+    if (!r.ok) {
+      setText("fBig", "-");
+      setText("fSub", "입사일을 확인하세요. 회계연도 이후 입사자는 계산할 수 없습니다.");
+      setText("fMiniAccrued", "-");
+      setText("fMiniUsed", "-");
+      setText("fMiniRemain", "-");
+      ["fdCue", "fdNotice", "fdDeadline", "fdAccrual", "fdClaim"].forEach(function (id) { setText(id, "-"); });
+      setText("fNote", "-");
+      warn("fWarn", "");
+      return;
+    }
+    setText("fBig", r.ddayToYearEnd >= 0 ? "D-" + r.ddayToYearEnd : "기한 경과 " + Math.abs(r.ddayToYearEnd) + "일");
+    setText("fSub", r.year + "년 12월 31일까지 · 발생 " + r.days + "일 중 " + r.remaining + "일 남음");
+    setText("fMiniAccrued", r.days + "일");
+    setText("fMiniUsed", C.num(val("fUsed")) + "일");
+    setText("fMiniRemain", r.remaining + "일");
+
+    var p = C.promotion({ useDeadline: r.yearEnd, refDate: "2026-12-15" });
+    setText("fdCue", p.ok ? p.firstCue + " ~ " + p.firstCueEnd : "-");
+    setText("fdNotice", p.ok ? p.secondNotice + "까지" : "-");
+    setText("fdDeadline", r.yearEnd);
+
+    var claim = C.claimWindow({ accrualDate: C.fmt(C.addDays(C.toDate(r.yearEnd), 1)), refDate: "2026-12-15" });
+    setText("fdAccrual", claim.ok ? claim.accrualDate : "-");
+    setText("fdClaim", claim.ok ? claim.deadline : "-");
+
+    var notes = [r.note];
+    if (r.prorated) notes.push("재직 " + r.workedDays + "일 기준 · " + r.fullDays + "일 × " + r.workedDays + "/365 (반올림 0.1일).");
+    if (r.remaining > 0 && r.ddayToYearEnd >= 0) notes.push("남은 " + r.remaining + "일을 사용하지 않으면 회사가 사용 촉진을 이행한 경우에만 소멸합니다.");
+    if (r.remaining === 0) notes.push("남은 연차가 없습니다. 사용한 일수가 발생일수보다 많다면 이월·조정 내역을 확인하세요.");
+    setText("fNote", notes.join(" "));
+    warn("fWarn", r.ddayToYearEnd >= 0 ? "" : "<strong>이미 기한이 지난 회계연도입니다.</strong> 그해 미사용 연차는 수당 청구권 발생일부터 3년 안에 청구할 수 있습니다.");
+  }
+
+  bindMoney("lMonthly", calcLeavePay);
+  var ld = document.getElementById("lDays");
+  if (ld) ld.addEventListener("input", calcLeavePay);
+  ["lMode", "lDailyHours", "lMonthHours", "lHourly", "lDays"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", calcLeavePay);
+    if (el) el.addEventListener("change", calcLeavePay);
+  });
+
+  ["eHire", "eRef"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) { el.addEventListener("change", calcEntitlement); el.addEventListener("input", calcEntitlement); }
+  });
+  ["fYear", "fHire"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) { el.addEventListener("change", calcFiscal); el.addEventListener("input", calcFiscal); }
+  });
+  bindMoney("fUsed", calcFiscal);
+
+  calcLeavePay();
+  calcEntitlement();
+  calcFiscal();
+})();
+</script>
+
+</body>
+</html>
