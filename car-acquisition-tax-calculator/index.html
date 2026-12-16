@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 자동차 취득세·등록비용 계산기 | 신차·중고차 세율·감면·시가표준액 한 번에</title>
+  <meta name="description" content="2026년 자동차 취득세를 계산하세요. 비영업용 승용 7%·경차 4%·승합·화물 5% 세율, 부가세 제외 공급가액과 중고차 시가표준액(기준가격×잔가율), 경차 75만 원·전기차 140만 원(2026.12.31까지)·수소차 140만 원·다자녀 2·3자녀 감면, 공채·인지대·증지대 안내까지. 지방세법 제12조·지방세특례제한법 제66조·제67조·제22조의2 기준." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/car-acquisition-tax-calculator/" />
+  <meta property="og:title" content="2026 자동차 취득세·등록비용 계산기 — 신차·중고차·감면" />
+  <meta property="og:description" content="비영업용 승용 7%·경차 4%, 중고차 시가표준액, 전기·수소·경차·다자녀 감면, 공채·인지대까지. 지방세법 제12조, 지방세특례제한법 제66조·제67조·제22조의2 기준." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freebunker93-lab.github.io/car-acquisition-tax-calculator/" />
+  <meta property="og:site_name" content="희철리서치랩 생활·재테크 계산기" />
+  <meta property="og:image" content="https://freebunker93-lab.github.io/assets/og-hub.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="2026 자동차 취득세·등록비용 계산기 — 신차·중고차·감면" />
+  <meta name="twitter:description" content="비영업용 승용 7%·경차 4%, 중고차 시가표준액, 전기·수소·경차·다자녀 감면, 공채·인지대까지." />
+  <meta name="twitter:image" content="https://freebunker93-lab.github.io/assets/og-hub.png" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Cpath d='M7 19l2-5h14l2 5v4h-3v-2H10v2H7z' fill='%23fff'/%3E%3Ccircle cx='11' cy='19' r='1.6' fill='%232563eb'/%3E%3Ccircle cx='21' cy='19' r='1.6' fill='%232563eb'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6977259248859342" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2026 자동차 취득세·등록비용 계산기",
+    "url": "https://freebunker93-lab.github.io/car-acquisition-tax-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko",
+    "description": "신차·중고차의 자동차 취득세를 계산하고 경차·전기·수소·다자녀 감면, 중고차 시가표준액(기준가격×잔가율), 공채·인지대·증지대 등록 부대비용을 안내하는 무료 계산기. 지방세법 제12조·제10조의5, 지방세특례제한법 제22조의2·제66조·제67조·제177조의2·제180조 기준.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "publisher": { "@type": "Organization", "name": "희철리서치랩" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "자동차 취득세는 얼마인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "비영업용 승용자동차는 취득 당시 가액의 7%, 경형 승용자동차는 4%입니다. 비영업용 승합·화물자동차는 5%입니다(지방세법 제12조제1항제2호). 신차는 부가가치세를 제외한 공급가액, 중고차는 사실상 취득가액(신고가액)과 시가표준액 중 큰 금액을 과세표준으로 합니다(지방세법 제10조의5)." }
+      },
+      {
+        "@type": "Question",
+        "name": "차량 가격에 부가세가 포함돼 있는데 그대로 넣어도 되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "아니요. 신차 과세표준은 부가가치세를 제외한 공급가액이므로, 부가세가 포함된 출고가를 입력하면 1.1로 나눈 금액으로 계산합니다. 예를 들어 부가세 포함 3,300만 원이면 공급가액 3,000만 원, 취득세 210만 원(7%)입니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "자동차 취득세에도 지방교육세나 농어촌특별세가 붙나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "자동차 취득세에는 지방교육세와 농어촌특별세가 붙지 않습니다. 지방세법 제150조제1호는 지방교육세 납세의무자를 부동산·기계장비·항공기·선박의 취득세로 한정하고 있습니다. 취득을 원인으로 한 자동차 등록에는 등록면허세도 부과되지 않습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "2026년 전기차 취득세 감면은 얼마인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "전기자동차는 취득세액이 140만 원 이하면 전액 면제되고, 140만 원을 넘으면 140만 원을 공제합니다. 2026년 12월 31일까지 취득분이 대상입니다(지방세특례제한법 제66조제4항). 2027년부터 한도를 70만 원으로 낮춰 2029년까지 연장하는 개정안은 국회 심사 중으로, 2026년 12월 16일 기준 확정되지 않았습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "하이브리드 차량도 취득세 감면을 받을 수 있나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "아니요. 하이브리드자동차의 취득세 감면(취득세액 40만 원 한도)은 2024년 12월 31일까지로 기한이 끝났습니다(지방세특례제한법 제66조제3항). 2026년 취득분에는 취득세 감면이 없습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "다자녀 가구 자동차 감면은 어떻게 되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "18세 미만 자녀가 3명 이상이면 6인승 이하 승용차는 취득세 140만 원 한도로 면제(초과 시 140만 원 공제)이고, 7~10인승 승용차·15인승 이하 승합차·1톤 이하 화물차 등은 취득세를 면제합니다. 다만 산출세액이 200만 원을 넘으면 최소납부세제로 감면율 85%가 적용됩니다. 2자녀 가구는 취득세의 50%를 경감하고, 6인승 이하 승용차는 140만 원 이하이면 50% 경감, 140만 원을 넘으면 70만 원을 공제합니다. 2027년 12월 31일까지 먼저 신청하는 1대가 대상입니다(지방세특례제한법 제22조의2)." }
+      },
+      {
+        "@type": "Question",
+        "name": "감면이 여러 개 해당되면 모두 받을 수 있나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "아니요. 지방세특례제한법 제180조는 같은 과세대상·같은 세목에 지방세 특례가 둘 이상 적용되면 감면되는 세액이 큰 것 하나만 적용하도록 하고 있습니다. 예를 들어 전기차이면서 다자녀 3자녀 가구라면 두 감면 중 큰 하나만 받습니다. 이 계산기도 더 큰 감면 하나만 반영합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "중고차 시가표준액은 어떻게 구하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "차량 시가표준액은 기준가격에 경과연수별 잔가율을 곱해 산정합니다(지방세법 제4조제2항, 시행령 제4조). 2026년 잔가율은 행정안전부 훈령 제417호 별표 15에 있습니다(예: 국산 승용 2년 0.614, 외산 승용 2년 0.605). 이 페이지의 중고차 계산기에서 기준가격·국산/외산·경과연수를 넣어 시가표준액을 추정할 수 있고, 확정 금액은 위택스나 관할 시·군·구 시가표준액 조회로 확인하세요." }
+      },
+      {
+        "@type": "Question",
+        "name": "공채(지역개발채권·도시철도채권)는 얼마를 내야 하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "공채 매입률과 면제 기준은 시·도 조례와 배기량 등에 따라 달라 이 계산기가 자동으로 정하지 않습니다. 매입률과 할인율을 직접 입력하면 부담액을 계산해 합계에 넣을 수 있습니다. 채권을 즉시 매도하면 매입액 전액이 아니라 할인율만큼만 부담합니다. 구체적인 금액은 자동차365 등록비용 간편계산이나 관할 차량등록사업소에서 확인하세요." }
+      },
+      {
+        "@type": "Question",
+        "name": "인지대·증지대·번호판 비용은 얼마인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "자동차 신규등록 기준으로 인지세 3,000원, 증지대 2,000원(관외 등록 2,500원)입니다. 번호판 발급 비용은 번호판 종류와 지자체에 따라 달라(예: 일반형 7,500원~수만 원) 관할 차량등록사업소 안내를 확인해야 합니다. 이 계산기에서는 인지·증지와 번호판 비용을 직접 입력해 합계에 넣을 수 있습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "취득세는 언제까지 내야 하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "취득세는 취득한 날부터 60일 이내에 신고·납부해야 하고, 그 기한 안에 등록하려면 등록 신청서를 접수하는 날까지 내야 합니다(지방세법 제20조). 신차의 취득일은 실수요자가 차를 인도받는 날과 계약서상 잔금지급일 중 빠른 날입니다(지방세법 시행령 제20조제3항)." }
+      }
+    ]
+  }
+  </script>
+  <style>
+    .tool, .card { word-break: keep-all; }
+    table td, table th { word-break: keep-all; }
+    .hero .lead, .hero .eyebrow, .hero h1 { word-break: keep-all; }
+    .tool { background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow); margin-bottom:18px; }
+    .tool h2 { margin-top:0; }
+    .field { margin-bottom:16px; }
+    .field label.lbl { display:block; font-size:13px; font-weight:700; color:#374151; margin-bottom:6px; }
+    .hint { font-size:12px; color:var(--muted); margin-top:5px; line-height:1.55; }
+    .money { position:relative; }
+    .money input { width:100%; padding:12px 44px 12px 13px; border:1px solid #d1d5db; border-radius:11px; font-size:17px; font-weight:700; letter-spacing:-0.01em; }
+    .money .unit { position:absolute; right:13px; top:50%; transform:translateY(-50%); font-size:14px; color:var(--muted); font-weight:600; }
+    input[type="text"], input[type="number"], input[type="date"], select { width:100%; padding:11px 12px; border:1px solid #d1d5db; border-radius:11px; font-size:15px; background:#fff; color:var(--text); }
+    input:focus, select:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(29,78,216,.12); }
+    .chips { display:flex; gap:8px; flex-wrap:wrap; margin-top:9px; }
+    .hero .chips { margin-top:14px; }
+    .hero .chips span { background:#fff; border:1px solid #c7d5ee; color:#1d4ed8; font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:999px; }
+    .chip { border:1px solid #c7d5ee; background:#fff; color:var(--primary); font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:999px; cursor:pointer; }
+    .chip:hover { background:var(--primary-soft); }
+    .grid2 { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; }
+    .grid3 { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; }
+    @media (max-width:720px){ .grid2, .grid3 { grid-template-columns:1fr; } }
+    .subhead { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:800; color:var(--primary-dark); margin:22px 0 12px; padding-top:16px; border-top:1px dashed var(--border); }
+    .subhead:first-of-type { margin-top:4px; padding-top:0; border-top:0; }
+    .subhead .no { width:22px; height:22px; border-radius:50%; background:var(--primary); color:#fff; font-size:12px; display:inline-flex; align-items:center; justify-content:center; flex:none; }
+    .result-hero { background:linear-gradient(135deg,#1e3a8a,#2563eb); color:#fff; border-radius:16px; padding:24px; margin-bottom:16px; }
+    .result-hero.alt { background:linear-gradient(135deg,#065f46,#059669); }
+    .result-hero.warm { background:linear-gradient(135deg,#7c2d12,#c2410c); }
+    .result-hero .cap { font-size:13px; opacity:.85; }
+    .result-hero .big { font-size:38px; font-weight:800; letter-spacing:-0.035em; line-height:1.15; margin:2px 0 6px; }
+    .result-hero .sub { font-size:13.5px; opacity:.92; }
+    .result-hero .mini { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:18px; }
+    .result-hero .mini div { background:rgba(255,255,255,.13); border-radius:11px; padding:10px 12px; }
+    .result-hero .mini .k { font-size:11.5px; opacity:.85; }
+    .result-hero .mini .v { font-size:16px; font-weight:800; margin-top:2px; }
+    @media (max-width:620px){ .result-hero .big { font-size:29px; } .result-hero .mini { grid-template-columns:1fr 1fr; } }
+    table.detail th:first-child, table.detail td:first-child { width:46%; }
+    table.detail td.num { text-align:right; font-weight:700; white-space:nowrap; }
+    .formula { display:block; font-size:11.5px; color:var(--muted); font-weight:400; margin-top:2px; }
+    tr.total-row th, tr.total-row td { background:#f3f6fb; font-weight:800; }
+    .note-mini { font-size:12.5px; color:var(--muted); margin-top:12px; }
+    .faq h3 { font-size:15.5px; margin:18px 0 5px; }
+    .faq p { font-size:14px; color:#4b5563; margin:0; }
+    .rel { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    @media (max-width:620px){ .rel { grid-template-columns:1fr; } }
+    .rel a { display:block; background:#fff; border:1px solid var(--border); border-radius:14px; padding:16px; }
+    .rel a:hover { border-color:#c7d5ee; text-decoration:none; }
+    .rel strong { display:block; font-size:15px; margin-bottom:3px; }
+    .rel span { font-size:13px; color:var(--muted); }
+    .disclaimer-box {
+      border:1px solid #f3d9a4; border-left:5px solid var(--warn); background:var(--warn-soft);
+      border-radius:0 12px 12px 0; padding:14px 16px; margin:0 0 18px; font-size:13.5px; color:#5b4a20;
+    }
+    .disclaimer-box strong { display:block; color:#8a5a06; font-size:14px; margin-bottom:3px; }
+    .disclaimer-box span { display:block; margin-top:6px; font-size:12.5px; color:#7a6a45; }
+    .badge { display:inline-block; font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:999px; background:#eef2ff; color:#3730a3; margin-left:6px; vertical-align:middle; }
+    .warnbox { border:1px solid #f5c2c7; background:#fdf2f3; border-radius:12px; padding:13px 15px; font-size:13.5px; color:#8a1c26; margin:0 0 14px; }
+    .warnbox strong { display:block; margin-bottom:3px; }
+    .infobox { border:1px solid #cfe0f7; background:#f4f8ff; border-radius:12px; padding:13px 15px; font-size:13.5px; color:#1e3a6b; margin:0 0 14px; }
+    .infobox strong { display:block; margin-bottom:3px; color:#1d4ed8; }
+    .service-box { border:1px solid #dbe4f5; background:linear-gradient(135deg,#f7faff,#ffffff); border-radius:16px; padding:20px; margin:0 0 18px; }
+    .service-box h3 { margin:0 0 6px; font-size:16px; }
+    .service-box p { font-size:13.5px; color:var(--muted); margin:0 0 10px; }
+    .stat-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:16px; }
+    @media (max-width:620px){ .stat-row { grid-template-columns:1fr 1fr; } }
+    .stat { background:#fff; border:1px solid var(--border); border-radius:12px; padding:12px 14px; }
+    .stat .k { font-size:11.5px; color:var(--muted); font-weight:700; }
+    .stat .v { font-size:17px; font-weight:800; margin-top:3px; letter-spacing:-0.02em; }
+    .book-card .more, .book-card a { font-weight:700; }
+    a, .formula { overflow-wrap:break-word; }
+    .seg { display:flex; gap:8px; flex-wrap:wrap; }
+    .seg label { flex:1; min-width:140px; display:flex; align-items:center; justify-content:center; gap:6px; padding:11px 12px; border:1px solid #d1d5db; border-radius:11px; font-weight:700; font-size:14px; cursor:pointer; background:#fff; }
+    .seg input { width:auto; margin:0; }
+    .seg label.on { border-color:#2563eb; background:#eff6ff; color:#1d4ed8; }
+    .helper { border:1px dashed #c7d5ee; border-radius:12px; padding:13px 15px; background:#f8fbff; margin:10px 0 4px; }
+    .helper summary { cursor:pointer; font-size:13.5px; font-weight:800; color:#1d4ed8; }
+    .helper .grid3 { margin-top:12px; }
+    .helper .inline-btn { margin-top:10px; }
+    .badge-ok { display:inline-block; font-size:11.5px; font-weight:800; padding:2px 8px; border-radius:999px; background:#dcfce7; color:#166534; }
+    .badge-off { display:inline-block; font-size:11.5px; font-weight:800; padding:2px 8px; border-radius:999px; background:#f3f4f6; color:#6b7280; }
+    .badge-miss { display:inline-block; font-size:11.5px; font-weight:800; padding:2px 8px; border-radius:999px; background:#fef3c7; color:#92400e; }
+    .table-scroll { overflow-x:auto; }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>희철리서치랩</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/car-acquisition-tax-calculator/" aria-current="page">취득세</a>
+      <a href="/car-tax-calculator/">자동차세</a>
+      <a href="/retirement-tax-calculator/">퇴직소득세</a>
+      <a href="/yearend-tax-calculator/">연말정산</a>
+      <a href="/loan-calculator/">대출이자</a>
+      <a href="/salary-calculator/">연봉 실수령액</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">2026년 기준 · 지방세법 제12조·제10조의5 · 지방세특례제한법 제66조·제67조·제22조의2 · 무료</span>
+    <h1>2026 자동차 취득세·등록비용 계산기</h1>
+    <p class="lead">
+      자동차 취득세는 <strong>비영업용 승용 7% · 경형 승용 4% · 비영업용 승합·화물 5%</strong>입니다.
+      신차는 <strong>부가세를 뺀 공급가액</strong>, 중고차는 <strong>취득가액과 시가표준액 중 큰 금액</strong>이 과세표준입니다.<br />
+      아래에서 <strong>감면(경차·전기·수소·다자녀)</strong>을 반영한 취득세와 <strong>중고차 시가표준액(기준가격×잔가율)</strong>, <strong>공채·인지대·증지대</strong>까지 한 번에 확인하세요.
+    </p>
+    <div class="chips">
+      <span>비영업용 승용 7%</span>
+      <span>경차 4% + 75만 원 감면</span>
+      <span>전기차 140만 원 (2026.12.31까지)</span>
+      <span>다자녀 2·3자녀 감면</span>
+      <span>중고차 잔가율 2026</span>
+    </div>
+  </section>
+
+  <div class="disclaimer-box" role="note">
+    <strong>⚠ 참고용 모의 계산입니다</strong>
+    실제 세액은 지자체 조례(취득세율 ±50% 범위 조정, 공채 매입률·면제), 감면 신청 요건, 10원 미만 단수 처리에 따라 달라질 수 있습니다.
+    이 계산기는 <strong style="display:inline">2026년 12월 16일 기준</strong> 지방세법·지방세특례제한법과 행정안전부 훈령으로 만든 추정치이며 <strong style="display:inline">세무·법률 자문이 아닙니다.</strong>
+    <span>최종 세액은 위택스(wetax.go.kr) 미리계산·관할 시·군·구 차량등록사업소에서 확인하세요.</span>
+  </div>
+
+  <div class="ad-slot">광고 영역 (상단)</div>
+
+  <div class="stat-row">
+    <div class="stat"><div class="k">비영업용 승용 취득세율</div><div class="v">7%</div></div>
+    <div class="stat"><div class="k">경형 승용 세율</div><div class="v">4%</div></div>
+    <div class="stat"><div class="k">전기차 감면(2026.12.31까지)</div><div class="v">최대 140만 원</div></div>
+    <div class="stat"><div class="k">지방교육세·농어촌특별세</div><div class="v">차량 취득세는 없음</div></div>
+  </div>
+
+  <section class="tool">
+    <h2 style="margin-top:0"><span class="badge">①</span> 내 자동차 취득세 계산</h2>
+    <p class="hint" style="margin-top:-6px;margin-bottom:16px">
+      비영업용 차량 기준입니다. 입력한 값은 서버로 전송되지 않고 브라우저 안에서만 계산됩니다.
+    </p>
+
+    <div class="field">
+      <label class="lbl">취득 유형</label>
+      <div class="seg" id="modeSeg">
+        <label class="on"><input type="radio" name="acqMode" id="acqModeNew" value="new" checked /> 신차 (신규등록)</label>
+        <label><input type="radio" name="acqMode" id="acqModeUsed" value="used" /> 중고차 (이전등록)</label>
+      </div>
+    </div>
+
+    <div class="grid3">
+      <div class="field">
+        <label class="lbl" for="acqVehicle">차량 구분</label>
+        <select id="acqVehicle">
+          <option value="passenger" selected>비영업용 승용 (6인승 이하)</option>
+          <option value="passenger7">비영업용 승용 (7~10인승)</option>
+          <option value="compact">경형 승용 (경차)</option>
+          <option value="van">비영업용 승합 (15인승 이하)</option>
+          <option value="truck">비영업용 화물 (1톤 이하)</option>
+        </select>
+        <p class="hint">승용은 7%, 경형 승용은 4%, 승합·화물은 5%입니다.</p>
+      </div>
+
+      <div class="field">
+        <label class="lbl" for="acqFuel">연료·구동 방식</label>
+        <select id="acqFuel">
+          <option value="gas" selected>가솔린·디젤·LPG</option>
+          <option value="hybrid">하이브리드 (감면 종료)</option>
+          <option value="ev">전기 (2026.12.31까지 140만 원)</option>
+          <option value="hydrogen">수소전기 (140만 원 / 화물 50%)</option>
+        </select>
+        <p class="hint">하이브리드 취득세 감면은 2024.12.31 종료되었습니다.</p>
+      </div>
+
+      <div class="field">
+        <label class="lbl" for="acqHouse">다자녀 감면 대상</label>
+        <select id="acqHouse">
+          <option value="none" selected>해당 없음</option>
+          <option value="two">18세 미만 자녀 2명</option>
+          <option value="three">18세 미만 자녀 3명 이상</option>
+        </select>
+        <p class="hint">2027.12.31까지 1대 한정, 배우자 외 공동명의는 불가합니다.</p>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="lbl" style="display:flex;align-items:center;gap:8px;font-weight:700">
+        <input type="checkbox" id="acqAfter2026" style="width:auto;margin:0" />
+        2027년 1월 1일 이후 취득 예정 (전기차 감면 기한 확인용)
+      </label>
+      <p class="hint">현행 지방세특례제한법상 전기차 취득세 감면은 2026.12.31까지입니다. 2027년 연장·한도 조정안은 국회 심사 중으로 확정되지 않았습니다.</p>
+    </div>
+
+    <div id="newBlock">
+      <div class="field">
+        <label class="lbl" for="acqPrice">차량 가격 (원)</label>
+        <div class="grid2">
+          <div class="money">
+            <input type="text" id="acqPrice" inputmode="numeric" value="33,000,000" />
+            <span class="unit">원</span>
+          </div>
+          <select id="acqVat" aria-label="부가세 포함 여부">
+            <option value="included" selected>부가세 포함 출고가 (÷1.1)</option>
+            <option value="excluded">공급가액 (부가세 제외)</option>
+          </select>
+        </div>
+        <div class="chips">
+          <button type="button" class="chip" data-target="acqPrice" data-value="25000000">2,500만 원</button>
+          <button type="button" class="chip" data-target="acqPrice" data-value="33000000">3,300만 원</button>
+          <button type="button" class="chip" data-target="acqPrice" data-value="45000000">4,500만 원</button>
+          <button type="button" class="chip" data-target="acqPrice" data-value="60000000">6,000만 원</button>
+        </div>
+        <p class="hint">신차 과세표준은 세금계산서상 <strong>부가가치세를 제외한 공급가액</strong>입니다(지방세법 제10조의5·시행령). 부가세 포함 가격을 넣으면 1.1로 나눠 계산합니다.</p>
+      </div>
+    </div>
+
+    <div id="usedBlock" hidden>
+      <div class="grid2">
+        <div class="field">
+          <label class="lbl" for="acqUsedPrice">취득가액 (실거래가·신고가액, 원)</label>
+          <div class="money">
+            <input type="text" id="acqUsedPrice" inputmode="numeric" value="15,000,000" />
+            <span class="unit">원</span>
+          </div>
+          <p class="hint">매매계약서에 적힌 실제 취득 가액입니다.</p>
+        </div>
+        <div class="field">
+          <label class="lbl" for="acqMarketValue">시가표준액 (원)</label>
+          <div class="money">
+            <input type="text" id="acqMarketValue" inputmode="numeric" value="16,000,000" />
+            <span class="unit">원</span>
+          </div>
+          <p class="hint">취득가액과 시가표준액 중 <strong>큰 금액</strong>이 과세표준입니다(지방세법 제10조의5①2호).</p>
+        </div>
+      </div>
+
+      <details class="helper" id="marketHelper">
+        <summary>시가표준액을 모르면? 2026년 기준가격 × 잔가율로 계산하기</summary>
+        <p class="hint" style="margin-top:8px">지방세법 제4조②·시행령 제4조의 차량 시가표준액은 <strong>기준가격 × 경과연수별 잔가율</strong>입니다(행정안전부 훈령 제417호 별표 15). 아래에 기준가격을 넣으면 시가표준액을 추정해 위 칸에 채워 줍니다.</p>
+        <div class="grid3">
+          <div class="field" style="margin-bottom:0">
+            <label class="lbl" for="acqBasePrice">기준가격 (원)</label>
+            <div class="money">
+              <input type="text" id="acqBasePrice" inputmode="numeric" value="11,410,000" />
+              <span class="unit">원</span>
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label class="lbl" for="acqOrigin">국산 / 외산</label>
+            <select id="acqOrigin">
+              <option value="domestic" selected>국산 승용</option>
+              <option value="imported">외산 승용</option>
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label class="lbl" for="acqYears">경과연수</label>
+            <select id="acqYears">
+              <option value="0">1년 미만</option>
+              <option value="1">1년</option>
+              <option value="2" selected>2년</option>
+              <option value="3">3년</option>
+              <option value="4">4년</option>
+              <option value="5">5년</option>
+              <option value="6">6년</option>
+              <option value="7">7년</option>
+              <option value="8">8년</option>
+              <option value="9">9년</option>
+              <option value="10">10년</option>
+              <option value="11">11년</option>
+              <option value="12">12년</option>
+              <option value="13">13년</option>
+              <option value="14">14년</option>
+              <option value="15">15년</option>
+              <option value="16">16년</option>
+              <option value="17">17년</option>
+              <option value="18">18년</option>
+              <option value="19">19년</option>
+              <option value="20">20년</option>
+            </select>
+          </div>
+        </div>
+        <p class="hint" id="marketPreview" style="margin-top:10px">-</p>
+        <button type="button" class="chip inline-btn" id="calcMarket">이 시가표준액을 위 칸에 채우기</button>
+      </details>
+    </div>
+
+    <div class="warnbox" id="resWarn" hidden></div>
+    <div class="infobox" id="resInfo" hidden></div>
+
+    <div class="result-hero" id="resHero">
+      <div class="cap">2026년 자동차 취득세 (감면 반영)</div>
+      <div class="big" id="resBig">-</div>
+      <div class="sub" id="resSub">-</div>
+      <div class="mini">
+        <div><div class="k">과세표준</div><div class="v" id="resBase">-</div></div>
+        <div><div class="k">적용 세율</div><div class="v" id="resRate">-</div></div>
+        <div><div class="k">감면액</div><div class="v" id="resRed">-</div></div>
+      </div>
+    </div>
+
+    <div class="subhead"><span class="no">1</span>취득세 계산 내역</div>
+    <div class="table-scroll">
+      <table class="detail">
+        <tbody>
+          <tr><td>취득 유형</td><td class="num" id="dMode">-</td></tr>
+          <tr><td>입력 가액 <span class="formula" id="dPriceNote">-</span></td><td class="num" id="dPrice">-</td></tr>
+          <tr><td>과세표준</td><td class="num" id="dBase">-</td></tr>
+          <tr><td>세율</td><td class="num" id="dRate">-</td></tr>
+          <tr><td>산출 취득세 <span class="formula">과세표준 × 세율</span></td><td class="num" id="dGross">-</td></tr>
+          <tr><td>적용 감면 <span class="formula" id="dRedNote">-</span></td><td class="num" id="dRed">-</td></tr>
+          <tr><td>감면 후 납부할 취득세</td><td class="num" id="dTax">-</td></tr>
+          <tr><td>지방교육세·농어촌특별세</td><td class="num" id="dEdu">-</td></tr>
+          <tr class="total-row"><th>취득세 합계</th><td class="num" id="dTotal">-</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini" id="resNote">-</p>
+
+    <div class="subhead"><span class="no">2</span>등록 부대비용 (선택 입력 · 참고)</div>
+    <p class="hint" style="margin-top:-4px;margin-bottom:12px">
+      공채 매입률·할인율은 시·도 조례와 배기량, 등록일의 채권 시세에 따라 달라 자동으로 정하지 않습니다. 알고 있는 값만 입력하면 합계에 더해 줍니다.
+    </p>
+    <div class="grid2">
+      <div class="field">
+        <label class="lbl" for="acqBondRate">공채 매입률 (%)</label>
+        <input type="number" id="acqBondRate" min="0" max="30" step="0.1" value="0" />
+        <p class="hint">매입 대상인 경우에만 입력하세요(예: 6 → 과세표준의 6%).</p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="acqBondDiscount">공채 즉시 매도 할인율 (%)</label>
+        <input type="number" id="acqBondDiscount" min="0" max="50" step="0.1" value="0" />
+        <p class="hint">매입 즉시 매도하면 매입액에 이 할인율을 곱한 금액만 부담합니다.</p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="acqStamp">인지세·증지대 (원)</label>
+        <input type="number" id="acqStamp" min="0" step="100" value="5000" />
+        <p class="hint">신규등록 기준 인지세 3,000원 + 증지대 2,000원(관외 2,500원).</p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="acqPlate">번호판·기타 비용 (원)</label>
+        <input type="number" id="acqPlate" min="0" step="100" value="0" />
+        <p class="hint">번호판 발급 비용은 번호판 종류·지자체마다 달라 직접 입력합니다.</p>
+      </div>
+    </div>
+
+    <table class="detail">
+      <tbody>
+        <tr><td>공채 부담액 <span class="formula" id="dExtraBondNote">-</span></td><td class="num" id="dExtraBond">-</td></tr>
+        <tr><td>인지세·증지대</td><td class="num" id="dExtraStamp">-</td></tr>
+        <tr><td>번호판·기타</td><td class="num" id="dExtraPlate">-</td></tr>
+        <tr><td>부대비용 합계</td><td class="num" id="dExtraTotal">-</td></tr>
+        <tr class="total-row"><th>취득세 + 부대비용 총합계</th><td class="num" id="dGrandTotal">-</td></tr>
+      </tbody>
+    </table>
+    <p class="note-mini">부대비용은 입력한 값 기준의 참고 금액이며, 공채 매입은 은행·지자체 실제 규정에 따라 달라집니다. 보험료·탁송료·등록대행료는 포함하지 않았습니다.</p>
+  </section>
+
+  <div class="ad-slot">광고 영역 (중단)</div>
+
+  <section class="tool">
+    <h2 style="margin-top:0"><span class="badge">②</span> 내 조건에서 받을 수 있는 감면 비교</h2>
+    <p class="hint" style="margin-top:-6px;margin-bottom:14px">
+      지방세특례제한법 제180조에 따라 <strong>같은 차에 감면이 둘 이상 적용되면 감면액이 가장 큰 하나만</strong> 적용됩니다. 아래 표는 현재 입력값 기준으로 각 감면 후보를 계산한 결과입니다.
+    </p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>감면 제도</th><th>내용</th><th>내 조건 감면액</th><th>적용 여부</th></tr>
+        </thead>
+        <tbody id="redRows">
+          <tr><td colspan="4">-</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">
+      그 밖에 장애인·국가유공자·보훈보상대상자·택시·버스 사업자·천재지변 대체취득·제작결함 교환자동차 등 별도 감면은 이 표에 넣지 않았습니다. 해당되면 관할 시·군·구에 확인하세요.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0">2026 자동차 취득세율·감면 한도 요약</h2>
+    <h3 style="font-size:15.5px;margin:14px 0 8px">차량 구분별 표준세율 (지방세법 제12조제1항제2호)</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>차량 구분</th><th>세율</th><th>비고</th></tr></thead>
+        <tbody>
+          <tr><td>비영업용 승용자동차</td><td><strong>7%</strong></td><td>경형자동차(경차)는 4%</td></tr>
+          <tr><td>경형 승용자동차</td><td><strong>4%</strong></td><td>배기량 1,000cc 미만 + 길이 3.6m·너비 1.6m·높이 2.0m 이하</td></tr>
+          <tr><td>비영업용 승합·화물자동차</td><td><strong>5%</strong></td><td>경형은 4%</td></tr>
+          <tr><td>영업용 자동차</td><td>4%</td><td>이 계산기는 비영업용만 다룹니다</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="font-size:15.5px;margin:22px 0 8px">2026년 취득세 감면 (지방세특례제한법)</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>대상</th><th>감면 내용</th><th>기한</th><th>근거</th></tr></thead>
+        <tbody>
+          <tr><td>경형 승용 (경차)</td><td>취득세액 75만 원 이하 면제 · 초과 시 75만 원 공제</td><td>2027.12.31까지</td><td>제67조①</td></tr>
+          <tr><td>전기자동차</td><td>취득세액 140만 원 이하 면제 · 초과 시 140만 원 공제</td><td><strong>2026.12.31까지</strong></td><td>제66조④</td></tr>
+          <tr><td>수소전기자동차</td><td>취득세액 140만 원 이하 면제 · 초과 시 140만 원 공제</td><td>2027.12.31까지</td><td>제66조⑤</td></tr>
+          <tr><td>수소전기 화물자동차</td><td>취득세 50% 경감</td><td>2028.12.31까지</td><td>제66조⑥</td></tr>
+          <tr><td>다자녀 3자녀 이상</td><td>6인승 이하 승용: 140만 원 한도 면제/공제 · 7~10인승 승용·15인승 이하 승합·1톤 이하 화물: 취득세 면제(산출세액 200만 원 초과 시 85% 감면)</td><td>2027.12.31까지 · 1대</td><td>제22조의2① · 제177조의2</td></tr>
+          <tr><td>다자녀 2자녀</td><td>취득세 50% 경감 · 6인승 이하 승용은 140만 원 이하 50%, 초과 시 70만 원 공제</td><td>2027.12.31까지 · 1대</td><td>제22조의2②</td></tr>
+          <tr><td>하이브리드자동차</td><td>40만 원 한도 감면 — <strong>종료</strong></td><td>2024.12.31 종료</td><td>제66조③</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">
+      감면은 자동차 등록일부터 1년 이내에 사망·혼인·해외이민·운전면허 취소 등 사유 없이 소유권을 이전하면 추징됩니다(다자녀 배우자 이전은 예외). 같은 차에 두 감면이 겹치면 큰 것 하나만 적용됩니다(제180조).
+      2027년 전기차 감면을 70만 원으로 낮춰 2029년까지 연장하는 개정안은 2026-12-16 기준 국회 심사 중으로 확정되지 않았습니다.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0">계산 방법과 근거</h2>
+    <ol style="font-size:14px;line-height:1.85;color:#374151;margin:0 0 10px;padding-left:20px">
+      <li><strong>과세표준(신차)</strong> = 세금계산서상 부가가치세를 제외한 공급가액. 부가세 포함 출고가 ÷ 1.1 (지방세법 제10조의5, 생활법령 예시).</li>
+      <li><strong>과세표준(중고차)</strong> = 사실상 취득가액(실거래가·신고가액)과 시가표준액 중 큰 금액. 신고가액이 없거나 시가표준액보다 적으면 시가표준액을 씁니다(지방세법 제10조의5①2호).</li>
+      <li><strong>시가표준액</strong> = 기준가격 × 경과연수별 잔가율(행정안전부 훈령 제417호 별표 15). 예: 2024년식 국산 승용을 2026년에 취득하면 경과연수 2년 → 잔가율 0.614.</li>
+      <li><strong>산출 취득세</strong> = 과세표준 × 표준세율(승용 7% · 경차 4% · 승합·화물 5%). 10원 미만은 버려 표시합니다.</li>
+      <li><strong>감면</strong> = 조건에 맞는 감면(경차·전기·수소·다자녀) 중 감면액이 가장 큰 하나만 적용(지방세특례제한법 제180조).</li>
+      <li><strong>지방교육세·농어촌특별세</strong> = 자동차 취득세에는 붙지 않습니다(지방세법 제150조①1호).</li>
+      <li><strong>신고·납부</strong> = 취득일부터 60일 이내, 그 안에 등록하면 등록 전까지(지방세법 제20조①④). 신차 취득일은 인도받은 날과 계약서상 잔금지급일 중 빠른 날입니다(시행령 제20조③).</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0">계산 예시 (2026년 기준)</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>사례</th><th>과세표준</th><th>산출 취득세</th><th>감면</th><th>납부할 취득세</th></tr></thead>
+        <tbody>
+          <tr><td>신차 승용 3,300만 원(부가세 포함)</td><td>30,000,000원</td><td>2,100,000원 (7%)</td><td>없음</td><td><strong>2,100,000원</strong></td></tr>
+          <tr><td>전기차 5,500만 원(부가세 포함)</td><td>50,000,000원</td><td>3,500,000원 (7%)</td><td>1,400,000원 (전기차)</td><td><strong>2,100,000원</strong></td></tr>
+          <tr><td>경차 1,650만 원(부가세 포함)</td><td>15,000,000원</td><td>600,000원 (4%)</td><td>600,000원 (경차, 75만 원 이하 전액 면제)</td><td><strong>0원</strong></td></tr>
+          <tr><td>다자녀 3자녀 · 7인승 4,400만 원(부가세 포함)</td><td>40,000,000원</td><td>2,800,000원 (7%)</td><td>2,380,000원 (200만 원 초과 → 85%)</td><td><strong>420,000원</strong></td></tr>
+          <tr><td>중고 2024년식 아반떼 (기준가격 11,410,000 × 잔가율 0.614, 취득가 650만 원)</td><td>7,005,740원</td><td>490,400원 (7%)</td><td>없음</td><td><strong>490,400원</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">중고차 예시는 취득가액 650만 원보다 시가표준액 7,005,740원이 커서 시가표준액으로 과세되는 경우입니다.</p>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0">2026 차량 잔가율표 (비영업용 승용 · 행정안전부 훈령 제417호 별표 15)</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>경과연수</th><th>국산 승용</th><th>외산 승용</th><th>경과연수</th><th>국산 승용</th><th>외산 승용</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1년 미만</td><td>0.826</td><td>0.842</td><td>11년</td><td>0.132</td><td>0.097</td></tr>
+          <tr><td>1년</td><td>0.725</td><td>0.729</td><td>12년</td><td>0.112</td><td>0.080</td></tr>
+          <tr><td>2년</td><td>0.614</td><td>0.605</td><td>13년</td><td>0.094</td><td>0.066</td></tr>
+          <tr><td>3년</td><td>0.518</td><td>0.500</td><td>14년</td><td>0.079</td><td>0.054</td></tr>
+          <tr><td>4년</td><td>0.437</td><td>0.412</td><td>15년</td><td>0.067</td><td>0.050</td></tr>
+          <tr><td>5년</td><td>0.368</td><td>0.340</td><td>16년</td><td>0.063</td><td>0.048</td></tr>
+          <tr><td>6년</td><td>0.311</td><td>0.281</td><td>17년</td><td>0.060</td><td>0.046</td></tr>
+          <tr><td>7년</td><td>0.262</td><td>0.232</td><td>18년</td><td>0.057</td><td>0.044</td></tr>
+          <tr><td>8년</td><td>0.221</td><td>0.172</td><td>19년</td><td>0.053</td><td>0.042</td></tr>
+          <tr><td>9년</td><td>0.186</td><td>0.142</td><td>20년</td><td>0.050</td><td>0.040</td></tr>
+          <tr><td>10년</td><td>0.157</td><td>0.117</td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">
+      차량 시가표준액 = 기준가격 × 위 잔가율. 기준가격은 지자체가 고시한 2026년 차량 시가표준액 기준가격표에서 확인합니다(위택스·자동차365·관할 차량등록사업소).
+      승합·화물·경차·전기차 등 다른 차종의 잔가율은 훈령 별표 15를 확인하세요.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0">채권·인지대·증지대 등록 부대비용 안내</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>항목</th><th>금액·기준</th><th>확인 포인트</th></tr></thead>
+        <tbody>
+          <tr><td>지방교육세·농어촌특별세</td><td><strong>없음</strong></td><td>지방세법 제150조①1호 — 차량 취득세는 지방교육세 납세의무 대상에서 제외</td></tr>
+          <tr><td>등록면허세</td><td><strong>없음</strong></td><td>취득을 원인으로 하는 자동차 등록은 제외(변경·말소·저당권 설정 등만 부과)</td></tr>
+          <tr><td>공채 (지역개발채권·도시철도채권)</td><td>과세표준 × 매입률, 즉시 매도 시 할인율만 부담</td><td>시·도 조례와 배기량·차종에 따라 매입률·면제 기준이 다릅니다. 자동차365 등록비용 간편계산·관할 등록사업소에서 확인</td></tr>
+          <tr><td>인지세</td><td>3,000원</td><td>자동차 신규등록 신청 기준(자동차365)</td></tr>
+          <tr><td>증지대</td><td>2,000원 (관외 등록 2,500원)</td><td>자동차 신규등록 기준(자동차365·지자체 안내)</td></tr>
+          <tr><td>번호판 발급 비용</td><td>번호판 종류·지자체별 상이</td><td>예: 일반형 7,500원~25,500원, 필름식 21,000원~, 전기차 21,700원~ 등. 관할 차량등록사업소 안내 확인</td></tr>
+          <tr><td>탁송료·등록대행료·보험료</td><td>업체·차량별 상이</td><td>세금·공채와 분리해 견적서에서 확인</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">
+      서울은 도시철도채권, 그 외 지역은 지역개발채권을 매입합니다. 환경친화적 자동차(전기·수소·하이브리드 등)는 도시철도법 시행령 별표 2에 따라 채권 매입의무가 일부 감면될 수 있으나 요건·기한은 관할 지자체에서 확인하세요.
+    </p>
+  </section>
+
+  <section class="service-box">
+    <h3>차를 산 뒤 매년 내는 세금도 미리 볼까요?</h3>
+    <p>취득세 다음은 매년 6월·12월에 내는 자동차세입니다. 배기량과 차령으로 연세액과 12월 2기분, 1월 연납 공제액을 계산해 보세요.</p>
+    <p style="margin:0"><a class="btn secondary" href="/car-tax-calculator/">2026 자동차세 계산기 열기 →</a></p>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0">자주 묻는 질문</h2>
+    <div class="faq">
+      <h3>자동차 취득세는 얼마인가요?</h3>
+      <p>비영업용 승용자동차는 취득 당시 가액의 7%, 경형 승용자동차는 4%, 비영업용 승합·화물자동차는 5%입니다(지방세법 제12조제1항제2호). 신차는 부가세를 제외한 공급가액, 중고차는 취득가액과 시가표준액 중 큰 금액이 과세표준입니다.</p>
+      <h3>차량 가격에 부가세가 포함돼 있는데 그대로 넣어도 되나요?</h3>
+      <p>아니요. 신차 과세표준은 부가가치세를 제외한 공급가액입니다. 부가세 포함 출고가를 입력하면 1.1로 나눠 계산합니다. 예를 들어 부가세 포함 3,300만 원이면 공급가액 3,000만 원, 취득세 210만 원(7%)입니다.</p>
+      <h3>자동차 취득세에도 지방교육세나 농어촌특별세가 붙나요?</h3>
+      <p>자동차 취득세에는 지방교육세와 농어촌특별세가 붙지 않습니다. 지방세법 제150조제1호가 지방교육세 납세의무자를 부동산·기계장비·항공기·선박의 취득세로 한정하고 있습니다. 취득을 원인으로 한 자동차 등록에는 등록면허세도 부과되지 않습니다.</p>
+      <h3>2026년 전기차 취득세 감면은 얼마인가요?</h3>
+      <p>전기자동차는 취득세액이 140만 원 이하면 전액 면제되고, 140만 원을 넘으면 140만 원을 공제합니다. 2026년 12월 31일까지 취득분이 대상입니다(지방세특례제한법 제66조제4항). 2027년부터 한도를 70만 원으로 낮춰 2029년까지 연장하는 개정안은 국회 심사 중으로, 2026년 12월 16일 기준 확정되지 않았습니다.</p>
+      <h3>하이브리드 차량도 취득세 감면을 받을 수 있나요?</h3>
+      <p>아니요. 하이브리드자동차 취득세 감면(취득세액 40만 원 한도)은 2024년 12월 31일까지로 기한이 끝났습니다(지방세특례제한법 제66조제3항). 2026년 취득분에는 취득세 감면이 없습니다.</p>
+      <h3>다자녀 가구 자동차 감면은 어떻게 되나요?</h3>
+      <p>18세 미만 자녀가 3명 이상이면 6인승 이하 승용차는 취득세 140만 원 한도로 면제(초과 시 140만 원 공제)이고, 7~10인승 승용차·15인승 이하 승합차·1톤 이하 화물차 등은 취득세를 면제합니다. 다만 산출세액이 200만 원을 넘으면 최소납부세제로 감면율 85%가 적용됩니다. 2자녀 가구는 취득세의 50%를 경감하고, 6인승 이하 승용차는 140만 원 이하이면 50% 경감, 140만 원을 넘으면 70만 원을 공제합니다. 2027년 12월 31일까지 먼저 신청하는 1대가 대상입니다(지방세특례제한법 제22조의2).</p>
+      <h3>감면이 여러 개 해당되면 모두 받을 수 있나요?</h3>
+      <p>아니요. 지방세특례제한법 제180조는 같은 과세대상·같은 세목에 지방세 특례가 둘 이상 적용되면 감면되는 세액이 큰 것 하나만 적용하도록 하고 있습니다. 예를 들어 전기차이면서 다자녀 3자녀 가구라면 두 감면 중 큰 하나만 받습니다. 이 계산기도 더 큰 감면 하나만 반영합니다.</p>
+      <h3>중고차 시가표준액은 어떻게 구하나요?</h3>
+      <p>차량 시가표준액은 기준가격에 경과연수별 잔가율을 곱해 산정합니다(지방세법 제4조제2항, 시행령 제4조). 2026년 잔가율은 행정안전부 훈령 제417호 별표 15에 있습니다(예: 국산 승용 2년 0.614, 외산 승용 2년 0.605). 이 페이지의 중고차 계산기에서 기준가격·국산/외산·경과연수를 넣어 시가표준액을 추정할 수 있고, 확정 금액은 위택스나 관할 시·군·구 시가표준액 조회로 확인하세요.</p>
+      <h3>공채(지역개발채권·도시철도채권)는 얼마를 내야 하나요?</h3>
+      <p>공채 매입률과 면제 기준은 시·도 조례와 배기량 등에 따라 달라 이 계산기가 자동으로 정하지 않습니다. 매입률과 할인율을 직접 입력하면 부담액을 계산해 합계에 넣을 수 있습니다. 채권을 즉시 매도하면 매입액 전액이 아니라 할인율만큼만 부담합니다. 구체적인 금액은 자동차365 등록비용 간편계산이나 관할 차량등록사업소에서 확인하세요.</p>
+      <h3>인지대·증지대·번호판 비용은 얼마인가요?</h3>
+      <p>자동차 신규등록 기준으로 인지세 3,000원, 증지대 2,000원(관외 등록 2,500원)입니다. 번호판 발급 비용은 번호판 종류와 지자체에 따라 달라(예: 일반형 7,500원~수만 원) 관할 차량등록사업소 안내를 확인해야 합니다. 이 계산기에서는 인지·증지와 번호판 비용을 직접 입력해 합계에 넣을 수 있습니다.</p>
+      <h3>취득세는 언제까지 내야 하나요?</h3>
+      <p>취득세는 취득한 날부터 60일 이내에 신고·납부해야 하고, 그 기한 안에 등록하려면 등록 신청서를 접수하는 날까지 내야 합니다(지방세법 제20조). 신차의 취득일은 실수요자가 차를 인도받는 날과 계약서상 잔금지급일 중 빠른 날입니다(지방세법 시행령 제20조제3항).</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0">함께 보면 좋은 계산기</h2>
+    <div class="rel">
+      <a href="/car-tax-calculator/"><strong>2026 자동차세 계산기</strong><span>배기량·차령으로 연세액과 12월 2기분, 1월 연납 공제</span></a>
+      <a href="/loan-calculator/"><strong>대출 이자 계산기</strong><span>차량 할부·마이너스 통장 이자 비교</span></a>
+      <a href="/yearend-tax-calculator/"><strong>2026 연말정산 환급금 계산기</strong><span>카드·연금·월세·부양가족 공제로 돌려받을 세액</span></a>
+      <a href="/salary-calculator/"><strong>연봉 실수령액 계산기</strong><span>4대보험·소득세 공제 후 월 급여</span></a>
+    </div>
+  </section>
+
+  <section class="books">
+    <h2 style="margin-top:0">신차·중고차 준비에 도움이 되는 용품</h2>
+    <div class="book-card">
+      <span class="tag">쿠팡 파트너스</span>
+      <h3>차량용품 (세차·실내정리·겨울 용품)</h3>
+      <p>새 차를 등록하고 나면 세차·실내정리·김서림 방지 용품처럼 바로 쓰는 물건을 찾게 됩니다. 쿠팡에서 차량용품을 검색해 볼 수 있습니다.</p>
+      <p class="book-meta">가격·배송은 쿠팡에서 확인</p>
+      <a href="https://link.coupang.com/a/jwwmwhhOKW" target="_blank" rel="noopener sponsored">차량용품 검색해 보기 →</a>
+    </div>
+  </section>
+
+  <p class="affiliate-disclosure">
+    이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    계산기와 안내 문구는 이 사이트 운영자가 직접 작성한 것이며, 특정 상품의 판매 실적과 무관합니다.
+  </p>
+
+  <section class="card">
+    <h2 style="margin-top:0">기준·출처</h2>
+    <p style="margin-bottom:6px"><strong>기준일 2026년 12월 16일</strong> · 아래 1차 자료를 직접 확인해 작성했습니다. 법령·조례는 개정될 수 있으므로 납부 전 원문과 고지서를 확인하세요.</p>
+    <ol style="font-size:13.5px;line-height:1.8;color:#4b5563;margin:0">
+      <li>지방세법 [시행 2026. 7. 1., 법률 제21308호] 제12조①2호 — 비영업용 승용자동차 7%(경자동차 4%), 그 밖의 비영업용 자동차 5%</li>
+      <li>같은 법 제10조의5① — 차량 유상승계취득 과세표준(사실상취득가격, 신고가액이 시가표준액보다 적으면 시가표준액)</li>
+      <li>같은 법 제4조②, 지방세법 시행령 제4조①3호 — 시가표준액 = 기준가격 × 차량의 경과연수별 잔존가치율</li>
+      <li>행정안전부 훈령 제417호(2025. 12. 29. 공포, 2026. 1. 1. 시행) 제27조·별표 15 — 2026년 차량 잔가율(비영업용 승용 국산·외산, 1년 미만~20년)</li>
+      <li>같은 법 제150조①1호 — 지방교육세 납세의무자는 부동산·기계장비·항공기·선박의 취득세 → 차량 취득세는 지방교육세 비과세</li>
+      <li>같은 법 제20조①④ — 취득일부터 60일 이내 신고·납부, 그 기한 안에 등록하려면 등록 신청서 접수일까지</li>
+      <li>지방세법 시행령 [시행 2026. 12. 3., 대통령령 제36878호] 제20조③1호 — 신차 취득일(실수요자 인도일과 계약서상 잔금지급일 중 빠른 날)</li>
+      <li>지방세특례제한법 [시행 2026. 6. 2., 법률 제21738호] 제66조③④⑤⑥ — 하이브리드 40만 원(2024.12.31 종료), 전기 140만 원(2026.12.31까지), 수소 140만 원(2027.12.31까지), 수소 화물 50%(2028.12.31까지)</li>
+      <li>같은 법 제67조①, 지방세특례제한법 시행령 제31조① — 경형 승용 75만 원 이하 면제·초과 공제(2027.12.31까지), 경형 기준(배기량 1,000cc 미만, 길이 3.6m·너비 1.6m·높이 2.0m 이하, 전기만 쓰는 차는 길이·너비·높이만)</li>
+      <li>같은 법 제22조의2①② — 다자녀 3자녀 이상·2자녀 감면(2027.12.31까지, 먼저 신청하는 1대, 1년 내 이전 추징)</li>
+      <li>같은 법 제177조의2① — 최소납부세제(취득세 전액 면제라도 산출세액 200만 원 초과 시 감면율 85%, 제66조 감면은 제외)</li>
+      <li>같은 법 제180조 — 중복 특례의 배제(같은 과세대상·세목에 둘 이상 특례가 적용되면 감면액이 큰 것 하나만)</li>
+      <li>자동차365 「자동차 신규등록신청」 안내 — 수수료: 증지대 2,000원, 인지세 3,000원, 취득세·지역공채는 차량 및 지자체 조례에 따름, 번호판 발급 비용은 관청별 상이</li>
+      <li>세종특별자치시·광진구·부산광역시 차량등록사업소 안내 — 증지 2,000원(관외 2,500원)·수입인지 3,000원, 번호판 종류별 가격 예시, 등록면허세는 취득을 원인으로 하는 등록 제외</li>
+      <li>법제처 찾기 쉬운 생활법령정보 「자동차를 구입할 때 내야 할 세금」 (2026. 11. 15. 기준) — 취득세율, 부가세 제외 공급가액 예시, 도시철도채권 매입 면제</li>
+      <li>행정안전부 2026년 지방세제 개편안(2026. 8. 26.) — 전기차 취득세 감면 한도 70만 원 조정안(2026-12-16 기준 국회 심사 중, 미확정)</li>
+    </ol>
+  </section>
+
+  <div class="ad-slot">광고 영역 (하단)</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><a href="/">홈</a> · <a href="/about.html">사이트 소개</a> · <a href="/privacy.html">개인정보처리방침</a> · <a href="/guide-capital-gains-tax.html">양도세 가이드</a></p>
+    <p>© 2026 희철리서치랩. 본 사이트의 계산 결과와 안내는 참고용이며 법적 효력이 없습니다. 최종 확인일 2026-12-16.</p>
+  </div>
+</footer>
+
+<script src="/car-acquisition-tax-calculator/calc.js"></script>
+<script>
+(function () {
+  "use strict";
+  var A = window.ACQTAX;
+  if (!A) return;
+
+  function won(n) {
+    if (n === null || n === undefined || isNaN(n)) return "-";
+    return Math.round(n).toLocaleString("ko-KR") + "원";
+  }
+  function won10(n) {
+    if (n === null || n === undefined || isNaN(n)) return "-";
+    return A.floor10(n).toLocaleString("ko-KR") + "원";
+  }
+  function num(id) {
+    var el = document.getElementById(id);
+    if (!el) return NaN;
+    var v = String(el.value).replace(/[^0-9.\-]/g, "");
+    return v === "" ? NaN : parseFloat(v);
+  }
+  function val(id) {
+    var el = document.getElementById(id);
+    return el ? el.value : "";
+  }
+  function setText(id, t) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = t;
+  }
+  function setHTML(id, t) {
+    var el = document.getElementById(id);
+    if (el) el.innerHTML = t;
+  }
+
+  function currentMode() {
+    return document.getElementById("acqModeUsed").checked ? "used" : "new";
+  }
+
+  function readOpts() {
+    return {
+      mode: currentMode(),
+      price: num("acqPrice"),
+      vatIncluded: val("acqVat") !== "excluded",
+      acqPrice: num("acqUsedPrice"),
+      marketValue: num("acqMarketValue"),
+      vehicle: val("acqVehicle"),
+      fuel: val("acqFuel"),
+      household: val("acqHouse"),
+      after2026: document.getElementById("acqAfter2026").checked,
+      bondRate: num("acqBondRate"),
+      bondDiscount: num("acqBondDiscount"),
+      stamp: num("acqStamp"),
+      plate: num("acqPlate")
+    };
+  }
+
+  var BLANK_IDS = ["resBig", "resBase", "resRate", "resRed", "dMode", "dPrice", "dPriceNote",
+    "dBase", "dRate", "dGross", "dRedNote", "dRed", "dTax", "dEdu", "dTotal",
+    "dExtraBond", "dExtraBondNote", "dExtraStamp", "dExtraPlate", "dExtraTotal", "dGrandTotal", "resNote"];
+
+  function clearResult() {
+    BLANK_IDS.forEach(function (id) { setText(id, "-"); });
+    setText("resSub", "취득 금액을 숫자로 입력해 주세요.");
+    setText("dPriceNote", "-");
+    setText("dRedNote", "-");
+    setText("dExtraBondNote", "-");
+  }
+
+  function render() {
+    var o = readOpts();
+    var isUsed = o.mode === "used";
+    document.getElementById("newBlock").hidden = isUsed;
+    document.getElementById("usedBlock").hidden = !isUsed;
+
+    var warn = document.getElementById("resWarn");
+    var info = document.getElementById("resInfo");
+    warn.hidden = true; info.hidden = true;
+
+    var r = A.compute(o);
+    if (!r) {
+      clearResult();
+      warn.hidden = false;
+      warn.innerHTML = "<strong>금액을 입력해 주세요</strong>" +
+        (isUsed ? "취득가액 또는 시가표준액을 0원보다 큰 금액으로 입력해야 계산할 수 있습니다." : "차량 가격을 0원보다 큰 금액으로 입력해야 계산할 수 있습니다.");
+      setHTML("redRows", '<tr><td colspan="4">-</td></tr>');
+      return;
+    }
+
+    var infoMsgs = [];
+    if (isUsed && !(o.marketValue > 0)) {
+      infoMsgs.push("<strong>시가표준액을 입력하지 않았습니다</strong>취득가액 기준으로 계산했습니다. 실제로는 시가표준액이 더 크면 시가표준액이 과세표준이 됩니다(지방세법 제10조의5①2호).");
+    }
+    if (o.after2026 && o.fuel === "ev") {
+      infoMsgs.push("<strong>2027년 취득 예정 — 전기차 감면 확인 필요</strong>현행 지방세특례제한법 제66조④는 전기차 취득세 감면을 2026.12.31 취득분까지로 정하고 있어, 2027년에는 현행 조문상 감면이 없습니다. 한도를 70만 원으로 낮춰 2029년까지 연장하는 개정안은 2026-12-16 기준 국회 심사 중으로 확정되지 않았습니다.");
+    }
+    if (o.fuel === "hybrid") {
+      infoMsgs.push("<strong>하이브리드 취득세 감면은 종료되었습니다</strong>40만 원 한도 감면(지방세특례제한법 제66조③)은 2024.12.31까지였습니다. 2026년 취득분에는 취득세 감면이 없습니다.");
+    }
+    if (o.vehicle === "compact" && o.fuel === "ev" && !o.after2026) {
+      infoMsgs.push("<strong>전기 경형 승용차</strong>경차 감면(75만 원)과 전기차 감면(140만 원) 중 감면액이 큰 하나만 적용됩니다(지방세특례제한법 제180조). 아래 감면 비교 표를 확인하세요.");
+    }
+    if (infoMsgs.length) {
+      info.hidden = false;
+      info.innerHTML = infoMsgs.join("<br/><br/>");
+    }
+
+    document.getElementById("resHero").className = "result-hero";
+
+    setText("resBig", won10(r.finalTax));
+    var sub = "산출 취득세 " + won10(r.grossTax) +
+      (r.reduction > 0 ? " − 감면 " + won10(r.reduction) + " (" + r.appliedName + ")" : " · 감면 없음");
+    setText("resSub", sub);
+    setText("resBase", won(r.base));
+    setText("resRate", (r.rate * 100).toFixed(0) + "%");
+    setText("resRed", r.reduction > 0 ? "−" + won(r.reduction) : "0원");
+
+    setText("dMode", isUsed ? "중고차 (이전등록)" : "신차 (신규등록)");
+    if (isUsed) {
+      setText("dPrice", won(Math.max(o.acqPrice || 0, o.marketValue || 0)));
+      setText("dPriceNote", "취득가액 " + won(o.acqPrice || 0) + " · 시가표준액 " + won(o.marketValue || 0) + " 중 큰 금액");
+    } else {
+      if (o.vatIncluded) {
+        setText("dPrice", won(o.price));
+        setText("dPriceNote", "부가세 포함 출고가 " + won(o.price) + " ÷ 1.1 = 공급가액 " + won(r.base));
+      } else {
+        setText("dPrice", won(o.price));
+        setText("dPriceNote", "공급가액(부가세 제외) 그대로 적용");
+      }
+    }
+    setText("dBase", won(r.base));
+    setText("dRate", (r.rate * 100).toFixed(0) + "% · " + r.vehicle.label);
+    setText("dGross", won10(r.grossTax));
+    if (r.appliedKey) {
+      setText("dRedNote", r.appliedName + " — " + r.appliedHow);
+      setText("dRed", "−" + won(r.reduction));
+    } else {
+      setText("dRedNote", "적용할 감면 없음");
+      setText("dRed", "0원");
+    }
+    setText("dTax", won10(r.finalTax));
+    setText("dEdu", "0원 · 차량 취득세는 지방교육세·농어촌특별세 비과세");
+    setText("dTotal", won10(r.finalTax));
+
+    var ex = r.extras;
+    if (ex.bondRate > 0) {
+      setText("dExtraBond", won10(ex.bondCost));
+      setText("dExtraBondNote", "매입액 " + won(ex.bondAmount) + " (매입률 " + ex.bondRate + "%) × 할인율 " + ex.bondDiscount + "%");
+    } else {
+      setText("dExtraBond", "0원");
+      setText("dExtraBondNote", "공채 매입률을 입력하면 반영됩니다");
+    }
+    setText("dExtraStamp", won(ex.stamp));
+    setText("dExtraPlate", won(ex.plate));
+    setText("dExtraTotal", won(ex.total));
+    setText("dGrandTotal", won10(r.finalTax + ex.total));
+
+    setText("resNote", "금액은 10원 미만을 버린 표시값입니다. 지자체 조례·감면 신청 요건·단수 처리에 따라 실제 고지서와 차이가 날 수 있습니다.");
+
+    // 감면 비교 표
+    var rows;
+    if (!r.candidates.length) {
+      rows = '<tr><td colspan="4">현재 입력 조건에 해당하는 감면이 없습니다. 장애인·국가유공자·택시·버스 등 다른 감면은 관할 지자체에서 확인하세요.</td></tr>';
+    } else {
+      rows = r.candidates.map(function (c) {
+        var badge;
+        if (c.key === r.appliedKey) badge = '<span class="badge-ok">적용</span>';
+        else if (c.eligible && c.amount > 0) badge = '<span class="badge-miss">미적용 · 중복 배제</span>';
+        else badge = '<span class="badge-off">해당 없음</span>';
+        var amt = c.eligible ? won(c.amount) : "0원";
+        return "<tr>" +
+          "<td><strong>" + c.name + "</strong><span class=\"formula\">" + c.basis + "</span></td>" +
+          "<td>" + c.how + "</td>" +
+          "<td class=\"num\">" + amt + "</td>" +
+          "<td>" + badge + "</td>" +
+          "</tr>";
+      }).join("");
+    }
+    setHTML("redRows", rows);
+
+    updateMarketPreview();
+  }
+
+  function updateMarketPreview() {
+    var bp = num("acqBasePrice");
+    var origin = val("acqOrigin");
+    var years = num("acqYears");
+    var prev = document.getElementById("marketPreview");
+    if (!prev) return;
+    if (!isFinite(bp) || bp <= 0) { prev.textContent = "기준가격을 입력해 주세요."; return; }
+    var rate = A.residualRate(origin, years);
+    var mv = A.marketValueFromBase(bp, origin, years);
+    var label = years === 0 ? "1년 미만" : Math.round(years) + "년";
+    prev.textContent = "잔가율(" + label + ") " + rate.toFixed(3) + " → 시가표준액 추정 " + mv.toLocaleString("ko-KR") + "원";
+  }
+
+  function bindChips() {
+    var chips = document.querySelectorAll(".chip[data-target]");
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].addEventListener("click", function () {
+        var target = this.getAttribute("data-target");
+        var value = this.getAttribute("data-value");
+        var el = document.getElementById(target);
+        if (!el) return;
+        el.value = Number(value).toLocaleString("ko-KR");
+        render();
+      });
+    }
+  }
+
+  function bindSeg() {
+    var radios = document.querySelectorAll('input[name="acqMode"]');
+    for (var i = 0; i < radios.length; i++) {
+      radios[i].addEventListener("change", function () {
+        var labels = document.querySelectorAll("#modeSeg label");
+        for (var j = 0; j < labels.length; j++) {
+          var input = labels[j].querySelector("input");
+          if (input && input.checked) labels[j].classList.add("on");
+          else labels[j].classList.remove("on");
+        }
+        render();
+      });
+    }
+  }
+
+  var watchIds = ["acqPrice", "acqVat", "acqVehicle", "acqFuel", "acqHouse", "acqAfter2026",
+    "acqUsedPrice", "acqMarketValue", "acqBondRate", "acqBondDiscount", "acqStamp", "acqPlate",
+    "acqBasePrice", "acqOrigin", "acqYears"];
+  watchIds.forEach(function (id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener("input", render);
+    el.addEventListener("change", render);
+  });
+
+  var calcBtn = document.getElementById("calcMarket");
+  if (calcBtn) {
+    calcBtn.addEventListener("click", function () {
+      var bp = num("acqBasePrice");
+      var origin = val("acqOrigin");
+      var years = num("acqYears");
+      var mv = A.marketValueFromBase(bp, origin, years);
+      if (mv === null || !isFinite(mv)) return;
+      document.getElementById("acqMarketValue").value = mv.toLocaleString("ko-KR");
+      render();
+    });
+  }
+
+  bindChips();
+  bindSeg();
+  render();
+})();
+</script>
+
+</body>
+</html>
