@@ -182,9 +182,12 @@
     var html = '';
     rows.forEach(function (r) {
       var basis = r.label + (r.partial ? ' · ' + r.days + '/' + r.fullDays + '일 일할' : '');
+      var pad = function (n) { return String(n).padStart(2, '0'); };
+      var short = (r.from.getFullYear() !== r.to.getFullYear())
+        ? fmt(r.from) + '~' + fmt(r.to)
+        : pad(r.from.getMonth() + 1) + '.' + pad(r.from.getDate()) + '~' + pad(r.to.getMonth() + 1) + '.' + pad(r.to.getDate());
       html += '<tr>' +
-        '<td>' + r.month + '개월차</td>' +
-        '<td>' + fmt(r.from) + ' ~ ' + fmt(r.to) + '</td>' +
+        '<td>' + r.month + '개월차<span class="period-m">' + short + '</span></td>' +
         '<td class="per">' + basis + '</td>' +
         '<td class="num">' + won(r.pay) + '</td>' +
         '</tr>';
@@ -251,7 +254,7 @@
         '<td>' + (i + 1) + '개월차</td>' +
         '<td class="num">' + (mine ? won(sMine[i]) : '-') + '</td>' +
         '<td class="num">' + (spouse ? won(sSpouse[i]) : '-') + '</td>' +
-        '<td class="num">' + (mine ? won(sGen[i]) : '-') + '</td>' +
+        '<td class="num col-gen">' + (mine ? won(sGen[i]) : '-') + '</td>' +
         '</tr>';
     }
     $('eBody').innerHTML = html;

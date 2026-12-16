@@ -115,9 +115,23 @@
     table.detail th:first-child, table.detail td:first-child { width:30%; }
     table.detail td.num { text-align:right; font-weight:700; white-space:nowrap; }
     table.detail td.per { font-size:12.5px; color:var(--muted); white-space:nowrap; }
+    .period-m { display:block; font-size:11px; color:var(--muted); font-weight:500; margin-top:2px; white-space:nowrap; }
+    @media (max-width:620px){
+      .col-gen { display:none; }
+      table th, table td { padding:9px 6px; font-size:12.5px; }
+      table.detail td.num, table.detail td.per { font-size:12.5px; }
+      table.detail td.per { white-space:normal; }
+      table.detail { table-layout: fixed; width: 100%; }
+      table.t-l th:nth-child(1), table.t-l td:nth-child(1) { width: 34%; }
+      table.t-l th:nth-child(2), table.t-l td:nth-child(2) { width: 34%; }
+      table.t-l th:nth-child(3), table.t-l td:nth-child(3) { width: 32%; }
+      table.t-e th:nth-child(1), table.t-e td:nth-child(1) { width: 26%; }
+      table.t-e th:nth-child(2), table.t-e td:nth-child(2) { width: 37%; }
+      table.t-e th:nth-child(3), table.t-e td:nth-child(3) { width: 37%; }
+    }
     .formula { display:block; font-size:11.5px; color:var(--muted); font-weight:400; margin-top:2px; }
     tr.total-row th, tr.total-row td { background:#f3f6fb; font-weight:800; }
-    .note-mini { font-size:12.5px; color:var(--muted); margin-top:12px; }
+    .note-mini { font-size:12.5px; color:var(--muted); margin-top:12px; word-break:keep-all; }
     .faq h3 { font-size:15.5px; margin:18px 0 5px; }
     .faq p { font-size:14px; color:#4b5563; margin:0; }
     .rel { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
@@ -127,6 +141,7 @@
     .rel strong { display:block; font-size:15px; margin-bottom:3px; }
     .rel span { font-size:13px; color:var(--muted); }
     .disclaimer-box {
+      word-break: keep-all;
       border:1px solid #f3d9a4; border-left:5px solid var(--warn); background:var(--warn-soft);
       border-radius:0 12px 12px 0; padding:14px 16px; margin:0 0 18px; font-size:13.5px; color:#5b4a20;
     }
@@ -291,13 +306,13 @@
     </div>
 
     <div class="table-scroll">
-      <table class="detail">
+      <table class="detail t-l">
         <thead>
-          <tr><th>월차</th><th>기간</th><th>지급 기준</th><th>지급액</th></tr>
+          <tr><th>월차 · 기간</th><th>지급 기준</th><th>지급액</th></tr>
         </thead>
         <tbody id="lBody"></tbody>
         <tfoot>
-          <tr class="total-row"><th colspan="3">합계</th><td class="num" id="lTotal">-</td></tr>
+          <tr class="total-row"><th colspan="2">합계</th><td class="num" id="lTotal">-</td></tr>
         </tfoot>
       </table>
     </div>
@@ -361,13 +376,13 @@
     </div>
 
     <div class="table-scroll">
-      <table class="detail">
+      <table class="detail t-e">
         <thead>
-          <tr><th>월차</th><th>본인 (6+6)</th><th>배우자 (6+6)</th><th>본인 일반</th></tr>
+          <tr><th>월차</th><th>본인 (6+6)</th><th>배우자 (6+6)</th><th class="col-gen">본인 일반</th></tr>
         </thead>
         <tbody id="eBody"></tbody>
         <tfoot>
-          <tr class="total-row"><th>6개월 합계</th><td class="num" id="eSumMine">-</td><td class="num" id="eSumSpouse">-</td><td class="num" id="eSumGeneral">-</td></tr>
+          <tr class="total-row"><th>6개월 합계</th><td class="num" id="eSumMine">-</td><td class="num" id="eSumSpouse">-</td><td class="num col-gen" id="eSumGeneral">-</td></tr>
         </tfoot>
       </table>
     </div>
