@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>연말정산 서류·공제 체크리스트 — 크롬 확장프로그램 (간소화에 안 나오는 40항목 · 안경·월세·학원비·기부금·이직)</title>
+  <meta name="description" content="2026년 귀속 연말정산에서 국세청 간소화 서비스에 조회되지 않기 쉬운 서류 40항목을 6개 영역 체크리스트로 챙기는 크롬 확장프로그램. 안경·콘택트렌즈 50만원, 보청기, 산후조리원 200만원, 취학 전 학원비 300만원, 교복 50만원, 월세, 기부금 영수증, 전 직장 원천징수영수증까지 한도와 요건을 함께 표시. 진행률·메모·텍스트/JSON 내보내기, 권한 storage 하나, 서버 전송 없음." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/yearend-checklist-extension/" />
+  <meta property="og:title" content="연말정산 서류·공제 체크리스트 — 크롬 확장프로그램" />
+  <meta property="og:description" content="간소화에 안 나오는 서류 40항목을 6개 영역으로. 안경·산후조리원·취학전 학원비·교복·월세·기부금·전 직장 원징까지 한도와 함께 체크. 요청 권한 storage 하나, 서버 전송 없음." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freebunker93-lab.github.io/yearend-checklist-extension/" />
+  <meta property="og:image" content="https://freebunker93-lab.github.io/yearend-checklist-extension/img/popup-all.png" />
+  <meta property="og:site_name" content="희철리서치랩 생활·재테크 계산기" />
+  <link rel="icon" href="/yearend-checklist-extension/img/icon128.png" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6977259248859342" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "연말정산 서류·공제 체크리스트 (Year-End Tax Prep Checklist)",
+    "url": "https://freebunker93-lab.github.io/yearend-checklist-extension/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Chrome, Edge, Brave, Whale (Chromium)",
+    "softwareVersion": "1.0.0",
+    "inLanguage": "ko",
+    "description": "2026년 귀속 연말정산에서 국세청 간소화 서비스에 조회되지 않기 쉬운 서류 40항목을 6개 영역 체크리스트로 챙기는 크롬 확장프로그램.",
+    "featureList": "주거·월세 6항목, 의료·안경 7항목, 교육·육아 7항목, 기부금 7항목, 중도퇴사·이직 6항목, 연금·저축 7항목, 진행률 바와 분류별 완료 배지, 항목별 금액 메모, 텍스트·JSON 내보내기, 2단계 초기화, 근거·확인일 표시, 로컬 저장, 요청 권한 storage 하나",
+    "offers": { "@type": "Offer", "price": "5", "priceCurrency": "USD", "url": "https://bunkerfree2.gumroad.com/l/yearend-tax-checklist-extension" },
+    "publisher": { "@type": "Organization", "name": "희철리서치랩" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "간소화 서비스에 안 나오는 서류가 정말 있나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "있습니다. 소득세법 시행령 제216조의3 제1항 제3호는 의료비 중 시력보정용 안경·콘택트렌즈와 보청기 구입비를 국세청 제출 대상에서 뺍니다. 취학 전 아동 학원비, 교복 구입비, 종이 기부금 영수증, 공공주택사업자 외에 낸 월세도 조회되지 않을 수 있어 발급기관에서 직접 받아야 합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "설치는 어떻게 하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "ZIP을 풀고 chrome://extensions에서 개발자 모드를 켠 뒤 '압축해제된 확장 프로그램을 로드'로 폴더를 고르면 됩니다. 2분이면 끝나고 로그인이나 결제 정보는 필요하지 않습니다. 크롬 웹스토어 배포본이 아니라 자동 업데이트는 없고, 새 버전은 폴더를 교체한 뒤 새로고침합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "어떤 항목이 들어 있나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "주거·월세 6, 의료·안경 7, 교육·육아 7, 기부금 7, 중도퇴사·이직 6, 연금·저축 7로 모두 40항목입니다. 각 항목에 한도와 요건을 한 줄로 붙였습니다. 예: 안경 1명당 연 50만원, 산후조리원 출산 1회당 200만원, 취학 전 학원비 1명당 연 300만원, 월세 연 1,000만원 한도 17%/15%." }
+      },
+      {
+        "@type": "Question",
+        "name": "2026년 귀속인가요, 2025년 귀속인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "2026년 1월 1일부터 12월 31일까지 지출한 몫, 즉 2027년 초에 회사에서 정산하는 2026년 귀속 기준입니다. 지난해 정산 화면을 보고 판단하지 않도록 확인일(2026-12-17)과 기준 연도를 팝업 상단에 적어 두었습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "간소화 서비스는 언제 열리나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "국세청은 매년 1월 15일에 간소화 서비스를 열고, 1월 20일부터 추가·수정 자료를 반영한 최종 확정자료를 제공합니다(2026-01-14 보도자료). 2027년 1월 날짜는 국세청이 따로 발표하므로 그때 공지를 확인하세요." }
+      },
+      {
+        "@type": "Question",
+        "name": "환급액도 계산해 주나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "아니요. 이 확장은 서류 준비 체크리스트이고, 환급액은 계산하지 않습니다. 환급액은 같은 사이트의 무료 '2026 연말정산 환급액 계산기'에서 계산하고, 이 체크리스트로 준비물을 확인하는 식으로 함께 쓰면 좋습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "입력한 내용이 어디로 전송되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "어디에도 전송되지 않습니다. 요청 권한은 storage 하나뿐이고, 서버·계정·분석 도구·광고 SDK가 없습니다. 체크 표시와 메모는 이 브라우저의 확장 저장소에만 남고, 초기화하거나 확장을 지우면 사라집니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "유료인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "검로드(Gumroad)에서 5달러에 판매합니다. 결제 후 ZIP을 바로 내려받아 설치하고, 30일 안에는 영수증 회신으로 전액 환불을 요청할 수 있습니다. 같은 사이트의 무료 확장 프로그램 '퀵 재테크 계산기'와는 별개 상품입니다." }
+      }
+    ]
+  }
+  </script>
+  <style>
+    .hero h1 { margin-bottom:6px; }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 20px; }
+    .chips span { font-size:13px; font-weight:700; color:var(--text); background:#fff; border:1px solid var(--border); border-radius:999px; padding:6px 13px; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:16px 0 8px; }
+    .cta-row .small { font-size:12.5px; color:var(--muted); }
+    .screens { display:grid; grid-template-columns: 360px 1fr; gap:24px; align-items:start; }
+    @media (max-width: 820px){ .screens { grid-template-columns:1fr; } }
+    .shot img { width:100%; max-width:360px; height:auto; border:1px solid var(--border); border-radius:14px; box-shadow:0 8px 24px rgba(20,28,74,.10); }
+    .shot figcaption { margin-top:8px; font-size:13px; color:var(--muted); }
+    .tool-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    @media (max-width: 700px){ .tool-grid { grid-template-columns:1fr; } }
+    .tool-card { background:#fff; border:1px solid var(--border); border-radius:14px; padding:16px 17px; box-shadow:var(--shadow); }
+    .tool-card h3 { margin:4px 0 8px; font-size:16px; }
+    .tool-card p { font-size:14px; color:var(--muted); margin:0 0 8px; }
+    .tool-card .tagline { display:inline-block; font-size:11.5px; font-weight:800; letter-spacing:.02em; color:#0c685c; background:#e3f4ef; border-radius:999px; padding:3px 9px; }
+    .tool-card .meta { font-size:12.5px; color:#7d918d; margin:0; }
+    .steps { counter-reset: s; list-style:none; padding:0; }
+    .steps li { counter-increment:s; position:relative; padding-left:44px; margin-bottom:14px; }
+    .steps li::before { content:counter(s); position:absolute; left:0; top:-2px; width:28px; height:28px; display:grid; place-items:center; border-radius:50%; background:#e3f4ef; color:#0c685c; font-weight:800; font-size:13px; }
+    code.f { background:#f2f3f7; border:1px solid var(--border); border-radius:6px; padding:1px 6px; font-size:13px; }
+    table.calc { width:100%; border-collapse:collapse; }
+    table.calc th, table.calc td { border-bottom:1px solid var(--border); padding:9px 10px; text-align:left; font-size:14px; vertical-align:top; }
+    table.calc th { color:var(--muted); font-size:12.5px; }
+    .table-scroll { overflow-x:auto; }
+    .privacy-list { padding-left:20px; }
+    .privacy-list li { font-size:14.5px; }
+    .faq details { background:#fff; border:1px solid var(--border); border-radius:12px; padding:14px 16px; margin-bottom:9px; }
+    .faq summary { cursor:pointer; font-weight:800; font-size:14.5px; }
+    .faq details p { margin:9px 0 0; }
+    .rel { display:grid; gap:10px; }
+    .rel a { display:block; background:#fff; border:1px solid var(--border); border-radius:12px; padding:13px 15px; }
+    .rel a strong { display:block; font-size:14.8px; color:var(--primary); }
+    .rel a span { display:block; font-size:13px; color:var(--muted); margin-top:2px; }
+    .note-mini { font-size:12.5px; color:var(--muted); margin:10px 0 0; }
+    main, p, li, td, th { word-break:keep-all; }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>희철리서치랩</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/yearend-tax-calculator/">연말정산</a>
+      <a href="/midyear-resignation-tax-calculator/">중도퇴사 정산</a>
+      <a href="/pension-tax-credit-calculator/">연금저축·IRP 공제</a>
+      <a href="/yearend-checklist-extension/" aria-current="page">연말정산 체크리스트 확장</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">Chrome 확장프로그램 · v1.0.0 · Manifest V3</span>
+    <h1>연말정산 서류·공제 체크리스트</h1>
+    <p class="lead">
+      간소화 서비스는 발급기관이 국세청에 <strong>제출하도록 정해진 자료</strong>만 모아 줍니다.
+      안경·콘택트렌즈, 보청기, 산후조리원, 취학 전 아동 학원비, 교복, 종이 기부금 영수증, 전 직장 원천징수영수증은
+      <strong>조회되지 않거나 빠질 수 있어</strong> 직접 챙겨야 합니다.
+      이 확장은 그 서류들을 <strong>6개 영역 40항목</strong>으로 정리하고, 항목마다 <strong>한도와 요건</strong>을 붙여 체크리스트로 만들어 줍니다.
+      요청 권한은 <strong>storage 하나</strong>, 입력값은 <strong>이 브라우저에만</strong> 저장됩니다.
+    </p>
+    <div class="chips">
+      <span>6개 영역 40항목</span>
+      <span>안경 50만원 · 산후조리원 200만원</span>
+      <span>취학전 학원비 300만원 · 교복 50만원</span>
+      <span>월세 17%/15% · 연 1,000만원</span>
+      <span>진행률 · 항목 메모 · JSON 내보내기</span>
+      <span>권한 storage 하나</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn" href="https://bunkerfree2.gumroad.com/l/yearend-tax-checklist-extension" target="_blank" rel="noopener">Gumroad에서 내려받기 ($5)</a>
+      <a class="btn secondary" href="#install">설치 방법 보기</a>
+      <span class="small">ZIP 31KB · 한국어 UI · 설치 후 계정 로그인 없음</span>
+    </div>
+  </section>
+
+  <div class="note" role="note">
+    <strong>참고용 체크리스트입니다.</strong> 공제 요건·한도와 최종 정산은 국세청 안내와 회사(원천징수의무자)의 연말정산 안내가 기준입니다.
+    이 확장은 환급액을 계산하지 않으며 세무 자문이 아닙니다. 기준은 <strong>2026년 귀속</strong>(2027년 초 정산)이고, 자료 확인일은 2026-12-17입니다.
+  </div>
+
+  <h2>화면 미리보기</h2>
+  <section class="screens">
+    <figure class="shot">
+      <img src="/yearend-checklist-extension/img/popup-all.png" width="800" height="2400" loading="lazy"
+           alt="연말정산 서류·공제 체크리스트 팝업 — 진행률 11/40 28%, 완료 분류 0/6, 메모 적은 항목 2, 6개 분류 탭, 주거·월세 항목과 금액 메모 입력칸" />
+      <figcaption><strong>전체 탭</strong> — 진행률과 분류별 완료 수, 항목마다 한도·요건, 금액 메모칸이 함께 보입니다.</figcaption>
+    </figure>
+    <div>
+      <figure class="shot">
+        <img src="/yearend-checklist-extension/img/popup-medical.png" width="800" height="2839" loading="lazy"
+           alt="의료·안경 탭 — 안경·콘택트렌즈 영수증, 보청기 구입 영수증, 장애인 보장구·처방 의료기기, 산후조리원 영수증 항목과 한도 안내" />
+        <figcaption><strong>분류 탭</strong> — 한 영역만 골라 볼 수 있고, 탭마다 완료/전체 숫자가 함께 움직입니다.</figcaption>
+      </figure>
+      <div class="card" style="margin-top:14px">
+        <h3>이럴 때 씁니다</h3>
+        <ul>
+          <li><strong>회사 제출 기한이 다가올 때</strong> — 무엇을 아직 못 받았는지 한 화면에서 확인합니다</li>
+          <li><strong>간소화에 안 보이는 지출이 있을 때</strong> — 안경·보청기·산후조리원·학원비처럼 조회가 안 되는 항목을 찾아냅니다</li>
+          <li><strong>이직한 해</strong> — 전 직장 원천징수영수증과 소득자별 원천징수부, 근로기간 지출분까지 한 묶음으로 챙깁니다</li>
+          <li><strong>부모·배우자 것을 대신 챙길 때</strong> — 사람별 한도(안경 50만원 등)를 옆에 두고 확인합니다</li>
+          <li><strong>내년에 또 쓸 때</strong> — 텍스트·JSON으로 내보내 두고 다음 연도 준비 순서로 재사용합니다</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <h2>간소화에 안 나오는 이유와, 대신 받을 서류</h2>
+  <div class="table-scroll">
+    <table class="calc">
+      <thead>
+        <tr><th>항목</th><th>왜 조회가 안 되나</th><th>받을 서류</th><th>한도·요건</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>시력보정용 안경·콘택트렌즈</td><td>소득세법 시행령 제216조의3 제1항 제3호가 국세청 제출 대상에서 제외(안경구매정보에서 조회되는 경우도 있음)</td><td>성명과 ‘시력교정용’을 안경사가 확인한 영수증</td><td>1명당 연 50만원</td></tr>
+        <tr><td>보청기</td><td>같은 호에서 제출 대상 제외</td><td>판매자가 사용자 성명을 확인한 영수증</td><td>금액 한도 없음</td></tr>
+        <tr><td>산후조리원</td><td>의료비 항목에 나올 수 있지만 누락이 잦음</td><td>산후조리원이 성명을 확인한 영수증</td><td>출산 1회당 200만원</td></tr>
+        <tr><td>취학 전 아동 학원비</td><td>학원은 증명자료 제출 의무 기관이 아님</td><td>학원에서 발급한 교육비 납입증명서</td><td>1명당 연 300만원(주 1회 이상 월 단위 교습)</td></tr>
+        <tr><td>교복 구입비</td><td>학교 일괄 구매가 아니면 조회가 안 될 수 있음</td><td>교육비 납입증명서 또는 교복구매정보 매칭</td><td>중·고 1명당 연 50만원</td></tr>
+        <tr><td>월세</td><td>공공주택사업자에게 낸 월세만 자료집중 대상</td><td>주민등록표등본·임대차계약서·계좌이체 영수증</td><td>연 1,000만원 한도 · 17%/15%</td></tr>
+        <tr><td>기부금(종이 영수증)</td><td>전자기부금영수증 외에는 조회되지 않을 수 있음</td><td>기부단체 발급 기부금 영수증</td><td>1,000만원까지 15%, 초과분 30%</td></tr>
+        <tr><td>전 직장 근로소득</td><td>전 근무지 자료는 현 근무지로 자동 합산되지 않음</td><td>근로소득원천징수영수증·소득자별 원천징수부 사본</td><td>전·현 직장 합산해 정산</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small" style="color:var(--muted)">근거: 소득세법 제59조의4, 같은 법 시행령 제118조의5·제216조의3, 조세특례제한법 제95조의2·제126조의2, 국세청 연말정산 종합 안내·국세상담센터 Q&amp;A, 국세청 보도자료(2026-01-14) — 확인일 2026-12-17.</p>
+
+  <h2>들어 있는 6개 영역, 40항목</h2>
+  <div class="tool-grid">
+    <div class="tool-card">
+      <span class="tagline">주거·월세 · 6항목</span>
+      <h3>무주택 세대주 요건부터 계좌이체 영수증까지</h3>
+      <p>12월 31일 기준 무주택 세대주, 총급여 8,000만원(종합소득금액 7,000만원) 이하, 주민등록표등본, 임대차계약서, 계좌이체 영수증, 17%/15% 공제율과 연 1,000만원 한도.</p>
+      <p class="meta">2026년 개정으로 따로 사는 배우자도 요건을 갖추면 자기 월세를 공제받습니다(부부 합산 1,000만원).</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">의료·안경 · 7항목</span>
+      <h3>조회가 안 되는 의료비를 사람별 한도와 함께</h3>
+      <p>안경·콘택트렌즈 1명당 연 50만원, 보청기·장애인 보장구·처방 의료기기(한도 없음), 산후조리원 출산 1회당 200만원, 난임시술비 30%.</p>
+      <p class="meta">실손보험금·본인부담상한제 환급금은 빼야 하고, 기관이 자료를 안 냈으면 ‘조회되지 않는 의료비 신고센터’를 씁니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">교육·육아 · 7항목</span>
+      <h3>취학 전 학원비·교복·예능학원까지</h3>
+      <p>취학 전 아동 학원비 1명당 연 300만원, 초등 입학연도 1~2월 학원비, 교복 50만원, 대학생 900만원과 학자금대출 상환액, 장애인 특수교육비.</p>
+      <p class="meta">2026년 1월 1일 이후 지출분부터 9세 미만·초2 이하 예능·체육학원도 공제 대상입니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">기부금 · 7항목</span>
+      <h3>영수증부터 이월공제까지</h3>
+      <p>기부금 영수증, 종이 영수증, 고향사랑기부금(2,000만원 한도), 정치자금, 특례·일반기부금 15%/30%와 소득금액 30% 한도, 종교단체가 섞였을 때의 한도식.</p>
+      <p class="meta">한도를 넘긴 기부금은 10년간 이월해 공제받으니 남은 금액을 확인하세요.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">중도퇴사·이직 · 6항목</span>
+      <h3>전 직장 서류와 근로기간 지출분</h3>
+      <p>전 직장 근로소득원천징수영수증, 소득자별 원천징수부 사본, 홈택스 지급명세서 조회, 근로제공기간 지출분만 인정되는 의료비·교육비·카드 사용액.</p>
+      <p class="meta">카드 25% 문턱은 전·현 직장 총급여를 합산해 계산합니다(기부금은 근로기간과 무관).</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">연금·저축 · 7항목</span>
+      <h3>연금계좌·보험료·카드 공제 한도</h3>
+      <p>연금저축·IRP 900만원, 보장성보험 100만원, 주택청약종합저축, ISA 만기 전환 추가 한도, 신용카드 25% 문턱과 15%/30%/40% 공제율, 카드 공제 한도, 표준세액공제 13만원.</p>
+      <p class="meta">연금계좌 납입은 12월 31일까지 완료되어야 2026년 귀속으로 인정됩니다.</p>
+    </div>
+  </div>
+
+  <h2>진행률·메모·내보내기</h2>
+  <div class="card">
+    <ul class="privacy-list">
+      <li><strong>진행률</strong> — 상단에 준비한 항목 수와 퍼센트, 완료 분류·메모 적은 항목·남은 항목을 함께 보여줍니다. 탭마다 완료/전체 숫자가 붙습니다.</li>
+      <li><strong>항목별 메모</strong> — 금액이나 할 일(예: “안경점 영수증 3월 재발급 요청”)을 한 줄로 적습니다.</li>
+      <li><strong>전체 메모</strong> — 회사 제출 마감, 문의처 같은 내용을 한 곳에 둡니다.</li>
+      <li><strong>텍스트 복사</strong> — <code class="f">[x]</code>/<code class="f">[ ]</code> 체크리스트를 그대로 복사해 메시지로 보냅니다.</li>
+      <li><strong>JSON 내보내기</strong> — 진행률·분류·체크·메모를 구조화해 파일로 저장합니다(스프레드시트·보관용).</li>
+      <li><strong>2단계 초기화</strong> — 한 번 누르면 잠금이 걸리고, 두 번째 클릭에만 지워집니다.</li>
+    </ul>
+  </div>
+
+  <h2 id="install">설치 방법 (2분)</h2>
+  <ol class="steps">
+    <li><strong>ZIP 내려받기</strong> — 결제 후 Gumroad 페이지에서 <code class="f">yearend-tax-checklist-chrome-extension-v1.0.0.zip</code>을 받습니다.</li>
+    <li><strong>압축 풀기</strong> — 폴더 안에 <code class="f">manifest.json</code>, <code class="f">popup.html</code>, <code class="f">data.js</code>, <code class="f">icons/</code>가 있는지 확인합니다. 이 폴더를 지우면 확장이 사라지므로 계속 둘 곳에 풉니다.</li>
+    <li><strong>확장 프로그램 페이지 열기</strong> — 주소창에 <code class="f">chrome://extensions</code> 입력(Edge는 <code class="f">edge://extensions</code>).</li>
+    <li><strong>개발자 모드 켜기</strong> — 오른쪽 위 스위치를 켜고 <strong>압축해제된 확장 프로그램을 로드</strong>를 누릅니다.</li>
+    <li><strong>폴더 선택</strong> — 방금 푼 <code class="f">yearend-tax-checklist</code> 폴더를 고르면 목록에 추가됩니다. 퍼즐 조각 메뉴에서 핀을 고정하면 아이콘이 보입니다.</li>
+  </ol>
+  <p class="small" style="color:var(--muted)">크롬 웹스토어 배포본이 아니므로 자동 업데이트는 없습니다. 새 버전은 ZIP을 다시 받아 폴더를 교체하고 확장 프로그램 페이지에서 <em>새로고침</em>을 누릅니다. 설치·삭제에 관리자 권한이나 결제 정보는 필요하지 않습니다.</p>
+
+  <h2>데이터·프라이버시</h2>
+  <div class="card">
+    <ul class="privacy-list">
+      <li><strong>저장 위치</strong> — 이 확장의 로컬 저장소(<code class="f">storage</code> 권한). 체크 표시·항목 메모·전체 메모·마지막 분류만 저장합니다.</li>
+      <li><strong>전송 없음</strong> — 네트워크 요청, 계정, 분석 도구, 광고 SDK가 없습니다. <code class="f">host_permissions</code>도 두지 않았습니다.</li>
+      <li><strong>수집하지 않는 것</strong> — 이름·연락처·주민번호·소득 금액, 방문 기록, 페이지 내용, 위치, 기기 식별자. 홈택스 계정 정보도 요구하지 않습니다.</li>
+      <li><strong>지우는 방법</strong> — 팝업의 초기화(2단계), 확장 제거, 브라우저 확장 데이터 삭제 모두 가능합니다.</li>
+      <li><strong>적용 법령</strong> — 개인정보보호법상 개인정보 처리자가 없는 구조(모든 처리가 사용자 기기 안에서 완결)이며, 전자상거래법상 디지털 콘텐츠 고지(배송 없음·30일 환불)를 구매 페이지에 표기합니다.</li>
+    </ul>
+  </div>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="faq">
+    <details open>
+      <summary>간소화 서비스에 안 나오는 서류가 정말 있나요?</summary>
+      <p>있습니다. 소득세법 시행령 제216조의3 제1항 제3호는 의료비 중 시력보정용 안경·콘택트렌즈와 보청기 구입비를 국세청 제출 대상에서 뺍니다. 취학 전 아동 학원비, 교복 구입비, 종이 기부금 영수증, 공공주택사업자 외에 낸 월세도 조회되지 않을 수 있어 발급기관에서 직접 받아야 합니다.</p>
+    </details>
+    <details>
+      <summary>설치는 어떻게 하나요?</summary>
+      <p>ZIP을 풀고 <code class="f">chrome://extensions</code>에서 개발자 모드를 켠 뒤 <strong>압축해제된 확장 프로그램을 로드</strong>로 폴더를 고르면 됩니다. 2분이면 끝나고 로그인이나 결제 정보는 필요하지 않습니다. 크롬 웹스토어 배포본이 아니라 자동 업데이트는 없고, 새 버전은 폴더를 교체한 뒤 새로고침합니다.</p>
+    </details>
+    <details>
+      <summary>어떤 항목이 들어 있나요?</summary>
+      <p>주거·월세 6, 의료·안경 7, 교육·육아 7, 기부금 7, 중도퇴사·이직 6, 연금·저축 7로 모두 40항목입니다. 각 항목에 한도와 요건을 한 줄로 붙였습니다. 예: 안경 1명당 연 50만원, 산후조리원 출산 1회당 200만원, 취학 전 학원비 1명당 연 300만원, 월세 연 1,000만원 한도 17%/15%.</p>
+    </details>
+    <details>
+      <summary>2026년 귀속인가요, 2025년 귀속인가요?</summary>
+      <p>2026년 1월 1일부터 12월 31일까지 지출한 몫, 즉 2027년 초에 회사에서 정산하는 2026년 귀속 기준입니다. 지난해 정산 화면을 보고 판단하지 않도록 확인일(2026-12-17)과 기준 연도를 팝업 상단에 적어 두었습니다.</p>
+    </details>
+    <details>
+      <summary>간소화 서비스는 언제 열리나요?</summary>
+      <p>국세청은 매년 1월 15일에 간소화 서비스를 열고, 1월 20일부터 추가·수정 자료를 반영한 최종 확정자료를 제공합니다(2026-01-14 보도자료). 2027년 1월 날짜는 국세청이 따로 발표하므로 그때 공지를 확인하세요.</p>
+    </details>
+    <details>
+      <summary>환급액도 계산해 주나요?</summary>
+      <p>아니요. 이 확장은 서류 준비 체크리스트이고, 환급액은 계산하지 않습니다. 환급액은 같은 사이트의 무료 <a href="/yearend-tax-calculator/">2026 연말정산 환급액 계산기</a>에서 계산하고, 이 체크리스트로 준비물을 확인하는 식으로 함께 쓰면 좋습니다.</p>
+    </details>
+    <details>
+      <summary>입력한 내용이 어디로 전송되나요?</summary>
+      <p>어디에도 전송되지 않습니다. 요청 권한은 <code class="f">storage</code> 하나뿐이고, 서버·계정·분석·광고를 쓰지 않습니다. 체크 표시와 메모는 이 브라우저의 확장 저장소에만 남고, 초기화하거나 확장을 지우면 사라집니다.</p>
+    </details>
+    <details>
+      <summary>유료인가요?</summary>
+      <p>검로드(Gumroad)에서 <strong>5달러</strong>에 판매합니다. 결제 후 ZIP을 바로 받아 설치하고, 30일 안에는 영수증 회신으로 전액 환불을 요청할 수 있습니다. 무료 확장 프로그램인 <a href="/quick-calc-extension/">2026 퀵 재테크 계산기</a>와는 별개 상품입니다.</p>
+    </details>
+  </div>
+
+  <h2>함께 보면 좋은 것</h2>
+  <div class="rel">
+    <a href="/yearend-tax-calculator/"><strong>2026 연말정산 환급액 계산기 (무료)</strong><span>카드·연금·월세·부양가족 공제를 합친 예상 환급액을 계산합니다.</span></a>
+    <a href="/midyear-resignation-tax-calculator/"><strong>2026 중도퇴사자 연말정산 계산기 (무료)</strong><span>퇴직하는 달 정산, 재취업 합산, 10만원 초과 분납을 계산합니다.</span></a>
+    <a href="/pension-tax-credit-calculator/"><strong>2026 연금저축·IRP 세액공제 계산기 (무료)</strong><span>연금저축 600만·합산 900만원 한도와 12월 31일 전 추가 납입 절감액.</span></a>
+    <a href="/housing-score-extension/"><strong>청약 가점 계산기 확장 ($5)</strong><span>무주택기간·부양가족·청약통장 84점과 예치금·1순위 진단.</span></a>
+    <a href="https://www.jaenung.net/view/129676" target="_blank" rel="noopener"><strong>겨울 살림·육아 &amp; 월말 결산 올인원 플래너 PDF (재능넷 10,000원)</strong><span>연말 가계 정리와 함께 쓰는 인쇄용 플래너입니다.</span></a>
+  </div>
+  <p class="note-mini">재능넷 상품은 이 사이트 운영자가 직접 만들어 판매하는 상품이며 제휴 링크가 아닙니다.</p>
+
+  <section class="books">
+    <h2 style="grid-column:1/-1">연말정산 준비에 도움이 되는 물건</h2>
+    <div class="book-card">
+      <span class="tag">쿠팡 파트너스</span>
+      <h3>증빙 서류·영수증 정리 용품</h3>
+      <p>연말정산 때 영수증과 증명서를 한곳에 모아 두면 빠뜨리는 항목이 줄어듭니다. 쿠팡에서 관련 상품을 검색해 볼 수 있습니다.</p>
+      <p class="book-meta">가격·배송은 쿠팡에서 확인</p>
+      <a href="https://link.coupang.com/a/jwFhJ48H1O" target="_blank" rel="noopener sponsored">연말정산 상품 검색해 보기 →</a>
+    </div>
+  </section>
+
+  <p class="affiliate-disclosure">
+    이 페이지의 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 구매 시 일정 수수료를 받을 수 있습니다. 상품 가격과 조건은 쿠팡에서 확인하세요.
+  </p>
+
+  <div class="ad-slot">광고 영역 (하단)</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>© 2026 희철리서치랩 · <a href="/">계산기 허브</a> · <a href="/yearend-tax-calculator/">연말정산 계산기</a> · <a href="/midyear-resignation-tax-calculator/">중도퇴사 정산</a> · <a href="/quick-calc-extension/">무료 퀵 재테크 계산기</a> · <a href="/about.html">소개</a> · <a href="/privacy.html">개인정보처리방침</a></p>
+    <p class="small">이 페이지의 확장 프로그램은 자체 제작이며 외부 이미지·아이콘 세트·타사 템플릿을 사용하지 않았습니다. 아이콘과 화면은 모두 코드로 그렸고, 폰트는 OFL 라이선스(Lato·Noto Sans CJK KR)만 사용했습니다. 한도와 요건은 국세청 안내와 소득세법·조세특례제한법 조문을 인용하고 확인일을 표기했습니다. 화면 미리보기의 체크 상태와 금액은 설명용 예시입니다.</p>
+  </div>
+</footer>
+
+</body>
+</html>
