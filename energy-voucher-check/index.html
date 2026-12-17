@@ -611,7 +611,7 @@
     hero.classList.toggle('warn', !eligible);
 
     var warn = $('warnBox');
-    var msgs = r.warnings.slice();
+    var msgs = (eligible ? [] : r.reasons.slice()).concat(r.warnings);
     if (r.coalNote) msgs.push(r.coalNote);
     if (d.state === 'closed') msgs.push('2026년 신규 신청(2026-12-31)이 끝났습니다. 2027년도 사업 공고는 읍·면·동과 에너지바우처 포털에서 확인하세요.');
     if (msgs.length) { warn.hidden = false; warn.innerHTML = '<strong>확인하세요</strong>' + msgs.join('<br />'); }
