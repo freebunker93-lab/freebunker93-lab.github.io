@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 연말정산 기부금·보장성보험 세액공제 계산기 | 고향사랑·정치자금·종교·보장성보험</title>
+  <meta name="description" content="2026년 귀속 연말정산 기부금·보장성보험료 세액공제를 소득세법 제59조의4, 조세특례제한법 제58조·제76조와 국세청 2026년 신고안내 그대로 계산합니다. 고향사랑기부금 10만원 이하 100/110·10~20만원 40%·20만원 초과 15%(특별재난지역 30%), 정치자금 100/110·15%·25%, 특례·일반·종교단체 기부금 15%·1천만원 초과분 30%, 보장성보험료 연 100만원 한도 12%·장애인전용 15%까지 한도와 함께 계산합니다." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/yearend-donation-insurance-calculator/" />
+  <meta property="og:title" content="2026 연말정산 기부금·보장성보험 세액공제 계산기" />
+  <meta property="og:description" content="고향사랑 10~20만원 40%·정치자금 15%·25%·특례·일반·종교단체 15%와 1천만원 초과분 30%, 보장성보험료 12%·장애인전용 15%까지 한도와 함께 계산합니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freebunker93-lab.github.io/yearend-donation-insurance-calculator/" />
+  <meta property="og:site_name" content="희철리서치랩 생활·재테크 계산기" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Cpath d='M9 17l7-7 7 7v8h-5v-5h-4v5H9z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6977259248859342" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2026 연말정산 기부금·보장성보험 세액공제 계산기",
+    "url": "https://freebunker93-lab.github.io/yearend-donation-insurance-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko",
+    "description": "2026년 귀속 연말정산에서 기부금과 보장성보험료 세액공제를 계산하는 무료 도구. 정치자금기부금(10만원 이하 100/110, 초과 15%, 3천만원 초과 25%), 고향사랑기부금(10만원 이하 100/110, 10~20만원 40%, 20만원 초과 15%, 특별재난지역 20만원 초과분 30%, 연 2,000만원 한도), 특례·우리사주·일반·종교단체 기부금(15%, 1천만원 초과분 30%, 종교단체 10%·종교 외 20%·30% 한도), 보장성보험료(연 100만원 한도 12%)와 장애인전용보장성보험료(연 100만원 한도 15%)를 소득세법 제59조의4와 조세특례제한법 제58조·제76조, 국세청 2026년 연말정산 신고안내대로 반영합니다.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "publisher": { "@type": "Organization", "name": "희철리서치랩" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "고향사랑기부금 세액공제는 2026년에 어떻게 달라졌나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "2026년 1월 1일 이후 기부하는 분부터 10만원 초과 20만원 이하 구간의 공제율이 15%에서 40%로 올라갔습니다. 10만원 이하분은 낸 금액의 110분의 100, 20만원 초과 2천만원 이하분은 15%이며, 특별재난지역으로 선포된 지방자치단체에 선포일부터 3개월 이내 기부한 20만원 초과분은 30%를 공제합니다(조세특례제한법 제58조). 연간 기부 한도는 2,000만원입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "정치자금기부금은 얼마나 공제되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "정당(후원회·선거관리위원회 포함)에 기부한 정치자금은 근로소득금액의 100%까지 공제 대상입니다. 10만원 이하분은 낸 금액의 110분의 100, 10만원 초과 3천만원 이하분은 15%, 3천만원 초과분은 25%를 세액공제합니다(조세특례제한법 제76조). 예를 들어 4천만원을 기부하면 90,909원 + 4,485,000원 + 2,500,000원 = 7,075,909원입니다. 배우자나 부양가족이 낸 정치자금기부금은 합산할 수 없고 본인이 낸 것만 공제됩니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "특례기부금과 일반기부금의 공제율은 몇 퍼센트인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "특례기부금(국가·지방자치단체 기증, 국방헌금, 위문금품, 이재민 구호금품 등), 우리사주조합기부금, 일반기부금(종교단체 포함)을 합친 공제대상 금액의 15%를 공제하고, 1천만원을 초과하는 부분은 30%를 공제합니다(소득세법 제59조의4 제4항). 3천만원 초과분 30%가 아니라 1천만원 초과분 30%이니 주의하세요."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "종교단체 기부금은 한도가 어떻게 다른가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "종교단체에 기부한 금액이 있으면 일반기부금 한도는 근로소득금액에서 앞선 기부금을 뺀 소득금액의 10%에, 그 소득금액의 20%와 종교단체 외 기부금 중 적은 금액을 더한 금액입니다. 종교단체에만 기부하면 한도는 소득금액의 10%까지이고, 종교단체가 없으면 일반기부금 한도는 소득금액의 30%입니다. 종교단체 외 기부금을 먼저 공제합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "보장성보험료는 얼마까지 세액공제되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "기본공제대상자를 피보험자로 하는 보장성보험료는 연 100만원 한도로 12%, 기본공제대상자 중 장애인을 피보험자 또는 수익자로 하는 장애인전용보장성보험료는 연 100만원 한도로 15%를 공제합니다(소득세법 제59조의4 제1항). 두 한도는 따로 적용됩니다. 만기 환급금이 납입보험료를 넘는 저축성 보험은 보장성보험료 공제 대상이 아니고, 그 해에 실제로 납입한 금액만 대상입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "우리사주조합기부금과 가족이 낸 기부금도 공제되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "우리사주조합기부금은 우리사주조합원이 아닌 사람이 우리사주조합에 지출한 금액만 공제 대상이며 한도는 근로소득금액에서 앞선 기부금을 뺀 금액의 30%입니다. 조합원 본인이 자기 조합에 낸 금액은 제외합니다. 특례·일반기부금은 배우자와 기본공제대상 부양가족(나이 제한 없음)이 낸 금액도 합산할 수 있지만, 정치자금·고향사랑·우리사주조합기부금은 본인이 낸 것만 공제됩니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "기부금 세액공제 적용 순서와 이월공제는 어떻게 되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "정치자금기부금 → 고향사랑기부금 → 특례기부금 → 우리사주조합기부금 → 종교단체 외 일반기부금 → 종교단체 일반기부금 순서로 공제합니다. 한도를 넘거나 산출세액을 넘어 공제받지 못한 특례기부금과 일반기부금은 그 다음 과세기간부터 10년 이내에 이월하여 공제할 수 있지만, 정치자금·고향사랑·우리사주조합기부금은 이월공제가 되지 않습니다(소득세법 제61조)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "기부금 세액공제를 받으려면 어떤 서류를 내야 하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "기부금영수증(소득세법 시행규칙 별지 제45호의2 서식)과 기부금명세서(별지 제45호 서식)를 회사에 제출합니다. 국세청 연말정산 간소화 서비스에서 조회되는 기부금은 회사에 자동으로 제공됩니다. 정치자금기부금은 정치자금법에서 정한 별도 영수증을 제출합니다. 기부금 세액공제 대상금액이 100만원 이상이면 표본조사 대상이 될 수 있으니 실제 기부한 영수증을 확인하세요."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    .tool, .card { word-break: keep-all; }
+    h1, h2, h3, .hero .lead, .faq p, .card li, .card p { word-break: keep-all; overflow-wrap: break-word; }
+    [hidden] { display: none !important; }
+    .tool { background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow); margin-bottom:18px; }
+    .tool h2 { margin-top:0; }
+    .field { margin-bottom:16px; }
+    .field label.lbl { display:block; font-size:13px; font-weight:700; color:#374151; margin-bottom:6px; }
+    .hint { font-size:12px; color:var(--muted); margin-top:5px; line-height:1.55; }
+    .money { position:relative; }
+    .money input { width:100%; padding:12px 44px 12px 13px; border:1px solid #d1d5db; border-radius:11px; font-size:17px; font-weight:700; letter-spacing:-0.01em; }
+    .money .unit { position:absolute; right:13px; top:50%; transform:translateY(-50%); font-size:14px; color:var(--muted); font-weight:600; }
+    input[type="text"], input[type="number"], select { width:100%; padding:11px 12px; border:1px solid #d1d5db; border-radius:11px; font-size:15px; background:#fff; color:var(--text); }
+    input:focus, select:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(29,78,216,.12); }
+    .chips { display:flex; gap:8px; flex-wrap:wrap; margin-top:9px; }
+    .hero .chips { margin-top:14px; }
+    .hero .chips span { background:#fff; border:1px solid #c7d5ee; color:#1d4ed8; font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:999px; }
+    .chip { border:1px solid #c7d5ee; background:#fff; color:var(--primary); font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:999px; cursor:pointer; }
+    .chip:hover { background:var(--primary-soft); }
+    .grid2 { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; }
+    .grid3 { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; }
+    @media (max-width:720px){ .grid2, .grid3 { grid-template-columns:1fr; } }
+    .subhead { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:800; color:var(--primary-dark); margin:22px 0 12px; padding-top:16px; border-top:1px dashed var(--border); }
+    .subhead:first-of-type { margin-top:4px; padding-top:0; border-top:0; }
+    .subhead .no { width:22px; height:22px; border-radius:50%; background:var(--primary); color:#fff; font-size:12px; display:inline-flex; align-items:center; justify-content:center; flex:none; }
+    .result-hero { background:linear-gradient(135deg,#1e3a8a,#2563eb); color:#fff; border-radius:16px; padding:24px; margin-bottom:16px; }
+    .result-hero .cap { font-size:13px; opacity:.85; }
+    .result-hero .big { font-size:38px; font-weight:800; letter-spacing:-0.035em; line-height:1.15; margin:2px 0 6px; }
+    .result-hero .sub { font-size:13.5px; opacity:.92; }
+    .result-hero .mini { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:18px; }
+    .result-hero .mini div { background:rgba(255,255,255,.13); border-radius:11px; padding:10px 12px; }
+    .result-hero .mini .k { font-size:11.5px; opacity:.85; }
+    .result-hero .mini .v { font-size:16px; font-weight:800; margin-top:2px; }
+    @media (max-width:620px){ .result-hero .big { font-size:27px; } .result-hero .mini { grid-template-columns:1fr; } }
+    /* 한도 박스 */
+    .limit-box { border:1px solid var(--border); border-radius:14px; padding:16px; background:#f8fafc; margin:0 0 16px; }
+    .limit-head { display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:4px; }
+    .limit-head .t { font-size:13px; font-weight:800; color:#374151; }
+    .limit-head .v { font-size:19px; font-weight:800; color:var(--primary-dark); letter-spacing:-0.02em; }
+    .limit-detail { font-size:12.5px; color:var(--muted); margin:0 0 12px; line-height:1.55; }
+    .limit-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+    @media (max-width:720px){ .limit-grid { grid-template-columns:1fr 1fr; } }
+    .limit-grid .cell { background:#fff; border:1px solid var(--border); border-radius:11px; padding:10px 12px; }
+    .limit-grid .k { font-size:11.5px; color:var(--muted); font-weight:700; line-height:1.45; }
+    .limit-grid .v { font-size:15px; font-weight:800; margin-top:3px; letter-spacing:-0.01em; }
+    .limit-grid .n { font-size:11px; color:var(--muted); margin-top:2px; line-height:1.45; }
+    table.detail th:first-child, table.detail td:first-child { width:22%; }
+    table.detail td.num { text-align:right; font-weight:700; white-space:nowrap; }
+    table.detail td.per { font-size:12.5px; color:var(--muted); }
+    table.detail td.per:nth-child(4) { white-space:nowrap; color:#374151; font-weight:700; }
+    @media (max-width:620px){
+      table th, table td { padding:9px 6px; font-size:12.5px; }
+      table.detail td.num, table.detail td.per { font-size:12px; }
+      table.detail { min-width:640px; table-layout:auto; }
+      table.detail th:first-child, table.detail td:first-child { width:26%; }
+      table.detail td.per { white-space:normal; }
+      table.detail td.per:nth-child(4) { white-space:normal; }
+      .table-scroll.detail-scroll { -webkit-overflow-scrolling:touch; }
+      .scroll-hint { display:block; }
+    }
+    .scroll-hint { display:none; font-size:12px; color:var(--muted); margin:-6px 0 10px; }
+    tr.total-row th, tr.total-row td { background:#f3f6fb; font-weight:800; }
+    .note-mini { font-size:12.5px; color:var(--muted); margin-top:12px; word-break:keep-all; }
+    .faq h3 { font-size:15.5px; margin:18px 0 5px; }
+    .faq p { font-size:14px; color:#4b5563; margin:0; }
+    .rel { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    @media (max-width:620px){ .rel { grid-template-columns:1fr; } }
+    .rel a { display:block; background:#fff; border:1px solid var(--border); border-radius:14px; padding:16px; }
+    .rel a:hover { border-color:#c7d5ee; text-decoration:none; }
+    .rel strong { display:block; font-size:15px; margin-bottom:3px; }
+    .rel span { font-size:13px; color:var(--muted); }
+    .disclaimer-box {
+      word-break: keep-all;
+      border:1px solid #f3d9a4; border-left:5px solid var(--warn); background:var(--warn-soft);
+      border-radius:0 12px 12px 0; padding:14px 16px; margin:0 0 18px; font-size:13.5px; color:#5b4a20;
+    }
+    .disclaimer-box strong { display:block; color:#8a5a06; font-size:14px; margin-bottom:3px; }
+    .disclaimer-box span { display:block; margin-top:6px; font-size:12.5px; color:#7a6a45; }
+    .badge { display:inline-block; font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:999px; background:#eef2ff; color:#3730a3; margin-left:6px; vertical-align:middle; }
+    .stat-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:16px; }
+    @media (max-width:620px){ .stat-row { grid-template-columns:1fr 1fr; } }
+    .stat { background:#fff; border:1px solid var(--border); border-radius:12px; padding:12px 14px; }
+    .stat .k { font-size:11.5px; color:var(--muted); font-weight:700; }
+    .stat .v { font-size:16.5px; font-weight:800; margin-top:3px; letter-spacing:-0.02em; }
+    .verdict { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 14px; }
+    .verdict span { font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:999px; }
+    .verdict .ok { background:#e7f6ee; color:#065f46; border:1px solid #b7e4c9; }
+    .verdict .no { background:#fdecee; color:#8a1c26; border:1px solid #f5c2c7; }
+    .verdict .maybe { background:#fff7e6; color:#8a5a06; border:1px solid #f3d9a4; }
+    .btn-reset { margin-top:6px; border:1px solid #c7d5ee; background:#fff; color:var(--primary); font-size:12.5px; font-weight:700; padding:7px 13px; border-radius:999px; cursor:pointer; }
+    .btn-reset:hover { background:var(--primary-soft); }
+    a, .formula { overflow-wrap:break-word; }
+    .src-list li { margin-bottom:8px; }
+    .steps { counter-reset:step; list-style:none; padding-left:0; margin:0; }
+    .steps li { position:relative; padding-left:30px; margin-bottom:9px; font-size:14px; }
+    .steps li::before { counter-increment:step; content:counter(step); position:absolute; left:0; top:2px; width:20px; height:20px; border-radius:50%; background:var(--primary); color:#fff; font-size:11.5px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>희철리서치랩</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/yearend-tax-calculator/">연말정산</a>
+      <a href="/yearend-medical-edu-calculator/">의료비·교육비 공제</a>
+      <a href="/pension-tax-credit-calculator/">연금 세액공제</a>
+      <a href="/yearend-checklist-extension/">연말정산 체크리스트</a>
+      <a href="/eitc-calculator/">근로장려금</a>
+      <a href="/salary-calculator/">연봉 계산기</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">2026년 귀속 · 2027년 2월 연말정산 기준 · 소득세법 제59조의4 · 조세특례제한법 제58조·제76조 · 무료</span>
+    <h1>연말정산 기부금·보장성보험 세액공제 계산기<br class="pc-only" /> 기부금 한도·공제율부터 보장성보험료까지</h1>
+    <p class="lead">
+      기부금은 종류마다 <strong>한도와 공제율이 다릅니다</strong>.
+      정치자금은 10만원 이하 <strong>100/110</strong>·초과 <strong>15%</strong>·3천만원 초과 <strong>25%</strong>,
+      고향사랑은 2026년부터 10~20만원 구간이 <strong>40%</strong>로 올라가고 20만원 초과는 <strong>15%</strong>(특별재난지역 <strong>30%</strong>),
+      특례·일반·종교단체 기부금은 <strong>15%</strong>와 1천만원 초과분 <strong>30%</strong>입니다.
+      보장성보험료는 일반 연 100만원 한도 <strong>12%</strong>, 장애인전용 연 100만원 한도 <strong>15%</strong>입니다.
+    </p>
+    <div class="chips">
+      <span>고향사랑 10~20만원 40%</span>
+      <span>정치자금 15%·25%</span>
+      <span>일반기부금 1천만원 초과 30%</span>
+      <span>종교단체 한도 10%</span>
+      <span>보장성보험 12%·15%</span>
+    </div>
+  </section>
+
+  <div class="disclaimer-box" role="note">
+    <strong>⚠ 참고용 모의 계산입니다 · 국세청 안내가 아닙니다</strong>
+    이 계산기는 <strong style="display:inline">2026년 12월 19일 기준</strong> 소득세법 제59조의4 제1항·제4항, 같은 법 시행령 제118조의4,
+    조세특례제한법 제58조·제76조·제88조의4 제13항, 국세청 「2026년 원천징수의무자를 위한 연말정산 신고안내」(2026.12.) 169~172쪽·187~199쪽·214~219쪽으로 만든 추정치이며
+    <strong style="display:inline">세무 자문이 아닙니다.</strong>
+    실제 공제액은 회사가 홈택스 간소화자료로 계산한 결과로 정해집니다.
+    <span>최종 확인은 홈택스(hometax.go.kr) 모의계산과 국세상담센터(126)에서 하세요.</span>
+  </div>
+
+  <div class="ad-slot">광고 영역 (상단)</div>
+
+  <div class="stat-row">
+    <div class="stat"><div class="k">보장성보험료</div><div class="v">연 100만원 한도 12%</div></div>
+    <div class="stat"><div class="k">장애인전용 보장성보험</div><div class="v">연 100만원 한도 15%</div></div>
+    <div class="stat"><div class="k">고향사랑 10~20만원</div><div class="v">40% 공제</div></div>
+    <div class="stat"><div class="k">특례·일반·종교단체 기부금</div><div class="v">1천만원 초과분 30%</div></div>
+  </div>
+
+  <section class="tool">
+    <h2 style="margin-top:0"><span class="badge">①</span> 내 기부금·보장성보험료 세액공제 계산</h2>
+
+    <div class="subhead"><span class="no">1</span> 소득</div>
+    <div class="grid2">
+      <div class="field">
+        <label class="lbl" for="gross">본인 총급여액 (2026년 근로소득)</label>
+        <div class="money"><input id="gross" class="money-input" type="text" inputmode="numeric" value="45,000,000" data-default="45,000,000" /><span class="unit">원</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-fill="gross" data-value="30000000">3,000만</button>
+          <button type="button" class="chip" data-fill="gross" data-value="40000000">4,000만</button>
+          <button type="button" class="chip" data-fill="gross" data-value="50000000">5,000만</button>
+          <button type="button" class="chip" data-fill="gross" data-value="65000000">6,500만</button>
+          <button type="button" class="chip" data-fill="gross" data-value="80000000">8,000만</button>
+        </div>
+        <div class="hint">원천징수영수증의 <strong>총급여액</strong>(비과세·퇴직소득 제외)입니다. 기부금 한도는 총급여가 아니라 여기서 <strong>근로소득공제</strong>를 뺀 <strong>근로소득금액</strong>을 기준으로 합니다(소득세법 제47조).</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="insGeneral">일반 보장성보험료 (2026년 납입액)</label>
+        <div class="money"><input id="insGeneral" class="money-input" type="text" inputmode="numeric" value="0" data-default="0" /><span class="unit">원</span></div>
+        <div class="hint">생명·상해·화재·도난·자동차 등 만기 환급금이 납입보험료를 넘지 않는 보장성보험. <strong>연 100만원 한도 · 12%</strong>. 그 해에 실제로 납입한 금액만 해당합니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="insDisabled">장애인전용 보장성보험료 (2026년 납입액)</label>
+        <div class="money"><input id="insDisabled" class="money-input" type="text" inputmode="numeric" value="0" data-default="0" /><span class="unit">원</span></div>
+        <div class="hint">기본공제대상자 중 장애인을 피보험자 또는 수익자로 하는 보험으로 <strong>영수증에 '장애인전용'으로 표시된 것</strong>. <strong>연 100만원 한도 · 15%</strong>(일반 보장성보험료와 한도가 따로입니다).</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="political">정치자금기부금</label>
+        <div class="money"><input id="political" class="money-input" type="text" inputmode="numeric" value="0" data-default="0" /><span class="unit">원</span></div>
+        <div class="hint">정당·후원회·선거관리위원회에 기부한 정치자금. <strong>본인 지출만</strong> · 한도 근로소득금액 100% · <strong>10만원 이하 100/110, 초과 15%, 3천만원 초과 25%</strong></div>
+      </div>
+    </div>
+
+    <div class="subhead"><span class="no">2</span> 기부금 (2026년에 실제로 납부한 금액 · 영수증 확인)</div>
+    <div class="grid2">
+      <div class="field">
+        <label class="lbl" for="hometown">고향사랑기부금 (일반)</label>
+        <div class="money"><input id="hometown" class="money-input" type="text" inputmode="numeric" value="0" data-default="0" /><span class="unit">원</span></div>
+        <div class="hint">지방자치단체에 기부한 고향사랑기부금. <strong>본인 지출만</strong> · 연 2,000만원 한도<br />2026년부터 <strong>10만원 이하 100/110 · 10~20만원 40% · 20만원 초과 15%</strong></div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="hometownDisaster">고향사랑기부금 (특별재난지역)</label>
+        <div class="money"><input id="hometownDisaster" class="money-input" type="text" inputmode="numeric" value="0" data-default="0" /><span class="unit">원</span></div>
+        <div class="hint">특별재난지역으로 선포된 지방자치단체에 <strong>선포일부터 3개월 이내</strong> 기부한 금액. 위 합계의 20만원 초과 구간에서 <strong>30%</strong>를 적용합니다(위 일반 칸과 합산해 연 2,000만원 한도).</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="special">특례기부금</label>
+        <div class="money"><input id="special" class="money-input" type="text" inputmode="numeric" value="0" data-default="0" /><span class="unit">원</span></div>
+        <div class="hint">국가·지방자치단체에 무상 기증, 국방헌금, 국군장병 위문금품, 천재지변 이재민 구호금품 등. 한도 (근로소득금액−정치자금−고향사랑) 100% · 공제율 <strong>15%</strong>(합계 1천만원 초과분 30%)</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="esop">우리사주조합기부금</label>
+        <div class="money"><input id="esop" class="money-input" type="text" inputmode="numeric" value="0" data-default="0" /><span class="unit">원</span></div>
+        <div class="hint">우리사주조합원이 <strong>아닌 사람</strong>이 우리사주조합에 지출한 기부금. 한도 (근로소득금액−정치−고향−특례) 30% · 공제율 <strong>15%</strong>(1천만원 초과분 30%) · 조합원 본인이 자기 조합에 낸 금액은 제외</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="nonReligion">일반기부금 (종교단체 외)</label>
+        <div class="money"><input id="nonReligion" class="money-input" type="text" inputmode="numeric" value="0" data-default="0" /><span class="unit">원</span></div>
+        <div class="hint">사회복지·문화·예술·교육·자선 단체, 노동조합·교원단체 회비 등 지정기부금. 종교단체 기부가 없으면 한도 <strong>소득금액 30%</strong>, 있으면 <strong>소득금액 20%</strong> 안에서 종교단체 외 기부금이 먼저 공제됩니다. 공제율 15%·1천만원 초과분 30%</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="religion">종교단체 기부금</label>
+        <div class="money"><input id="religion" class="money-input" type="text" inputmode="numeric" value="0" data-default="0" /><span class="unit">원</span></div>
+        <div class="hint">주무관청에 등록된 종교단체에 기부한 금액. 기부가 있으면 일반기부금 한도는 <strong>소득금액×10% + min(소득금액×20%, 종교단체 외 지급액)</strong>이 됩니다. 공제율 15%·1천만원 초과분 30%</div>
+      </div>
+    </div>
+    <button type="button" class="btn-reset" id="resetBtn">입력 초기화</button>
+
+    <div style="margin-top:22px">
+      <div class="limit-box">
+        <div class="limit-head">
+          <span class="t">근로소득금액 (기부금 한도의 기준)</span>
+          <span class="v" id="earnedIncome">33,000,000원</span>
+        </div>
+        <p class="limit-detail" id="earnedDetail">총급여 45,000,000원 − 근로소득공제 12,000,000원 = 근로소득금액 33,000,000원</p>
+        <div class="limit-grid">
+          <div class="cell">
+            <div class="k">정치자금 한도</div>
+            <div class="v" id="limitPolitical">33,000,000원</div>
+            <div class="n">근로소득금액 × 100%</div>
+          </div>
+          <div class="cell">
+            <div class="k">고향사랑 한도</div>
+            <div class="v" id="limitHometown">20,000,000원</div>
+            <div class="n">(근로소득금액−정치) × 100% · 연 2,000만원</div>
+          </div>
+          <div class="cell">
+            <div class="k" id="limitGeneralLabel">일반기부금 한도 (종교단체 없음)</div>
+            <div class="v" id="limitGeneral">9,900,000원</div>
+            <div class="n" id="limitGeneralNote">소득금액×30%</div>
+          </div>
+          <div class="cell">
+            <div class="k">기부금 공제대상 합계</div>
+            <div class="v" id="giftEligibleTotal">0원</div>
+            <div class="n" id="giftInputTotal">기부금 입력 합계 0원</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-hero">
+        <div class="cap">2026년 귀속 보장성보험료 + 기부금 세액공제</div>
+        <div class="big" id="bigCredit">0원</div>
+        <div class="sub" id="bigSub">금액을 입력하면 바로 계산됩니다.</div>
+        <div class="mini">
+          <div><div class="k">보장성보험료 세액공제</div><div class="v" id="miniInsurance">0원</div></div>
+          <div><div class="k">기부금 세액공제</div><div class="v" id="miniDonation">0원</div></div>
+          <div><div class="k">공제대상 금액</div><div class="v" id="miniDeductible">0원</div></div>
+        </div>
+      </div>
+
+      <div class="verdict" id="verdict"></div>
+
+      <div class="table-scroll detail-scroll">
+        <table class="detail">
+          <thead>
+            <tr><th>항목</th><th style="text-align:right">입력 금액</th><th style="text-align:right">공제대상</th><th>공제율 · 세액</th><th>비고</th></tr>
+          </thead>
+          <tbody id="detailBody"></tbody>
+        </table>
+      </div>
+      <p class="scroll-hint">표를 좌우로 밀면 입력 금액과 비고까지 볼 수 있습니다.</p>
+      <p class="note-mini" id="resultNote"></p>
+    </div>
+  </section>
+
+  <div class="ad-slot">광고 영역 (중단)</div>
+
+  <h2>2026년 귀속 기부금·보장성보험료 세액공제 한 표</h2>
+  <div class="card">
+    <p style="margin-top:0;font-size:13.5px;color:var(--muted)">
+      기부금은 <strong>정치자금 → 고향사랑 → 특례 → 우리사주조합 → 종교단체 외 일반 → 종교단체 일반</strong> 순서로 한도를 채우며 공제합니다.
+      한도의 기준이 되는 '소득금액'은 직장인은 <strong>근로소득금액</strong>(총급여 − 근로소득공제)이고, 앞선 기부금을 뺀 금액입니다.
+    </p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>구분</th><th>대상</th><th style="text-align:right">공제대상 한도</th><th style="text-align:right">세액공제율</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>보장성보험료</td><td>기본공제대상자를 피보험자로 하는 보장성보험료</td><td style="text-align:right">연 100만원</td><td style="text-align:right">12%</td></tr>
+          <tr><td>장애인전용 보장성보험료</td><td>기본공제대상자 중 장애인을 피보험자·수익자로 하는 장애인전용보험</td><td style="text-align:right">연 100만원</td><td style="text-align:right">15%</td></tr>
+          <tr><td>정치자금기부금</td><td>정당·후원회·선거관리위원회 (본인 지출만)</td><td style="text-align:right">근로소득금액 100%</td><td style="text-align:right">10만원 이하 100/110<br />10만원 초과~3천만원 15%<br />3천만원 초과 25%</td></tr>
+          <tr><td>고향사랑기부금</td><td>지방자치단체 (본인 지출만)</td><td style="text-align:right">(근로소득금액−정치자금) 100%<br />연 2,000만원</td><td style="text-align:right">10만원 이하 100/110<br />10~20만원 40%<br />20만원 초과 15%<br />(특별재난지역 20만원 초과 30%)</td></tr>
+          <tr><td>특례기부금</td><td>국가·지방자치단체 기증, 국방헌금, 위문금품, 이재민 구호금품 등</td><td style="text-align:right">(근로소득금액−정치−고향) 100%</td><td style="text-align:right" rowspan="2">특례 + 우리사주 + 일반 합계<br />1천만원 이하 15%<br />1천만원 초과분 30%</td></tr>
+          <tr><td>우리사주조합기부금</td><td>조합원이 아닌 사람이 우리사주조합에 지출</td><td style="text-align:right">(근로소득금액−정치−고향−특례) 30%</td></tr>
+          <tr><td>일반기부금 (종교단체 외)</td><td>사회복지·문화·예술·교육·자선 단체, 노동조합·교원단체 회비 등</td><td style="text-align:right">종교단체 없음: 소득금액 30%<br />종교단체 있음: 소득금액 20%<br />(종교단체 외 기부금 먼저 공제)</td><td style="text-align:right">15%<br />1천만원 초과분 30%</td></tr>
+          <tr><td>종교단체 기부금</td><td>주무관청에 등록된 종교단체</td><td style="text-align:right">종교단체 있음: 소득금액 10% +<br />min(소득금액 20%, 종교단체 외 지급액)</td><td style="text-align:right">15%<br />1천만원 초과분 30%</td></tr>
+          <tr class="total-row"><td colspan="4">한도 초과로 공제하지 못한 특례기부금·일반기부금은 다음 과세기간부터 10년 이내 이월공제. 정치자금·고향사랑·우리사주조합기부금은 이월공제 없음(소득세법 제61조).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin:12px 0 0;font-size:13px;color:var(--muted)">
+      근거: 소득세법 제59조의4 제1항·제4항 [법률 제21221호, 2025. 12. 23., 일부개정, 시행 2026. 1. 1.], 같은 법 시행령 제118조의4(보험료세액공제) [대통령령 제36878호, 2026. 12. 1., 시행 2026. 12. 3.],
+      조세특례제한법 제58조(고향사랑기부금)·제76조(정치자금기부금)·제88조의4 제13항(우리사주조합기부금),
+      국세청 「2026년 원천징수의무자를 위한 연말정산 신고안내」(2026.12.) 169~172쪽·187~199쪽 (확인 2026-12-19)
+    </p>
+  </div>
+
+  <h2>기부금 세액공제 계산 순서</h2>
+  <div class="card">
+    <ol class="steps">
+      <li><strong>정치자금기부금</strong> — 한도 근로소득금액 100%. 10만원 이하 100/110, 10만원 초과~3천만원 15%, 3천만원 초과 25%.</li>
+      <li><strong>고향사랑기부금</strong> — 한도 (근로소득금액−정치자금) 100%, 연 2,000만원. 10만원 이하 100/110, 10~20만원 40%, 20만원 초과~2,000만원 15%(특별재난지역 20만원 초과분 30%).</li>
+      <li><strong>특례기부금</strong> — 한도 (근로소득금액−정치−고향) 100%.</li>
+      <li><strong>우리사주조합기부금</strong> — 한도 (근로소득금액−정치−고향−특례) 30%. 조합원 본인이 자기 조합에 낸 금액은 제외.</li>
+      <li><strong>일반기부금 (종교단체 외 → 종교단체)</strong> — 3~6단계 기부금을 합쳐 1천만원까지 15%, 1천만원 초과분은 30%. 종교단체가 있으면 한도는 소득금액×10% + min(소득금액×20%, 종교단체 외 지급액), 없으면 소득금액×30%.</li>
+    </ol>
+    <p style="margin:10px 0 0;font-size:13px;color:var(--muted)">
+      ※ 배우자·기본공제대상 부양가족(나이 제한 없음)이 낸 특례·일반기부금도 합산할 수 있습니다. 다만 소득금액 100만원(근로소득만 있으면 총급여 500만원)을 넘는 가족이 낸 기부금이나 다른 거주자의 기본공제를 받는 사람이 낸 기부금은 제외됩니다.
+    </p>
+  </div>
+
+  <h2>2026년 귀속분에서 달라진 점</h2>
+  <div class="card">
+    <ul>
+      <li><strong>고향사랑기부금 10만원 초과 20만원 이하 구간이 40%로 상향</strong> — 2026년 1월 1일 이후 기부하는 분부터 적용됩니다(전에는 15%). 10만원 이하 100/110, 20만원 초과~2,000만원 15%, 특별재난지역 20만원 초과분 30%는 그대로입니다. 연간 기부 한도는 2,000만원입니다.</li>
+      <li><strong>정치자금기부금·특례·일반·종교단체 기부금 공제율은 그대로</strong> — 정치자금 100/110·15%·25%, 특례·우리사주·일반 15%와 1천만원 초과분 30%, 보장성보험료 연 100만원 한도 12%·장애인전용 15%가 2026년에도 같습니다.</li>
+      <li><strong>2026년 교육비 공제의 기본공제대상자 소득요건은 폐지</strong>되었지만, 기부금·보험료는 기본공제대상자 요건(소득금액 100만원 이하 등)을 그대로 따릅니다. 자녀 교육비는 <a href="/yearend-medical-edu-calculator/">의료비·교육비 세액공제 계산기</a>에서 계산하세요.</li>
+    </ul>
+  </div>
+
+  <h2>자주 틀리는 계산 5가지</h2>
+  <div class="card">
+    <ol>
+      <li><strong>"일반기부금은 3천만원 초과분이 30%"</strong> — 아닙니다. 특례·우리사주·일반기부금을 합친 금액이 <strong>1천만원</strong>을 넘으면 그 초과분에 30%를 적용합니다(소득세법 제59조의4 제4항).</li>
+      <li><strong>"기부금 한도는 총급여 기준"</strong> — 아닙니다. 총급여에서 근로소득공제를 뺀 <strong>근로소득금액</strong>이 기준입니다. 총급여 4,500만원이면 근로소득공제 1,200만원을 뺀 3,300만원이 기준입니다.</li>
+      <li><strong>"종교단체 기부금도 30%까지 한도"</strong> — 아닙니다. 종교단체 기부금이 있으면 일반기부금 한도는 소득금액×10% + min(소득금액×20%, 종교단체 외 지급액)이라, 종교단체에만 기부하면 한도는 소득금액의 10%에 그칩니다.</li>
+      <li><strong>"배우자가 낸 고향사랑기부금도 합산"</strong> — 아닙니다. 정치자금·고향사랑·우리사주조합기부금은 <strong>본인이 낸 것만</strong> 공제됩니다. 배우자·부양가족 기부금을 합산할 수 있는 것은 특례·일반기부금입니다.</li>
+      <li><strong>"보험료는 낸 만큼 다 공제"</strong> — 아닙니다. 일반 보장성보험료와 장애인전용보장성보험료는 각각 <strong>연 100만원</strong>이 한도이고, 만기 환급금이 납입보험료를 넘는 저축성 보험은 보장성보험료 공제 대상이 아닙니다.</li>
+    </ol>
+  </div>
+
+  <h2>근거 자료 (1차 출처)</h2>
+  <div class="card">
+    <ul class="src-list">
+      <li><a href="https://www.law.go.kr/법령/소득세법" target="_blank" rel="noopener">소득세법 제59조의4(특별세액공제) 제1항·제4항</a> — 보장성보험료 12%·장애인전용 15% 각 연 100만원 한도, 기부금 15%·1천만원 초과분 30%, 종교단체 유무에 따른 일반기부금 한도(10% + min(20%, 종교단체 외 기부금) / 30%). [법률 제21221호, 시행 2026. 1. 1.] (확인 2026-12-19)</li>
+      <li><a href="https://www.law.go.kr/법령/소득세법시행령" target="_blank" rel="noopener">소득세법 시행령 제118조의4(보험료세액공제)</a> — 장애인전용보장성보험료의 의미, 보장성보험의 범위(생명·상해·화재·도난 등), 임차보증금 반환보증(3억원 초과 제외). (확인 2026-12-19)</li>
+      <li><a href="https://www.law.go.kr/법령/조세특례제한법" target="_blank" rel="noopener">조세특례제한법 제58조(고향사랑기부금), 제76조(정치자금기부금), 제88조의4 제13항(우리사주조합기부금)</a> — 고향사랑 10만원 이하 110분의 100·10~20만원 40%·20만원 초과 15%(특별재난지역 30%), 정치자금 100/110·15%·25%, 우리사주조합기부금 한도 30%. [시행 2026. 9. 18.] (확인 2026-12-19)</li>
+      <li><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=238938" target="_blank" rel="noopener">국세청 「2026년 원천징수의무자를 위한 연말정산 신고안내」</a> — 169~172쪽(보험료 세액공제), 187~199쪽(기부금 세액공제·이월공제·적용순서), 214~219쪽(근로소득공제 표·종합사례의 기부금 세액공제 274,318원·보험료 120,000원), 29쪽 개정세법(고향사랑기부금 세액공제 확대). (확인 2026-12-19)</li>
+      <li><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7874&amp;mi=6425" target="_blank" rel="noopener">국세청 「연말정산 &gt; 특별세액공제」</a> — 보험료 세액공제 대상금액 한도 및 세액공제율 표, 보장성보험료·장애인전용보장성보험료 구분. (확인 2026-12-19)</li>
+      <li><a href="https://call.nts.go.kr/call/qna/selectQnaInfo.do?ctgId=CTG11911&amp;mi=1318" target="_blank" rel="noopener">국세청 국세상담센터 「자주 묻는 Q&amp;A — 기부금 세액공제」</a> — 정치자금 4천만원 계산사례(7,075,909원), 본인 지출만 공제되는 기부금, 공제 순서, 이월공제. (확인 2026-12-19)</li>
+      <li><a href="https://www.hometax.go.kr" target="_blank" rel="noopener">홈택스</a> — 연말정산 간소화자료(보험료·기부금) 조회, 모의계산. (확인 2026-12-19)</li>
+    </ul>
+    <p style="margin-bottom:0;font-size:13px;color:var(--muted)">
+      ※ 법령과 국세청 안내는 개정될 수 있습니다. 신고 직전에 국가법령정보센터와 국세청 자료에서 시행 중인 기준을 다시 확인하세요.
+    </p>
+  </div>
+
+  <h2>함께 보면 좋은 계산기</h2>
+  <div class="rel">
+    <a href="/yearend-medical-edu-calculator/"><strong>의료비·교육비 세액공제 계산기</strong><span>총급여 3% 문턱·700만원 한도·교육비 1명당 한도까지 계산</span></a>
+    <a href="/pension-tax-credit-calculator/"><strong>연금저축·IRP 세액공제 계산기</strong><span>연금저축 600만·합산 900만원 한도와 12%·15% 공제</span></a>
+    <a href="/yearend-tax-calculator/"><strong>2026 연말정산 환급액 계산기</strong><span>카드·연금·월세·부양가족 공제를 합친 환급액</span></a>
+    <a href="/yearend-checklist-extension/"><strong>2026 연말정산 서류·공제 체크리스트</strong><span>간소화자료에 안 나오는 서류 40항목 점검</span></a>
+    <a href="/eitc-calculator/"><strong>근로장려금·자녀장려금 모의계산기</strong><span>소득이 적은 해에 연말정산과 함께 확인할 장려금</span></a>
+    <a href="/salary-calculator/"><strong>연봉 실수령액 계산기</strong><span>총급여액에서 4대보험·소득세를 뺀 월 실수령액</span></a>
+  </div>
+
+  <h2>함께 많이 찾는 책</h2>
+  <div class="books">
+    <a class="book-card" href="https://link.coupang.com/a/jwFhJ48H1O" target="_blank" rel="noopener sponsored">
+      <span class="tag">연말정산·공제</span>
+      <h3>연말정산 서류·소득공제 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>기부금영수증과 보험료납입증명서를 챙기고 공제 항목을 점검할 때 참고할 책을 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+    <a class="book-card" href="https://link.coupang.com/a/jwNBtv7N12" target="_blank" rel="noopener sponsored">
+      <span class="tag">연금·노후</span>
+      <h3>연금저축·노후자금 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>연말정산에서 기부금·보장성보험료와 함께 챙기는 연금계좌 세액공제(12%·15%)를 이해할 때 볼 책을 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+  </div>
+  <p class="affiliate-disclosure">
+    이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    위 링크는 특정 상품이 아닌 쿠팡 검색 결과로 연결되며, 가격·재고·배송 조건은 쿠팡에서 확인하세요.
+  </p>
+
+  <div class="ad-slot">광고 영역 (하단)</div>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="card faq">
+    <h3>고향사랑기부금 세액공제는 2026년에 어떻게 달라졌나요?</h3>
+    <p>2026년 1월 1일 이후 기부하는 분부터 10만원 초과 20만원 이하 구간의 공제율이 15%에서 40%로 올라갔습니다. 10만원 이하분은 낸 금액의 110분의 100, 20만원 초과 2천만원 이하분은 15%이며, 특별재난지역으로 선포된 지방자치단체에 선포일부터 3개월 이내 기부한 20만원 초과분은 30%를 공제합니다(조세특례제한법 제58조). 연간 기부 한도는 2,000만원입니다.</p>
+
+    <h3>정치자금기부금은 얼마나 공제되나요?</h3>
+    <p>정당(후원회·선거관리위원회 포함)에 기부한 정치자금은 근로소득금액의 100%까지 공제 대상입니다. 10만원 이하분은 낸 금액의 110분의 100, 10만원 초과 3천만원 이하분은 15%, 3천만원 초과분은 25%를 세액공제합니다(조세특례제한법 제76조). 예를 들어 4천만원을 기부하면 90,909원 + 4,485,000원 + 2,500,000원 = 7,075,909원입니다. 배우자나 부양가족이 낸 정치자금기부금은 합산할 수 없고 본인이 낸 것만 공제됩니다.</p>
+
+    <h3>특례기부금과 일반기부금의 공제율은 몇 퍼센트인가요?</h3>
+    <p>특례기부금(국가·지방자치단체 기증, 국방헌금, 위문금품, 이재민 구호금품 등), 우리사주조합기부금, 일반기부금(종교단체 포함)을 합친 공제대상 금액의 15%를 공제하고, 1천만원을 초과하는 부분은 30%를 공제합니다(소득세법 제59조의4 제4항). 3천만원 초과분 30%가 아니라 1천만원 초과분 30%이니 주의하세요.</p>
+
+    <h3>종교단체 기부금은 한도가 어떻게 다른가요?</h3>
+    <p>종교단체에 기부한 금액이 있으면 일반기부금 한도는 근로소득금액에서 앞선 기부금을 뺀 소득금액의 10%에, 그 소득금액의 20%와 종교단체 외 기부금 중 적은 금액을 더한 금액입니다. 종교단체에만 기부하면 한도는 소득금액의 10%까지이고, 종교단체가 없으면 일반기부금 한도는 소득금액의 30%입니다. 종교단체 외 기부금을 먼저 공제합니다.</p>
+
+    <h3>보장성보험료는 얼마까지 세액공제되나요?</h3>
+    <p>기본공제대상자를 피보험자로 하는 보장성보험료는 연 100만원 한도로 12%, 기본공제대상자 중 장애인을 피보험자 또는 수익자로 하는 장애인전용보장성보험료는 연 100만원 한도로 15%를 공제합니다(소득세법 제59조의4 제1항). 두 한도는 따로 적용됩니다. 만기 환급금이 납입보험료를 넘는 저축성 보험은 보장성보험료 공제 대상이 아니고, 그 해에 실제로 납입한 금액만 대상입니다.</p>
+
+    <h3>우리사주조합기부금과 가족이 낸 기부금도 공제되나요?</h3>
+    <p>우리사주조합기부금은 우리사주조합원이 아닌 사람이 우리사주조합에 지출한 금액만 공제 대상이며 한도는 근로소득금액에서 앞선 기부금을 뺀 금액의 30%입니다. 조합원 본인이 자기 조합에 낸 금액은 제외합니다. 특례·일반기부금은 배우자와 기본공제대상 부양가족(나이 제한 없음)이 낸 금액도 합산할 수 있지만, 정치자금·고향사랑·우리사주조합기부금은 본인이 낸 것만 공제됩니다.</p>
+
+    <h3>기부금 세액공제 적용 순서와 이월공제는 어떻게 되나요?</h3>
+    <p>정치자금기부금 → 고향사랑기부금 → 특례기부금 → 우리사주조합기부금 → 종교단체 외 일반기부금 → 종교단체 일반기부금 순서로 공제합니다. 한도를 넘거나 산출세액을 넘어 공제받지 못한 특례기부금과 일반기부금은 그 다음 과세기간부터 10년 이내에 이월하여 공제할 수 있지만, 정치자금·고향사랑·우리사주조합기부금은 이월공제가 되지 않습니다(소득세법 제61조).</p>
+
+    <h3>기부금 세액공제를 받으려면 어떤 서류를 내야 하나요?</h3>
+    <p>기부금영수증(소득세법 시행규칙 별지 제45호의2 서식)과 기부금명세서(별지 제45호 서식)를 회사에 제출합니다. 국세청 연말정산 간소화 서비스에서 조회되는 기부금은 회사에 자동으로 제공됩니다. 정치자금기부금은 정치자금법에서 정한 별도 영수증을 제출합니다. 기부금 세액공제 대상금액이 100만원 이상이면 표본조사 대상이 될 수 있으니 실제 기부한 영수증을 확인하세요.</p>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="푸터 메뉴">
+      <a href="/">홈</a>
+      <a href="/yearend-donation-insurance-calculator/">기부금·보장성보험 세액공제 계산기</a>
+      <a href="/yearend-medical-edu-calculator/">의료비·교육비 세액공제 계산기</a>
+      <a href="/yearend-tax-calculator/">연말정산 계산기</a>
+      <a href="/pension-tax-credit-calculator/">연금저축 세액공제</a>
+      <a href="/yearend-checklist-extension/">연말정산 체크리스트</a>
+      <a href="/eitc-calculator/">근로장려금 계산기</a>
+      <a href="/salary-calculator/">연봉 계산기</a>
+      <a href="/about.html">사이트 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </nav>
+    <p>© 2026 희철리서치랩 · 생활·재테크 계산기 허브</p>
+    <p class="disclaimer">
+      이 페이지의 계산 결과는 일반적인 정보 제공을 위한 참고용 모의 계산이며, 국세청의 공식 안내나 세무 자문이 아닙니다.
+      실제 공제액은 소득·부양가족 구성·증빙에 따라 달라지고 회사의 연말정산 결과로 확정됩니다.
+      신고 전 홈택스 모의계산과 국세상담센터(126)에서 확인하세요.
+    </p>
+    <p class="disclaimer">
+      이 사이트의 글·계산기·화면은 100% 직접 작성·제작한 것이며, 다른 사이트의 코드나 문구를 복제하지 않았습니다.
+    </p>
+  </div>
+</footer>
+
+<script src="/yearend-donation-insurance-calculator/calc.js"></script>
+</body>
+</html>
