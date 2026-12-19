@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>구독·멤버십 갱신일 &amp; 연간 누수 리포트 — 크롬 확장프로그램 (다음 결제일 D-Day · 연간 누수 · 절감 시뮬레이터)</title>
+  <meta name="description" content="구독·멤버십의 다음 결제일을 D-Day로 계산하고 연간 총지출과 미사용 누수를 리포트하는 크롬 확장프로그램. 월간·분기·연간 자동 환산, 7일 이내 임박 갱신 배지, 유지·해지예정·휴면 상태, 해지 절감 시뮬레이터, 분류별 SVG 도넛·막대 차트, 한국어·영어, EUC-KR CSV·JSON 백업. 요청 권한은 storage 하나, 서버 전송 없음, Manifest V3." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/subscription-tracker-extension/" />
+  <meta property="og:title" content="구독·멤버십 갱신일 &amp; 연간 누수 리포트 — 크롬 확장프로그램" />
+  <meta property="og:description" content="다음 결제일 D-Day, 7일 이내 임박 갱신, 연간 누수 리포트와 해지 절감 시뮬레이터. 데이터는 브라우저에만 저장됩니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freebunker93-lab.github.io/subscription-tracker-extension/" />
+  <meta property="og:image" content="https://freebunker93-lab.github.io/subscription-tracker-extension/img/cover-1280x720.png" />
+  <meta property="og:site_name" content="희철리서치랩 생활·재테크 계산기" />
+  <link rel="icon" href="/subscription-tracker-extension/img/icon128.png" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6977259248859342" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "구독·멤버십 갱신일 & 연간 누수 리포트 (Subscription & Renewal Tracker)",
+  "url": "https://freebunker93-lab.github.io/subscription-tracker-extension/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Chrome, Edge, Brave, Whale (Chromium)",
+  "softwareVersion": "1.0.0",
+  "inLanguage": [
+    "ko",
+    "en"
+  ],
+  "description": "구독·멤버십의 다음 결제일을 D-Day로 계산하고 월간·분기·연간 결제를 월 환산·연간 금액으로 바꿔 연간 누수 리포트와 해지 절감 시뮬레이터를 보여 주는 크롬 확장프로그램. EUC-KR CSV 내보내기, JSON 백업, 한국어·영어 UI, 로컬 저장.",
+  "featureList": "다음 결제일 자동 계산과 D-Day 정렬, 7일 이내 임박 갱신 강조와 툴바 배지, 월간·분기·연간 월 환산·연간 환산, 유지·해지예정·휴면 상태, 미사용 해지 시 연간 절감액 시뮬레이터, 분류별 SVG 도넛·막대 차트, 통화별 합산, 한국어·영어 전환, EUC-KR·UTF-8 CSV, JSON 백업·복원, 오프라인 저장",
+  "offers": {
+    "@type": "Offer",
+    "price": "5",
+    "priceCurrency": "USD",
+    "url": "https://bunkerfree2.gumroad.com/l/subscription-tracker-extension"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "희철리서치랩"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "구독 갱신일은 어떻게 계산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "첫 결제일(기준일)과 결제 주기(매월·매분기·매년)를 넣으면 오늘 날짜 이후의 가장 가까운 결제일을 계산합니다. 1월 31일처럼 없는 날짜는 그 달 마지막 날로 맞추고(1월 31일 → 2월 28일 → 3월 31일), 지난 결제일은 자동으로 다음 주기로 넘어갑니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "월 환산·연간 금액은 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "매월 결제는 금액 그대로, 매분기 결제는 3으로 나눈 값, 매년 결제는 12로 나눈 값을 월 환산액으로 씁니다. 연간 금액은 매월 ×12, 매분기 ×4, 매년은 금액 그대로입니다. 반올림은 화면 표시에서만 적용합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "7일 이내 임박 갱신은 어떻게 표시되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "다음 결제일까지 남은 날이 7일 이하인 구독을 목록에서 주황색 D-Day 배지로 강조하고, 리포트 맨 위 '7일 이내 임박 갱신'에 모아 보여 주며, 툴바 아이콘 배지에 건수를 표시합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "유지·해지예정·휴면은 무엇이 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "유지와 해지예정은 지금 청구되는 구독이라 월·연간 합계와 차트에 포함합니다. 휴면은 청구되지 않는 구독이라 합계와 차트에서 빼고 '재개 시 연간' 금액으로만 따로 보여 줍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "미사용 해지 시 연간 절감액은 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "각 구독의 '사용 여부'를 미사용으로 바꾸면 연간 비용 합계를 '미사용 연간 비용'으로 보여 주고, 절감 시뮬레이터에서 미사용 항목을 기본으로 체크해 해지했을 때의 연간·월 절감액과 절감 후 연간 총지출, 절감률을 계산합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "원화와 달러를 함께 넣으면 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "임의의 환율로 합치지 않고 통화별로 따로 합산해 '1,831,280원 · $379'처럼 함께 보여 줍니다. 차트와 절감 시뮬레이터도 통화별로 따로 계산합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "CSV 내보내기는 어떤 형식인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이름, 분류, 금액, 통화, 결제 주기, 월 환산, 연간, 다음 결제일, D-Day, 상태, 사용 여부 열의 CSV입니다. EUC-KR은 한국 엑셀에서 한글이 깨지지 않는 형식이고, UTF-8은 구글시트·메모장에서 쓰기 좋습니다. JSON 백업으로 다른 크롬에 그대로 복원할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "구독 정보가 어디로 전송되나요? 무료인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "어디에도 전송되지 않습니다. 요청 권한은 storage 하나뿐이고 host 권한·콘텐츠 스크립트·분석·광고가 없습니다. 검로드에서 5달러에 판매하며, 설치 후 계정 로그인은 필요 없고 30일 안에는 영수증에 회신하면 전액 환불됩니다."
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+    .hero h1 { margin-bottom: 6px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 20px; }
+    .chips span { font-size: 13px; font-weight: 700; color: var(--text); background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 6px 13px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0 8px; }
+    .cta-row .small { font-size: 12.5px; color: var(--muted); }
+    .screens { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 800px) { .screens { grid-template-columns: 1fr; } }
+    .shot { margin: 0; }
+    .shot img { width: 100%; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 8px 24px rgba(16, 26, 60, .10); }
+    .shot.wide { margin: 18px 0 6px; }
+    .shot.wide img { max-width: 780px; }
+    .shot figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
+    .tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 700px) { .tool-grid { grid-template-columns: 1fr; } }
+    .tool-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px 17px; box-shadow: var(--shadow); }
+    .tool-card h3 { margin: 4px 0 8px; font-size: 16px; }
+    .tool-card p { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+    .tool-card .tagline { display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: .02em; color: #1b2559; background: #e8edff; border-radius: 999px; padding: 3px 9px; }
+    .tool-card .meta { font-size: 12.5px; color: #7d879d; margin: 0; }
+    .steps { counter-reset: s; list-style: none; padding: 0; }
+    .steps li { counter-increment: s; position: relative; padding-left: 44px; margin-bottom: 14px; }
+    .steps li::before { content: counter(s); position: absolute; left: 0; top: -2px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: #e8edff; color: #1b2559; font-weight: 800; font-size: 13px; }
+    code.f { background: #f2f3f7; border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; font-size: 13px; }
+    table.calc { width: 100%; border-collapse: collapse; }
+    table.calc th, table.calc td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; font-size: 14px; vertical-align: top; }
+    table.calc th { color: var(--muted); font-size: 12.5px; }
+    .table-scroll { overflow-x: auto; }
+    .privacy-list { padding-left: 20px; }
+    .privacy-list li { font-size: 14.5px; }
+    .faq details { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 9px; }
+    .faq summary { cursor: pointer; font-weight: 800; font-size: 14.5px; }
+    .faq details p { margin: 9px 0 0; }
+    .rel { display: grid; gap: 10px; }
+    .rel a { display: block; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 13px 15px; }
+    .rel a strong { display: block; font-size: 14.8px; color: var(--primary); }
+    .rel a span { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+    pre.sample { background: #101a30; color: #dfe7ff; border-radius: 12px; padding: 14px 16px; font-size: 13px; overflow-x: auto; line-height: 1.55; }
+    pre.sample b { color: #6fe3c0; font-weight: 700; }
+    pre.sample i { color: #f2b73d; font-style: normal; }
+    main, p, li, td, th { word-break: keep-all; }
+    .ad-slot { margin: 18px 0; }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>희철리서치랩</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/freelancer-tax-refund-calculator/">프리랜서 3.3%</a>
+      <a href="/vat-simple-tax-calculator/">부가세·간이과세</a>
+      <a href="/yearend-tax-calculator/">연말정산</a>
+      <a href="/monthly-budget-analyzer-extension/">월별 가계부 리포트 확장</a>
+      <a href="/subscription-tracker-extension/" aria-current="page">구독 갱신 리포트 확장</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">Chrome 확장프로그램 · v1.0.0 · Manifest V3 · $5</span>
+    <h1>다음 결제일도, 새는 구독료도 한 팝업에</h1>
+    <p class="lead">
+      정기 구독과 멤버십을 넣으면 <strong>다음 결제일을 자동으로 계산</strong>해 <strong>D-Day 순으로 정렬</strong>하고,
+      <strong>7일 이내 임박 갱신</strong>을 강조합니다. 매월·매분기·매년 결제를 <strong>월 환산·연간 금액</strong>으로 바꿔
+      <strong>연간 누수 리포트</strong>와 <strong>분류별 SVG 도넛·막대 차트</strong>를 보여 주고,
+      해지할 구독을 체크하면 <strong>연간 절감액</strong>이 바로 나옵니다. 한국어·영어 전환, <strong>EUC-KR CSV</strong> 내보내기,
+      <strong>JSON 백업·복원</strong>까지. 요청 권한은 <strong>storage 하나</strong>, 네트워크 요청은 <strong>0건</strong>입니다.
+    </p>
+    <div class="chips">
+      <span>월간·분기·연간 환산</span>
+      <span>다음 결제일 D-Day 자동</span>
+      <span>7일 이내 임박 갱신 · 툴바 배지</span>
+      <span>유지·해지예정·휴면</span>
+      <span>연간 누수 리포트</span>
+      <span>절감 시뮬레이터</span>
+      <span>분류별 SVG 도넛·막대</span>
+      <span>한국어·영어 · EUC-KR CSV</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn" href="https://bunkerfree2.gumroad.com/l/subscription-tracker-extension" target="_blank" rel="noopener">Gumroad에서 내려받기 ($5)</a>
+      <a class="btn secondary" href="#install">설치 방법 보기</a>
+      <span class="small">ZIP 50.2KB · 한국어/영어 UI · 설치 후 계정 로그인 없음</span>
+    </div>
+  </section>
+
+  <div class="note" role="note">
+    <strong>참고용 정리 도구입니다.</strong> 직접 입력한 구독 내역을 산술 계산해 보여 주는 참고 자료이며 재무·세무·투자 자문이 아닙니다.
+    결제·해지를 실행하거나 카드·은행·메일과 연결하지 않습니다. 실제 청구 금액과 날짜는 각 서비스에서 확인하세요.
+    판매 페이지 기준 확인일은 2026-12-19입니다.
+  </div>
+
+  <div class="ad-slot">광고 영역 (상단)</div>
+
+  <h2>화면 미리보기</h2>
+  <section class="screens">
+    <figure class="shot">
+      <img src="/subscription-tracker-extension/img/popup-list.png" width="780" height="600" loading="lazy"
+           alt="구독 목록 화면 — 월 환산 152,607원 · $31.58, 연간 1,831,280원 · $379, 7일 내 갱신 5건, 미사용 연간 비용 1,177,400원, D-Day 순으로 정렬된 구독 13개" />
+      <figcaption><strong>① 구독 목록</strong> — D-Day 순 정렬, 7일 이내 갱신은 주황색 배지로 강조합니다.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="/subscription-tracker-extension/img/popup-report.png" width="780" height="600" loading="lazy"
+           alt="갱신·누수 리포트 — 7일 이내 임박 갱신 5건(오늘 ChatGPT Plus D-DAY, 넷플릭스 D-2, 필라테스 D-3, 유튜브 D-5, 쿠팡 D-6), 연간 총지출 1,831,280원 · $379, 월 환산 152,607원 · $31.58, 미사용 연간 비용 1,177,400원, 휴면 재개 시 연간 200,400원" />
+      <figcaption><strong>② 갱신·연간 누수 리포트</strong> — 임박 갱신, 연간·월 환산, 미사용 비용, 휴면 재개 시 금액.</figcaption>
+    </figure>
+  </section>
+  <figure class="shot wide">
+    <img src="/subscription-tracker-extension/img/popup-charts.png" width="780" height="600" loading="lazy"
+         alt="분류별 연간 지출 도넛 차트와 막대 차트 — 건강·운동 720,000원 39.3%, OTT·영상 531,800원 29.0%, 멤버십·쇼핑 153,480원 8.4%, AI·소프트웨어 132,000원 7.2%, 상태별·결제 주기별 표, 미사용 항목 목록" />
+    <figcaption><strong>③ 분류별 도넛 &amp; 막대 차트</strong> — 10개 분류의 연간 지출 비중을 도넛과 막대로 보여 주고, 상태별·결제 주기별 표와 미사용 항목 목록을 함께 정리합니다. 원화와 달러는 통화별로 따로 그립니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/subscription-tracker-extension/img/popup-sim.png" width="780" height="600" loading="lazy"
+         alt="절감 시뮬레이터 — 미사용 5개 해지 시 연간 절감액 1,177,400원, 월 환산 절감액 98,117원, 절감 후 연간 총지출 653,880원, 절감률 64.3%, 지금·해지 후 비교 막대" />
+    <figcaption><strong>④ 절감 시뮬레이터</strong> — 해지할 구독을 체크하면 연간·월 절감액, 절감 후 연간 총지출, 절감률, 5년 금액이 바로 다시 계산됩니다. 미사용 표시 항목은 기본으로 체크됩니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/subscription-tracker-extension/img/popup-export.png" width="780" height="600" loading="lazy"
+         alt="내보내기 화면 — CSV 다운로드(EUC-KR·엑셀용), CSV 다운로드(UTF-8), JSON 백업 다운로드, JSON 백업 복원, 전체 지우기" />
+    <figcaption><strong>⑤ 내보내기 · 백업</strong> — EUC-KR CSV(한국 엑셀용), UTF-8 CSV, JSON 백업과 복원.</figcaption>
+  </figure>
+
+  <h2>왜 만들었나 — 갱신일 하나만 알면 됩니다</h2>
+  <pre class="sample">연간 총지출 <b>1,831,280원</b> (+ $379)      월 환산 <b>152,607원</b> (+ $31.58)
+7일 이내 임박 갱신 <b>5건</b>   ChatGPT Plus <i>D-DAY</i> · 넷플릭스 <i>D-2</i> · 필라테스 <i>D-3</i> · 유튜브 <i>D-5</i> · 쿠팡 와우 <i>D-6</i>
+미사용 연간 비용 <b>1,177,400원</b> (5개)  →  모두 해지하면 연간 <b>1,177,400원</b> 절감, 절감률 <i>64.3%</i></pre>
+  <p class="small" style="color:var(--muted)">가계부 앱은 지출을 적는 일이 귀찮아 3일이면 끊깁니다. 구독은 <strong>이름·금액·주기·첫 결제일</strong> 네 가지만 넣으면
+  <strong>다음 결제일·월 환산·연간 금액</strong>이 저절로 계산되고, 잊고 있던 구독이 <strong>7일 이내 임박 갱신</strong>이나 <strong>미사용 연간 비용</strong>으로 드러납니다.
+  위 숫자는 확장 안에 들어 있는 13개 예시 데이터이며 실제 수치가 아닙니다.</p>
+
+  <h2>이럴 때 씁니다</h2>
+  <div class="tool-grid">
+    <div class="tool-card">
+      <span class="tagline">갱신일</span>
+      <h3>다음 결제일이 언제인지 헷갈릴 때</h3>
+      <p>첫 결제일과 주기만 넣으면 오늘 이후 가장 가까운 결제일을 계산해 D-Day 순으로 정렬합니다. 결제일이 지나면 다음 주기로 저절로 넘어가고, 31일처럼 없는 날짜는 그 달 마지막 날로 맞춥니다.</p>
+      <p class="meta">7일 이내 갱신은 목록·리포트·툴바 배지에서 강조합니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">연간 누수</span>
+      <h3>1년에 얼마가 새는지 알고 싶을 때</h3>
+      <p>매월·매분기·매년 결제를 월 환산(÷1·÷3·÷12)과 연간 금액(×12·×4·×1)으로 바꿔 합계를 냅니다. 상태별(유지·해지예정·휴면)과 결제 주기별 합계, 분류별 비중을 함께 보여 줍니다.</p>
+      <p class="meta">휴면 구독은 청구되지 않아 합계에서 빼고 '재개 시 연간'으로 따로 표시합니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">절감 시뮬레이터</span>
+      <h3>무엇을 해지하면 얼마를 아끼나</h3>
+      <p>해지할 구독을 체크하면 연간 절감액, 월 환산 절감액, 절감 후 연간 총지출, 절감률, 5년 금액이 바로 다시 계산됩니다. '미사용'으로 표시한 구독은 기본으로 체크되어 있습니다.</p>
+      <p class="meta">실제 해지·결제를 대신하지는 않습니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">세 가지 주기</span>
+      <h3>매월·매분기·매년을 나란히 비교</h3>
+      <p>연간 결제 멤버십과 매월 구독을 같은 기준(월 환산·연간)으로 비교합니다. 예를 들어 매년 149,000원이면 월 환산 12,417원, 매분기 180,000원이면 월 60,000원·연 720,000원입니다.</p>
+      <p class="meta">반올림은 화면 표시에서만 적용합니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">통화·차트</span>
+      <h3>원화와 달러를 섞지 않고, 차트로 한눈에</h3>
+      <p>KRW와 USD는 임의의 환율로 합치지 않고 통화별로 따로 더합니다. 분류별 연간 지출은 SVG 도넛과 막대로 보여 주고, 금액·비중을 범례에 함께 표기합니다.</p>
+      <p class="meta">통화가 둘이면 차트도 통화별로 따로 그립니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">프라이버시</span>
+      <h3>서버도 계정도 없음</h3>
+      <p>요청 권한은 storage 하나뿐이고 host 권한·콘텐츠 스크립트·분석·광고가 없습니다. 외부 네트워크 요청을 보내지 않아 구독 내역이 기기 밖으로 나가지 않습니다.</p>
+      <p class="meta">EUC-KR CSV와 JSON 백업 파일로 다른 크롬에 그대로 옮길 수 있습니다.</p>
+    </div>
+  </div>
+
+  <h2>10개 분류</h2>
+  <div class="table-scroll">
+    <table class="calc">
+      <thead>
+        <tr><th>분류</th><th>영문</th><th>예</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>OTT·영상</td><td>Video &amp; OTT</td><td>넷플릭스, 유튜브 프리미엄, 디즈니+</td></tr>
+        <tr><td>음악</td><td>Music</td><td>멜론, 스포티파이</td></tr>
+        <tr><td>AI·소프트웨어</td><td>AI &amp; Software</td><td>ChatGPT Plus, Adobe, 생산성 앱</td></tr>
+        <tr><td>클라우드·저장</td><td>Cloud &amp; Storage</td><td>Google One, Dropbox, 백업</td></tr>
+        <tr><td>뉴스·도서</td><td>News &amp; Reading</td><td>밀리의 서재, 뉴스레터, 신문</td></tr>
+        <tr><td>멤버십·쇼핑</td><td>Membership</td><td>쿠팡 와우, 네이버 플러스</td></tr>
+        <tr><td>건강·운동</td><td>Health &amp; Fitness</td><td>헬스장, 필라테스, 명상 앱</td></tr>
+        <tr><td>교육·학습</td><td>Education</td><td>온라인 강의, 어학</td></tr>
+        <tr><td>게임</td><td>Gaming</td><td>게임 패스, 온라인 게임</td></tr>
+        <tr><td>기타</td><td>Other</td><td>그 밖의 정기 결제</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>숫자를 읽는 법</h2>
+  <div class="table-scroll">
+    <table class="calc">
+      <thead>
+        <tr><th>지표</th><th>계산식</th><th>기준</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>월 환산 금액</td><td>매월 금액 · 매분기 ÷3 · 매년 ÷12</td><td>모든 구독을 같은 월 기준으로 비교</td></tr>
+        <tr><td>연간 금액</td><td>매월 ×12 · 매분기 ×4 · 매년 금액 그대로</td><td>연간 누수 리포트의 합계 기준</td></tr>
+        <tr><td>다음 결제일 · D-Day</td><td>첫 결제일과 주기로 오늘 이후 가장 가까운 결제일 계산, 남은 일수 = D-Day</td><td>0일이면 D-DAY, 7일 이하이면 임박 강조·툴바 배지</td></tr>
+        <tr><td>연간 총지출</td><td>유지 + 해지예정 구독의 연간 금액 합계</td><td>휴면은 청구되지 않아 제외('재개 시 연간'으로 별도 표시)</td></tr>
+        <tr><td>미사용 연간 비용</td><td>사용 여부가 '미사용'인 유지·해지예정 구독의 연간 금액 합계</td><td>해지 후보 목록과 절감 시뮬레이터 기본 선택</td></tr>
+        <tr><td>절감액 · 절감률</td><td>선택한 구독의 연간·월 환산 합계, 절감 후 = 연간 총지출 − 절감액, 절감률 = 절감액 ÷ 연간 총지출</td><td>휴면 구독은 선택해도 절감액 0(청구 없음)</td></tr>
+        <tr><td>통화별 합산</td><td>KRW 합계와 USD 합계를 따로 계산</td><td>환율을 임의로 정해 합치지 않음</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>CSV 형식과 EUC-KR 내보내기</h2>
+  <pre class="sample">이름,분류,금액,통화,결제 주기,월 환산,연간,다음 결제일,D-Day,상태,사용 여부
+<b>ChatGPT Plus</b>,AI·소프트웨어,20,USD,매월,20,240,2026-12-19,D-DAY,유지,사용
+<b>넷플릭스 스탠다드</b>,OTT·영상,17000,KRW,매월,17000,204000,2026-12-21,D-2,유지,사용
+<b>필라테스 3개월 패스</b>,건강·운동,180000,KRW,매분기,60000,720000,2026-12-22,D-3,유지,미사용</pre>
+  <p class="small" style="color:var(--muted)">열은 11개입니다. <strong>EUC-KR CSV</strong>는 한국 엑셀에서 한글이 깨지지 않는 형식(CP949)이고, <strong>UTF-8 CSV</strong>는 BOM을 붙여 구글시트·메모장에서 바로 열립니다.
+  <strong>JSON 백업</strong>은 구독 목록 전체를 담으며, 복원할 때 형식이 맞지 않는 항목은 건너뛰고 개수를 알려 줍니다.</p>
+
+  <h2 id="install">설치 방법 (2분)</h2>
+  <div class="tool-grid">
+    <div class="tool-card">
+      <ol class="steps">
+        <li><strong>ZIP 풀기</strong> — 내려받은 파일의 압축을 풀면 <code class="f">subscription-tracker</code> 폴더가 나옵니다.</li>
+        <li><strong>확장 페이지 열기</strong> — 크롬 주소창에 <code class="f">chrome://extensions</code>를 입력합니다. 엣지·브레이브·웨일도 같은 방식입니다.</li>
+        <li><strong>개발자 모드 켜기</strong> — 오른쪽 위 스위치를 켭니다.</li>
+        <li><strong>압축해제된 확장 로드</strong> — <code class="f">Load unpacked</code>를 누르고 1번의 폴더를 고릅니다.</li>
+        <li><strong>고정하고 열기</strong> — 툴바의 퍼즐 아이콘에서 압정을 눌러 고정한 뒤 아이콘을 클릭합니다.</li>
+      </ol>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">업데이트·문제 해결</span>
+      <h3>설치가 안 될 때</h3>
+      <p><strong>“Manifest file is missing or unreadable”</strong> — 폴더를 잘못 골랐을 때 나옵니다. <code class="f">manifest.json</code>이 바로 들어 있는 <code class="f">subscription-tracker</code> 폴더를 고르세요.</p>
+      <p><strong>처음에 보이는 화면</strong> — 빈 목록입니다. 구독 목록 위쪽의 <strong>예시 데이터</strong>를 누르면 13개 예시가 들어오고, 내보내기 탭의 <strong>전체 지우기</strong>로 모두 지운 뒤 시작하면 됩니다.</p>
+      <p class="meta">최신 Chromium 브라우저(Chrome, Edge, Brave, Whale)에서 동작합니다.</p>
+    </div>
+  </div>
+
+  <h2>프라이버시</h2>
+  <ul class="privacy-list">
+    <li><strong>권한</strong> — <code class="f">storage</code> 하나. host 권한·tabs·콘텐츠 스크립트를 요청하지 않습니다.</li>
+    <li><strong>네트워크</strong> — 없음. 팝업·스크립트·아이콘이 프로그램의 전부이며, 어떤 요청도 보내지 않습니다.</li>
+    <li><strong>계정</strong> — 없음. 가입·동기화·분석·광고가 없습니다.</li>
+    <li><strong>툴바 배지</strong> — 백그라운드 서비스 워커가 같은 로컬 저장소만 읽어 7일 이내 갱신 건수를 아이콘에 표시합니다.</li>
+    <li><strong>저장 위치</strong> — 이 브라우저의 확장 저장소(<code class="f">chrome.storage.local</code>). 다른 기기와 자동으로 공유되지 않습니다.</li>
+    <li><strong>삭제</strong> — 내보내기 탭의 <strong>전체 지우기</strong>(두 번 누르면 적용) 또는 확장 삭제. 삭제하면 저장된 구독 목록이 함께 사라집니다.</li>
+  </ul>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="faq">
+    <details><summary>구독 갱신일은 어떻게 계산되나요?</summary><p>첫 결제일(기준일)과 결제 주기(매월·매분기·매년)를 넣으면 오늘 날짜 이후의 가장 가까운 결제일을 계산합니다. 1월 31일처럼 없는 날짜는 그 달 마지막 날로 맞추고(1월 31일 → 2월 28일 → 3월 31일), 지난 결제일은 자동으로 다음 주기로 넘어갑니다.</p></details>
+    <details><summary>월 환산·연간 금액은 어떻게 계산하나요?</summary><p>매월 결제는 금액 그대로, 매분기 결제는 3으로 나눈 값, 매년 결제는 12로 나눈 값을 월 환산액으로 씁니다. 연간 금액은 매월 ×12, 매분기 ×4, 매년은 금액 그대로입니다. 반올림은 화면 표시에서만 적용합니다.</p></details>
+    <details><summary>7일 이내 임박 갱신은 어떻게 표시되나요?</summary><p>다음 결제일까지 남은 날이 7일 이하인 구독을 목록에서 주황색 D-Day 배지로 강조하고, 리포트 맨 위 &#x27;7일 이내 임박 갱신&#x27;에 모아 보여 주며, 툴바 아이콘 배지에 건수를 표시합니다.</p></details>
+    <details><summary>유지·해지예정·휴면은 무엇이 다른가요?</summary><p>유지와 해지예정은 지금 청구되는 구독이라 월·연간 합계와 차트에 포함합니다. 휴면은 청구되지 않는 구독이라 합계와 차트에서 빼고 &#x27;재개 시 연간&#x27; 금액으로만 따로 보여 줍니다.</p></details>
+    <details><summary>미사용 해지 시 연간 절감액은 어떻게 계산하나요?</summary><p>각 구독의 &#x27;사용 여부&#x27;를 미사용으로 바꾸면 연간 비용 합계를 &#x27;미사용 연간 비용&#x27;으로 보여 주고, 절감 시뮬레이터에서 미사용 항목을 기본으로 체크해 해지했을 때의 연간·월 절감액과 절감 후 연간 총지출, 절감률을 계산합니다.</p></details>
+    <details><summary>원화와 달러를 함께 넣으면 어떻게 되나요?</summary><p>임의의 환율로 합치지 않고 통화별로 따로 합산해 &#x27;1,831,280원 · $379&#x27;처럼 함께 보여 줍니다. 차트와 절감 시뮬레이터도 통화별로 따로 계산합니다.</p></details>
+    <details><summary>CSV 내보내기는 어떤 형식인가요?</summary><p>이름, 분류, 금액, 통화, 결제 주기, 월 환산, 연간, 다음 결제일, D-Day, 상태, 사용 여부 열의 CSV입니다. EUC-KR은 한국 엑셀에서 한글이 깨지지 않는 형식이고, UTF-8은 구글시트·메모장에서 쓰기 좋습니다. JSON 백업으로 다른 크롬에 그대로 복원할 수 있습니다.</p></details>
+    <details><summary>구독 정보가 어디로 전송되나요? 무료인가요?</summary><p>어디에도 전송되지 않습니다. 요청 권한은 storage 하나뿐이고 host 권한·콘텐츠 스크립트·분석·광고가 없습니다. 검로드에서 5달러에 판매하며, 설치 후 계정 로그인은 필요 없고 30일 안에는 영수증에 회신하면 전액 환불됩니다.</p></details>
+  </div>
+
+  <h2>함께 보면 좋은 것</h2>
+  <div class="rel">
+    <a href="/subs-tracker-extension/"><strong>2026 구독 관리 트래커 ($5)</strong><span>결제일과 월·연 환산, 이번 달 남은 결제를 가볍게 보고 싶을 때. 구독 갱신·누수 리포트는 여기에 결제 주기·상태·분류 차트·절감 시뮬레이터를 더한 전용 버전입니다.</span></a>
+    <a href="/monthly-budget-analyzer-extension/"><strong>월별 가계부·고정비 리포트 확장 ($5)</strong><span>구독을 포함한 월 수입·고정비·변동비 전체를 50/30/20으로 진단하고 싶을 때.</span></a>
+    <a href="/card-csv-cleaner-extension/"><strong>카드 명세서 CSV 정리기 확장 ($5)</strong><span>카드 명세서에서 실제로 빠져나간 구독 결제를 찾아 확인하고 싶을 때.</span></a>
+    <a href="https://bunkerfree2.gumroad.com/l/2027-savings-challenge-planner" target="_blank" rel="noopener"><strong>2027 저축 챌린지 &amp; 비상금 플래너 (검로드 $9)</strong><span>아낀 구독료를 52주 저축 챌린지로 이어 가고 싶을 때.</span></a>
+    <a href="/yearend-checklist-extension/"><strong>연말정산 서류·공제 체크리스트 ($5)</strong><span>간소화 서비스에 안 나오는 서류 40항목을 점검합니다.</span></a>
+  </div>
+
+  <section class="tool-grid" style="margin-top:18px">
+    <div class="tool-card">
+      <span class="tagline">v1.0.0 · 2026-12-19</span>
+      <h3>이 버전에서 확인한 것</h3>
+      <p>실제 크로미움에 확장을 로드해 팝업 <strong>329개 항목</strong>, 배포 ZIP <strong>54개 항목</strong>, 총 <strong>383개 자동 검사</strong>를 통과했습니다.
+      결제 주기·다음 결제일·환산 기대값은 이 페이지와 별도로 작성한 파이썬 모델에서 가져와 대조했고, 13개 예시 데이터·경계 날짜(1월 31일·윤년 2월 29일)·문자열·EUC-KR CSV·JSON 복원을 실제 팝업에서 확인했습니다.</p>
+      <p class="meta">외부 요청 0건, 콘솔 오류 0건, 780px·420px 가로 넘침 0건, 저장 후 새로고침 유지까지 확인했습니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">만든 방식</span>
+      <h3>100% 자체 제작</h3>
+      <p>화면·계산 엔진·CSV·EUC-KR 변환기·아이콘·커버를 모두 직접 만들었습니다. 외부 이미지·아이콘 세트·타사 코드·생성형 AI 이미지가 들어 있지 않고, 폰트는 시스템 폰트만 씁니다.</p>
+      <p class="meta">수록된 13개 예시 데이터는 기능을 보여 주기 위한 가상의 샘플입니다.</p>
+    </div>
+  </section>
+
+  <div class="ad-slot">광고 영역 (하단)</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><strong>희철리서치랩</strong> · 생활·재테크 계산기와 직접 만든 디지털 상품</p>
+    <p><a href="/">홈</a> · <a href="/about.html">소개</a> · <a href="/privacy.html">개인정보처리방침</a> · <a href="https://bunkerfree2.gumroad.com/l/subscription-tracker-extension" target="_blank" rel="noopener">Gumroad 상품 페이지</a></p>
+    <p class="small">구독·멤버십 갱신일 &amp; 연간 누수 리포트 v1.0.0 · 2026-12-19 · 재무·세무·투자 자문 아님</p>
+  </div>
+</footer>
+
+</body>
+</html>
