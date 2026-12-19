@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 연말정산 주택담보대출 이자상환액 &amp; 주택청약종합저축 소득공제 계산기 | 장기주택저당차입금 최대 2,000만·청약저축 120만·종합한도</title>
+  <meta name="description" content="2026년 귀속 연말정산 장기주택저당차입금(주택담보대출) 이자상환액 소득공제를 소득세법 제52조 제5항·제6항과 국세청 2026년 연말정산 신고안내 그대로 계산합니다. 취득 당시 기준시가 6억원 이하(2024년 이후 취득, 이전 취득분 5억·4억·3억원 경과규정), 상환기간 15년 이상 고정금리+비거치식 2,000만원·고정금리 또는 비거치식 1,800만원·기타 800만원·10~15년 고정금리 또는 비거치식 600만원, 주택임차차입금 원리금 40%(연 400만원), 주택청약종합저축 연 300만원 40%(최대 120만원, 총급여 7,000만원 이하 무주택 세대주·배우자)와 합산 종합한도까지 한 번에 진단합니다." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/yearend-mortgage-housing-calculator/" />
+  <meta property="og:title" content="2026 연말정산 주택담보대출 이자상환액 &amp; 주택청약종합저축 소득공제 계산기" />
+  <meta property="og:description" content="주택담보대출 이자는 최대 2,000만원, 청약저축은 최대 120만원, 임차차입금·청약저축은 합산 400만원 한도. 기준시가 6억·주택 수·고정금리·비거치식·종합한도를 1차 출처 그대로 판정합니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freebunker93-lab.github.io/yearend-mortgage-housing-calculator/" />
+  <meta property="og:site_name" content="희철리서치랩 생활·재테크 계산기" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Cpath d='M9 17l7-7 7 7v8h-5v-5h-4v5H9z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6977259248859342" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2026 연말정산 주택담보대출 이자상환액 & 주택청약종합저축 소득공제 계산기",
+    "url": "https://freebunker93-lab.github.io/yearend-mortgage-housing-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko",
+    "description": "2026년 귀속 연말정산 장기주택저당차입금 이자상환액 소득공제를 소득세법 제52조 제5항·제6항과 국세청 2026년 연말정산 신고안내 그대로 계산하는 무료 도구. 기준시가 6억원 이하(이전 취득분 경과규정 포함), 공제한도 2,000만·1,800만·800만·600만원, 주택임차차입금 원리금 40%·연 400만원 한도, 주택청약종합저축 연 300만원 40%(최대 120만원), 세 공제의 종합한도와 한계세율별 절세 효과를 보여줍니다.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "publisher": { "@type": "Organization", "name": "희철리서치랩" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "2026년 귀속 장기주택저당차입금 이자상환액 공제는 얼마까지 받나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "상환기간이 15년 이상이면 고정금리 방식이면서 비거치식 분할상환인 경우 연 2,000만원, 고정금리이거나 비거치식 분할상환인 경우 연 1,800만원, 그 밖의 경우 연 800만원이고, 상환기간이 10년 이상 15년 미만이면서 고정금리이거나 비거치식 분할상환인 경우는 연 600만원입니다(소득세법 제52조 제6항). 이 한도는 장기주택저당차입금 이자상환액과 주택임차차입금 원리금 상환액, 주택청약종합저축 공제금액을 모두 합한 금액에 적용합니다(소득세법 제52조 제5항 단서, 조세특례제한법 제87조 제5항). 지급한 이자상환액이 한도 이내이면 전액 공제합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "공제대상 주택의 기준시가는 얼마인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "취득 당시 기준시가가 6억원 이하인 주택이면 됩니다. 다만 2024년 1월 1일 이후 취득분부터 6억원이 적용되고, 그 이전 취득분은 종전 규정에 따라 2019년 1월 1일 이후 차입분은 5억원, 2014년 1월 1일부터 2018년 12월 31일까지 차입분은 4억원, 2013년 12월 31일 이전 차입분은 국민주택규모 주택으로서 3억원 이하입니다(국세청 2026년 연말정산 신고안내 110쪽). 가격이 공시되기 전에 차입했다면 차입일 이후 최초로 공시된 가격을 기준시가로 보고, 주거용 오피스텔은 장기주택저당차입금 공제 대상에서 빠집니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "주택을 2채 보유하면 공제를 받을 수 없나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "네. 세대 구성원이 보유한 주택을 포함해 과세기간 종료일인 12월 31일 현재 2주택 이상이면 장기주택저당차입금 이자상환액 공제를 받을 수 없습니다(소득세법 제52조 제5항 제2호). 다만 과세기간 중에 일시적으로 2주택이었다가 연말에 1주택이면 공제 대상입니다. 세대주는 실제 거주 여부와 관계없이 적용되고, 세대원은 그 주택에 실제 거주하는 경우에만 공제받을 수 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "주택청약종합저축 소득공제는 얼마나 받을 수 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "총급여액 7,000만원 이하인 근로자로서 해당 과세기간 중 주택을 소유하지 않은 세대의 세대주 또는 세대주의 배우자가 본인 명의로 납입한 금액(연 300만원 한도)의 40%, 최대 연 120만원을 근로소득금액에서 공제합니다(조세특례제한법 제87조 제2항). 2028년 12월 31일까지 납입한 금액에 적용되고, 세대주의 배우자는 2025년 1월 1일 이후 납입분부터 대상입니다. 무주택 확인서를 다음 연도 2월 말까지 저축 취급기관에 제출해야 하며, 가입 후 5년 이내에 해지하면 추징될 수 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "주택임차차입금 원리금 상환액 공제와 청약저축 공제를 함께 받으면 한도는 어떻게 되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "주택임차차입금 원리금 상환액 공제(원리금의 40%, 소득세법 제52조 제4항)와 주택청약종합저축 공제를 합한 금액은 연 400만원을 넘을 수 없습니다(소득세법 제52조 제4항 단서, 조세특례제한법 제87조 제5항). 장기주택저당차입금 이자상환액 공제까지 받으면 이 셋을 합한 금액에 장기주택저당차입금의 공제한도(2,000만·1,800만·800만·600만원)가 적용됩니다. 다만 주택임차차입금 공제와 청약저축 공제는 무주택 세대가 요건이고, 장기주택저당차입금 공제는 주로 1주택 세대에서 받으므로 실제로는 한쪽만 해당되는 경우가 대부분입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "고정금리 방식과 비거치식 분할상환 방식은 어떻게 판정하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "고정금리 방식은 차입금의 70% 이상 금액에 대한 이자를 상환기간 동안 고정금리로 지급하는 경우(5년 이상 기간 단위로 금리를 변경하는 경우 포함)이고, 비거치식 분할상환 방식은 거치기간이 1년 이내이면서 거치기간 종료일이 속한 과세기간부터 매년 차입금의 70%를 상환기간 연수로 나눈 금액(해당 과세기간 상환월수/12 반영) 이상을 상환하는 경우입니다(소득세법 시행령 제112조 제9항)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "2011년 이전에 받은 주택담보대출도 새 한도가 적용되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "2011년 12월 31일 이전에 차입한 장기주택저당차입금은 종전 한도(상환기간 15년 미만 600만원, 15년 이상 30년 미만 1,000만원, 30년 이상 1,500만원, 고정금리 또는 비거치식 1,800만원, 고정금리와 비거치식 모두 2,000만원)와 개정 한도 중 납세자에게 유리한 규정을 적용합니다. 2012년 1월 1일 이후 차입하거나 상환기간을 연장한 경우에는 개정 한도(2,000만·1,800만·800만·600만원)가 적용됩니다(국세청 2026년 연말정산 신고안내 7쪽·114쪽)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "공제 신청에 필요한 서류는 무엇이고, 빠뜨리면 어떻게 되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "장기주택저당차입금 이자상환액 공제는 장기주택저당차입금이자상환증명서, 주민등록표등본, 주택의 가액을 확인할 수 있는 서류(개별주택가격 확인서·공동주택가격 확인서 등)와 건물등기부등본 또는 분양계약서를 회사에 제출합니다. 주택임차차입금은 주택자금상환 등 증명서와 주민등록표등본, 주택청약종합저축은 주택마련저축 납입증명서 또는 통장 사본을 제출합니다(국세청 2026년 연말정산 신고안내 109쪽·115쪽·122쪽). 빠뜨린 공제는 근로소득 세액의 납부기한이 지난 후 5년 이내에 경정청구로 돌려받을 수 있습니다."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    .tool, .card { word-break: keep-all; }
+    h1, h2, h3, .hero .lead, .faq p, .card li, .card p { word-break: keep-all; overflow-wrap: break-word; }
+    [hidden] { display: none !important; }
+    .tool { background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow); margin-bottom:18px; }
+    .tool h2 { margin-top:0; }
+    .field { margin-bottom:16px; }
+    .field label.lbl { display:block; font-size:13px; font-weight:700; color:#374151; margin-bottom:6px; }
+    .hint { font-size:12px; color:var(--muted); margin-top:5px; line-height:1.55; }
+    .money { position:relative; }
+    .money input { width:100%; padding:12px 44px 12px 13px; border:1px solid #d1d5db; border-radius:11px; font-size:17px; font-weight:700; letter-spacing:-0.01em; }
+    .money .unit { position:absolute; right:13px; top:50%; transform:translateY(-50%); font-size:14px; color:var(--muted); font-weight:600; }
+    input[type="text"], input[type="number"], select { width:100%; padding:11px 12px; border:1px solid #d1d5db; border-radius:11px; font-size:15px; background:#fff; color:var(--text); }
+    input:focus, select:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(29,78,216,.12); }
+    .chips { display:flex; gap:8px; flex-wrap:wrap; margin-top:9px; }
+    .hero .chips { margin-top:14px; }
+    .hero .chips span { background:#fff; border:1px solid #c7d5ee; color:#1d4ed8; font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:999px; }
+    .chip { border:1px solid #c7d5ee; background:#fff; color:var(--primary); font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:999px; cursor:pointer; }
+    .chip:hover { background:var(--primary-soft); }
+    .chip-mini { display:inline-block; font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:999px; background:#eef2ff; color:#3730a3; white-space:nowrap; }
+    .grid2 { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; }
+    .grid3 { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; }
+    @media (max-width:720px){ .grid2, .grid3 { grid-template-columns:1fr; } }
+    .subhead { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:800; color:var(--primary-dark); margin:22px 0 12px; padding-top:16px; border-top:1px dashed var(--border); }
+    .subhead:first-of-type { margin-top:4px; padding-top:0; border-top:0; }
+    .subhead .no { width:22px; height:22px; border-radius:50%; background:var(--primary); color:#fff; font-size:12px; display:inline-flex; align-items:center; justify-content:center; flex:none; }
+    .result-hero { background:linear-gradient(135deg,#1e3a8a,#2563eb); color:#fff; border-radius:16px; padding:24px; margin-bottom:16px; }
+    .result-hero .cap { font-size:13px; opacity:.85; }
+    .result-hero .big { font-size:38px; font-weight:800; letter-spacing:-0.035em; line-height:1.15; margin:2px 0 6px; }
+    .result-hero .sub { font-size:13.5px; opacity:.92; line-height:1.6; }
+    .result-hero .mini { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-top:18px; }
+    .result-hero .mini div { background:rgba(255,255,255,.13); border-radius:11px; padding:10px 12px; }
+    .result-hero .mini .k { font-size:11.5px; opacity:.85; }
+    .result-hero .mini .v { font-size:16px; font-weight:800; margin-top:2px; }
+    @media (max-width:620px){ .result-hero .big { font-size:27px; } .result-hero .mini { grid-template-columns:1fr 1fr; } }
+    .limit-box { border:1px solid var(--border); border-radius:14px; padding:16px; background:#f8fafc; margin:0 0 16px; }
+    .limit-head { display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:4px; }
+    .limit-head .t { font-size:13px; font-weight:800; color:#374151; }
+    .limit-head .v { font-size:19px; font-weight:800; color:var(--primary-dark); letter-spacing:-0.02em; }
+    .limit-detail { font-size:12.5px; color:var(--muted); margin:0 0 12px; line-height:1.55; }
+    .limit-detail.warn { color:#8a5a06; font-weight:700; }
+    .limit-detail.ok { color:#065f46; font-weight:700; }
+    .verdict { display:block; background:#f8fafc; border:1px solid var(--border); border-left:5px solid var(--primary); border-radius:0 12px 12px 0; padding:12px 14px; font-size:13.5px; color:#374151; margin:0 0 16px; line-height:1.65; }
+    .verdict.warn { border-left-color:var(--warn); background:var(--warn-soft); color:#5b4a20; }
+    .verdict.ok { border-left-color:#059669; background:#f0fdf4; color:#065f46; }
+    .verdict strong { display:block; margin-bottom:2px; }
+    .check-list { list-style:none; padding:0; margin:0 0 16px; display:grid; gap:8px; }
+    .check-item { display:flex; gap:10px; align-items:flex-start; border:1px solid var(--border); border-radius:11px; padding:10px 12px; background:#fff; font-size:13px; line-height:1.55; }
+    .check-item .mark { flex:none; width:22px; height:22px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:12px; color:#fff; background:#059669; }
+    .check-item > div { flex:1 1 auto; min-width:0; }
+    .check-item b { display:block; font-size:13.5px; color:#111827; }
+    .check-item .note { display:block; font-size:12px; color:var(--muted); margin:2px 0 0; border:0; background:transparent; padding:0; border-radius:0; word-break:keep-all; overflow-wrap:break-word; }
+    .check-item .state { margin-left:auto; font-size:11.5px; font-weight:800; color:#059669; white-space:nowrap; flex:none; }
+    .check-item.fail { border-color:#fecaca; background:#fef2f2; }
+    .check-item.fail .mark { background:#dc2626; }
+    .check-item.fail .state { color:#b91c1c; }
+    .check-item.na { background:#f8fafc; }
+    .check-item.na .mark { background:#9ca3af; }
+    .check-item.na .state { color:#6b7280; }
+    table.detail th:first-child, table.detail td:first-child { width:auto; }
+    table.detail td.num { text-align:right; font-weight:700; white-space:nowrap; }
+    table.detail td.muted { font-size:12px; color:var(--muted); }
+    table.detail { min-width:640px; }
+    @media (max-width:620px){
+      table th, table td { padding:9px 6px; font-size:12.5px; }
+      table.detail td.num { font-size:12px; }
+      .table-scroll.detail-scroll { -webkit-overflow-scrolling:touch; }
+      .scroll-hint { display:block; }
+    }
+    .scroll-hint { display:none; font-size:12px; color:var(--muted); margin:-6px 0 10px; }
+    tr.total-row th, tr.total-row td { background:#f3f6fb; font-weight:800; }
+    .note-mini { font-size:12.5px; color:var(--muted); margin-top:12px; word-break:keep-all; }
+    .faq h3 { font-size:15.5px; margin:18px 0 5px; }
+    .faq p { font-size:14px; color:#4b5563; margin:0; }
+    .rel { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    @media (max-width:620px){ .rel { grid-template-columns:1fr; } }
+    .rel a { display:block; background:#fff; border:1px solid var(--border); border-radius:14px; padding:16px; }
+    .rel a:hover { border-color:#c7d5ee; text-decoration:none; }
+    .rel strong { display:block; font-size:15px; margin-bottom:3px; }
+    .rel span { font-size:13px; color:var(--muted); }
+    .disclaimer-box {
+      word-break: keep-all;
+      border:1px solid #f3d9a4; border-left:5px solid var(--warn); background:var(--warn-soft);
+      border-radius:0 12px 12px 0; padding:14px 16px; margin:0 0 18px; font-size:13.5px; color:#5b4a20;
+    }
+    .disclaimer-box strong { display:block; color:#8a5a06; font-size:14px; margin-bottom:3px; }
+    .disclaimer-box span { display:block; margin-top:6px; font-size:12.5px; color:#7a6a45; }
+    .badge { display:inline-block; font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:999px; background:#eef2ff; color:#3730a3; margin-left:6px; vertical-align:middle; }
+    .stat-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:16px; }
+    @media (max-width:620px){ .stat-row { grid-template-columns:1fr 1fr; } }
+    .stat { background:#fff; border:1px solid var(--border); border-radius:12px; padding:12px 14px; }
+    .stat .k { font-size:11.5px; color:var(--muted); font-weight:700; }
+    .stat .v { font-size:16.5px; font-weight:800; margin-top:3px; letter-spacing:-0.02em; }
+    .btn-reset { margin-top:6px; border:1px solid #c7d5ee; background:#fff; color:var(--primary); font-size:12.5px; font-weight:700; padding:7px 13px; border-radius:999px; cursor:pointer; }
+    .btn-reset:hover { background:var(--primary-soft); }
+    a, .formula { overflow-wrap:break-word; }
+    .src-list li { margin-bottom:8px; }
+    .steps { counter-reset:step; list-style:none; padding-left:0; margin:0; }
+    .steps li { position:relative; padding-left:30px; margin-bottom:9px; font-size:14px; }
+    .steps li::before { counter-increment:step; content:counter(step); position:absolute; left:0; top:2px; width:20px; height:20px; border-radius:50%; background:var(--primary); color:#fff; font-size:11.5px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+    .formula { background:#f8fafc; border:1px solid var(--border); border-radius:11px; padding:12px 14px; font-size:13px; line-height:1.8; margin:0 0 14px; }
+    .ex-box { border:1px dashed #c7d5ee; border-radius:12px; padding:14px 16px; background:#fbfcff; margin:0 0 14px; }
+    .ex-box h3 { margin:0 0 6px; font-size:15px; }
+    .ex-box p { font-size:13px; color:#4b5563; margin:0 0 8px; }
+    .ex-box ul { font-size:13px; color:#4b5563; margin:0; padding-left:20px; }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>희철리서치랩</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/yearend-mortgage-housing-calculator/" aria-current="page">주담대·청약저축 공제</a>
+      <a href="/yearend-rent-tax-credit-calculator/">월세·임차차입금 공제</a>
+      <a href="/yearend-dependent-calculator/">인적공제·자녀세액공제</a>
+      <a href="/yearend-card-deduction-calculator/">카드 소득공제</a>
+      <a href="/yearend-medical-edu-calculator/">의료비·교육비 공제</a>
+      <a href="/yearend-donation-insurance-calculator/">기부금·보험료 공제</a>
+      <a href="/yearend-tax-calculator/">연말정산 환급액</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">2026년 귀속 · 2027년 연말정산 기준 · 소득세법 제52조 제4항·제5항·제6항 · 조세특례제한법 제87조 · 국세청 2026년 연말정산 신고안내 · 무료</span>
+    <h1>2026 연말정산 주택담보대출 이자 &amp; 청약저축 소득공제 계산기<br class="pc-only" /> 주담대 최대 2,000만·청약저축 120만·종합한도</h1>
+    <p class="lead">
+      주택담보대출(장기주택저당차입금) 이자는 <strong>취득 당시 기준시가 6억원 이하</strong> 주택이고
+      과세기간 종료일 현재 <strong>무주택 또는 1주택 세대주</strong>이면 지급한 이자 전액을 소득공제하며,
+      상환기간 <strong>15년 이상 + 고정금리 + 비거치식 분할상환</strong>이면 연 <strong>2,000만원</strong>,
+      고정금리 또는 비거치식이면 <strong>1,800만원</strong>, 기타 <strong>800만원</strong>,
+      <strong>10~15년 고정금리 또는 비거치식</strong>이면 <strong>600만원</strong>이 한도입니다.
+      <strong>주택청약종합저축</strong>은 총급여 7,000만원 이하 무주택 세대주(또는 배우자)가 낸 금액의 40%(연 300만원 한도, 최대 120만원),
+      <strong>주택임차차입금</strong>은 원리금의 40%를 공제하고, 이들을 합친 <strong>종합한도</strong>까지 한 번에 계산합니다.
+    </p>
+    <div class="chips">
+      <span>기준시가 6억원 이하 (2024년 이후 취득)</span>
+      <span>주담대 이자 2,000만·1,800만·800만·600만원</span>
+      <span>청약저축 300만원 × 40% = 최대 120만원</span>
+      <span>임차차입금 40% · 청약저축과 합산 400만원</span>
+      <span>㉠+㉡+㉢ 종합한도</span>
+    </div>
+  </section>
+
+  <div class="disclaimer-box" role="note">
+    <strong>⚠ 참고용 모의 계산입니다 · 국세청 안내가 아닙니다</strong>
+    이 계산기는 <strong style="display:inline">2026년 12월 20일 기준</strong> 소득세법 제52조 제4항·제5항·제6항(법률 제21221호, 시행 2026. 7. 1.),
+    조세특례제한법 제87조 제2항·제4항·제5항(법률 제21467호, 시행 2026. 9. 18.), 소득세법 시행령 제112조(대통령령 제36878호, 시행 2026. 12. 3.),
+    국세청 「원천징수의무자를 위한 2026년 연말정산 신고안내」 7쪽·104쪽·107~115쪽·121~122쪽으로 만든 추정치이며
+    <strong style="display:inline">세무 자문이 아닙니다.</strong>
+    실제 공제 여부와 금액은 주택 수·세대원 관계·기준시가·대출 조건을 회사와 과세관청이 확인해 계산한 결과로 정해집니다.
+    <span>최종 확인은 홈택스(hometax.go.kr) 모의계산과 국세상담센터(126)에서 하세요.</span>
+  </div>
+
+  <div class="ad-slot">광고 영역 (상단)</div>
+
+  <div class="stat-row">
+    <div class="stat"><div class="k">주택담보대출 이자 한도</div><div class="v">최대 2,000만원</div></div>
+    <div class="stat"><div class="k">공제대상 주택 기준시가</div><div class="v">6억원 이하</div></div>
+    <div class="stat"><div class="k">주택청약종합저축</div><div class="v">최대 120만원</div></div>
+    <div class="stat"><div class="k">주택임차차입금 + 청약저축</div><div class="v">합산 400만원</div></div>
+  </div>
+
+  <!-- ① 공통 자격 진단 -->
+  <section class="tool">
+    <h2 style="margin-top:0"><span class="badge">①</span> 내 주택·세대 요건 진단 <span class="chip-mini" id="checkScore">0/4 충족</span></h2>
+
+    <div class="subhead"><span class="no">1</span> 소득·주택 보유·세대 정보</div>
+    <div class="grid2">
+      <div class="field">
+        <label class="lbl" for="gross">2026년 총급여액 (근로소득)</label>
+        <div class="money"><input id="gross" class="money-input" type="text" inputmode="numeric" value="60,000,000" data-default="60,000,000" /><span class="unit">원</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-fill="gross" data-value="40000000">4,000만</button>
+          <button type="button" class="chip" data-fill="gross" data-value="55000000">5,500만</button>
+          <button type="button" class="chip" data-fill="gross" data-value="60000000">6,000만</button>
+          <button type="button" class="chip" data-fill="gross" data-value="70000000">7,000만</button>
+          <button type="button" class="chip" data-fill="gross" data-value="80000000">8,000만</button>
+        </div>
+        <div class="hint">비과세소득을 뺀 총급여액입니다. 주택청약종합저축 공제는 <strong>7,000만원 이하</strong>가 기준이고, 한계세율 추정에는 근로소득금액(총급여 − 근로소득공제)이 쓰입니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="houseCount">과세기간 종료일(2026-12-31) 현재 세대 주택 수</label>
+        <select id="houseCount">
+          <option value="none">무주택 세대</option>
+          <option value="one" selected>1주택 세대 (본인·배우자·세대원 주택 포함)</option>
+          <option value="two">2주택 이상 세대</option>
+        </select>
+        <div class="hint">세대원 명의 주택도 합산합니다. 과세기간 중 일시적으로 2주택이었다가 연말 1주택이면 장기주택저당차입금 공제 대상입니다.</div>
+      </div>
+    </div>
+
+    <div class="grid3">
+      <div class="field">
+        <label class="lbl" for="role">세대주 여부</label>
+        <select id="role">
+          <option value="head" selected>세대주</option>
+          <option value="member_ok">세대원 — 세대주가 주택자금 공제를 받지 않음</option>
+          <option value="member_no">세대원 — 세대주가 이미 공제를 받음</option>
+        </select>
+        <div class="hint">세대주는 실제 거주 여부와 관계없이, 세대원은 그 주택에 실제 거주하는 경우에만 장기주택저당차입금 공제를 받을 수 있습니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="reside">세대원인 경우 해당 주택 실제 거주</label>
+        <select id="reside">
+          <option value="yes" selected>예 — 실제 거주</option>
+          <option value="no">아니요 — 실제 거주하지 않음</option>
+        </select>
+        <div class="hint">세대주에게는 적용되지 않는 조건입니다(세대주는 거주 여부 무관).</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="savingsOwner">주택청약종합저축 — 세대주·세대주의 배우자 여부</label>
+        <select id="savingsOwner">
+          <option value="head" selected>세대주 본인</option>
+          <option value="spouse">세대주의 배우자</option>
+          <option value="other">그 밖의 세대원(자녀·부모 등)</option>
+        </select>
+        <div class="hint">세대주의 배우자는 2025. 1. 1. 이후 납입분부터 본인 명의 통장을 따로 공제받습니다. 판정은 12월 31일 현재 기준.</div>
+      </div>
+    </div>
+
+    <div class="grid3">
+      <div class="field">
+        <label class="lbl" for="acquired">주택 취득(차입) 시기 — 기준시가 기준</label>
+        <select id="acquired">
+          <option value="since2024" selected>2024.1.1. 이후 취득 — 6억원 이하</option>
+          <option value="y2019_2023">2019.1.1.~2023.12.31. 차입·취득 — 5억원 이하</option>
+          <option value="y2014_2018">2014.1.1.~2018.12.31. 차입 — 4억원 이하</option>
+          <option value="before2014">2013.12.31. 이전 차입 — 3억원 이하 + 국민주택규모</option>
+        </select>
+        <div class="hint">2024년 1월 1일 이후 취득분부터 6억원으로 상향됐고, 그 이전 취득분은 종전 기준을 적용합니다(국세청 신고안내 110쪽).</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="basePrice">취득 당시 기준시가 (공시가격)</label>
+        <div class="money"><input id="basePrice" class="money-input" type="text" inputmode="numeric" value="450,000,000" data-default="450,000,000" /><span class="unit">원</span></div>
+        <div class="hint">공시 전에 차입했다면 차입일 이후 최초 공시된 가격을 기준시가로 봅니다. 지분 공동명의여도 주택 전체 기준시가로 판정합니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="houseType">주택 유형</label>
+        <select id="houseType">
+          <option value="house" selected>주택 (아파트·단독·연립·다세대 등)</option>
+          <option value="officetel">주거용 오피스텔</option>
+        </select>
+        <div class="hint">장기주택저당차입금 공제는 주거용 오피스텔이 제외됩니다. 주택임차차입금 공제는 주거용 오피스텔도 포함합니다.</div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="field" id="nationalSizeBox" hidden>
+        <label class="lbl" for="nationalSize">2013.12.31. 이전 차입 — 국민주택규모(전용 85㎡ 이하) 주택인가요?</label>
+        <select id="nationalSize">
+          <option value="yes" selected>예 — 국민주택규모 이하</option>
+          <option value="no">아니요 — 국민주택규모 초과</option>
+        </select>
+        <div class="hint">2013년 이전 차입분은 국민주택규모 주택이면서 기준시가 3억원 이하여야 합니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="ownedDuringYear">과세기간(2026년) 중 주택 보유 이력 (청약저축용)</label>
+        <select id="ownedDuringYear">
+          <option value="no" selected>없음 — 2026년 내내 무주택</option>
+          <option value="yes">있음 — 연중 취득·보유한 적 있음(연말 전 매도 포함)</option>
+        </select>
+        <div class="hint">주택청약종합저축 공제는 <strong>해당 과세기간 중 주택을 소유하지 않은 세대</strong>가 대상입니다. 연중 샀다가 연말 전에 팔아도 그 해 납입액은 공제되지 않습니다.</div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:4px 0 10px">
+      <button type="button" class="btn-reset" id="resetBtn">모든 입력 초기화</button>
+    </div>
+
+    <p class="limit-detail" id="checkSummary" style="margin-top:0">8가지 공통 요건을 확인합니다.</p>
+    <ul class="check-list" id="checkList"></ul>
+    <div class="verdict" id="verdictHouse"></div>
+  </section>
+
+  <!-- ② 장기주택저당차입금 -->
+  <section class="tool">
+    <h2 style="margin-top:0"><span class="badge">②</span> 장기주택저당차입금(주택담보대출) 이자상환액 소득공제</h2>
+    <p class="hint" style="margin-top:0;margin-bottom:14px">근거: 소득세법 제52조 제5항·제6항, 시행령 제112조 제8항·제9항 · 국세청 2026년 연말정산 신고안내 109~115쪽</p>
+
+    <div class="grid2">
+      <div class="field">
+        <label class="lbl" for="interest">2026년에 지급한 연간 이자상환액 (원금 제외)</label>
+        <div class="money"><input id="interest" class="money-input" type="text" inputmode="numeric" value="12,000,000" data-default="12,000,000" /><span class="unit">원</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-fill="interest" data-value="6000000">600만</button>
+          <button type="button" class="chip" data-fill="interest" data-value="12000000">1,200만</button>
+          <button type="button" class="chip" data-fill="interest" data-value="18000000">1,800만</button>
+          <button type="button" class="chip" data-fill="interest" data-value="25000000">2,500만</button>
+        </div>
+        <div class="hint">장기주택저당차입금이자상환증명서의 2026년 이자상환액입니다. 원금 상환액은 공제 대상이 아닙니다.</div>
+      </div>
+      <div class="field" id="termBox">
+        <label class="lbl" for="term">대출 상환기간</label>
+        <select id="term">
+          <option value="ge15" selected>15년 이상</option>
+          <option value="10to15">10년 이상 15년 미만</option>
+          <option value="lt10">10년 미만 (공제 대상 아님)</option>
+        </select>
+        <div class="hint">약정 상환기간 기준입니다. 대환대출은 최초 차입일 기준으로 상환기간을 계산합니다.</div>
+      </div>
+    </div>
+
+    <div class="grid3">
+      <div class="field">
+        <label class="lbl" for="fixed">고정금리 방식인가요?</label>
+        <select id="fixed">
+          <option value="yes" selected>예 — 고정금리 (5년 이상 단위 변경 포함)</option>
+          <option value="no">아니요 — 변동금리</option>
+        </select>
+        <div class="hint">차입금의 70% 이상 금액에 대한 이자를 상환기간 동안 고정금리로 지급하는 경우입니다(시행령 제112조 제9항).</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="nonDeferred">비거치식 분할상환 방식인가요?</label>
+        <select id="nonDeferred">
+          <option value="yes" selected>예 — 거치 1년 이내·매년 기준금액 상환</option>
+          <option value="no">아니요 — 거치기간 김 또는 상환액 미달</option>
+        </select>
+        <div class="hint">기준금액 = (차입금의 70% ÷ 상환기간 연수) × (해당 과세기간 상환월수 ÷ 12). 은행의 연간 원금 상환액으로 확인하세요.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="loanReq">차입금 요건</label>
+        <select id="loanReq">
+          <option value="ok" selected>충족 — 3개월 내 차입·채무자=소유자·은행 등</option>
+          <option value="no">미충족 — 요건에 해당하지 않음(법인·지인 차입 등)</option>
+        </select>
+        <div class="hint">요건을 충족하지 못하게 되면 그 사유가 발생한 날부터 공제를 받을 수 없습니다(시행령 제112조 제8항).</div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="field">
+        <label class="lbl" for="oldLoan">2011.12.31. 이전에 차입한 대출인가요?</label>
+        <select id="oldLoan">
+          <option value="no" selected>아니요 — 2012.1.1. 이후 차입·상환기간 연장 (개정 한도)</option>
+          <option value="yes">예 — 2011.12.31. 이전 차입 (종전 한도와 유리한 규정 적용)</option>
+        </select>
+        <div class="hint">2011년 이전 차입분은 종전 한도(15년 미만 600만·15~29년 1,000만·30년 이상 1,500만, 고정금리 또는 비거치식 1,800만, 둘 다 2,000만원)와 개정 한도 중 유리한 규정을 적용합니다.</div>
+      </div>
+      <div class="field" id="oldTermBox" hidden>
+        <label class="lbl" for="oldTerm">2011년 이전 차입 — 상환기간 구분</label>
+        <select id="oldTerm">
+          <option value="under15">15년 미만 → 종전 한도 600만원</option>
+          <option value="15to29" selected>15년 이상 30년 미만 → 종전 한도 1,000만원</option>
+          <option value="ge30">30년 이상 → 종전 한도 1,500만원</option>
+        </select>
+        <div class="hint">고정금리 또는 비거치식이면 1,800만원, 둘 다 해당하면 2,000만원으로 올라갑니다.</div>
+      </div>
+    </div>
+
+    <div class="limit-box" style="margin-top:8px">
+      <div class="limit-head">
+        <span class="t">적용 공제한도 — <span id="loanTierNote">상환기간 15년 이상</span></span>
+      </div>
+      <div class="result-hero" style="margin-bottom:0">
+        <div class="cap">2026년 귀속 장기주택저당차입금 이자상환액 소득공제</div>
+        <div class="big" id="bigLoan">0원</div>
+        <div class="sub" id="bigLoanSub">연간 이자상환액을 입력하면 바로 계산됩니다.</div>
+        <div class="mini">
+          <div><div class="k">적용 공제한도</div><div class="v" id="miniLoanLimit">0원</div></div>
+          <div><div class="k">연간 이자상환액</div><div class="v" id="miniLoanInterest">0원</div></div>
+          <div><div class="k">한도 적용 공제액</div><div class="v" id="miniLoanItem">0원</div></div>
+          <div><div class="k">지방세 포함 절세</div><div class="v" id="miniLoanSaving">0원</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="verdict" id="verdictLoan"></div>
+
+    <div class="table-scroll detail-scroll">
+      <table class="detail">
+        <thead>
+          <tr><th>구분</th><th style="text-align:right">금액</th><th>설명</th></tr>
+        </thead>
+        <tbody id="loanDetailBody"></tbody>
+      </table>
+    </div>
+    <p class="scroll-hint">표를 좌우로 밀면 설명까지 볼 수 있습니다.</p>
+    <p class="note-mini">
+      ※ 공제한도는 2024년 1월 1일 이후 지급한 이자상환액부터 적용합니다. 2023년 12월 31일 이전에 차입한 대출도 2024년 이후 지급 이자부터는 개정 한도가 적용되며, 2011년 12월 31일 이전 차입분은 종전 규정과 비교해 유리한 쪽을 적용합니다(신고안내 113~114쪽).
+      같은 주택에 본인과 타인 공동명의로 차입했다면 본인 채무부담 부분의 이자상환액만 공제합니다.
+    </p>
+  </section>
+
+  <div class="ad-slot">광고 영역 (중단)</div>
+
+  <!-- ③ 주택임차차입금 -->
+  <section class="tool">
+    <h2 style="margin-top:0"><span class="badge">③</span> 주택임차차입금 원리금 상환액 소득공제 (전세자금대출)</h2>
+    <p class="hint" style="margin-top:0;margin-bottom:14px">근거: 소득세법 제52조 제4항 · 국세청 2026년 연말정산 신고안내 107~109쪽</p>
+
+    <div class="grid3">
+      <div class="field">
+        <label class="lbl" for="repay">2026년에 상환한 연간 원리금 상환액 (원금 + 이자)</label>
+        <div class="money"><input id="repay" class="money-input" type="text" inputmode="numeric" value="0" data-default="0" /><span class="unit">원</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-fill="repay" data-value="4000000">400만</button>
+          <button type="button" class="chip" data-fill="repay" data-value="8000000">800만</button>
+          <button type="button" class="chip" data-fill="repay" data-value="12000000">1,200만</button>
+        </div>
+        <div class="hint">전세금·월세보증금 마련을 위한 대출의 2026년 원금과 이자 상환액 합계입니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="rentHouse">임차한 주택 규모</label>
+        <select id="rentHouse">
+          <option value="national" selected>국민주택규모 이하 (85㎡ 이하·오피스텔 포함)</option>
+          <option value="over">국민주택규모 초과</option>
+        </select>
+        <div class="hint">주택임차차입금 공제는 국민주택규모 주택(수도권 외 읍·면 100㎡ 이하, 주거용 오피스텔 포함)만 대상이고, 기준시가 대안은 없습니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="rentReq">차입처·차입 요건</label>
+        <select id="rentReq">
+          <option value="bank" selected>은행 등 대출기관 (전후 3개월 내·임대인 계좌 입금)</option>
+          <option value="person">대부업 외 거주자 (총급여 5,000만원 이하·전후 1개월)</option>
+          <option value="no">해당 없음 (일반 법인·공제회 차입 등)</option>
+        </select>
+        <div class="hint">임대차계약증서는 공제받는 근로자(세대주·세대원) 명의여야 합니다.</div>
+      </div>
+    </div>
+
+    <div class="result-hero">
+      <div class="cap">2026년 귀속 주택임차차입금 원리금 상환액 소득공제 (40%)</div>
+      <div class="big" id="bigRent">0원</div>
+      <div class="sub" id="bigRentSub">전세자금대출 원리금 상환액을 입력하면 바로 계산됩니다.</div>
+      <div class="mini">
+        <div><div class="k">연간 원리금 상환액</div><div class="v" id="miniRentRepay">0원</div></div>
+        <div><div class="k">공제율</div><div class="v">40%</div></div>
+        <div><div class="k">40% 공제액</div><div class="v" id="miniRentRaw">0원</div></div>
+        <div><div class="k">지방세 포함 절세</div><div class="v" id="miniRentSaving">0원</div></div>
+      </div>
+    </div>
+
+    <div class="verdict" id="verdictRent"></div>
+  </section>
+
+  <!-- ④ 주택청약종합저축 -->
+  <section class="tool">
+    <h2 style="margin-top:0"><span class="badge">④</span> 주택청약종합저축 소득공제 (연 300만원 × 40% = 최대 120만원)</h2>
+    <p class="hint" style="margin-top:0;margin-bottom:14px">근거: 조세특례제한법 제87조 제2항·제4항·제5항 · 국세청 2026년 연말정산 신고안내 121~122쪽</p>
+
+    <div class="grid2">
+      <div class="field">
+        <label class="lbl" for="savings">2026년에 납입한 연간 납입액 (본인 명의 통장)</label>
+        <div class="money"><input id="savings" class="money-input" type="text" inputmode="numeric" value="0" data-default="0" /><span class="unit">원</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-fill="savings" data-value="1200000">120만(월 10만)</button>
+          <button type="button" class="chip" data-fill="savings" data-value="2400000">240만(월 20만)</button>
+          <button type="button" class="chip" data-fill="savings" data-value="3000000">300만(월 25만)</button>
+          <button type="button" class="chip" data-fill="savings" data-value="3600000">360만(월 30만)</button>
+        </div>
+        <div class="hint">연 300만원(월 25만원)을 넘는 납입액은 공제 계산에서 제외됩니다. 청약 가점을 위해 더 납입하는 것은 자유입니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="savingsConfirm">무주택 확인서 제출 (다음 연도 2월 말까지 저축 취급기관에 제출)</label>
+        <select id="savingsConfirm">
+          <option value="yes" selected>예 — 제출 (또는 제출 예정)</option>
+          <option value="no">아니요 — 제출하지 않음</option>
+        </select>
+        <div class="hint">주택청약종합저축은 무주택 확인서를 제출해야 소득공제를 받을 수 있습니다(조특법 제87조 제4항).</div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="field">
+        <label class="lbl" for="savingsAccount">본인 명의 통장인가요?</label>
+        <select id="savingsAccount">
+          <option value="yes" selected>예 — 본인 명의</option>
+          <option value="no">아니요 — 가족 등 다른 사람 명의</option>
+        </select>
+        <div class="hint">본인 명의 통장의 납입액만 공제합니다. 배우자 명의 통장은 배우자가 각자 공제받습니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="savingsCancel">과세기간 중 중도해지했나요?</label>
+        <select id="savingsCancel">
+          <option value="no" selected>아니요 — 유지 (주택 당첨 등 예외 사유 포함)</option>
+          <option value="yes">예 — 일반 사유로 중도해지</option>
+        </select>
+        <div class="hint">주택 당첨 등 대통령령이 정하는 사유 외의 중도해지면 해당 과세기간 납입액은 공제하지 않습니다. 가입 후 5년 이내 해지 시 추징(납입액의 6%)이 있을 수 있습니다.</div>
+      </div>
+    </div>
+
+    <div class="result-hero">
+      <div class="cap">2026년 귀속 주택청약종합저축 소득공제</div>
+      <div class="big" id="bigSavings">0원</div>
+      <div class="sub" id="bigSavingsSub">연간 납입액을 입력하면 바로 계산됩니다.</div>
+      <div class="mini">
+        <div><div class="k">납입한도 적용액 (연 300만)</div><div class="v" id="miniSavingsCapped">0원</div></div>
+        <div><div class="k">공제율</div><div class="v">40%</div></div>
+        <div><div class="k">소득공제액 (최대 120만)</div><div class="v" id="miniSavingsRaw">0원</div></div>
+        <div><div class="k">지방세 포함 절세</div><div class="v" id="miniSavingsSaving">0원</div></div>
+      </div>
+    </div>
+
+    <div class="verdict" id="verdictSavings"></div>
+  </section>
+
+  <!-- ⑤ 종합 계산 -->
+  <section class="tool">
+    <h2 style="margin-top:0"><span class="badge">⑤</span> 주택자금 소득공제 종합 계산 — 400만원 한도 · 종합한도</h2>
+
+    <div class="limit-box">
+      <div class="limit-head">
+        <span class="t" id="overallLimitLabel">종합한도</span>
+        <span class="v" id="overallLimitValue">0원</span>
+      </div>
+      <p class="limit-detail" id="overallLimitDetail" style="margin-bottom:0">총급여와 이자상환액을 입력하면 종합한도를 계산합니다.</p>
+    </div>
+
+    <div class="result-hero">
+      <div class="cap">2026년 귀속 주택자금 소득공제 합계 (한도 적용 후)</div>
+      <div class="big" id="bigTotal">0원</div>
+      <div class="sub" id="bigTotalSub">결과가 여기에 표시됩니다.</div>
+      <div class="mini">
+        <div><div class="k">㉠ 장기주택저당차입금</div><div class="v" id="miniTotalLoan">0원</div></div>
+        <div><div class="k">㉡ 주택임차차입금</div><div class="v" id="miniTotalRent">0원</div></div>
+        <div><div class="k">㉢ 주택청약종합저축</div><div class="v" id="miniTotalSavings">0원</div></div>
+        <div><div class="k">한도 초과로 공제 제외</div><div class="v" id="miniTotalCut">0원</div></div>
+      </div>
+    </div>
+
+    <div class="verdict" id="verdictTotal"></div>
+
+    <div class="table-scroll detail-scroll">
+      <table class="detail">
+        <thead>
+          <tr><th>구분</th><th style="text-align:right">금액</th><th>설명</th></tr>
+        </thead>
+        <tbody id="totalBody"></tbody>
+      </table>
+    </div>
+    <p class="scroll-hint">표를 좌우로 밀면 설명까지 볼 수 있습니다.</p>
+    <p class="note-mini">
+      ※ 소득공제는 세액에서 바로 빼는 세액공제와 달리 과세표준(소득)을 줄이는 공제입니다. ㉡+㉢ 한도(연 400만원)와 종합한도(장기주택저당차입금 공제한도)는 국세청 2026년 연말정산 신고안내 104쪽·114쪽·122쪽의 계산 구조를 그대로 따랐습니다.
+    </p>
+  </section>
+
+  <h2>한계세율 구간별 2026년 절세 효과</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>한계세율</th><th>과세표준 구간</th><th style="text-align:right">소득세 감소</th><th style="text-align:right">지방소득세 (10%)</th><th style="text-align:right">합계 절세</th></tr>
+        </thead>
+        <tbody id="bracketBody"></tbody>
+      </table>
+    </div>
+    <p class="note-mini" id="bracketNote"></p>
+  </div>
+
+  <h2>2026년 귀속 주택자금 소득공제 한 표</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>구분</th><th>대상·요건</th><th>공제액·한도</th><th>근거</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>장기주택저당차입금 이자상환액 — 15년 이상</td><td>무주택 또는 1주택 세대의 세대주(세대주가 공제를 받지 않는 세대원 포함) · 취득 당시 기준시가 6억원 이하 주택 · 주거용 오피스텔 제외 · 과세기간 종료일 2주택 이상 불가</td><td>이자상환액 전액 · <strong>고정금리 + 비거치식 2,000만원</strong></td><td>소득세법 제52조 제5항·제6항 제1호</td></tr>
+          <tr><td>장기주택저당차입금 이자상환액 — 15년 이상</td><td>같음</td><td><strong>고정금리 또는 비거치식 1,800만원</strong></td><td>제6항 제2호</td></tr>
+          <tr><td>장기주택저당차입금 이자상환액 — 15년 이상</td><td>같음</td><td><strong>기타(고정금리·비거치식 모두 아님) 800만원</strong></td><td>제5항 단서</td></tr>
+          <tr><td>장기주택저당차입금 이자상환액 — 10년 이상 15년 미만</td><td>같음</td><td><strong>고정금리 또는 비거치식 600만원</strong></td><td>제6항 제3호</td></tr>
+          <tr><td>주택임차차입금 원리금 상환액</td><td>과세기간 종료일 현재 무주택 세대의 세대주(공제를 받지 않는 세대원 포함) · 국민주택규모 주택(주거용 오피스텔 포함) · 대출기관(전후 3개월 내·임대인 계좌 입금) 또는 총급여 5,000만원 이하 거주자 차입(전후 1개월 내)</td><td>원리금 상환액의 <strong>40%</strong></td><td>제52조 제4항</td></tr>
+          <tr><td>주택청약종합저축</td><td>총급여 7,000만원 이하 근로자 · 과세기간 중 무주택 세대의 세대주 또는 세대주의 배우자 · 본인 명의 통장 · 무주택 확인서 제출 · 중도해지 아님</td><td>연 300만원 한도 × <strong>40% = 최대 120만원</strong> · 2028.12.31.까지 납입분</td><td>조세특례제한법 제87조 제2항·제4항</td></tr>
+          <tr class="total-row"><td>한도 ① — 임차차입금 + 청약저축</td><td colspan="2">㉡ 주택임차차입금 원리금 상환액 공제 + ㉢ 주택청약종합저축 공제 합계액은 <strong>연 400만원</strong> 한도(초과분 공제 불가)</td><td>소득세법 제52조 제4항 단서, 조특법 제87조 제5항</td></tr>
+          <tr class="total-row"><td>한도 ② — 종합한도</td><td colspan="2">㉠ 장기주택저당차입금 이자상환액 + ㉡ + ㉢ 합계액에 장기주택저당차입금 공제한도(2,000만·1,800만·800만·600만원) 적용</td><td>소득세법 제52조 제5항 단서, 조특법 제87조 제5항</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">
+      ※ 2011.12.31. 이전 차입분은 종전 한도(상환기간 15년 미만 600만원, 15년 이상 30년 미만 1,000만원, 30년 이상 1,500만원, 고정금리 또는 비거치식 1,800만원, 고정금리와 비거치식 모두 2,000만원)와 개정 한도 중 유리한 규정을 적용합니다(신고안내 114쪽). 2012.1.1. 이후 차입·상환기간 연장분부터 개정 한도가 적용됩니다(신고안내 7쪽).
+    </p>
+  </div>
+
+  <h2>차입(취득) 시기별 공제대상 주택 기준시가</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>차입·취득 시기</th><th>주택 규모</th><th>취득 당시 기준시가</th><th>비고</th></tr>
+        </thead>
+        <tbody>
+          <tr class="total-row"><td><strong>2024.1.1. 이후 취득</strong></td><td>규모 제한 없음</td><td><strong>6억원 이하</strong></td><td><strong>이 계산기 기본 기준</strong> · 2023.12.31. 개정</td></tr>
+          <tr><td>2019.1.1.~2023.12.31. 차입·취득</td><td>규모 제한 없음</td><td>5억원 이하</td><td>2018.12.31. 개정</td></tr>
+          <tr><td>2014.1.1.~2018.12.31. 차입</td><td>규모 제한 없음</td><td>4억원 이하</td><td>2013년 세법개정(3억→4억, 국민주택규모 기준 삭제)</td></tr>
+          <tr><td>2013.12.31. 이전 차입</td><td>국민주택규모의 주택</td><td>3억원 이하</td><td>종전 기준</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">근거: 국세청 2026년 연말정산 종합 안내 「차입시기별 공제대상 주택의 연혁」, 국세청 2026년 연말정산 신고안내 110쪽·113쪽. 2023.12.31. 이전 취득한 주택·주택분양권은 개정규정에도 불구하고 종전 규정에 따릅니다.</p>
+  </div>
+
+  <h2>2026년에 달라진 점과 놓치기 쉬운 주의</h2>
+  <div class="card">
+    <ul>
+      <li><strong>주택청약종합저축 세제지원 적용기한이 2025년 12월 31일에서 2028년 12월 31일로 연장됐습니다(조세특례제한법 제87조, 2025. 12. 23. 개정).</strong> 납입액 연 300만원 한도, 40% 공제는 그대로이며, 청년우대형 주택청약종합저축 이자소득 비과세도 같은 기한으로 연장됐습니다.</li>
+      <li><strong>세대주의 배우자도 청약저축 소득공제를 받습니다(2025. 1. 1. 이후 납입분부터).</strong> 2024. 12. 31. 개정(법률 제20617호)으로 세대주만 받던 대상이 세대주 또는 세대주의 배우자로 넓어졌습니다. 배우자는 본인 명의 통장에 납입한 금액을 별도로 공제받으며 한도(300만원)와 총급여 기준(7,000만원)은 각자 따로 적용합니다.</li>
+      <li><strong>장기주택저당차입금 한도·기준시가 기준은 2024년 개정 내용이 그대로 이어집니다.</strong> 2024. 1. 1. 이후 지급 이자부터 한도가 2,000만·1,800만·800만·600만원으로 세분화됐고, 기준시가는 6억원으로 올라갔습니다. 2026년 귀속분에 별도의 추가 변경은 확인되지 않았습니다.</li>
+      <li><strong>주거용 오피스텔은 장기주택저당차입금 공제 대상이 아닙니다.</strong> 주택임차차입금(전세자금대출) 공제는 2013. 8. 13. 이후 최초로 원리금을 상환하는 분부터 주거용 오피스텔도 포함합니다.</li>
+      <li><strong>10년 이상 15년 미만이면서 고정금리·비거치식 모두 아닌 대출은 한도표에 칸이 없습니다.</strong> 조문상 별도 한도 규정이 없어 이 계산기는 조세특례제한법 제87조 제5항의 800만원 종합한도를 보수적으로 적용합니다. 개별 사안은 과세관청·세무 상담으로 확인하세요.</li>
+    </ul>
+  </div>
+
+  <h2>계산 흐름</h2>
+  <div class="card">
+    <div class="formula">
+      ㉠ 장기주택저당차입금 이자상환액 공제 = min(연간 이자상환액, 공제한도≤2,000만원)<br />
+      ㉡ 주택임차차입금 원리금 상환액 공제 = 원리금 상환액 × 40%<br />
+      ㉢ 주택청약종합저축 공제 = min(납입액, 300만원) × 40% (최대 120만원)<br />
+      1단계: ㉡ + ㉢ ≤ 400만원 (초과분 공제 불가)<br />
+      2단계: ㉠ + ㉡ + ㉢ ≤ 장기주택저당차입금 공제한도 (2,000만·1,800만·800만·600만원; 없으면 400만원 한도만)<br />
+      예상 절세 = 최종 소득공제 × 한계세율 × 1.1 (지방소득세 10% 포함)
+    </div>
+    <ol class="steps">
+      <li><strong>공통 요건 판정</strong> — 과세기간 종료일(12/31) 현재 주택 수(무주택 또는 1주택), 세대주(세대원은 실제 거주·세대주가 공제를 받지 않을 것), 취득 당시 기준시가(6억원 이하, 이전 취득분 경과규정), 주거용 오피스텔 제외를 확인합니다.</li>
+      <li><strong>공제한도 결정</strong> — 상환기간 15년 이상이면 고정금리+비거치식 2,000만원, 하나만 1,800만원, 기타 800만원, 10~15년이면 고정금리 또는 비거치식 600만원입니다. 2011년 이전 차입은 종전 한도와 비교해 유리한 쪽을 적용합니다.</li>
+      <li><strong>㉡·㉢ 계산과 400만원 한도</strong> — 주택임차차입금은 원리금의 40%, 청약저축은 연 300만원 한도 납입액의 40%를 계산하고 합쳐서 연 400만원을 넘으면 초과분을 뺍니다.</li>
+      <li><strong>종합한도 적용</strong> — ㉠+㉡+㉢ 합계액이 장기주택저당차입금 공제한도를 넘으면 초과분을 뺍니다.</li>
+      <li><strong>절세 효과</strong> — 최종 소득공제액에 한계세율을 곱해 소득세 감소분과 지방소득세(10%)를 더한 예상 절세액을 보여줍니다.</li>
+    </ol>
+  </div>
+
+  <div class="ex-box">
+    <h3>계산 예시 1 — 기본값 그대로(1주택 · 주담대 이자 1,200만원 · 15년 이상 고정금리+비거치식)</h3>
+    <p>총급여 6,000만원, 1주택 세대주, 2024년 이후 취득(기준시가 4억 5,000만원), 연간 이자상환액 1,200만원, 상환기간 15년 이상·고정금리·비거치식 분할상환.</p>
+    <ul>
+      <li>근로소득공제 = 1,200만원 + (6,000만 − 4,500만) × 5% = 1,275만원 → 근로소득금액 4,725만원 → 추정 한계세율 15%</li>
+      <li>㉠ 공제한도: 15년 이상 + 고정금리 + 비거치식 = <strong>2,000만원</strong>. 이자 1,200만원이 한도 이내 → <strong>1,200만원 전액 공제</strong></li>
+      <li>1주택 세대는 주택임차차입금·주택청약종합저축 공제(무주택 요건) 0원</li>
+      <li>최종 소득공제 <strong>12,000,000원</strong> → 소득세 1,800,000원 + 지방소득세 180,000원 = <strong>1,980,000원</strong> 절세</li>
+    </ul>
+    <p style="margin-top:8px">이 계산기에 기본값을 그대로 두면 위 금액이 그대로 나옵니다(단위 테스트로 대조).</p>
+  </div>
+
+  <div class="ex-box">
+    <h3>계산 예시 2 — 무주택 전세대출 + 청약저축(400만원 한도 확인)</h3>
+    <p>총급여 5,000만원, 무주택 세대주, 국민주택규모 주택 전세자금대출 원리금 900만원 상환, 주택청약종합저축 360만원 납입.</p>
+    <ul>
+      <li>㉡ 주택임차차입금: 900만원 × 40% = 3,600,000원</li>
+      <li>㉢ 주택청약종합저축: min(360만, 300만) × 40% = 1,200,000원</li>
+      <li>㉡+㉢ = 4,800,000원 → <strong>연 400만원 한도</strong> 적용 → <strong>4,000,000원</strong> 공제(800,000원 차감)</li>
+      <li>추정 한계세율 15%(근로소득금액 3,600만원) → 소득세 600,000원 + 지방소득세 60,000원 = <strong>660,000원</strong> 절세</li>
+    </ul>
+  </div>
+
+  <div class="ex-box">
+    <h3>계산 예시 3 — 이자 2,500만원 · 한도 1,800만원(고정금리 변동금리·비거치식)</h3>
+    <p>1주택 세대주, 2024년 이후 취득, 연간 이자 2,500만원, 상환기간 15년 이상, 고정금리가 아니고 비거치식 분할상환만 충족.</p>
+    <ul>
+      <li>공제한도 1,800만원(제52조 제6항 제2호) → 이자 2,500만원 중 <strong>1,800만원</strong> 공제, 700만원은 한도 초과로 제외</li>
+      <li>2024. 1. 1. 이후 지급 이자부터 개정 한도(종전 800만원·1,000만원·1,500만원)가 아닌 1,800만원이 적용됩니다.</li>
+    </ul>
+  </div>
+
+  <h2>자주 틀리는 계산 7가지</h2>
+  <div class="card">
+    <ol>
+      <li><strong>"기준시가 6억원은 매매가"</strong> — 아닙니다. 취득 당시의 <strong>기준시가(공시가격)</strong>입니다. 2024년 1월 1일 이후 취득분은 6억원 이하, 그 이전 취득분은 5억·4억·3억원의 종전 기준을 적용합니다. 공시 전에 차입했다면 차입일 이후 최초 공시 가격을 기준시가로 봅니다.</li>
+      <li><strong>"2주택이면 연말에 1주택이어도 안 된다"</strong> — 아닙니다. 판정 시점은 과세기간 종료일(12월 31일) 현재이고, 연중 일시적으로 2주택이었다가 연말에 1주택이면 공제 대상입니다. 반대로 세대원 명의 주택도 합산합니다.</li>
+      <li><strong>"주택청약종합저축은 세대주만 받는다"</strong> — 2025년 1월 1일 이후 납입분부터 <strong>세대주의 배우자</strong>도 본인 명의 통장 납입액을 공제받습니다. 다만 세대주의 배우자가 아닌 세대원(자녀·부모 등)은 받을 수 없습니다.</li>
+      <li><strong>"청약저축 300만원을 넣으면 300만원 돌려받는다"</strong> — 아닙니다. 납입액의 40%인 최대 120만원이 <strong>소득공제</strong>(과세표준 감소)될 뿐, 실제 절세액은 한계세율에 따라 달라집니다(15% 구간이면 19만 8,000원).</li>
+      <li><strong>"주택임차차입금 공제와 청약저축 공제를 각각 한도까지 받는다"</strong> — 두 공제를 합한 금액에 <strong>연 400만원 한도</strong>가 적용됩니다. 예를 들어 임차차입금 40%가 360만원, 청약저축 40%가 120만원이면 합계 480만원 중 400만원만 공제됩니다.</li>
+      <li><strong>"장기주택저당차입금 공제와 임차차입금·청약저축 공제를 모두 합쳐도 각각 한도"</strong> — 아닙니다. ㉠+㉡+㉢ 합계액에 장기주택저당차입금 공제한도(2,000만·1,800만·800만·600만원)가 종합한도로 적용됩니다. 다만 임차차입금·청약저축은 무주택 요건이고 주담대 공제는 주로 1주택 세대에서 받으므로 실제로 함께 받기 어렵습니다.</li>
+      <li><strong>"거치기간만 있으면 비거치식이 아니다"</strong> — 거치기간이 1년 이내이고, 거치기간 종료일이 속한 과세기간부터 매년 (차입금의 70% ÷ 상환기간 연수) × (해당 과세기간 상환월수 ÷ 12) 이상 원금을 상환하면 비거치식 분할상환입니다. 반대로 5년 고정 후 6개월 단위 변동금리는 고정금리 방식이 아닙니다(서면-2026-원천-0241).</li>
+    </ol>
+  </div>
+
+  <h2>필수 증빙·제출 서류</h2>
+  <div class="card">
+    <ul>
+      <li><strong>장기주택저당차입금 이자상환액</strong> — 장기주택저당차입금이자상환증명서(금융회사 등 발행, 홈택스 간소화자료로 확인 가능), 주민등록표등본, 주택의 가액을 확인할 수 있는 서류(개별주택가격 확인서·공동주택가격 확인서 등)와 건물등기부등본 또는 분양계약서.</li>
+      <li><strong>주택임차차입금 원리금 상환액</strong> — 주택자금상환 등 증명서, 주민등록표등본. 거주자에게 차입했다면 임대차계약증서 사본, 금전소비대차계약서 사본, 계좌이체 영수증 등 원리금 상환 증빙을 첨부합니다.</li>
+      <li><strong>주택청약종합저축</strong> — 주택마련저축 납입증명서(통장 사본으로 갈음 가능)를 회사에 제출하고, <strong>무주택 확인서</strong>는 소득공제 적용 과세기간의 다음 연도 2월 말까지 저축 취급기관에 제출합니다.</li>
+      <li><strong>세대원이 공제받는 경우</strong> — 세대주가 주택임차차입금·장기주택저당차입금·주택청약종합저축 공제를 받지 않는다는 사실과 실제 거주 사실을 확인할 수 있는 자료를 준비합니다.</li>
+      <li><strong>빠뜨렸다면 돌려받을 수 있습니다.</strong> 지급명세서를 기한 내 제출한 근로자는 누락한 공제를 근로소득 세액의 납부기한이 지난 후 5년 이내에 경정청구로 돌려받을 수 있습니다(홈택스 → 종합소득세 신고 → 근로소득 신고 → 경정청구).</li>
+      <li><strong>과다공제 주의</strong> — 기준시가를 초과한 주택, 유주택자임에도 주택자금 공제(장기주택저당차입금 이자상환액은 1주택자도 가능)를 청구하거나, 2주택 이상 보유, 중도해지한 청약저축을 넣으면 가산세를 부담할 수 있습니다(신고안내 12쪽).</li>
+    </ul>
+  </div>
+
+  <h2>근거 자료 (1차 출처)</h2>
+  <div class="card">
+    <ul class="src-list">
+      <li><a href="https://www.law.go.kr/법령/소득세법" target="_blank" rel="noopener">소득세법 제52조(특별소득공제) 제4항·제5항·제6항</a> — 주택임차차입금 원리금 상환액 40%(조특법 제87조 제2항 공제와 합계 연 400만원), 장기주택저당차입금 이자상환액(기준시가 6억원 이하, 2주택 이상 불가, 세대원 실제 거주), 공제한도 2,000만·1,800만·800만·600만원. [법률 제21221호, 시행 2026. 7. 1.] (확인 2026-12-20)</li>
+      <li><a href="https://www.law.go.kr/법령/조세특례제한법" target="_blank" rel="noopener">조세특례제한법 제87조(주택청약종합저축 등에 대한 소득공제 등) 제2항·제4항·제5항</a> — 총급여 7,000만원 이하, 과세기간 중 무주택 세대의 세대주 또는 세대주의 배우자, 2028년 12월 31일까지 납입분, 연 300만원 한도 40%, 무주택 확인서, 400만원·800만원 종합한도. [법률 제21467호, 시행 2026. 9. 18.] (확인 2026-12-20)</li>
+      <li><a href="https://www.law.go.kr/법령/소득세법시행령" target="_blank" rel="noopener">소득세법 시행령 제112조(주택자금공제) 제4항·제8항·제9항</a> — 주택임차자금 차입금 요건, 장기주택저당차입금(등기일부터 3월 이내 차입·채무자=소유자), 고정금리(차입금 70% 이상)·비거치식 분할상환(거치기간 1년 이내, (70%/상환기간 연수)×(상환월수/12) 이상 상환) 정의. [대통령령 제36878호, 시행 2026. 12. 3.] (확인 2026-12-20)</li>
+      <li><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=238938&amp;mi=2304" target="_blank" rel="noopener">국세청 「원천징수의무자를 위한 2026년 연말정산 신고안내」(2026. 12.)</a> — 7쪽(한도 요약), 12쪽(과다공제 유형), 104쪽(특별소득공제·그 밖의 소득공제 요약), 107~109쪽(주택임차차입금), 109~115쪽(장기주택저당차입금·공제한도·서류), 121~122쪽(주택청약종합저축). (확인 2026-12-20)</li>
+      <li><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239020&amp;mi=2304" target="_blank" rel="noopener">국세청 연말정산 종합 안내 — 장기주택저당차입금 이자상환액 소득공제</a> — 공제대상자·공제대상 주택(2024.1.1. 이후 6억원)·조건별 공제한도·구비서류. (확인 2026-12-20)</li>
+      <li><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239022&amp;mi=2312" target="_blank" rel="noopener">국세청 연말정산 종합 안내 — 주택마련저축 소득공제</a> — 총급여 7,000만원 이하·무주택 세대주 및 배우자·연 300만원 40%·적용기한 2028.12.31. (확인 2026-12-20)</li>
+      <li><a href="https://www.nts.go.kr/comm/nttFileDownload.do?fileKey=b90a370fd43876bc1cd981fcc66f2928" target="_blank" rel="noopener">국세청 2026년 연말정산 신고안내 책자 PDF</a> — 주택자금공제·주택청약종합저축 해설 원문(107~115쪽·121~122쪽). (확인 2026-12-20)</li>
+      <li><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239033&amp;mi=2304" target="_blank" rel="noopener">국세청 연말정산 종합 안내 — 특별소득공제</a> — 차입시기별 공제대상 주택 연혁(2024년 이후 6억·2019~2023년 5억·2014~2018년 4억·2013년 이전 3억)·고정금리·비거치식 정의. (확인 2026-12-20)</li>
+      <li><a href="https://www.hometax.go.kr" target="_blank" rel="noopener">홈택스</a> — 연말정산 간소화자료 조회, 편리한 연말정산, 경정청구. (확인 2026-12-20)</li>
+    </ul>
+    <p style="margin-bottom:0;font-size:13px;color:var(--muted)">
+      ※ 법령과 국세청 안내는 개정될 수 있습니다. 신고 직전에 국가법령정보센터와 국세청 자료에서 시행 중인 기준을 다시 확인하세요.
+    </p>
+  </div>
+
+  <h2>함께 보면 좋은 계산기</h2>
+  <div class="rel">
+    <a href="/yearend-rent-tax-credit-calculator/"><strong>월세액 세액공제·현금영수증 비교 계산기</strong><span>총급여 8,000만원 이하 17%·15%, 연 1,000만원 한도, 주택임차차입금 400만원 공제</span></a>
+    <a href="/yearend-dependent-calculator/"><strong>인적공제·부양가족 &amp; 자녀세액공제 판정 계산기</strong><span>기본공제 150만·경로우대 100만·장애인 200만, 2026년 자녀세액공제 9세 이상(2017년생 제외) 25·55·95만, 출산·입양·혼인세액공제</span></a>
+    <a href="/yearend-card-deduction-calculator/"><strong>신용카드·체크카드 소득공제 계산기</strong><span>총급여 25% 문턱·신용 15%·체크 30%·추가한도와 연말 소비 황금비율</span></a>
+    <a href="/yearend-medical-edu-calculator/"><strong>의료비·교육비 세액공제 계산기</strong><span>총급여 3% 문턱·700만원 한도·교육비 1명당 한도</span></a>
+    <a href="/yearend-donation-insurance-calculator/"><strong>기부금·보장성보험료 세액공제 계산기</strong><span>기부금 종류별 한도·공제율과 보험료 12%·15%</span></a>
+    <a href="/yearend-tax-calculator/"><strong>2026 연말정산 환급액 계산기</strong><span>카드·연금·월세·부양가족 공제를 합친 예상 환급액</span></a>
+    <a href="/yearend-checklist-extension/"><strong>2026 연말정산 서류·공제 체크리스트</strong><span>간소화자료에 안 나오는 서류 40항목 점검</span></a>
+    <a href="/housing-score-extension/"><strong>청약 가점 계산기 (크롬 확장)</strong><span>무주택기간·부양가족·청약통장 가점 84점과 예치금</span></a>
+  </div>
+
+  <h2>함께 보면 좋은 것 — 직접 만든 디지털 상품</h2>
+  <div class="rel">
+    <a href="https://bunkerfree2.gumroad.com/l/2026-yearend-tax-planner-kr" target="_blank" rel="noopener"><strong>2026 연말정산 절세 플래너 (PDF 8쪽 + 자동 엑셀 8시트 · $7)</strong><span>부양가족·카드·연금·월세·주택자금 공제를 한 장에 정리하는 체크리스트와 자동 계산 엑셀 — 이 사이트 운영자 직접 제작(검로드).</span></a>
+    <a href="https://www.jaenung.net/view/129645" target="_blank" rel="noopener"><strong>2026 자동화 가계부·월말결산 엑셀 템플릿 (재능넷 19,000원)</strong><span>연말정산 전에 1년 지출을 정리할 때 쓰는 자동화 가계부 — 이 사이트 운영자 직접 판매.</span></a>
+    <a href="https://www.jaenung.net/view/129676" target="_blank" rel="noopener"><strong>겨울 살림·육아 &amp; 월말 결산 올인원 플래너 PDF (재능넷 10,000원)</strong><span>연말 가계 정리와 함께 쓰는 인쇄용 플래너 — 이 사이트 운영자 직접 판매.</span></a>
+    <a href="/"><strong>희철리서치랩 생활·재테크 계산기 허브</strong><span>연봉 실수령액·연말정산·정부지원금·전월세 전환율 등 계산기 26종을 한곳에서.</span></a>
+  </div>
+  <p class="affiliate-disclosure" style="margin-top:10px">
+    위 검로드·재능넷 상품은 이 사이트 운영자가 직접 제작·판매하는 상품이며 제휴 링크가 아닙니다. 가격·구성·환불 조건은 각 판매 페이지의 최신 안내를 확인하세요.
+  </p>
+
+  <h2>함께 많이 찾는 책</h2>
+  <div class="books">
+    <a class="book-card" href="https://link.coupang.com/a/jwFhJ48H1O" target="_blank" rel="noopener sponsored">
+      <span class="tag">연말정산·소득공제</span>
+      <h3>연말정산 서류·소득공제 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>주택자금 소득공제와 소득·세액공제 항목을 정리하고 소득·세액공제신고서를 준비할 때 참고할 책을 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+    <a class="book-card" href="https://link.coupang.com/a/jwNBtv7N12" target="_blank" rel="noopener sponsored">
+      <span class="tag">저축·노후</span>
+      <h3>연금저축·노후자금 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>주택자금 공제를 챙긴 뒤 남은 절세 한도를 연금계좌 세액공제(12%·15%)로 이어 갈 때 볼 책을 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+  </div>
+  <p class="affiliate-disclosure">
+    이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    위 링크는 특정 상품이 아닌 쿠팡 검색 결과로 연결되며, 가격·재고·배송 조건은 쿠팡에서 확인하세요.
+  </p>
+
+  <div class="ad-slot">광고 영역 (하단)</div>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="card faq">
+    <h3>2026년 귀속 장기주택저당차입금 이자상환액 공제는 얼마까지 받나요?</h3>
+    <p>상환기간이 15년 이상이면 고정금리 방식이면서 비거치식 분할상환인 경우 연 2,000만원, 고정금리이거나 비거치식 분할상환인 경우 연 1,800만원, 그 밖의 경우 연 800만원이고, 상환기간이 10년 이상 15년 미만이면서 고정금리이거나 비거치식 분할상환인 경우는 연 600만원입니다(소득세법 제52조 제6항). 이 한도는 장기주택저당차입금 이자상환액과 주택임차차입금 원리금 상환액, 주택청약종합저축 공제금액을 모두 합한 금액에 적용합니다(소득세법 제52조 제5항 단서, 조세특례제한법 제87조 제5항). 지급한 이자상환액이 한도 이내이면 전액 공제합니다.</p>
+
+    <h3>공제대상 주택의 기준시가는 얼마인가요?</h3>
+    <p>취득 당시 기준시가가 6억원 이하인 주택이면 됩니다. 다만 2024년 1월 1일 이후 취득분부터 6억원이 적용되고, 그 이전 취득분은 종전 규정에 따라 2019년 1월 1일 이후 차입분은 5억원, 2014년 1월 1일부터 2018년 12월 31일까지 차입분은 4억원, 2013년 12월 31일 이전 차입분은 국민주택규모 주택으로서 3억원 이하입니다(국세청 2026년 연말정산 신고안내 110쪽). 가격이 공시되기 전에 차입했다면 차입일 이후 최초로 공시된 가격을 기준시가로 보고, 주거용 오피스텔은 장기주택저당차입금 공제 대상에서 빠집니다.</p>
+
+    <h3>주택을 2채 보유하면 공제를 받을 수 없나요?</h3>
+    <p>네. 세대 구성원이 보유한 주택을 포함해 과세기간 종료일인 12월 31일 현재 2주택 이상이면 장기주택저당차입금 이자상환액 공제를 받을 수 없습니다(소득세법 제52조 제5항 제2호). 다만 과세기간 중에 일시적으로 2주택이었다가 연말에 1주택이면 공제 대상입니다. 세대주는 실제 거주 여부와 관계없이 적용되고, 세대원은 그 주택에 실제 거주하는 경우에만 공제받을 수 있습니다.</p>
+
+    <h3>주택청약종합저축 소득공제는 얼마나 받을 수 있나요?</h3>
+    <p>총급여액 7,000만원 이하인 근로자로서 해당 과세기간 중 주택을 소유하지 않은 세대의 세대주 또는 세대주의 배우자가 본인 명의로 납입한 금액(연 300만원 한도)의 40%, 최대 연 120만원을 근로소득금액에서 공제합니다(조세특례제한법 제87조 제2항). 2028년 12월 31일까지 납입한 금액에 적용되고, 세대주의 배우자는 2025년 1월 1일 이후 납입분부터 대상입니다. 무주택 확인서를 다음 연도 2월 말까지 저축 취급기관에 제출해야 하며, 가입 후 5년 이내에 해지하면 추징될 수 있습니다.</p>
+
+    <h3>주택임차차입금 원리금 상환액 공제와 청약저축 공제를 함께 받으면 한도는 어떻게 되나요?</h3>
+    <p>주택임차차입금 원리금 상환액 공제(원리금의 40%, 소득세법 제52조 제4항)와 주택청약종합저축 공제를 합한 금액은 연 400만원을 넘을 수 없습니다(소득세법 제52조 제4항 단서, 조세특례제한법 제87조 제5항). 장기주택저당차입금 이자상환액 공제까지 받으면 이 셋을 합한 금액에 장기주택저당차입금의 공제한도(2,000만·1,800만·800만·600만원)가 적용됩니다. 다만 주택임차차입금 공제와 청약저축 공제는 무주택 세대가 요건이고, 장기주택저당차입금 공제는 주로 1주택 세대에서 받으므로 실제로는 한쪽만 해당되는 경우가 대부분입니다.</p>
+
+    <h3>고정금리 방식과 비거치식 분할상환 방식은 어떻게 판정하나요?</h3>
+    <p>고정금리 방식은 차입금의 70% 이상 금액에 대한 이자를 상환기간 동안 고정금리로 지급하는 경우(5년 이상 기간 단위로 금리를 변경하는 경우 포함)이고, 비거치식 분할상환 방식은 거치기간이 1년 이내이면서 거치기간 종료일이 속한 과세기간부터 매년 차입금의 70%를 상환기간 연수로 나눈 금액(해당 과세기간 상환월수/12 반영) 이상을 상환하는 경우입니다(소득세법 시행령 제112조 제9항).</p>
+
+    <h3>2011년 이전에 받은 주택담보대출도 새 한도가 적용되나요?</h3>
+    <p>2011년 12월 31일 이전에 차입한 장기주택저당차입금은 종전 한도(상환기간 15년 미만 600만원, 15년 이상 30년 미만 1,000만원, 30년 이상 1,500만원, 고정금리 또는 비거치식 1,800만원, 고정금리와 비거치식 모두 2,000만원)와 개정 한도 중 납세자에게 유리한 규정을 적용합니다. 2012년 1월 1일 이후 차입하거나 상환기간을 연장한 경우에는 개정 한도(2,000만·1,800만·800만·600만원)가 적용됩니다(국세청 2026년 연말정산 신고안내 7쪽·114쪽).</p>
+
+    <h3>공제 신청에 필요한 서류는 무엇이고, 빠뜨리면 어떻게 되나요?</h3>
+    <p>장기주택저당차입금 이자상환액 공제는 장기주택저당차입금이자상환증명서, 주민등록표등본, 주택의 가액을 확인할 수 있는 서류(개별주택가격 확인서·공동주택가격 확인서 등)와 건물등기부등본 또는 분양계약서를 회사에 제출합니다. 주택임차차입금은 주택자금상환 등 증명서와 주민등록표등본, 주택청약종합저축은 주택마련저축 납입증명서 또는 통장 사본을 제출합니다(국세청 2026년 연말정산 신고안내 109쪽·115쪽·122쪽). 빠뜨린 공제는 근로소득 세액의 납부기한이 지난 후 5년 이내에 경정청구로 돌려받을 수 있습니다.</p>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="푸터 메뉴">
+      <a href="/">홈</a>
+      <a href="/yearend-mortgage-housing-calculator/">주담대·청약저축 공제 계산기</a>
+      <a href="/yearend-rent-tax-credit-calculator/">월세액 세액공제 계산기</a>
+      <a href="/yearend-dependent-calculator/">인적공제·자녀세액공제 계산기</a>
+      <a href="/yearend-card-deduction-calculator/">카드 소득공제 계산기</a>
+      <a href="/yearend-medical-edu-calculator/">의료비·교육비 세액공제</a>
+      <a href="/yearend-donation-insurance-calculator/">기부금·보험료 세액공제</a>
+      <a href="/yearend-tax-calculator/">연말정산 계산기</a>
+      <a href="/yearend-checklist-extension/">연말정산 체크리스트</a>
+      <a href="/about.html">사이트 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </nav>
+    <p>© 2026 희철리서치랩 · 생활·재테크 계산기 허브</p>
+    <p class="disclaimer">
+      이 페이지의 계산 결과는 일반적인 정보 제공을 위한 참고용 모의 계산이며, 국세청의 공식 안내나 세무 자문이 아닙니다.
+      실제 공제 여부와 금액은 주택 수·세대원 관계·기준시가·대출 조건과 회사의 연말정산 결과로 확정됩니다.
+      신고 전 홈택스 모의계산과 국세상담센터(126)에서 확인하세요.
+    </p>
+    <p class="disclaimer">
+      이 사이트의 글·계산기·화면은 100% 직접 작성·제작한 것이며, 다른 사이트의 코드나 문구를 복제하지 않았습니다.
+    </p>
+  </div>
+</footer>
+
+<script src="/yearend-mortgage-housing-calculator/calc.js"></script>
+</body>
+</html>
