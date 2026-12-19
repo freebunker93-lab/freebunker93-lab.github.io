@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>프리랜서·N잡러 인보이스 &amp; 미수금 트래커 — 크롬 확장프로그램 (원천징수 3.3% · 부가세 10% · 입금 D-Day · 연체 관리)</title>
+  <meta name="description" content="인보이스와 미수금을 한 팝업에서 관리하는 크롬 확장프로그램. 공급가액에 원천징수 3.3%·부가세 10%를 적용해 세액·청구액·실수령 예정을 계산하고, 입금기한 D-Day와 연체를 판정해 툴바 배지로 알려 줍니다. 월별·상태별 SVG 차트, 연령별 미수금, 클라이언트별 합산, EUC-KR CSV 내보내기·가져오기, JSON 백업, 한국어·영어, 100% 로컬(권한 storage 하나)." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/invoice-receivable-tracker-extension/" />
+  <meta property="og:title" content="프리랜서·N잡러 인보이스 &amp; 미수금 트래커 — 크롬 확장프로그램" />
+  <meta property="og:description" content="원천징수 3.3%·부가세 10% 자동 계산, 입금기한 D-Day, 연체·7일 내 마감 배지, 월별 청구액 차트, 연령별 미수금. 데이터는 브라우저에만 저장됩니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freebunker93-lab.github.io/invoice-receivable-tracker-extension/" />
+  <meta property="og:image" content="https://freebunker93-lab.github.io/invoice-receivable-tracker-extension/img/cover-1280x720.png" />
+  <meta property="og:site_name" content="희철리서치랩 생활·재테크 계산기" />
+  <link rel="icon" href="/invoice-receivable-tracker-extension/img/icon128.png" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6977259248859342" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "프리랜서·N잡러 인보이스 & 미수금 트래커 (Invoice & Receivable Tracker)",
+  "url": "https://freebunker93-lab.github.io/invoice-receivable-tracker-extension/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Chrome, Edge, Brave, Whale (Chromium)",
+  "softwareVersion": "1.0.0",
+  "inLanguage": [
+    "ko",
+    "en"
+  ],
+  "description": "인보이스와 미수금을 한 팝업에서 관리하는 크롬 확장프로그램. 공급가액에 원천징수 3.3%·부가세 10%를 적용해 세액·청구액·실수령 예정을 계산하고, 입금기한 D-Day와 연체를 판정해 툴바 배지로 알려 줍니다. 월별·상태별 SVG 차트, 연령별 미수금, 클라이언트별 합산, EUC-KR CSV 내보내기/가져오기, JSON 백업, 한국어·영어 UI.",
+  "featureList": "인보이스 등록·수정·삭제, 원천징수 3.3%·부가세 10%·세금 없음 자동 계산, 입금기한 D-Day 자동 판정, 연체와 7일 이내 마감 강조와 툴바 배지, 총 청구액·입금 완료·미수금·연체 금액 KPI, 월별 청구액 스택 막대 차트와 상태별 도넛 차트, 연령별 미수금(1~30·31~60·61~90·90일 초과), 클라이언트별 청구·수금 합산, KRW·USD 통화별 합산, 한국어·영어 전환, EUC-KR·UTF-8 CSV 내보내기와 가져오기, JSON 백업·복원, 오프라인 저장",
+  "offers": {
+    "@type": "Offer",
+    "price": "5",
+    "priceCurrency": "USD",
+    "url": "https://bunkerfree2.gumroad.com/l/invoice-receivable-tracker-extension"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "희철리서치랩"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "인보이스의 청구액과 실수령 예정액은 어떻게 계산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "공급가액에 세금 옵션을 적용합니다. '세금 없음'은 공급가액이 그대로 청구액·실수령 예정액입니다. '원천징수 3.3%'는 공급가액에서 세액(원화는 원 단위 절사, 달러는 센트 단위 반올림)을 빼 실수령 예정액을 계산하고 청구액은 공급가액 그대로입니다. '부가세 10%'는 세액을 공급가액에 더해 청구액을 계산합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "D-Day와 연체는 어떻게 판정되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "입금기한에서 오늘 날짜를 뺀 날수가 D-Day입니다. 오늘이 입금기한이면 D-DAY, 지났으면 연체로 표시합니다. 상태가 '청구완료'인 청구서만 연체와 7일 이내 마감으로 강조하고 툴바 배지에 셉니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "총 청구액·입금 완료·미수금·연체 금액은 각각 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "총 청구액은 상태가 '청구완료'와 '입금완료'인 청구서의 청구액 합계, 입금 완료는 '입금완료' 합계, 미수금은 '청구완료' 합계, 연체 금액은 미수금 중 입금기한이 지난 금액입니다. '작성중'은 아직 청구 전이라 합계와 차트에서 뺍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "월별 차트와 상태별 차트는 어떤 기준인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "월별 청구액 차트는 최근 6개월을 발행일 기준으로 묶어 입금완료·청구완료(기한 내)·연체를 쌓아 보여 주고, 상태별 도넛은 입금완료·청구완료·작성중 금액의 비중을 보여 줍니다. 원화와 달러는 통화별로 따로 그립니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "연체 연령과 클라이언트별 합산은 어떻게 보나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "'미수금·연체' 탭에서 청구완료 청구서를 입금기한이 지난 날수(기한 내, 1~30일, 31~60일, 61~90일, 90일 초과)로 묶어 건수·금액·비중을 보여 주고, 미수금 목록과 클라이언트별 청구·입금·미수·연체 합계를 함께 정리합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "CSV 가져오기·내보내기는 어떤 형식인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "인보이스 번호, 클라이언트, 프로젝트, 공급가액, 통화, 세금 옵션, 세액, 청구액, 실수령 예정, 발행일, 입금기한, D-Day, 상태, 메모 14개 열입니다. EUC-KR은 한국 엑셀에서 한글이 깨지지 않는 형식이고 UTF-8은 구글시트·메모장에서 쓰기 좋습니다. 내보낸 CSV를 엑셀에서 고쳐 다시 가져오면 목록이 그 내용으로 바뀌고, 형식이 맞지 않는 행은 건너뛰고 개수를 알려 줍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "원천징수·부가세 계산이 실제 세금과 같나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아닙니다. 이 확장은 직접 입력한 금액에 일반적인 비율(원천징수 3.3%, 부가세 10%)을 단순 적용한 참고값을 보여 주는 기록 도구이며 인보이스 발송·수금·세금 신고를 대신하지 않습니다. 실제 세금 처리(세금계산서 발행, 신고·납부, 환율 등)는 각 거래와 세법에 따라 달라질 수 있으니 세무·회계·법률 자문으로 삼지 마세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "청구서 정보가 어디로 전송되나요? 무료인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "어디에도 전송되지 않습니다. 요청 권한은 storage 하나뿐이고 host 권한·콘텐츠 스크립트·분석·광고가 없습니다. 검로드에서 5달러에 판매하며, 설치 후 계정 로그인은 필요 없고 30일 안에는 영수증에 회신하면 전액 환불됩니다."
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+    .hero h1 { margin-bottom: 6px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 20px; }
+    .chips span { font-size: 13px; font-weight: 700; color: var(--text); background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 6px 13px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0 8px; }
+    .cta-row .small { font-size: 12.5px; color: var(--muted); }
+    .screens { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 800px) { .screens { grid-template-columns: 1fr; } }
+    .shot { margin: 0; }
+    .shot img { width: 100%; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 8px 24px rgba(16, 26, 60, .10); }
+    .shot.wide { margin: 18px 0 6px; }
+    .shot.wide img { max-width: 780px; }
+    .shot figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
+    .tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 700px) { .tool-grid { grid-template-columns: 1fr; } }
+    .tool-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px 17px; box-shadow: var(--shadow); }
+    .tool-card h3 { margin: 4px 0 8px; font-size: 16px; }
+    .tool-card p { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+    .tool-card .tagline { display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: .02em; color: #1b2559; background: #e8edff; border-radius: 999px; padding: 3px 9px; }
+    .tool-card .meta { font-size: 12.5px; color: #7d879d; margin: 0; }
+    .steps { counter-reset: s; list-style: none; padding: 0; }
+    .steps li { counter-increment: s; position: relative; padding-left: 44px; margin-bottom: 14px; }
+    .steps li::before { content: counter(s); position: absolute; left: 0; top: -2px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: #e8edff; color: #1b2559; font-weight: 800; font-size: 13px; }
+    code.f { background: #f2f3f7; border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; font-size: 13px; }
+    table.calc { width: 100%; border-collapse: collapse; }
+    table.calc th, table.calc td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; font-size: 14px; vertical-align: top; }
+    table.calc th { color: var(--muted); font-size: 12.5px; }
+    .table-scroll { overflow-x: auto; }
+    .privacy-list { padding-left: 20px; }
+    .privacy-list li { font-size: 14.5px; }
+    .faq details { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 9px; }
+    .faq summary { cursor: pointer; font-weight: 800; font-size: 14.5px; }
+    .faq details p { margin: 9px 0 0; }
+    .rel { display: grid; gap: 10px; }
+    .rel a { display: block; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 13px 15px; }
+    .rel a strong { display: block; font-size: 14.8px; color: var(--primary); }
+    .rel a span { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+    pre.sample { background: #101a30; color: #dfe7ff; border-radius: 12px; padding: 14px 16px; font-size: 13px; overflow-x: auto; line-height: 1.55; }
+    pre.sample b { color: #6fe3c0; font-weight: 700; }
+    pre.sample i { color: #f2b73d; font-style: normal; }
+    main, p, li, td, th { word-break: keep-all; }
+    .ad-slot { margin: 18px 0; }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>희철리서치랩</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/freelancer-tax-refund-calculator/">프리랜서 3.3%</a>
+      <a href="/vat-simple-tax-calculator/">부가세·간이과세</a>
+      <a href="/yearend-tax-calculator/">연말정산</a>
+      <a href="/subscription-tracker-extension/">구독 갱신 리포트 확장</a>
+      <a href="/invoice-receivable-tracker-extension/" aria-current="page">인보이스·미수금 확장</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">Chrome 확장프로그램 · v1.0.0 · Manifest V3 · $5</span>
+    <h1>청구액·미수금·연체, 한 팝업에 정리</h1>
+    <p class="lead">
+      프리랜서·N잡러의 인보이스를 한곳에 모아 <strong>공급가액과 세금 옵션(원천징수 3.3%·부가세 10%·없음)</strong>만 넣으면
+      <strong>세액·청구액·실수령 예정액</strong>이 자동으로 계산됩니다. 입금기한을 넣으면 <strong>D-Day</strong>를 세고,
+      지나면 <strong>연체</strong>로 표시해 <strong>툴바 배지</strong>에 연체·7일 이내 마감 건수를 띄웁니다.
+      <strong>총 청구액·입금 완료·미수금·연체 금액</strong> KPI와 <strong>월별·상태별 SVG 차트</strong>, <strong>연령별 미수금</strong>,
+      <strong>클라이언트별 합산</strong>, <strong>EUC-KR CSV 내보내기·가져오기</strong>까지. 요청 권한은 <strong>storage 하나</strong>, 네트워크 요청은 <strong>0건</strong>입니다.
+    </p>
+    <div class="chips">
+      <span>원천징수 3.3% · 부가세 10%</span>
+      <span>입금기한 D-Day 자동</span>
+      <span>연체 · 7일 내 마감 배지</span>
+      <span>총 청구·입금·미수·연체 KPI</span>
+      <span>월별 청구액 스택 차트</span>
+      <span>연령별 미수금</span>
+      <span>한국어·영어 · EUC-KR CSV</span>
+      <span>CSV 가져오기 · JSON 백업</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn" href="https://bunkerfree2.gumroad.com/l/invoice-receivable-tracker-extension" target="_blank" rel="noopener">Gumroad에서 내려받기 ($5)</a>
+      <a class="btn secondary" href="#install">설치 방법 보기</a>
+      <span class="small">ZIP 53.5KB · 한국어/영어 UI · 설치 후 계정 로그인 없음</span>
+    </div>
+  </section>
+
+  <div class="note" role="note">
+    <strong>참고용 정리 도구입니다.</strong> 직접 입력한 청구 내역을 산술 계산해 보여 주는 참고 자료이며 세무·회계·법률 자문이 아닙니다.
+    인보이스 발송·수금·세금 신고를 대신하지 않으며, 원천징수 3.3%·부가세 10%는 일반적인 비율을 단순 적용한 참고값입니다.
+    실제 세금 처리(세금계산서 발행, 신고·납부, 환율 등)는 각 거래와 세법에 따라 달라질 수 있습니다.
+    판매 페이지 기준 확인일은 2026-12-20입니다.
+  </div>
+
+  <div class="ad-slot">광고 영역 (상단)</div>
+
+  <h2>화면 미리보기</h2>
+  <section class="screens">
+    <figure class="shot">
+      <img src="/invoice-receivable-tracker-extension/img/popup-list.png" width="780" height="600" loading="lazy"
+           alt="청구서 목록 화면 — 총 청구 12,025,000원 · $4,300, 입금 3,410,000원 · $1,700, 미수 8,615,000원 · $2,600, 연체 1,980,000원 · $650, D-Day 순으로 정렬된 청구서 17개" />
+      <figcaption><strong>① 청구서 목록</strong> — D-Day 순(연체 먼저) 정렬, 연체·임박 배지, 세액·실수령 예정을 행마다 표시합니다.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="/invoice-receivable-tracker-extension/img/popup-report.png" width="780" height="600" loading="lazy"
+           alt="연체·7일 이내 마감 7건과 총 청구액 12,025,000원, 입금 완료 3,410,000원, 미수금 8,615,000원, 연체 금액 1,980,000원 KPI 카드" />
+      <figcaption><strong>② 연체·7일 내 마감과 KPI</strong> — 임박·연체 청구서를 모아 보여 주고, 총 청구액·입금 완료·미수금·연체 금액을 카드로 정리합니다.</figcaption>
+    </figure>
+  </section>
+  <figure class="shot wide">
+    <img src="/invoice-receivable-tracker-extension/img/popup-charts.png" width="780" height="600" loading="lazy"
+         alt="월별 청구액 스택 막대 차트(최근 6개월 — 입금완료·청구완료 기한 내·연체)와 상태별 금액 비중 도넛 차트, 상태별·세금 옵션별 표" />
+    <figcaption><strong>③ 월별·상태별 차트</strong> — 최근 6개월 청구액을 발행일 기준으로 입금완료·기한 내·연체로 쌓아 보여 주고, 상태별 금액 비중 도넛과 상태별·세금 옵션별 표를 함께 정리합니다. 원화와 달러는 통화별로 따로 그립니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/invoice-receivable-tracker-extension/img/popup-recv.png" width="780" height="600" loading="lazy"
+         alt="미수금·연체 화면 — KRW 미수금 8,615,000원·연체 1,980,000원, USD 미수금 $2,600·연체 $650, 연체 연령 구간별 건수·금액·비중" />
+    <figcaption><strong>④ 미수금·연체</strong> — 연체 연령(기한 내, 1~30일, 31~60일, 61~90일, 90일 초과)별 건수·금액·비중, 미수금 목록, 클라이언트별 청구·입금·미수·연체 합계를 보여 줍니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/invoice-receivable-tracker-extension/img/popup-export.png" width="780" height="600" loading="lazy"
+         alt="내보내기·가져오기 화면 — CSV 다운로드(EUC-KR·엑셀용), CSV 다운로드(UTF-8), JSON 백업 다운로드, CSV 가져오기, JSON 백업 복원, 전체 지우기" />
+    <figcaption><strong>⑤ 내보내기 · 가져오기</strong> — EUC-KR CSV(한국 엑셀용), UTF-8 CSV, 엑셀에서 고친 CSV 다시 가져오기, JSON 백업과 복원.</figcaption>
+  </figure>
+
+  <h2>왜 만들었나 — 청구서는 있는데, 들어왔는지가 안 보입니다</h2>
+  <pre class="sample">총 청구 <b>12,025,000원</b> (+ $4,300)   입금 완료 <b>3,410,000원</b> (+ $1,700)
+미수금 <b>8,615,000원</b> (+ $2,600)   연체 <b>1,980,000원</b> (+ $650)   연체·7일 내 마감 <b>7건</b>
+원천징수 3.3% <b>4건 84,150원</b> (실수령에서 차감)   부가세 10% <b>5건 725,000원</b> (청구액에 가산)
+작성중 <i>528,000원</i>은 아직 청구 전이라 합계·차트에서 제외</pre>
+  <p class="small" style="color:var(--muted)">엑셀 인보이스 장부는 금액과 입금기한을 손으로 다시 계산해야 합니다. 이 확장은 <strong>인보이스 번호·클라이언트·공급가액·세금 옵션·발행일·입금기한·상태</strong>만 넣으면
+  <strong>세액·청구액·실수령 예정액·D-Day·연체</strong>를 저절로 계산하고, 잊고 있던 미수금이 <strong>연체 연령</strong>과 <strong>클라이언트별 합산</strong>으로 드러납니다.
+  위 숫자는 확장 안에 들어 있는 17개 예시 데이터이며 실제 수치가 아닙니다.</p>
+
+  <h2>이럴 때 씁니다</h2>
+  <div class="tool-grid">
+    <div class="tool-card">
+      <span class="tagline">입금기한</span>
+      <h3>어느 청구서가 먼저 입금되어야 하나</h3>
+      <p>발행일과 입금기한을 넣으면 오늘 기준 D-Day를 계산해 연체 먼저, 가까운 기한 순으로 정렬합니다. 7일 이내 마감과 연체는 목록·리포트·툴바 배지에서 강조합니다.</p>
+      <p class="meta">오늘이 입금기한이면 D-DAY로 표시합니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">세금 옵션</span>
+      <h3>원천징수 3.3%와 부가세 10%를 자동으로</h3>
+      <p>공급가액만 넣으면 세금 옵션에 따라 세액·청구액·실수령 예정액이 계산됩니다. 원천징수는 공급가액에서 빼고, 부가세는 공급가액에 더합니다. 원화는 원 단위 절사, 달러는 센트 단위 반올림입니다.</p>
+      <p class="meta">세금계산서 발행·신고를 대신하지 않는 참고 계산입니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">미수금·연체</span>
+      <h3>돈이 안 들어온 청구서만 따로 보고 싶을 때</h3>
+      <p>상태가 '청구완료'인 청구서를 미수금으로 모아 연체 연령(기한 내, 1~30일, 31~60일, 61~90일, 90일 초과)으로 나눠 보여 주고, 입금이 늦은 클라이언트를 미수금 순으로 정리합니다.</p>
+      <p class="meta">'작성중'은 아직 청구 전이라 미수금에서 뺍니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">월별 차트</span>
+      <h3>이번 달 얼마를 청구했나</h3>
+      <p>최근 6개월 청구액을 발행일 기준으로 묶어 입금완료·청구완료(기한 내)·연체를 쌓은 막대와 상태별 금액 비중 도넛으로 보여 줍니다. 상태별·세금 옵션별 표를 함께 제공합니다.</p>
+      <p class="meta">원화와 달러는 환율을 섞지 않고 통화별로 따로 그립니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">CSV·백업</span>
+      <h3>엑셀에서 고쳐 다시 가져오기</h3>
+      <p>14개 열의 CSV로 내보내고(EUC-KR 또는 UTF-8), 엑셀에서 고친 CSV를 그대로 가져올 수 있습니다. JSON 백업으로 다른 크롬에 목록을 그대로 옮깁니다.</p>
+      <p class="meta">형식이 맞지 않는 행은 건너뛰고 개수를 알려 줍니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">프라이버시</span>
+      <h3>서버도 계정도 없음</h3>
+      <p>요청 권한은 storage 하나뿐이고 host 권한·콘텐츠 스크립트·분석·광고가 없습니다. 외부 네트워크 요청을 보내지 않아 클라이언트 이름과 금액이 기기 밖으로 나가지 않습니다.</p>
+      <p class="meta">툴바 배지도 같은 로컬 저장소만 읽습니다.</p>
+    </div>
+  </div>
+
+  <h2>세금 옵션 3가지 (공급가액 1,000,000원 기준)</h2>
+  <div class="table-scroll">
+    <table class="calc">
+      <thead>
+        <tr><th>옵션</th><th>세액</th><th>청구액</th><th>실수령 예정</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>세금 없음</td><td>0원</td><td>1,000,000원</td><td>1,000,000원</td></tr>
+        <tr><td>원천징수 3.3% (사업소득)</td><td>33,000원 (원 단위 절사)</td><td>1,000,000원</td><td>967,000원</td></tr>
+        <tr><td>부가세 10%</td><td>100,000원</td><td>1,100,000원</td><td>1,100,000원</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small" style="color:var(--muted)">달러는 센트 단위로 반올림합니다. 예를 들어 공급가액 $650에 원천징수 3.3%를 적용하면 세액 $21.45, 실수령 예정 $628.55입니다. 비율은 일반적인 참고값이며 실제 세금 처리는 거래와 세법에 따라 달라집니다.</p>
+
+  <h2>숫자를 읽는 법</h2>
+  <div class="table-scroll">
+    <table class="calc">
+      <thead>
+        <tr><th>지표</th><th>계산식</th><th>기준</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>세액</td><td>원천징수 3.3% = 공급가액 × 0.033 (원 단위 절사) · 부가세 10% = 공급가액 × 0.10 (원 단위 절사)</td><td>달러는 센트 단위 반올림</td></tr>
+        <tr><td>청구액</td><td>부가세 옵션 = 공급가액 + 세액, 그 외 = 공급가액</td><td>총 청구액·미수금·연체 금액의 기준 금액</td></tr>
+        <tr><td>실수령 예정</td><td>원천징수 옵션 = 공급가액 − 세액, 그 외 = 청구액</td><td>통장에 들어올 것으로 예상하는 금액</td></tr>
+        <tr><td>D-Day · 연체</td><td>입금기한 − 오늘. 0일이면 D-DAY, 지나면 연체(일수 표시)</td><td>상태가 '청구완료'인 청구서만 연체·7일 내 마감 강조와 배지에 포함</td></tr>
+        <tr><td>총 청구액</td><td>'청구완료' + '입금완료' 청구서의 청구액 합계</td><td>'작성중'은 제외</td></tr>
+        <tr><td>입금 완료</td><td>상태가 '입금완료'인 청구서의 청구액 합계</td><td>수금 완료</td></tr>
+        <tr><td>미수금</td><td>상태가 '청구완료'인 청구서의 청구액 합계</td><td>아직 입금되지 않은 금액</td></tr>
+        <tr><td>연체 금액</td><td>미수금 중 입금기한이 오늘보다 이전인 청구서의 합계</td><td>연체 연령: 기한 내 / 1~30 / 31~60 / 61~90 / 90일 초과</td></tr>
+        <tr><td>툴바 배지</td><td>연체 + 7일 이내 마감 청구서 건수</td><td>상태가 '청구완료'인 청구서만</td></tr>
+        <tr><td>통화별 합산</td><td>KRW 합계와 USD 합계를 따로 계산</td><td>환율을 임의로 정해 합치지 않음</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>CSV 형식과 EUC-KR 내보내기·가져오기</h2>
+  <pre class="sample">인보이스 번호,클라이언트,프로젝트,공급가액,통화,세금 옵션,세액,청구액,실수령 예정,발행일,입금기한,D-Day,상태,메모
+<b>INV-2026-041</b>,한빛스튜디오,브랜드 랜딩 리뉴얼,1800000,KRW,부가세 10%,180000,1980000,1980000,2026-11-30,2026-12-15,<i>D+5</i>,청구완료,1차 검수 완료 · 세금계산서 발행
+<b>INV-2026-042</b>,모아커피,패키지·라벨 디자인,850000,KRW,원천징수 3.3%,28050,850000,821950,2026-12-08,2026-12-22,D-2,청구완료,원천징수 공제 후 입금 예정
+<b>INV-2026-U02</b>,Brightline Media,Explainer Video Script,650,USD,원천징수 3.3%,21.45,650,628.55,2026-11-25,2026-12-12,<i>D+8</i>,청구완료,Follow up by email</pre>
+  <p class="small" style="color:var(--muted)">열은 14개입니다. <strong>EUC-KR CSV</strong>는 한국 엑셀에서 한글이 깨지지 않는 형식(CP949)이고, <strong>UTF-8 CSV</strong>는 BOM을 붙여 구글시트·메모장에서 바로 열립니다.
+  가져오기는 EUC-KR과 UTF-8(BOM 포함)을 모두 읽으며, 이미 계산된 세액·청구액·D-Day 열은 무시하고 인보이스 번호·클라이언트·공급가액·통화·세금 옵션·발행일·입금기한·상태·메모를 읽습니다.
+  형식이 맞지 않는 행(클라이언트 없음, 숫자가 아닌 금액, 잘못된 날짜, 입금기한이 발행일보다 앞섬)은 건너뛰고 개수를 알려 줍니다.</p>
+
+  <h2 id="install">설치 방법 (2분)</h2>
+  <div class="tool-grid">
+    <div class="tool-card">
+      <ol class="steps">
+        <li><strong>ZIP 풀기</strong> — 내려받은 파일의 압축을 풀면 <code class="f">invoice-receivable-tracker</code> 폴더가 나옵니다.</li>
+        <li><strong>확장 페이지 열기</strong> — 크롬 주소창에 <code class="f">chrome://extensions</code>를 입력합니다. 엣지·브레이브·웨일도 같은 방식입니다.</li>
+        <li><strong>개발자 모드 켜기</strong> — 오른쪽 위 스위치를 켭니다.</li>
+        <li><strong>압축해제된 확장 로드</strong> — <code class="f">Load unpacked</code>를 누르고 1번의 폴더를 고릅니다.</li>
+        <li><strong>고정하고 열기</strong> — 툴바의 퍼즐 아이콘에서 압정을 눌러 고정한 뒤 아이콘을 클릭합니다.</li>
+      </ol>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">업데이트·문제 해결</span>
+      <h3>설치가 안 될 때</h3>
+      <p><strong>“Manifest file is missing or unreadable”</strong> — 폴더를 잘못 골랐을 때 나옵니다. <code class="f">manifest.json</code>이 바로 들어 있는 <code class="f">invoice-receivable-tracker</code> 폴더를 고르세요.</p>
+      <p><strong>처음에 보이는 화면</strong> — 빈 목록입니다. 청구서 목록 위쪽의 <strong>예시 데이터</strong>를 누르면 17개 예시가 들어오고, 내보내기 탭의 <strong>전체 지우기</strong>로 모두 지운 뒤 시작하면 됩니다.</p>
+      <p class="meta">최신 Chromium 브라우저(Chrome, Edge, Brave, Whale)에서 동작합니다.</p>
+    </div>
+  </div>
+
+  <h2>프라이버시</h2>
+  <ul class="privacy-list">
+    <li><strong>권한</strong> — <code class="f">storage</code> 하나. host 권한·tabs·콘텐츠 스크립트를 요청하지 않습니다.</li>
+    <li><strong>네트워크</strong> — 없음. 팝업·스크립트·아이콘이 프로그램의 전부이며, 어떤 요청도 보내지 않습니다.</li>
+    <li><strong>계정</strong> — 없음. 가입·동기화·분석·광고가 없습니다.</li>
+    <li><strong>툴바 배지</strong> — 백그라운드 서비스 워커가 같은 로컬 저장소만 읽어 연체·7일 이내 마감 건수를 아이콘에 표시합니다.</li>
+    <li><strong>저장 위치</strong> — 이 브라우저의 확장 저장소(<code class="f">chrome.storage.local</code>). 다른 기기와 자동으로 공유되지 않습니다.</li>
+    <li><strong>삭제</strong> — 내보내기 탭의 <strong>전체 지우기</strong>(두 번 누르면 적용) 또는 확장 삭제. 삭제하면 저장된 청구서 목록이 함께 사라집니다.</li>
+  </ul>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="faq">
+    <details><summary>인보이스의 청구액과 실수령 예정액은 어떻게 계산되나요?</summary><p>공급가액에 세금 옵션을 적용합니다. &#x27;세금 없음&#x27;은 공급가액이 그대로 청구액·실수령 예정액입니다. &#x27;원천징수 3.3%&#x27;는 공급가액에서 세액(원화는 원 단위 절사, 달러는 센트 단위 반올림)을 빼 실수령 예정액을 계산하고 청구액은 공급가액 그대로입니다. &#x27;부가세 10%&#x27;는 세액을 공급가액에 더해 청구액을 계산합니다.</p></details>
+    <details><summary>D-Day와 연체는 어떻게 판정되나요?</summary><p>입금기한에서 오늘 날짜를 뺀 날수가 D-Day입니다. 오늘이 입금기한이면 D-DAY, 지났으면 연체로 표시합니다. 상태가 &#x27;청구완료&#x27;인 청구서만 연체와 7일 이내 마감으로 강조하고 툴바 배지에 셉니다.</p></details>
+    <details><summary>총 청구액·입금 완료·미수금·연체 금액은 각각 무엇인가요?</summary><p>총 청구액은 상태가 &#x27;청구완료&#x27;와 &#x27;입금완료&#x27;인 청구서의 청구액 합계, 입금 완료는 &#x27;입금완료&#x27; 합계, 미수금은 &#x27;청구완료&#x27; 합계, 연체 금액은 미수금 중 입금기한이 지난 금액입니다. &#x27;작성중&#x27;은 아직 청구 전이라 합계와 차트에서 뺍니다.</p></details>
+    <details><summary>월별 차트와 상태별 차트는 어떤 기준인가요?</summary><p>월별 청구액 차트는 최근 6개월을 발행일 기준으로 묶어 입금완료·청구완료(기한 내)·연체를 쌓아 보여 주고, 상태별 도넛은 입금완료·청구완료·작성중 금액의 비중을 보여 줍니다. 원화와 달러는 통화별로 따로 그립니다.</p></details>
+    <details><summary>연체 연령과 클라이언트별 합산은 어떻게 보나요?</summary><p>&#x27;미수금·연체&#x27; 탭에서 청구완료 청구서를 입금기한이 지난 날수(기한 내, 1~30일, 31~60일, 61~90일, 90일 초과)로 묶어 건수·금액·비중을 보여 주고, 미수금 목록과 클라이언트별 청구·입금·미수·연체 합계를 함께 정리합니다.</p></details>
+    <details><summary>CSV 가져오기·내보내기는 어떤 형식인가요?</summary><p>인보이스 번호, 클라이언트, 프로젝트, 공급가액, 통화, 세금 옵션, 세액, 청구액, 실수령 예정, 발행일, 입금기한, D-Day, 상태, 메모 14개 열입니다. EUC-KR은 한국 엑셀에서 한글이 깨지지 않는 형식이고 UTF-8은 구글시트·메모장에서 쓰기 좋습니다. 내보낸 CSV를 엑셀에서 고쳐 다시 가져오면 목록이 그 내용으로 바뀌고, 형식이 맞지 않는 행은 건너뛰고 개수를 알려 줍니다.</p></details>
+    <details><summary>원천징수·부가세 계산이 실제 세금과 같나요?</summary><p>아닙니다. 이 확장은 직접 입력한 금액에 일반적인 비율(원천징수 3.3%, 부가세 10%)을 단순 적용한 참고값을 보여 주는 기록 도구이며 인보이스 발송·수금·세금 신고를 대신하지 않습니다. 실제 세금 처리(세금계산서 발행, 신고·납부, 환율 등)는 각 거래와 세법에 따라 달라질 수 있으니 세무·회계·법률 자문으로 삼지 마세요.</p></details>
+    <details><summary>청구서 정보가 어디로 전송되나요? 무료인가요?</summary><p>어디에도 전송되지 않습니다. 요청 권한은 storage 하나뿐이고 host 권한·콘텐츠 스크립트·분석·광고가 없습니다. 검로드에서 5달러에 판매하며, 설치 후 계정 로그인은 필요 없고 30일 안에는 영수증에 회신하면 전액 환불됩니다.</p></details>
+  </div>
+
+  <h2>함께 보면 좋은 것</h2>
+  <div class="rel">
+    <a href="/freelancer-tax-refund-calculator/"><strong>프리랜서 3.3% 종합소득세 환급 계산기</strong><span>원천징수 3.3%로 떼인 사업소득, 5월 종합소득세 신고에서 환급받을 금액을 미리 계산해 보세요.</span></a>
+    <a href="/vat-simple-tax-calculator/"><strong>2026 부가세·간이과세 계산기</strong><span>부가세 10%를 별도로 청구했다면 납부할 부가세와 신고 일정을 함께 확인하세요.</span></a>
+    <a href="/subscription-tracker-extension/"><strong>구독·멤버십 갱신일 &amp; 연간 누수 리포트 ($5)</strong><span>사업용 구독·툴 비용이 1년에 얼마 새는지 정리하고 싶을 때.</span></a>
+    <a href="/expense-sorter-extension/"><strong>영수증·지출 분류 도우미 ($5)</strong><span>청구와 함께 사업 경비 영수증을 15개 분류로 정리해 공제 대상 합계를 만들고 싶을 때.</span></a>
+    <a href="/monthly-budget-analyzer-extension/"><strong>월별 가계부·고정비 리포트 ($5)</strong><span>들어온 수입과 고정비·변동비를 50/30/20으로 진단하고 싶을 때.</span></a>
+    <a href="https://bunkerfree2.gumroad.com/l/freelancer-solo-biz-invoice-tax-pack" target="_blank" rel="noopener"><strong>프리랜서 인보이스·경비·분기 세금 팩 (검로드 $9)</strong><span>인보이스 등록부·연체 관리·분기 세금 적립까지 인쇄물과 엑셀로 두껍게 관리하고 싶을 때.</span></a>
+  </div>
+
+  <section class="tool-grid" style="margin-top:18px">
+    <div class="tool-card">
+      <span class="tagline">v1.0.0 · 2026-12-20</span>
+      <h3>이 버전에서 확인한 것</h3>
+      <p>실제 크로미움에 확장을 로드해 팝업 <strong>353개 항목</strong>, 배포 ZIP <strong>60개 항목</strong>, 총 <strong>413개 자동 검사</strong>를 통과했습니다.
+      세액·청구액·D-Day·집계 기대값은 이 페이지와 별도로 작성한 파이썬 모델에서 가져와 대조했고, 17개 예시 데이터·경계 날짜(0일·7일·8일)·EUC-KR CSV 내보내기와 가져오기·JSON 복원을 실제 팝업에서 확인했습니다.</p>
+      <p class="meta">외부 요청 0건, 콘솔 오류 0건, 780px·420px 가로 넘침 0건, 저장 후 새로고침 유지까지 확인했습니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">만든 방식</span>
+      <h3>100% 자체 제작</h3>
+      <p>화면·계산 엔진·CSV 가져오기 파서·EUC-KR 변환기·아이콘·커버를 모두 직접 만들었습니다. 외부 이미지·아이콘 세트·타사 코드·생성형 AI 이미지가 들어 있지 않고, 폰트는 시스템 폰트만 씁니다.</p>
+      <p class="meta">수록된 17개 예시 데이터는 기능을 보여 주기 위한 가상의 샘플입니다.</p>
+    </div>
+  </section>
+
+  <div class="ad-slot">광고 영역 (하단)</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><strong>희철리서치랩</strong> · 생활·재테크 계산기와 직접 만든 디지털 상품</p>
+    <p><a href="/">홈</a> · <a href="/about.html">소개</a> · <a href="/privacy.html">개인정보처리방침</a> · <a href="https://bunkerfree2.gumroad.com/l/invoice-receivable-tracker-extension" target="_blank" rel="noopener">Gumroad 상품 페이지</a></p>
+    <p class="small">프리랜서·N잡러 인보이스 &amp; 미수금 트래커 v1.0.0 · 2026-12-20 · 세무·회계·법률 자문 아님</p>
+  </div>
+</footer>
+
+</body>
+</html>
