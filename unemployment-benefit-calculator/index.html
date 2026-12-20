@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 실업급여(구직급여) 계산기 — 수급자격 판정 &amp; 모의계산 | 1일 상한 68,100원·하한 66,048원·소정급여일수 120~270일</title>
+  <meta name="description" content="2026년 최저임금 시간급 10,320원·구직급여 1일 상한 68,100원(급여기초임금일액 상한 113,500원 × 60%)·1일 하한 66,048원(10,320원 × 8시간 × 80%, 1일 소정근로시간에 비례) 기준으로 퇴직 전 3개월 임금(급여·상여금·연차수당)과 1일 소정근로시간, 만 나이, 고용보험 가입기간, 이직사유로 수급자격을 예비 판정하고 1일 구직급여일액·소정급여일수(120~270일)·예상 총 수급액·월(28일/30일) 예상 입금액·조기재취업수당(잔여 소정급여일수의 1/2)을 계산합니다. 고용보험법 제40조·제45조·제46조·제49조·제50조·별표 1·제58조·제64조, 시행령 제68조·제84조·제85조·제86조, 시행규칙 별표 2·제91조의2, 고용노동부고시 제2025-47호·제2026-71호 그대로 반영했습니다." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/unemployment-benefit-calculator/" />
+  <meta property="og:title" content="2026 실업급여(구직급여) 계산기 — 수급자격 판정 &amp; 모의계산" />
+  <meta property="og:description" content="2026년 상한 68,100원·하한 66,048원(8시간)·소정급여일수 120~270일·조기재취업수당 시뮬레이션. 퇴직 전 3개월 임금으로 1일 구직급여와 총 수급액을 계산합니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freebunker93-lab.github.io/unemployment-benefit-calculator/" />
+  <meta property="og:site_name" content="희철리서치랩 생활·재테크 계산기" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Cpath d='M9 17l7-7 7 7v8h-5v-5h-4v5H9z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6977259248859342" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2026 실업급여(구직급여) 수급자격 & 모의계산기",
+    "url": "https://freebunker93-lab.github.io/unemployment-benefit-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko",
+    "description": "2026년 기준(최저임금 10,320원, 1일 상한 68,100원, 8시간 하한 66,048원, 급여기초임금일액 상한 113,500원)으로 퇴직 전 3개월 임금에서 1일 구직급여일액·소정급여일수(120~270일)·총 수급액·월 입금액을 계산하고, 피보험단위기간 180일·이직사유로 수급자격을 예비 판정하며, 조기재취업수당을 시뮬레이션하는 무료 계산기.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "publisher": { "@type": "Organization", "name": "희철리서치랩" }
+  }
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "2026년 구직급여(실업급여) 1일 상한액과 하한액은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026년 1월 1일 이후 이직자 기준으로 구직급여일액 상한은 1일 68,100원, 하한(최저구직급여일액)은 2026년 최저임금 시간급 10,320원 × 이직 전 1일 소정근로시간 × 80%입니다. 1일 8시간 기준 하한은 66,048원입니다. 급여기초임금일액 상한은 113,500원(× 60% = 68,100원)이며, 2025년 12월 31일 이전 이직자는 종전 기준(상한 66,000원·기초일액 상한 110,000원, 2025년 최저임금 10,030원 기준 8시간 하한 64,192원)이 적용됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "구직급여일액은 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "퇴직 전 3개월간 지급된 임금총액(급여·상여금·연차수당 등)을 그 기간의 총일수로 나눈 1일 평균임금이 기초일액이 됩니다. 기초일액이 최저기초일액(최저임금 × 1일 소정근로시간)보다 낮으면 최저기초일액을, 113,500원보다 높으면 113,500원을 적용하고, 기초일액의 60%가 1일 구직급여일액이 됩니다. 다만 그 금액이 최저구직급여일액(최저기초일액 × 80%)보다 낮으면 최저구직급여일액을 지급합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "수급자격을 받으려면 어떤 요건이 필요한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이직일 이전 18개월간 피보험단위기간(보수 지급의 기초가 된 날)이 합산하여 180일 이상이어야 하고, 근로의 의사와 능력이 있음에도 취업하지 못한 상태에서 적극적으로 재취업활동을 해야 하며, 이직사유가 고용보험법 제58조의 수급자격 제한사유에 해당하지 않아야 합니다(고용보험법 제40조 제1항). 피보험단위기간은 재직일수가 아니라 보수 지급 기초일수(근로일+유급휴일) 기준입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "자발적으로 퇴사해도 실업급여를 받을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "원칙적으로 자기 사정으로 이직하면 수급자격이 제한됩니다(고용보험법 제58조 제2호). 다만 고용보험법 시행규칙 별표 2의 정당한 이직사유(임금체불, 최저임금 미달, 근로조건의 현저한 저하, 직장 내 괴롭힘·성희롱, 통근 왕복 3시간 이상, 질병·부상, 부모·동거친족 간호, 임신·출산·8세 이하 자녀 육아, 정년·계약기간 만료 등)에 해당하면 수급자격이 제한되지 않습니다. 인정 여부는 고용센터가 증빙을 보고 판정합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "소정급여일수는 어떻게 정해지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이직일 당시 연령과 고용보험 가입기간(피보험기간)에 따라 120일에서 270일까지 정해집니다(고용보험법 제50조·별표 1). 50세 미만은 1년 미만 120일·1년 이상 3년 미만 150일·3년 이상 5년 미만 180일·5년 이상 10년 미만 210일·10년 이상 240일이고, 50세 이상 및 장애인은 1년 미만 120일·1년 이상 3년 미만 180일·3년 이상 5년 미만 210일·5년 이상 10년 미만 240일·10년 이상 270일입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "월 실업급여는 얼마씩 들어오나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "구직급여는 고용센터가 정한 실업인정일(1~4주 범위)에 실업인정을 받은 뒤 지급되며, 4주(28일) 단위로 계산하면 1일 구직급여일액 × 28일, 30일 기준으로는 × 30일이 됩니다. 2026년 8시간 기준 하한(66,048원)이면 28일 1,849,344원, 30일 1,981,440원이고, 상한(68,100원)이면 28일 1,906,800원, 30일 2,043,000원입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "실업급여 대기기간과 수급기간은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "실업의 신고일부터 7일간은 대기기간으로 구직급여를 지급하지 않습니다(고용보험법 제49조 제1항). 수급기간은 이직일의 다음 날부터 12개월이며, 소정급여일수가 남아 있어도 12개월이 지나면 지급되지 않습니다(같은 법 제48조 제1항). 임신·출산·육아 등으로 취업할 수 없는 기간은 수급기간을 연장할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "조기재취업수당은 언제 얼마나 받을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "실업 신고일부터 14일이 지난 후, 재취업한 날의 전날 기준으로 소정급여일수를 2분의 1 이상 남기고 재취업하여 12개월 이상 계속 고용되거나 12개월 이상 계속 사업을 영위한 경우 받을 수 있습니다(고용보험법 제64조·시행령 제84조). 금액은 구직급여일액 × 미지급일수 × 2분의 1입니다(시행령 제85조 제1항). 청구는 원칙적으로 재취업한 날부터 12개월이 지난 뒤에 하고, 이직일 당시 65세 이상인 사람은 6개월 이상 계속 고용될 것으로 인정되면 청구할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2026년 조기재취업수당 지급 제외 임금액은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026년 11월 1일 이후 구직급여 수급자격 인정을 신청한 사람은 월평균 300만원 이상의 급여가 발생하는 사업장에 취업하면 조기재취업수당이 지급되지 않습니다(고용노동부고시 제2026-71호). 2024년 1월 1일부터 2026년 10월 31일까지 신청한 사람에게는 종전 고시의 월 574만원이 적용됩니다. 이 기준은 근로자로 재취업한 경우에 적용되고, 자영업을 시작한 경우에는 적용되지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이전 회사에 다시 취업하면 조기재취업수당을 받을 수 없나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "최후에 이직한 사업의 사업주나 그와 관련된 사업주에게 재고용된 경우, 실업 신고일 이전에 채용을 약속한 사업주에게 고용된 경우, 공무원으로 채용된 경우(가입대상 공무원 제외), 승선근무예비역·전문연구요원·산업기능요원으로 근무하는 경우, 외국인 근로자는 조기재취업수당을 받을 수 없습니다(고용보험법 제64조·시행령 제84조 제1항 제1호 각 목). 또한 재취업한 날 이전 2년 안에 조기재취업수당을 받은 사실이 있으면 지급되지 않습니다(같은 법 제64조 제2항)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "단시간 근로자의 실업급여 하한액은 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "최저구직급여일액은 2026년 최저임금 시간급 10,320원 × 이직 전 1일 소정근로시간 × 80%로 계산합니다(고용보험법 제45조 제4항·제46조). 1일 소정근로시간은 최종 이직 사업 기준으로 시행규칙 제91조의2에 따라 산정하며(일 단위는 해당 시간, 주 단위는 (주 소정근로시간+유급휴일) ÷ 48 × 8, 월 단위는 ÷ 209 × 8), 소수점 이하는 올림합니다. 2026년 이직자 1일 소정근로시간별 하한은 1시간 8,256원, 4시간 33,024원, 5시간 41,280원, 6시간 49,536원, 7시간 57,792원, 8시간 66,048원입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이 계산기 결과대로 실제 실업급여가 지급되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이 계산기는 2026년 12월 21일 기준 고용보험법·시행령·시행규칙과 고용노동부 고시·안내를 바탕으로 한 참고용 모의 계산입니다. 실제 수급자격과 지급액은 이직확인서상 임금·이직사유, 피보험단위기간, 관할 고용센터의 심사에 따라 달라지므로 고용24나 관할 고용센터에서 최종 확인하세요."
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+    .tool, .card { word-break: keep-all; }
+    h1, h2, h3, .hero .lead, .faq p, .card li, .card p { word-break: keep-all; overflow-wrap: break-word; }
+    [hidden] { display: none !important; }
+    .tool { background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow); margin-bottom:18px; }
+    .tool h2 { margin-top:0; }
+    .field { margin-bottom:16px; }
+    .field label.lbl { display:block; font-size:13px; font-weight:700; color:#374151; margin-bottom:6px; }
+    .hint { font-size:12px; color:var(--muted); margin-top:5px; line-height:1.55; }
+    .money { position:relative; }
+    .money input { width:100%; padding:12px 44px 12px 13px; border:1px solid #d1d5db; border-radius:11px; font-size:17px; font-weight:700; letter-spacing:-0.01em; }
+    .money .unit { position:absolute; right:13px; top:50%; transform:translateY(-50%); font-size:14px; color:var(--muted); font-weight:600; }
+    input[type="text"], input[type="number"], input[type="date"], select { width:100%; padding:11px 12px; border:1px solid #d1d5db; border-radius:11px; font-size:15px; background:#fff; color:var(--text); }
+    input:focus, select:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(29,78,216,.12); }
+    .chips { display:flex; gap:8px; flex-wrap:wrap; margin-top:9px; }
+    .hero .chips { margin-top:14px; }
+    .hero .chips span { background:#fff; border:1px solid #c7d5ee; color:#1d4ed8; font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:999px; }
+    .chip { border:1px solid #c7d5ee; background:#fff; color:var(--primary); font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:999px; cursor:pointer; }
+    .chip:hover { background:var(--primary-soft); }
+    .chip-mini { display:inline-block; font-size:11px; font-weight:800; padding:2px 8px; border-radius:999px; background:#eef2ff; color:#3730a3; white-space:nowrap; margin-right:4px; }
+    .chip-mini.ok { background:#dcfce7; color:#166534; }
+    .chip-mini.no { background:#fee2e2; color:#991b1b; }
+    .chip-mini.chk { background:#fef3c7; color:#92400e; }
+    .grid2 { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; }
+    .grid3 { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; }
+    .grid4 { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:14px; }
+    @media (max-width:720px){ .grid2, .grid3, .grid4 { grid-template-columns:1fr; } }
+    .subhead { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:800; color:var(--primary-dark); margin:22px 0 12px; padding-top:16px; border-top:1px dashed var(--border); }
+    .subhead:first-of-type { margin-top:4px; padding-top:0; border-top:0; }
+    .subhead .no { width:22px; height:22px; border-radius:50%; background:var(--primary); color:#fff; font-size:12px; display:inline-flex; align-items:center; justify-content:center; flex:none; }
+    .result-hero { background:linear-gradient(135deg,#1e3a8a,#2563eb); color:#fff; border-radius:16px; padding:24px; margin-bottom:16px; }
+    .result-hero .cap { font-size:13px; opacity:.85; }
+    .result-hero .big { font-size:28px; font-weight:800; letter-spacing:-0.035em; line-height:1.25; margin:2px 0 6px; word-break:keep-all; }
+    .result-hero .big.win { color:#fde68a; }
+    .result-hero.win-region { background:linear-gradient(135deg,#065f46,#059669); }
+    .result-hero.win-region .big { color:#fef08a; }
+    .result-hero.res-fail { background:linear-gradient(135deg,#991b1b,#dc2626); }
+    .result-hero.res-check { background:linear-gradient(135deg,#92400e,#d97706); }
+    .result-hero .sub { font-size:13.5px; opacity:.92; line-height:1.6; }
+    .result-hero .mini { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-top:18px; }
+    .result-hero .mini div { background:rgba(255,255,255,.13); border-radius:11px; padding:10px 12px; }
+    .result-hero .mini .k { font-size:11.5px; opacity:.85; }
+    .result-hero .mini .v { font-size:16px; font-weight:800; margin-top:2px; }
+    @media (max-width:620px){ .result-hero .big { font-size:21px; } .result-hero .mini { grid-template-columns:1fr 1fr; } }
+    table.detail th:first-child, table.detail td:first-child { width:auto; }
+    table.detail td.num { text-align:right; font-weight:700; white-space:nowrap; }
+    table.detail td.muted { font-size:12px; color:var(--muted); }
+    table.detail { min-width:640px; }
+    .table-scroll { overflow-x:auto; }
+    @media (max-width:620px){
+      table th, table td { padding:9px 6px; font-size:12.5px; }
+      table.detail td.num { font-size:12px; }
+      .scroll-hint { display:block; }
+    }
+    .scroll-hint { display:none; font-size:12px; color:var(--muted); margin:-6px 0 10px; }
+    tr.total-row th, tr.total-row td { background:#f3f6fb; font-weight:800; }
+    .note-mini { font-size:12.5px; color:var(--muted); margin-top:12px; word-break:keep-all; }
+    .faq h3 { font-size:15.5px; margin:18px 0 5px; }
+    .faq p { font-size:14px; color:#4b5563; margin:0; }
+    .rel { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    @media (max-width:620px){ .rel { grid-template-columns:1fr; } }
+    .rel a { display:block; background:#fff; border:1px solid var(--border); border-radius:14px; padding:16px; }
+    .rel a:hover { border-color:#c7d5ee; text-decoration:none; }
+    .rel strong { display:block; font-size:15px; margin-bottom:3px; }
+    .rel span { font-size:13px; color:var(--muted); }
+    .disclaimer-box {
+      word-break: keep-all;
+      border:1px solid #f3d9a4; border-left:5px solid var(--warn); background:var(--warn-soft);
+      border-radius:0 12px 12px 0; padding:14px 16px; margin:0 0 18px; font-size:13.5px; color:#5b4a20;
+    }
+    .disclaimer-box strong { display:block; color:#8a5a06; font-size:14px; margin-bottom:3px; }
+    .disclaimer-box span { display:block; margin-top:6px; font-size:12.5px; color:#7a6a45; }
+    .badge { display:inline-block; font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:999px; background:#eef2ff; color:#3730a3; margin-left:6px; vertical-align:middle; }
+    .stat-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:16px; }
+    @media (max-width:620px){ .stat-row { grid-template-columns:1fr 1fr; } }
+    .stat { background:#fff; border:1px solid var(--border); border-radius:12px; padding:12px 14px; }
+    .stat .k { font-size:11.5px; color:var(--muted); font-weight:700; }
+    .stat .v { font-size:16.5px; font-weight:800; margin-top:3px; letter-spacing:-0.02em; }
+    .btn-reset { margin-top:6px; border:1px solid #c7d5ee; background:#fff; color:var(--primary); font-size:12.5px; font-weight:700; padding:7px 13px; border-radius:999px; cursor:pointer; }
+    .btn-reset:hover { background:var(--primary-soft); }
+    .btn-preset { margin-top:6px; border:1px solid #c7d5ee; background:#fff; color:#1e3a8a; font-size:12.5px; font-weight:700; padding:7px 13px; border-radius:999px; cursor:pointer; }
+    .btn-preset:hover { background:var(--primary-soft); }
+    a, .formula { overflow-wrap:break-word; }
+    .src-list li { margin-bottom:8px; }
+    .formula { background:#f8fafc; border:1px solid var(--border); border-radius:11px; padding:12px 14px; font-size:13px; line-height:1.8; margin:0 0 14px; }
+    .ex-box { border:1px dashed #c7d5ee; border-radius:12px; padding:14px 16px; background:#fbfcff; margin:0 0 14px; }
+    .ex-box h3 { margin:0 0 6px; font-size:15px; }
+    .ex-box p { font-size:13px; color:#4b5563; margin:0 0 8px; }
+    .ex-box ul { font-size:13px; color:#4b5563; margin:0; padding-left:20px; }
+    .preset-row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:4px 0 14px; }
+    .preset-row .lbl2 { font-size:12.5px; font-weight:700; color:var(--muted); }
+    .check-row { display:flex; align-items:flex-start; gap:9px; background:#f8fafc; border:1px solid var(--border); border-radius:11px; padding:11px 12px; margin-bottom:10px; font-size:13.5px; }
+    .check-row input { width:18px; height:18px; margin-top:2px; flex:none; }
+    .check-row label { cursor:pointer; line-height:1.5; }
+    .callout { border:1px solid #c7d5ee; background:#f8fbff; border-radius:12px; padding:12px 14px; font-size:13px; color:#374151; line-height:1.65; margin:0 0 14px; }
+    .callout strong { color:var(--primary-dark); }
+    .warn.elig-ok { border-left-color:#059669; background:#ecfdf5; color:#065f46; }
+    .warn.elig-check { border-left-color:#d97706; background:#fffbeb; color:#78350f; }
+    .warn.elig-fail { border-left-color:#dc2626; background:#fef2f2; color:#7f1d1d; }
+    .period-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .period-grid .unit-wrap { position:relative; }
+    .period-grid input { padding-right:32px; text-align:right; font-weight:700; }
+    .period-grid .u { position:absolute; right:11px; top:50%; transform:translateY(-50%); font-size:13px; color:var(--muted); font-weight:600; }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>희철리서치랩</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/unemployment-benefit-calculator/" aria-current="page">실업급여 계산기</a>
+      <a href="/severance-pay-calculator/">퇴직금·실업급여</a>
+      <a href="/retirement-tax-calculator/">퇴직소득세</a>
+      <a href="/midyear-resignation-tax-calculator/">중도퇴사 연말정산</a>
+      <a href="/health-insurance-calculator/">건강보험료·피부양자</a>
+      <a href="/salary-calculator/">연봉 실수령액</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">2026년 기준 · 고용보험법 제40조·제45조·제46조·제49조·제50조·별표 1·제58조·제64조 · 시행령 제68조·제84조·제85조·제86조 · 시행규칙 별표 2·제91조의2 · 고용노동부고시 제2025-47호·제2026-71호 · 기준일 2026-12-21 · 무료</span>
+    <h1>2026 실업급여(구직급여) 수급자격 &amp; 모의계산기 — 상한 68,100원 · 하한 66,048원 · 소정급여일수 120~270일</h1>
+    <p class="lead">
+      2026년 최저임금 <strong>시간급 10,320원</strong> 기준으로 퇴직 전 3개월 평균임금에서
+      <strong>1일 구직급여일액</strong>(상한 <strong>68,100원</strong> · 하한 8시간 <strong>66,048원</strong>)과
+      <strong>소정급여일수</strong>(120~270일), <strong>예상 총 수급액</strong>, <strong>월(28일·30일) 예상 입금액</strong>을 계산하고,
+      <strong>피보험단위기간 180일</strong>·<strong>이직사유</strong>·<strong>만 나이</strong>·<strong>고용보험 가입기간</strong>으로
+      <strong>수급자격을 예비 판정</strong>합니다. 재취업 시 <strong>조기재취업수당</strong>(잔여 소정급여일수의 1/2)도 시뮬레이션합니다.
+    </p>
+    <div class="chips">
+      <span>2026 최저임금 10,320원 (고시 제2025-47호)</span>
+      <span>1일 상한 68,100원 (기초일액 상한 113,500원 × 60%)</span>
+      <span>1일 하한 66,048원 (10,320원 × 8시간 × 80%)</span>
+      <span>소정급여일수 120~270일</span>
+      <span>피보험단위기간 180일 (이직일 이전 18개월)</span>
+      <span>조기재취업수당 = 미지급일수 × 1/2 · 2026.11.1. 이후 신청 월 300만원 미만</span>
+    </div>
+  </section>
+
+  <div class="disclaimer-box" role="note">
+    <strong>⚠ 참고용 모의 계산입니다 · 고용센터의 공식 심사 결과가 아닙니다</strong>
+    이 계산기는 <strong style="display:inline">2026년 12월 21일 기준</strong> 고용보험법 제40조·제45조·제46조·제48조·제49조·제50조·별표 1·제58조·제64조, 같은 법 시행령 제68조·제84조·제85조·제86조, 같은 법 시행규칙 별표 2·제91조의2, 「2026년 적용 최저임금 고시」(고용노동부고시 제2025-47호), 「조기재취업 수당 지급제외 대상에 해당하는 임금액 고시」(고용노동부고시 제2026-71호)와 고용노동부 「고용보험 안내」(2026년 2월 기준)·1350 상담 사례로 만든 추정치이며
+    <strong style="display:inline">고용노동부·고용센터의 공식 안내나 법률 자문이 아닙니다.</strong>
+    실제 수급자격과 지급액은 이직확인서상 임금·이직사유, 피보험단위기간, 관할 고용센터의 심사에 따라 달라질 수 있습니다.
+    <span>최종 확인은 고용24(work24.go.kr), 관할 고용센터, 고용노동부 고객상담센터(1350)에서 하세요.</span>
+  </div>
+
+  <div class="ad-slot">광고 영역 (상단)</div>
+
+  <div class="stat-row">
+    <div class="stat"><div class="k">2026년 최저임금 (시간급)</div><div class="v">10,320원</div></div>
+    <div class="stat"><div class="k">구직급여 1일 상한액</div><div class="v">68,100원</div></div>
+    <div class="stat"><div class="k">1일 하한액 (8시간 기준)</div><div class="v">66,048원</div></div>
+    <div class="stat"><div class="k">급여기초임금일액 상한</div><div class="v">113,500원</div></div>
+  </div>
+
+  <!-- ① 구직급여 모의계산 · 수급자격 예비 판정 -->
+  <section class="tool" id="tool-benefit">
+    <h2 style="margin-top:0"><span class="badge">①</span> 구직급여 모의계산 — 1일 구직급여 · 소정급여일수 · 수급자격 예비 판정</h2>
+    <p class="hint" style="margin-top:0;margin-bottom:14px">근거: 고용보험법 제40조(수급 요건)·제45조(기초일액)·제46조(구직급여일액)·제48조(수급기간)·제49조(대기기간)·제50조 및 별표 1(소정급여일수)·제58조(수급자격 제한), 시행령 제68조(기초일액 상한 113,500원), 시행규칙 별표 2(정당한 이직사유)·제91조의2(1일 소정근로시간), 고용노동부고시 제2025-47호(2026년 최저임금 10,320원), 고용노동부 「고용보험 안내」(2026년 2월 기준)</p>
+
+    <div class="preset-row">
+      <span class="lbl2">예시 불러오기:</span>
+      <button type="button" class="btn-preset" data-preset="p-floor">52세 · 7년 · 월 300만 (하한 66,048원 · 240일)</button>
+      <button type="button" class="btn-preset" data-preset="p-cap">45세 · 2년 6개월 · 월 350만 (상한 68,100원 · 150일)</button>
+      <button type="button" class="btn-preset" data-preset="p-part">35세 · 1년 6개월 · 단시간 5시간 · 월 120만</button>
+      <button type="button" class="btn-preset" data-preset="p-senior">58세 · 12년 · 월 600만 + 상여 300만 + 연차 100만</button>
+      <button type="button" class="btn-preset" data-preset="p-justified">48세 · 4년 · 월 280만 · 정당한 이직사유</button>
+    </div>
+
+    <div class="subhead"><span class="no">1</span> 퇴직 전 3개월 임금 · 1일 소정근로시간</div>
+    <div class="grid3">
+      <div class="field">
+        <label class="lbl" for="pay3m">퇴직 전 3개월 급여 합계 (기본급·각종 수당)</label>
+        <div class="money"><input id="pay3m" class="money-input" type="text" inputmode="numeric" value="9,000,000" /><span class="unit">원</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-fill="pay3m" data-value="6000000">600만</button>
+          <button type="button" class="chip" data-fill="pay3m" data-value="7500000">750만</button>
+          <button type="button" class="chip" data-fill="pay3m" data-value="9000000">900만</button>
+          <button type="button" class="chip" data-fill="pay3m" data-value="10500000">1,050만</button>
+          <button type="button" class="chip" data-fill="pay3m" data-value="12000000">1,200만</button>
+        </div>
+        <div class="hint">퇴직 전 3개월 동안 지급된 임금(기본급·직무수당 등) 합계. 상여금·연차수당은 오른쪽 칸에 따로 넣으세요.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="bonus3m">그 3개월 동안 지급된 상여금</label>
+        <div class="money"><input id="bonus3m" class="money-input" type="text" inputmode="numeric" value="0" /><span class="unit">원</span></div>
+        <div class="hint">평균임금 산정기간(퇴직일 이전 3개월) 안에 지급된 상여금은 전액 포함하고, 기간 밖에 지급된 상여금은 제외합니다(근로기준법 제2조, 고용보험법 제45조 제1항).</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="leavePay3m">그 3개월 동안 지급된 연차수당</label>
+        <div class="money"><input id="leavePay3m" class="money-input" type="text" inputmode="numeric" value="0" /><span class="unit">원</span></div>
+        <div class="hint">퇴직 시 정산해 3개월 안에 지급된 연차수당도 임금총액에 포함됩니다.</div>
+      </div>
+    </div>
+    <div class="grid3">
+      <div class="field">
+        <label class="lbl" for="days3m">3개월 총 일수</label>
+        <input id="days3m" type="number" min="1" max="366" value="91" />
+        <div class="hint" id="days3mHint">퇴직일을 넣으면 자동 계산됩니다(기본 91일, 실제 89~92일).</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="retireDate">퇴직일 (선택 — 3개월 총 일수 자동 계산)</label>
+        <input id="retireDate" type="date" value="" />
+        <div class="hint">퇴직일(마지막 근무일 다음 날)을 넣으면 그 이전 3개월의 총일수를 계산해 위 칸에 채웁니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="dailyHours">이직 전 1일 소정근로시간</label>
+        <select id="dailyHours">
+          <option value="1">1시간 (하한 8,256원)</option>
+          <option value="2">2시간 (하한 16,512원)</option>
+          <option value="3">3시간 (하한 24,768원)</option>
+          <option value="4">4시간 (하한 33,024원)</option>
+          <option value="5">5시간 (하한 41,280원)</option>
+          <option value="6">6시간 (하한 49,536원)</option>
+          <option value="7">7시간 (하한 57,792원)</option>
+          <option value="8" selected>8시간 (하한 66,048원 · 풀타임)</option>
+        </select>
+        <div class="hint">단시간 근로자는 시행규칙 제91조의2에 따라 산정한 1일 평균 소정근로시간(소수점 올림)을 고르세요. 하한액이 시간에 비례합니다.</div>
+      </div>
+    </div>
+
+    <div class="subhead"><span class="no">2</span> 나이 · 고용보험 가입기간 · 이직 사유</div>
+    <div class="grid2">
+      <div class="field">
+        <label class="lbl" for="age">이직일 당시 만 나이</label>
+        <input id="age" type="number" min="0" max="100" value="52" />
+        <div class="hint">만 50세 이상이면 소정급여일수가 길어집니다(예: 가입 7년 → 50세 미만 210일, 50세 이상 240일).</div>
+      </div>
+      <div class="field">
+        <label class="lbl">고용보험 가입기간 (피보험기간)</label>
+        <div class="period-grid">
+          <div class="unit-wrap"><input id="insuredYears" type="number" min="0" max="50" value="7" aria-label="가입기간 년" /><span class="u">년</span></div>
+          <div class="unit-wrap"><input id="insuredMonthsInYear" type="number" min="0" max="11" value="0" aria-label="가입기간 개월" /><span class="u">개월</span></div>
+        </div>
+        <div class="hint">이직 당시 사업의 고용기간. 이직일 이전 3년 이내 전 사업장의 피보험기간은 합산될 수 있습니다(구직급여 수령 기간 제외, 법 제50조 제4항).</div>
+      </div>
+    </div>
+    <div class="grid3">
+      <div class="field">
+        <label class="lbl" for="insured180">이직일 이전 18개월간 피보험단위기간 180일 이상</label>
+        <select id="insured180">
+          <option value="yes" selected>예 — 180일 이상 (충족)</option>
+          <option value="no">아니오 — 180일 미만</option>
+        </select>
+        <div class="hint">재직일수가 아니라 보수 지급의 기초가 된 날(근로일+유급휴일)의 합입니다. 주 5일·토요일 무급이면 약 7개월 이상 재직해야 180일입니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="reason">이직 사유</label>
+        <select id="reason">
+          <option value="involuntary" selected>비자발적 이직(권고사직 등)</option>
+          <option value="justified">정당한 이직사유(임금체불 등)</option>
+          <option value="voluntary">자발적 이직(개인 사정)</option>
+        </select>
+        <div class="hint">정당한 이직사유는 시행규칙 별표 2(임금체불·근로조건 저하·직장 내 괴롭힘·통근 3시간 이상·질병·간호·육아·정년·계약만료 등) 해당 주장 시 선택하세요.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="regime">적용 기준 (이직일)</label>
+        <select id="regime">
+          <option value="y2026" selected>2026.1.1. 이후 이직 (2026년 기준)</option>
+          <option value="y2025">2025.12.31. 이전 이직 (경과조치)</option>
+        </select>
+        <div class="hint">2026년 기준: 최저임금 10,320원·기초일액 상한 113,500원·1일 상한 68,100원. 종전 기준(2025.12.31. 이전 이직): 최저임금 10,030원·기초일액 상한 110,000원·1일 상한 66,000원.</div>
+      </div>
+    </div>
+    <div class="field">
+      <div class="check-row" style="margin-bottom:0">
+        <input type="checkbox" id="disabled" />
+        <label for="disabled">장애인입니다 — 「장애인고용촉진 및 직업재활법」 제2조 제1호에 따른 장애인은 나이와 관계없이 50세 이상 기준(180~270일 구간)을 적용합니다(고용보험법 별표 1 비고).</label>
+      </div>
+    </div>
+    <button type="button" class="btn-reset" id="resetBtn">초기 예시로 되돌리기</button>
+
+    <div class="subhead"><span class="no">3</span> 계산 결과 · 수급자격 예비 판정</div>
+    <div class="result-hero" id="resHero">
+      <div class="cap" id="resCap">예상 총 구직급여 (소정급여일수 기준)</div>
+      <div class="big" id="resBig">—</div>
+      <div class="sub" id="resSub"></div>
+      <div class="mini">
+        <div><div class="k">1일 구직급여일액</div><div class="v" id="miniDay">—</div></div>
+        <div><div class="k">소정급여일수</div><div class="v" id="miniDays">—</div></div>
+        <div><div class="k">예상 총 구직급여</div><div class="v" id="miniTotal">—</div></div>
+        <div><div class="k">월 예상 입금 (28일·4주)</div><div class="v" id="miniMonthly">—</div></div>
+      </div>
+    </div>
+
+    <div class="warn" id="eligBox" style="margin-top:16px"></div>
+
+    <h3>수급자격 요건 체크</h3>
+    <span class="scroll-hint">← 표를 좌우로 밀면 전체 열이 보입니다.</span>
+    <div class="table-scroll">
+      <table class="detail">
+        <tbody id="eligTableBody"></tbody>
+      </table>
+    </div>
+
+    <h3>구직급여 계산 내역</h3>
+    <span class="scroll-hint">← 표를 좌우로 밀면 전체 열이 보입니다.</span>
+    <div class="table-scroll">
+      <table class="detail">
+        <tbody id="benefitTableBody"></tbody>
+      </table>
+    </div>
+    <p class="note-mini">
+      ※ 1일 구직급여일액은 원 미만을 버립니다(기초일액 × 60%, 최저구직급여일액 = 최저기초일액 × 80%). 통상임금이 평균임금보다 크면 통상임금이 기초일액이 되지만(고용보험법 제45조 제2항) 이 계산기는 평균임금만 입력받아 계산합니다.
+      소정급여일수는 이직일 당시 만 나이와 피보험기간(고용보험 가입기간)으로 정해지며, 고용보험 가입기간이 1년 미만이면 120일입니다.
+      지급은 고용센터가 지정한 실업인정일(1~4주 범위)에 실업인정을 받은 뒤 이뤄지고, 실업 신고일부터 7일은 대기기간으로 지급되지 않습니다.
+    </p>
+  </section>
+
+  <div class="ad-slot">광고 영역 (중단)</div>
+
+  <!-- ② 조기재취업수당 시뮬레이션 -->
+  <section class="tool" id="tool-early">
+    <h2 style="margin-top:0"><span class="badge">②</span> 조기재취업수당 시뮬레이션 — 잔여 소정급여일수의 1/2</h2>
+    <p class="hint" style="margin-top:0;margin-bottom:14px">근거: 고용보험법 제64조, 같은 법 시행령 제84조(지급기준)·제85조(금액)·제86조(청구), 고용노동부고시 제2026-71호(2026.11.1. 이후 수급자격 인정 신청자 지급제외 임금액 월 300만원)·제2024-60호(월 574만원). 위 ① 계산 결과(1일 구직급여일액·소정급여일수)를 그대로 사용합니다.</p>
+
+    <div class="subhead"><span class="no">1</span> 재취업 전 수급 현황 · 재취업 조건</div>
+    <div class="grid3">
+      <div class="field">
+        <label class="lbl" for="usedDays">재취업 전까지 이미 받은 구직급여 일수</label>
+        <input id="usedDays" type="number" min="0" max="270" value="60" />
+        <div class="hint">실업인정으로 구직급여를 지급받은 일수(대기 7일 제외). 소정급여일수에서 이 일수를 뺀 나머지가 잔여 소정급여일수(미지급일수)입니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="earlyType">재취업 형태</label>
+        <select id="earlyType">
+          <option value="employ" selected>근로자로 재취업 (고용)</option>
+          <option value="self">자영업 시작 (사업 영위)</option>
+        </select>
+        <div class="hint">고시 임금액(지급 제외) 기준은 근로자로 재취업한 경우에만 적용하고, 자영업을 시작한 경우에는 적용하지 않습니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="applyPeriod">수급자격 인정 신청 시점 (임금 기준)</label>
+        <select id="applyPeriod">
+          <option value="p2026-11" selected>2026.11.1. 이후 — 월 300만원 (고시 제2026-71호)</option>
+          <option value="p2024">2024.1.1.~2026.10.31. — 월 574만원 (제2024-60호)</option>
+          <option value="p2023">2023.12.31. 이전 — 임금 기준 없음</option>
+        </select>
+        <div class="hint">재취업일이 아니라 구직급여 수급자격 인정을 신청한 날을 기준으로 합니다(고시 제2026-71호 부칙 제2조).</div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="field">
+        <label class="lbl" for="reWage">재취업 후 월평균 급여 (세전 · 근로자 재취업 시)</label>
+        <div class="money"><input id="reWage" class="money-input" type="text" inputmode="numeric" value="2,500,000" /><span class="unit">원</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-fill="reWage" data-value="2000000">200만</button>
+          <button type="button" class="chip" data-fill="reWage" data-value="2500000">250만</button>
+          <button type="button" class="chip" data-fill="reWage" data-value="3000000">300만</button>
+          <button type="button" class="chip" data-fill="reWage" data-value="3500000">350만</button>
+          <button type="button" class="chip" data-fill="reWage" data-value="4000000">400만</button>
+        </div>
+        <div class="hint">2026.11.1. 이후 수급자격 인정 신청자는 월평균 300만원 이상, 그 전 신청자(2024.1.1.~2026.10.31.)는 월 574만원 이상이면 조기재취업수당이 지급되지 않습니다. 자영업 시작이면 이 기준은 적용되지 않습니다.</div>
+      </div>
+      <div class="field">
+        <div class="check-row">
+          <input type="checkbox" id="early14" checked />
+          <label for="early14">실업 신고일(수급자격 인정 신청일)부터 14일이 지난 뒤 재취업(또는 사업 시작)했습니다.</label>
+        </div>
+        <div class="check-row">
+          <input type="checkbox" id="early12m" checked />
+          <label for="early12m">재취업·사업 시작 후 12개월 이상 계속 고용(또는 계속 사업 영위)이 확인됩니다. — 이직일 당시 65세 이상(65세 전부터 피보험자격 유지)은 6개월 이상 계속 고용 인정</label>
+        </div>
+        <div class="check-row" style="margin-bottom:0">
+          <input type="checkbox" id="earlyNoExcl" checked />
+          <label for="earlyNoExcl">다음 제외 사유에 해당하지 않습니다 — 최후 이직 사업주·관련 사업주 재고용, 실업 신고일 이전 채용 약속, 공무원 채용(가입대상 공무원 제외), 승선근무예비역·전문연구요원·산업기능요원, 재취업 전 2년 내 조기재취업수당 수령, 외국인 근로자</label>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="btn-reset" id="resetEarlyBtn">조기재취업 기본 예시로 되돌리기</button>
+
+    <div class="subhead"><span class="no">2</span> 시뮬레이션 결과</div>
+    <div class="result-hero" id="earlyHero">
+      <div class="cap" id="earlyCap">조기재취업수당 시뮬레이션</div>
+      <div class="big" id="earlyBig">—</div>
+      <div class="sub" id="earlySub"></div>
+      <div class="mini">
+        <div><div class="k">남은 소정급여일수</div><div class="v" id="miniEarlyRemain">—</div></div>
+        <div><div class="k">1/2 이상 남김 기준</div><div class="v" id="miniEarlyHalf">—</div></div>
+        <div><div class="k">예상 조기재취업수당</div><div class="v" id="miniEarlyAmount">—</div></div>
+        <div><div class="k">받은 구직급여 + 조기수당</div><div class="v" id="miniEarlyTotal">—</div></div>
+      </div>
+    </div>
+
+    <h3>조기재취업수당 요건 체크</h3>
+    <span class="scroll-hint">← 표를 좌우로 밀면 전체 열이 보입니다.</span>
+    <div class="table-scroll">
+      <table class="detail">
+        <tbody id="earlyTableBody"></tbody>
+      </table>
+    </div>
+    <p class="note-mini" id="earlyNote"></p>
+    <p class="note-mini">
+      ※ 조기재취업수당 = 구직급여일액 × 미지급일수 × 1/2 (시행령 제85조 제1항). 자영업자인 피보험자, 예술인·노무제공자인 피보험자가 받는 구직급여에는 조기재취업수당이 적용되지 않습니다.
+      조기재취업수당을 받으면 그 금액을 구직급여일액으로 나눈 일수만큼 구직급여를 받은 것으로 봅니다(법 제64조 제4항). 청구권은 3년이 지나면 소멸합니다(법 제107조).
+    </p>
+  </section>
+
+  <h2>2026년 기준값 한눈에 보기</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>항목</th><th>2026년 기준</th><th>근거</th></tr></thead>
+        <tbody>
+          <tr><td>2026년 최저임금</td><td><strong>시간급 10,320원</strong> (월 환산 2,156,880원 · 209시간, 2025년 10,030원)</td><td>고용노동부고시 제2025-47호(2025.8.5.)</td></tr>
+          <tr><td>구직급여 1일 상한액</td><td><strong>68,100원</strong> (2026.1.1. 이후 이직자 · 급여기초임금일액 상한 113,500원 × 60%)</td><td>고용보험법 제46조 제1항 제1호 · 시행령 제68조 제1항(2025.12.23. 개정)</td></tr>
+          <tr><td>1일 하한액 (8시간 기준)</td><td><strong>66,048원</strong> (10,320원 × 8시간 × 80%) — 1일 소정근로시간에 비례(1H 8,256 ~ 8H 66,048원)</td><td>고용보험법 제45조 제4항·제46조 제1항 제2호 · 시행규칙 제91조의2 · 고용노동부 1350 상담(2026.9.16.)</td></tr>
+          <tr><td>종전 기준 (2025.12.31. 이전 이직)</td><td>상한 <strong>66,000원</strong>(기초일액 상한 110,000원) · 하한 8시간 <strong>64,192원</strong>(2025년 최저임금 10,030원), 1H 8,024 ~ 8H 64,192원</td><td>고용보험법 시행령 부칙(2025.12.23. 개정) · 고용노동부 1350 상담(2026.1.28.·2026.7.10.)</td></tr>
+          <tr><td>지급 비율</td><td>기초일액의 <strong>60%</strong> (최저구직급여일액은 최저기초일액의 80%)</td><td>고용보험법 제46조</td></tr>
+          <tr><td>피보험단위기간</td><td>이직일 이전 <strong>18개월</strong>간 합산 <strong>180일 이상</strong></td><td>고용보험법 제40조 제1항 제1호·제41조</td></tr>
+          <tr><td>대기기간</td><td>실업 신고일부터 <strong>7일</strong> (미지급 · 건설일용근로자 예외)</td><td>고용보험법 제49조 제1항</td></tr>
+          <tr><td>수급기간</td><td>이직일 다음 날부터 <strong>12개월</strong></td><td>고용보험법 제48조 제1항</td></tr>
+          <tr><td>소정급여일수</td><td><strong>120~270일</strong> (만 50세 이상·장애인은 1년 이상 3년 미만 180일 ~ 10년 이상 270일)</td><td>고용보험법 제50조·별표 1</td></tr>
+          <tr><td>조기재취업수당</td><td>구직급여일액 × 미지급일수 × <strong>1/2</strong> · 실업 신고일부터 14일 후 · 소정급여일수 1/2 이상 남김 · 12개월 이상 계속 고용(사업)</td><td>고용보험법 제64조 · 시행령 제84조·제85조</td></tr>
+          <tr><td>조기재취업 지급제외 임금</td><td>2026.11.1. 이후 수급자격 인정 신청자 <strong>월 3,000,000원</strong> 이상 (그 전 신청자 월 5,740,000원)</td><td>고용노동부고시 제2026-71호(2026.11.1.) · 제2024-60호</td></tr>
+          <tr><td>2027년 예고</td><td>최저임금 10,700원 → 하한 8시간 <strong>68,480원</strong> 예정 · 2027년 상한액은 기준일 현재 미고시</td><td>고용노동부고시 제2026-60호(2026.8.5.)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2>구직급여 · 조기재취업수당 계산식</h2>
+  <div class="card">
+    <div class="formula">
+      1일 평균임금 = <strong>퇴직 전 3개월 임금총액(급여 + 상여금 + 연차수당) ÷ 그 3개월의 총일수</strong> (89~92일)<br />
+      급여기초임금일액 = 1일 평균임금 → 최저기초일액(최저임금 10,320원 × 1일 소정근로시간) 미만이면 최저기초일액, 상한 113,500원 초과면 113,500원<br />
+      1일 구직급여일액 = <strong>기초일액 × 60%</strong> (최저구직급여일액 = 최저기초일액 × 80%보다 낮으면 최저구직급여일액)<br />
+      예상 총 구직급여 = 1일 구직급여일액 × 소정급여일수(120~270일) · 월 예상 입금 = 1일 구직급여일액 × 28일(4주) 또는 × 30일<br />
+      조기재취업수당 = <strong>구직급여일액 × 미지급일수 × 1/2</strong> (미지급일수 = 소정급여일수 − 이미 지급받은 일수)
+    </div>
+    <div class="ex-box">
+      <h3>예시 1 — 3개월 급여 900만원(월 300만) · 만 52세 · 가입 7년 → 하한 적용</h3>
+      <ul>
+        <li>1일 평균임금 = 9,000,000원 ÷ 91일 = <strong>98,901.10원</strong> (최저기초일액 10,320 × 8 = 82,560원보다 큼)</li>
+        <li>기초일액 × 60% = 59,340원 &lt; 최저구직급여일액(82,560 × 80% = <strong>66,048원</strong>) → 1일 구직급여일액 <strong>66,048원</strong></li>
+        <li>만 50세 이상 · 5년 이상 10년 미만 → 소정급여일수 <strong>240일</strong> · 예상 총 구직급여 <strong>15,851,520원</strong></li>
+        <li>월 예상 입금: 28일 <strong>1,849,344원</strong> / 30일 <strong>1,981,440원</strong></li>
+      </ul>
+    </div>
+    <div class="ex-box">
+      <h3>예시 2 — 3개월 급여 1,050만원(월 350만) · 만 45세 · 가입 2년 6개월 → 상한 적용</h3>
+      <ul>
+        <li>1일 평균임금 = 10,500,000원 ÷ 91일 = 115,384.62원 &gt; 상한 113,500원 → 급여기초임금일액 <strong>113,500원</strong></li>
+        <li>1일 구직급여일액 = 113,500 × 60% = <strong>68,100원</strong></li>
+        <li>만 50세 미만 · 1년 이상 3년 미만 → 소정급여일수 <strong>150일</strong> · 예상 총 구직급여 <strong>10,215,000원</strong></li>
+      </ul>
+    </div>
+    <div class="ex-box">
+      <h3>예시 3 — 단시간 1일 5시간 · 3개월 급여 360만원(월 120만) · 만 35세 · 가입 1년 6개월 → 단시간 하한</h3>
+      <ul>
+        <li>1일 평균임금 = 3,600,000원 ÷ 91일 = 39,560.44원 &lt; 최저기초일액(10,320 × 5 = <strong>51,600원</strong>) → 기초일액 51,600원</li>
+        <li>1일 구직급여일액 = 최저구직급여일액 51,600 × 80% = <strong>41,280원</strong></li>
+        <li>만 50세 미만 · 1년 이상 3년 미만 → 소정급여일수 150일 · 예상 총 구직급여 <strong>6,192,000원</strong></li>
+      </ul>
+    </div>
+    <div class="ex-box">
+      <h3>예시 4 — 조기재취업수당: 예시 1(일액 66,048원 · 240일)에서 60일 받고 재취업, 월 급여 250만원(2026.11.1. 이후 신청)</h3>
+      <ul>
+        <li>잔여 소정급여일수 = 240 − 60 = <strong>180일</strong> ≥ 240일의 1/2(120일) → 절반 이상 남김 충족</li>
+        <li>재취업 월 급여 250만원 &lt; 지급제외 임금액 300만원(고시 제2026-71호) → 지급 제외 아님</li>
+        <li>조기재취업수당 = 66,048원 × 180일 × 1/2 = <strong>5,944,320원</strong> (재취업일부터 12개월이 지난 뒤 청구)</li>
+      </ul>
+    </div>
+    <p class="note-mini">※ 원 미만은 버립니다. 평균임금이 통상임금보다 적으면 통상임금이 기초일액이 되지만(고용보험법 제45조 제2항) 이 계산기는 통상임금을 따로 반영하지 않습니다. 3개월 총일수는 퇴직일을 입력하면 자동 계산됩니다(예: 2026-03-31 퇴직 → 2025-12-31부터 3개월 = 90일).</p>
+  </div>
+
+  <h2>소정급여일수 표 — 이직일 당시 만 나이 × 피보험기간</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>이직일 현재 연령</th><th>1년 미만</th><th>1년 이상 3년 미만</th><th>3년 이상 5년 미만</th><th>5년 이상 10년 미만</th><th>10년 이상</th></tr></thead>
+        <tbody>
+          <tr><td><strong>50세 미만</strong></td><td class="num">120일</td><td class="num">150일</td><td class="num">180일</td><td class="num">210일</td><td class="num">240일</td></tr>
+          <tr><td><strong>50세 이상 · 장애인</strong></td><td class="num">120일</td><td class="num">180일</td><td class="num">210일</td><td class="num">240일</td><td class="num">270일</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">※ 근거: 고용보험법 제50조 제1항·별표 1(2019.8.27. 개정). 비고 — 「장애인고용촉진 및 직업재활법」 제2조 제1호에 따른 장애인은 50세 이상인 것으로 보아 위 표를 적용합니다. 피보험기간은 이직 당시 사업에서 고용된 기간이며, 이직일 이전 3년 이내에 전 사업장에서 피보험자격을 상실한 날부터 3년 이내에 다시 취득한 경우 종전 피보험기간을 합산합니다(구직급여를 지급받은 기간 제외, 법 제50조 제4항).</p>
+  </div>
+
+  <h2>조기재취업수당 제도 — 요건 · 금액 · 제외 · 청구</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>구분</th><th>내용</th><th>근거</th></tr></thead>
+        <tbody>
+          <tr><td>지급 대상</td><td>실업의 신고일부터 <strong>14일이 지난 후</strong> 재취업한 수급자격자로서, 재취업한 날의 전날을 기준으로 소정급여일수를 <strong>2분의 1 이상 남기고</strong> 재취업하여 <strong>12개월 이상 계속 고용</strong>되거나 <strong>12개월 이상 계속 사업을 영위</strong>하는 경우</td><td>고용보험법 제64조 · 시행령 제84조 제1항</td></tr>
+          <tr><td>65세 이상 특례</td><td>이직일 당시 65세 이상인 사람(65세 전부터 65세가 될 때까지 피보험자격을 유지한 사람)은 <strong>6개월 이상</strong> 계속 고용(사업)될 것으로 직업안정기관의 장이 인정하면 대상 — 청구도 재취업·사업 시작일부터 가능</td><td>시행령 제84조 제1항 · 제86조 제2항 단서</td></tr>
+          <tr><td>금액</td><td><strong>구직급여일액 × 미지급일수 × 2분의 1</strong> (미지급일수 = 소정급여일수 중 아직 지급되지 않은 일수)</td><td>시행령 제85조 제1항</td></tr>
+          <tr><td>지급 제외 임금</td><td>2026.11.1. 이후 수급자격 인정 신청자: 월평균 <strong>300만원 이상</strong> 급여 사업장 취업 시 지급 제외(고용노동부고시 제2026-71호, 유효기간 2029.10.31.) · 2024.1.1.~2026.10.31. 신청자: 월 <strong>574만원 이상</strong>(고시 제2024-60호) — 근로자 재취업에 적용, 자영업은 미적용</td><td>시행령 제84조 제1항 제1호 라목 · 고시 제2026-71호 부칙 제2조</td></tr>
+          <tr><td>제외 사유</td><td>최후에 이직한 사업의 사업주·관련 사업주 재고용, 실업 신고일 이전 채용을 약속한 사업주에게 고용, 공무원 채용(가입대상 공무원 제외), 승선근무예비역·전문연구요원·산업기능요원 근무, 외국인 근로자, 재취업한 날 이전 2년 안에 조기재취업수당을 받은 사실이 있는 경우</td><td>시행령 제84조 제1항 제1호 각 목 · 법 제64조 제1항·제2항</td></tr>
+          <tr><td>청구 시기</td><td>재취직·사업 시작일부터 <strong>12개월이 지난 뒤</strong> 청구서 제출(이직일 당시 65세 이상은 즉시) · 청구권 소멸시효 3년</td><td>시행령 제86조 제2항 · 법 제107조</td></tr>
+          <tr><td>받은 후 효과</td><td>조기재취업수당 ÷ 구직급여일액 일수만큼 구직급여를 지급한 것으로 봄</td><td>고용보험법 제64조 제4항</td></tr>
+          <tr><td>적용 제외</td><td>자영업자인 피보험자, 예술인·노무제공자인 피보험자가 받는 구직급여에는 조기재취업수당이 없음</td><td>고용보험법 제69조의2 단서 등</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">※ 12개월 이상 계속 고용은 사업주가 바뀌어도 기간의 단절 없이 이어지면 인정됩니다. 일용근로자로 재취업한 경우 재취업한 날부터 매달 10일 이상 일용근로한 달이 12개월 이상이어야 합니다(고용24 안내). 월 300만원의 산정 방식은 고시에 명시되어 있지 않으니 경계에 가까운 임금은 관할 고용센터에 확인하세요.</p>
+  </div>
+
+  <h2>2026년에 달라진 점과 놓치기 쉬운 주의</h2>
+  <div class="card">
+    <ul>
+      <li><strong>구직급여 1일 상한 68,100원 — 6년 만에 인상</strong> — 급여기초임금일액 상한이 110,000원에서 113,500원으로 오르면서 1일 상한이 66,000원 → 68,100원이 되었습니다(시행령 제68조, 2025.12.23. 개정). 2026년 1월 1일 이후 이직자부터 적용하고, 2025년 12월 31일 이전 이직자는 종전 66,000원(기초일액 상한 110,000원)입니다.</li>
+      <li><strong>하한 66,048원이 종전 상한 66,000원보다 높아짐</strong> — 2026년 최저임금이 10,320원(2025년 10,030원)으로 오르면서 최저구직급여일액(8시간)이 64,192원 → 66,048원이 되어, 상한액 인상이 함께 이뤄졌습니다.</li>
+      <li><strong>하한은 모든 사람에게 66,048원이 아님</strong> — 최저구직급여일액 = 최저임금 × 이직 전 1일 소정근로시간 × 80%. 단시간 근로자는 시간에 비례합니다(5시간 41,280원, 6시간 49,536원, 7시간 57,792원). 1일 소정근로시간은 최종 이직 사업 기준으로 시행규칙 제91조의2에 따라 산정하며 소수점 이하는 올림합니다.</li>
+      <li><strong>180일은 재직일수가 아님</strong> — 피보험단위기간은 보수 지급의 기초가 된 날(근로일 + 유급휴일)의 합입니다. 주 5일 근무·토요일 무급 사업장은 주 6일만 산입되어 약 7개월 이상 재직해야 180일에 도달합니다(고용보험법 제41조).</li>
+      <li><strong>실업 신고일부터 7일 대기 · 수급기간 12개월</strong> — 대기기간 7일에는 구직급여가 지급되지 않습니다(법 제49조). 수급기간은 이직일 다음 날부터 12개월이며, 소정급여일수가 남아 있어도 12개월이 지나면 지급되지 않습니다(법 제48조).</li>
+      <li><strong>2026.11.1.부터 조기재취업수당 지급 제외 임금액 월 300만원</strong> — 고용노동부고시 제2026-71호. 2026년 11월 1일 이후 구직급여 수급자격 인정을 신청한 사람부터 적용하며, 그 전 신청자(2024.1.1.~2026.10.31.)는 종전 월 574만원 기준입니다. 재취업일이 아니라 <strong>수급자격 인정 신청일</strong>이 기준입니다.</li>
+      <li><strong>2027년 최저임금 10,700원 예고</strong> — 2027년 1월 1일 이후 이직자의 하한(8시간)은 10,700원 × 8시간 × 80% = 68,480원이 예정되어 있습니다(고용노동부고시 제2026-60호). 2027년 구직급여 상한액은 기준일 현재 고시되지 않았으니, 2027년 이직 예정이라면 새 고시를 확인하세요.</li>
+      <li><strong>재취업하면 구직급여는 그날부터 지급되지 않음</strong> — 실업인정 때 취업 사실을 신고해야 하며, 재취업 후에도 조기재취업수당 요건을 채우지 못하면 남은 구직급여는 받지 못합니다. 재취업 사실을 숨기고 구직급여를 받으면 부정수급에 해당합니다.</li>
+    </ul>
+  </div>
+
+  <h2>자주 틀리는 계산 8가지</h2>
+  <div class="card">
+    <ul>
+      <li><strong>2025년 기준(상한 66,000원·하한 64,192원)을 쓰는 실수</strong> — 2026년 1월 1일 이후 이직자는 상한 68,100원·하한(8시간) 66,048원입니다.</li>
+      <li><strong>단시간 근로자에게도 하한 66,048원을 적용</strong> — 하한은 최저임금 × 1일 소정근로시간 × 80%로 시간에 비례합니다(5시간 41,280원).</li>
+      <li><strong>3개월 밖 상여금을 임금총액에 넣는 실수</strong> — 퇴직일 이전 3개월 동안 지급된 임금만 포함합니다. 기간 밖 상여금은 평균임금에서 빠집니다.</li>
+      <li><strong>3개월 총일수를 90일로 고정</strong> — 실제 퇴직일 기준 89~92일이며, 하루 차이로 1일 평균임금과 기초일액이 달라질 수 있습니다.</li>
+      <li><strong>상여금·연차수당을 빼고 급여만으로 계산</strong> — 3개월 안에 지급된 상여금·연차수당은 임금총액에 포함됩니다.</li>
+      <li><strong>50세 기준을 '연도 - 출생연도'로 계산</strong> — 이직일 당시 만 나이로 따지며, 장애인은 나이와 관계없이 50세 이상 기준(180~270일 구간)을 적용합니다.</li>
+      <li><strong>조기재취업수당을 남은 급여 전액으로 계산</strong> — 구직급여일액 × 미지급일수 × 1/2만 지급합니다.</li>
+      <li><strong>조기재취업수당 임금 기준을 월 574만원으로 아는 경우</strong> — 2026년 11월 1일 이후 수급자격 인정 신청자는 월 300만원 이상이면 지급 제외입니다(신청일 기준).</li>
+    </ul>
+  </div>
+
+  <h2>근거 자료 (1차 출처)</h2>
+  <div class="card">
+    <ul class="src-list">
+      <li><a href="https://www.moel.go.kr/news/enews/report/enewsView.do?bbs_id=12&amp;news_seq=18144" target="_blank" rel="noopener">고용노동부 보도자료 「2026년 적용 최저임금 시간급 10,320원」</a>(2025.8.5.) — 2026년 최저임금 시간급 10,320원(+2.9%, 2025년 대비 290원 인상), 월 환산액 2,156,880원(월 209시간 기준), 업종 구분 없이 전 사업장 동일 적용. (확인 2026-12-21)</li>
+      <li><a href="https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20250800121" target="_blank" rel="noopener">고용노동부 「2026년 적용 최저임금 고시」(고용노동부고시 제2025-47호, 2025.8.5.)</a> — 시간급 10,320원, 월 환산 2,156,880원, 적용기간 2026.1.1.~2026.12.31. (확인 2026-12-21)</li>
+      <li><a href="https://www.minimumwage.go.kr/customer/notice/view.do?bultnId=4657" target="_blank" rel="noopener">최저임금위원회 「2026년 적용 최저임금 고시」</a> — 2026년 적용 최저임금 10,320원(시간급) 고시 첨부. (확인 2026-12-21)</li>
+      <li><a href="https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000283564" target="_blank" rel="noopener">「2027년 적용 최저임금 고시」(고용노동부고시 제2026-60호, 2026.8.5.)</a> — 시간급 10,700원, 월 환산 2,236,300원(209시간), 적용기간 2027.1.1.~2027.12.31. (확인 2026-12-21)</li>
+      <li><a href="https://www.law.go.kr/lsLinkProc.do?joNo=004000000&amp;lsNm=%EA%B3%A0%EC%9A%A9%EB%B3%B4%ED%97%98%EB%B2%95&amp;mode=10" target="_blank" rel="noopener">국가법령정보센터 「고용보험법 제40조(구직급여의 수급 요건)」</a> — 기준기간(이직일 이전 18개월) 피보험단위기간 180일 이상, 근로 의사·능력, 제58조 수급자격 제한사유 비해당, 적극적 재취업활동. [시행 2026.11.27.] (확인 2026-12-21)</li>
+      <li><a href="https://www.law.go.kr/lsLinkProc.do?joNo=004500000&amp;lsNm=%EA%B3%A0%EC%9A%A9%EB%B3%B4%ED%97%98%EB%B2%95&amp;mode=10" target="_blank" rel="noopener">국가법령정보센터 「고용보험법 제45조(급여의 기초가 되는 임금일액)」</a> — 평균임금, 통상임금보다 적으면 통상임금, 최저기초일액(이직일 당시 최저임금 × 이직 전 1일 소정근로시간) 보장, 대통령령 상한. (확인 2026-12-21)</li>
+      <li><a href="https://www.law.go.kr/lsLinkProc.do?joNo=004600000&amp;lsNm=%EA%B3%A0%EC%9A%A9%EB%B3%B4%ED%97%98%EB%B2%95&amp;mode=10" target="_blank" rel="noopener">국가법령정보센터 「고용보험법 제46조(구직급여일액)」</a> — 기초일액 × 60%, 제45조 제4항의 경우 기초일액 × 80%(최저구직급여일액), 제1호 금액이 최저구직급여일액보다 낮으면 최저구직급여일액. (확인 2026-12-21)</li>
+      <li><a href="https://www.law.go.kr/lsLinkProc.do?joNo=004900000&amp;lsNm=%EA%B3%A0%EC%9A%A9%EB%B3%B4%ED%97%98%EB%B2%95&amp;mode=10" target="_blank" rel="noopener">국가법령정보센터 「고용보험법 제49조(대기기간)」</a> — 실업의 신고일부터 계산하여 7일간 대기기간, 건설일용근로자 예외. (확인 2026-12-21)</li>
+      <li><a href="https://www.law.go.kr/lsLinkProc.do?joNo=005000000&amp;lsNm=%EA%B3%A0%EC%9A%A9%EB%B3%B4%ED%97%98%EB%B2%95&amp;mode=10" target="_blank" rel="noopener">국가법령정보센터 「고용보험법 제50조(소정급여일수 및 피보험기간)」</a> — 대기기간이 끝난 다음 날부터 계산, 피보험기간·연령별 별표 1, 피보험기간 합산(제4항). (확인 2026-12-21)</li>
+      <li><a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=162395969" target="_blank" rel="noopener">법제처 「고용보험법 [별표 1] 구직급여의 소정급여일수」</a> — 50세 미만 120·150·180·210·240일, 50세 이상 120·180·210·240·270일, 장애인은 50세 이상으로 봄(비고). (확인 2026-12-21)</li>
+      <li><a href="https://www.law.go.kr/lsLinkProc.do?joNo=005800000&amp;lsNm=%EA%B3%A0%EC%9A%A9%EB%B3%B4%ED%97%98%EB%B2%95&amp;mode=10" target="_blank" rel="noopener">국가법령정보센터 「고용보험법 제58조(이직 사유에 따른 수급자격의 제한)」</a> — 중대한 귀책사유 해고, 자기 사정으로 이직(전직·자영업·정당한 사유 없는 이직). (확인 2026-12-21)</li>
+      <li><a href="https://www.law.go.kr/lsLinkProc.do?joNo=006400000&amp;lsNm=%EA%B3%A0%EC%9A%A9%EB%B3%B4%ED%97%98%EB%B2%95&amp;mode=10" target="_blank" rel="noopener">국가법령정보센터 「고용보험법 제64조(조기재취업 수당)」</a> — 안정된 직업 재취직·영리 목적 사업 영위, 2년 내 수령 제한, 미지급일수 비율에 따른 금액, 수당 ÷ 구직급여일액 일수만큼 지급 간주. (확인 2026-12-21)</li>
+      <li><a href="https://www.law.go.kr/lsLinkProc.do?chrClsCd=010202&amp;datClsCd=010102&amp;gubun=admRul&amp;joNo=006800000&amp;lsId=41988&amp;lsNm=%EA%B3%A0%EC%9A%A9%EB%B3%B4%ED%97%98%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=10" target="_blank" rel="noopener">국가법령정보센터 「고용보험법 시행령 제68조(급여기초 임금일액의 상한액)」</a> — 113,500원 초과 시 113,500원(2025.12.23. 개정). [시행 2026.9.18.] (확인 2026-12-21)</li>
+      <li><a href="https://www.law.go.kr/lsLinkProc.do?chrClsCd=010202&amp;datClsCd=010102&amp;gubun=admRul&amp;joNo=008400000&amp;lsNm=%EA%B3%A0%EC%9A%A9%EB%B3%B4%ED%97%98%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=10" target="_blank" rel="noopener">국가법령정보센터 「고용보험법 시행령 제84조(조기재취업 수당의 지급기준)」</a> — 실업 신고일부터 14일 후, 재취업 전날 기준 소정급여일수 1/2 이상 남김, 12개월 이상 계속 고용(65세 이상 6개월 인정), 제외 사유 가~마목, 2년. (확인 2026-12-21)</li>
+      <li><a href="https://www.law.go.kr/lsLinkProc.do?chrClsCd=010202&amp;datClsCd=010102&amp;gubun=admRul&amp;joNo=008500000&amp;lsNm=%EA%B3%A0%EC%9A%A9%EB%B3%B4%ED%97%98%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=10" target="_blank" rel="noopener">국가법령정보센터 「고용보험법 시행령 제85조(조기재취업 수당의 금액)·제86조(청구)」</a> — 구직급여일액 × 미지급일수 × 1/2, 재취직·사업 시작일부터 12개월 이후 청구(65세 이상 즉시). (확인 2026-12-21)</li>
+      <li><a href="https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&amp;flSeq=169481947" target="_blank" rel="noopener">법제처 「고용보험법 시행규칙 [별표 2] 근로자의 수급자격이 제한되지 아니하는 정당한 이직 사유」</a>(2024.7.1. 개정) — 근로조건 저하·임금체불·최저임금 미달·연장근로 제한 위반·휴업, 차별대우, 성희롱·직장 내 괴롭힘, 도산·감원, 권고사직·희망퇴직, 통근 왕복 3시간 이상, 간호, 질병·부상, 임신·출산·육아, 정년·계약기간 만료 등. (확인 2026-12-21)</li>
+      <li><a href="https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1031081959" target="_blank" rel="noopener">국가법령정보센터 「고용보험법 시행규칙 제91조의2(이직 전 1일 소정근로시간의 산정)」</a> — 일·주(÷48×8)·월(÷209×8)·4주(÷28) 단위 산정. [시행 2026.9.18.] (확인 2026-12-21)</li>
+      <li><a href="https://law.go.kr/flDownload.do?flSeq=171547725" target="_blank" rel="noopener">「조기재취업 수당 지급제외 대상에 해당하는 임금액 고시」(고용노동부고시 제2026-71호, 2026.11.1. 시행)</a> — 월 3,000,000원, 유효기간 2026.11.1.~2029.10.31., 시행 후 구직급여 수급자격 인정 신청자부터 적용. (확인 2026-12-21)</li>
+      <li><a href="https://moel.go.kr/local/jungbu/news/notice/noticeView.do?bbs_seq=20261001020" target="_blank" rel="noopener">고용노동부 중부지방고용노동청 공지 「조기재취업수당 지급제외 대상에 해당하는 임금액 고시」</a>(2026.10.29.) — 2026.11.1. 이후 수급자격 신청자는 월평균 300만원 이상 급여 사업장 취업 시 조기재취업수당 미지급. (확인 2026-12-21)</li>
+      <li><a href="https://www.moel.go.kr/common/downloadFile.do?bbs_id=23&amp;bbs_seq=20260200945&amp;file_ext=pdf&amp;file_seq=20260201644" target="_blank" rel="noopener">고용노동부 「고용보험 안내」(2026년 2월 기준)</a> — '26년 구직급여 1일 상한액 68,100원, 하한액 66,048원(근로자 1일 평균 소정근로시간 8시간 기준), 수급요건(18개월간 180일), 소정급여일수 표, 실업인정 절차. (확인 2026-12-21)</li>
+      <li><a href="https://1350.moel.go.kr/rtmview.do?id=1000329198" target="_blank" rel="noopener">고용노동부 1350 모바일 상담 (2026.9.16.)</a> — 급여기초임금일액 상한 113,500원, '26.1.1. 이후 이직자 1일 상한 68,100원, 1일 소정근로시간별 하한(1H 8,256원 ~ 8H 66,048원). (확인 2026-12-21)</li>
+      <li><a href="https://1350.moel.go.kr/rtmview.do?id=1000289775" target="_blank" rel="noopener">고용노동부 1350 모바일 상담 (2026.1.28.)</a> — '26.1.1. 이후 이직자 상한 68,100원(기초일액 113,500원), '25.12.31. 이전 이직자 66,000원(기초일액 110,000원), 하한 최저임금의 80%. (확인 2026-12-21)</li>
+      <li><a href="https://1350.moel.go.kr/rtmview.do?id=1000324861" target="_blank" rel="noopener">고용노동부 1350 모바일 상담 (2026.7.10.)</a> — 2025년 이직자 하한(1H 8,024원 ~ 8H 64,192원), 2026.1.1. 이후 이직자 하한(1H 8,256원 ~ 8H 66,048원), 연령·가입기간별 소정급여일수. (확인 2026-12-21)</li>
+      <li><a href="https://www.gov.kr/portal/service/serviceInfo/SD0000015536" target="_blank" rel="noopener">정부24 「구직급여」</a> — 수급기간 이직일 다음 날부터 12개월, 120~270일, 신청 절차·구비서류. (확인 2026-12-21)</li>
+      <li><a href="https://www.work24.go.kr" target="_blank" rel="noopener">고용24</a> — 실업급여 수급자격 인정 신청·실업인정·모의계산·이직확인서 확인. (확인 2026-12-21)</li>
+    </ul>
+    <p style="margin-bottom:0;font-size:13px;color:var(--muted)">
+      ※ 법령·고시는 개정될 수 있습니다. 신청 직전에 국가법령정보센터와 고용24에서 시행 중인 기준을 다시 확인하세요.
+    </p>
+  </div>
+
+  <h2>함께 보면 좋은 계산기</h2>
+  <div class="rel">
+    <a href="/severance-pay-calculator/"><strong>2026 퇴직금·실업급여 계산기</strong><span>평균임금 × 30일 × 재직일수/365, 구직급여 수령액</span></a>
+    <a href="/retirement-tax-calculator/"><strong>2026 퇴직소득세·세후 퇴직금 계산기</strong><span>근속연수공제·환산급여·연분연승과 IRP 이전 과세이연 비교</span></a>
+    <a href="/midyear-resignation-tax-calculator/"><strong>2026 중도퇴사자 연말정산 계산기</strong><span>퇴직하는 달 정산·전·현 근무지 합산·공제신고서 미제출 손해액</span></a>
+    <a href="/annual-leave-pay-calculator/"><strong>2026 연차수당 계산기</strong><span>남은 연차와 미사용 연차수당 — 실업급여 평균임금에도 들어가는 연차수당</span></a>
+    <a href="/health-insurance-calculator/"><strong>2026 건강보험료 계산기 — 지역가입자 vs 임의계속가입·피부양자 판정</strong><span>퇴직 후 보험료 비교와 피부양자 2,000만·5.4억 요건</span></a>
+    <a href="/salary-calculator/"><strong>연봉 실수령액 계산기</strong><span>2026년 4대보험료율과 소득세를 반영한 월 실수령액</span></a>
+    <a href="/parental-leave-pay-calculator/"><strong>2026 육아휴직 급여 계산기</strong><span>육아휴직 급여·부모함께육아휴직제(6+6) — 육아로 이직하는 경우의 정당한 이직사유 참고</span></a>
+    <a href="/eitc-calculator/"><strong>2026 근로장려금·자녀장려금 모의계산기</strong><span>소득이 줄어든 해의 현금지원 자격·금액</span></a>
+  </div>
+
+  <h2>함께 보면 좋은 것 — 직접 만든 디지털 상품</h2>
+  <div class="rel">
+    <a href="https://bunkerfree2.gumroad.com/l/job-hunt-tracker-extension" target="_blank" rel="noopener"><strong>Job Hunt Tracker — 구직활동·지원 현황 트래커 (크롬 확장 · $5)</strong><span>실업인정 때 필요한 구직활동 내역을 기록·관리 — 이 사이트 운영자 직접 제작(검로드).</span></a>
+    <a href="https://bunkerfree2.gumroad.com/l/monthly-budget-analyzer" target="_blank" rel="noopener"><strong>Monthly Budget &amp; Fixed-Cost Analyzer — 고정비·예산 분석 (크롬 확장 · $5)</strong><span>소득이 끊긴 기간의 고정비·생활비 점검 — 이 사이트 운영자 직접 제작(검로드).</span></a>
+    <a href="https://www.jaenung.net/view/129645" target="_blank" rel="noopener"><strong>2026 자동화 가계부·월말결산 엑셀 템플릿 (재능넷 19,000원)</strong><span>실업급여 수령 기간 가계 지출·저축 정리 — 이 사이트 운영자 직접 판매.</span></a>
+    <a href="https://www.jaenung.net/view/129676" target="_blank" rel="noopener"><strong>겨울 살림·육아 &amp; 월말 결산 올인원 플래너 PDF (재능넷 10,000원)</strong><span>연말 가계 정리용 인쇄 플래너 — 이 사이트 운영자 직접 판매.</span></a>
+    <a href="/"><strong>희철리서치랩 생활·재테크 계산기 허브</strong><span>연봉 실수령액·연말정산·퇴직·정부지원금 등 계산기 30종을 한곳에서.</span></a>
+  </div>
+  <p class="affiliate-disclosure" style="margin-top:10px">
+    위 검로드·재능넷 상품은 이 사이트 운영자가 직접 제작·판매하는 상품이며 제휴 링크가 아닙니다. 가격·구성·환불 조건은 각 판매 페이지의 최신 안내를 확인하세요.
+  </p>
+
+  <h2>함께 많이 찾는 책</h2>
+  <div class="books">
+    <a class="book-card" href="https://link.coupang.com/a/jtN88TNnMa" target="_blank" rel="noopener sponsored">
+      <span class="tag">퇴직·실업급여</span>
+      <h3>퇴직금·실업급여 관련 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>퇴직금 산정과 실업급여 수급 절차를 사례 중심으로 정리한 책을 찾을 때 유용합니다. 고용센터 심사와 이직확인서를 대비할 때 참고할 책을 모아 봅니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+    <a class="book-card" href="https://link.coupang.com/a/jtN9O04hxs" target="_blank" rel="noopener sponsored">
+      <span class="tag">재취업</span>
+      <h3>재취업·이직 준비 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>실업급여를 받는 동안 다음 자리를 준비하는 방법, 이력서·면접·직무 전환 전략을 정리한 책을 모아 봅니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+  </div>
+  <p class="affiliate-disclosure">
+    이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    위 링크는 특정 상품이 아닌 쿠팡 검색 결과로 연결되며, 가격·재고·배송 조건은 쿠팡에서 확인하세요.
+  </p>
+
+  <div class="ad-slot">광고 영역 (하단)</div>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="card faq" id="faq">
+    <h3>2026년 구직급여(실업급여) 1일 상한액과 하한액은 얼마인가요?</h3>
+    <p>2026년 1월 1일 이후 이직자 기준으로 구직급여일액 상한은 1일 68,100원, 하한(최저구직급여일액)은 2026년 최저임금 시간급 10,320원 × 이직 전 1일 소정근로시간 × 80%입니다. 1일 8시간 기준 하한은 66,048원입니다. 급여기초임금일액 상한은 113,500원(× 60% = 68,100원)이며, 2025년 12월 31일 이전 이직자는 종전 기준(상한 66,000원·기초일액 상한 110,000원, 2025년 최저임금 10,030원 기준 8시간 하한 64,192원)이 적용됩니다.</p>
+    <h3>구직급여일액은 어떻게 계산하나요?</h3>
+    <p>퇴직 전 3개월간 지급된 임금총액(급여·상여금·연차수당 등)을 그 기간의 총일수로 나눈 1일 평균임금이 기초일액이 됩니다. 기초일액이 최저기초일액(최저임금 × 1일 소정근로시간)보다 낮으면 최저기초일액을, 113,500원보다 높으면 113,500원을 적용하고, 기초일액의 60%가 1일 구직급여일액이 됩니다. 다만 그 금액이 최저구직급여일액(최저기초일액 × 80%)보다 낮으면 최저구직급여일액을 지급합니다.</p>
+    <h3>수급자격을 받으려면 어떤 요건이 필요한가요?</h3>
+    <p>이직일 이전 18개월간 피보험단위기간(보수 지급의 기초가 된 날)이 합산하여 180일 이상이어야 하고, 근로의 의사와 능력이 있음에도 취업하지 못한 상태에서 적극적으로 재취업활동을 해야 하며, 이직사유가 고용보험법 제58조의 수급자격 제한사유에 해당하지 않아야 합니다(고용보험법 제40조 제1항). 피보험단위기간은 재직일수가 아니라 보수 지급 기초일수(근로일+유급휴일) 기준입니다.</p>
+    <h3>자발적으로 퇴사해도 실업급여를 받을 수 있나요?</h3>
+    <p>원칙적으로 자기 사정으로 이직하면 수급자격이 제한됩니다(고용보험법 제58조 제2호). 다만 고용보험법 시행규칙 별표 2의 정당한 이직사유(임금체불, 최저임금 미달, 근로조건의 현저한 저하, 직장 내 괴롭힘·성희롱, 통근 왕복 3시간 이상, 질병·부상, 부모·동거친족 간호, 임신·출산·8세 이하 자녀 육아, 정년·계약기간 만료 등)에 해당하면 수급자격이 제한되지 않습니다. 인정 여부는 고용센터가 증빙을 보고 판정합니다.</p>
+    <h3>소정급여일수는 어떻게 정해지나요?</h3>
+    <p>이직일 당시 연령과 고용보험 가입기간(피보험기간)에 따라 120일에서 270일까지 정해집니다(고용보험법 제50조·별표 1). 50세 미만은 1년 미만 120일·1년 이상 3년 미만 150일·3년 이상 5년 미만 180일·5년 이상 10년 미만 210일·10년 이상 240일이고, 50세 이상 및 장애인은 1년 미만 120일·1년 이상 3년 미만 180일·3년 이상 5년 미만 210일·5년 이상 10년 미만 240일·10년 이상 270일입니다.</p>
+    <h3>월 실업급여는 얼마씩 들어오나요?</h3>
+    <p>구직급여는 고용센터가 정한 실업인정일(1~4주 범위)에 실업인정을 받은 뒤 지급되며, 4주(28일) 단위로 계산하면 1일 구직급여일액 × 28일, 30일 기준으로는 × 30일이 됩니다. 2026년 8시간 기준 하한(66,048원)이면 28일 1,849,344원, 30일 1,981,440원이고, 상한(68,100원)이면 28일 1,906,800원, 30일 2,043,000원입니다.</p>
+    <h3>실업급여 대기기간과 수급기간은 얼마인가요?</h3>
+    <p>실업의 신고일부터 7일간은 대기기간으로 구직급여를 지급하지 않습니다(고용보험법 제49조 제1항). 수급기간은 이직일의 다음 날부터 12개월이며, 소정급여일수가 남아 있어도 12개월이 지나면 지급되지 않습니다(같은 법 제48조 제1항). 임신·출산·육아 등으로 취업할 수 없는 기간은 수급기간을 연장할 수 있습니다.</p>
+    <h3>조기재취업수당은 언제 얼마나 받을 수 있나요?</h3>
+    <p>실업 신고일부터 14일이 지난 후, 재취업한 날의 전날 기준으로 소정급여일수를 2분의 1 이상 남기고 재취업하여 12개월 이상 계속 고용되거나 12개월 이상 계속 사업을 영위한 경우 받을 수 있습니다(고용보험법 제64조·시행령 제84조). 금액은 구직급여일액 × 미지급일수 × 2분의 1입니다(시행령 제85조 제1항). 청구는 원칙적으로 재취업한 날부터 12개월이 지난 뒤에 하고, 이직일 당시 65세 이상인 사람은 6개월 이상 계속 고용될 것으로 인정되면 청구할 수 있습니다.</p>
+    <h3>2026년 조기재취업수당 지급 제외 임금액은 얼마인가요?</h3>
+    <p>2026년 11월 1일 이후 구직급여 수급자격 인정을 신청한 사람은 월평균 300만원 이상의 급여가 발생하는 사업장에 취업하면 조기재취업수당이 지급되지 않습니다(고용노동부고시 제2026-71호). 2024년 1월 1일부터 2026년 10월 31일까지 신청한 사람에게는 종전 고시의 월 574만원이 적용됩니다. 이 기준은 근로자로 재취업한 경우에 적용되고, 자영업을 시작한 경우에는 적용되지 않습니다.</p>
+    <h3>이전 회사에 다시 취업하면 조기재취업수당을 받을 수 없나요?</h3>
+    <p>최후에 이직한 사업의 사업주나 그와 관련된 사업주에게 재고용된 경우, 실업 신고일 이전에 채용을 약속한 사업주에게 고용된 경우, 공무원으로 채용된 경우(가입대상 공무원 제외), 승선근무예비역·전문연구요원·산업기능요원으로 근무하는 경우, 외국인 근로자는 조기재취업수당을 받을 수 없습니다(고용보험법 제64조·시행령 제84조 제1항 제1호 각 목). 또한 재취업한 날 이전 2년 안에 조기재취업수당을 받은 사실이 있으면 지급되지 않습니다(같은 법 제64조 제2항).</p>
+    <h3>단시간 근로자의 실업급여 하한액은 어떻게 계산하나요?</h3>
+    <p>최저구직급여일액은 2026년 최저임금 시간급 10,320원 × 이직 전 1일 소정근로시간 × 80%로 계산합니다(고용보험법 제45조 제4항·제46조). 1일 소정근로시간은 최종 이직 사업 기준으로 시행규칙 제91조의2에 따라 산정하며(일 단위는 해당 시간, 주 단위는 (주 소정근로시간+유급휴일) ÷ 48 × 8, 월 단위는 ÷ 209 × 8), 소수점 이하는 올림합니다. 2026년 이직자 1일 소정근로시간별 하한은 1시간 8,256원, 4시간 33,024원, 5시간 41,280원, 6시간 49,536원, 7시간 57,792원, 8시간 66,048원입니다.</p>
+    <h3>이 계산기 결과대로 실제 실업급여가 지급되나요?</h3>
+    <p>이 계산기는 2026년 12월 21일 기준 고용보험법·시행령·시행규칙과 고용노동부 고시·안내를 바탕으로 한 참고용 모의 계산입니다. 실제 수급자격과 지급액은 이직확인서상 임금·이직사유, 피보험단위기간, 관할 고용센터의 심사에 따라 달라지므로 고용24나 관할 고용센터에서 최종 확인하세요.</p>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="푸터 메뉴">
+      <a href="/">홈</a>
+      <a href="/unemployment-benefit-calculator/">실업급여 수급자격·모의계산기</a>
+      <a href="/severance-pay-calculator/">퇴직금·실업급여</a>
+      <a href="/retirement-tax-calculator/">퇴직소득세 계산기</a>
+      <a href="/midyear-resignation-tax-calculator/">중도퇴사 연말정산</a>
+      <a href="/annual-leave-pay-calculator/">연차수당 계산기</a>
+      <a href="/health-insurance-calculator/">건강보험료·피부양자 판정 계산기</a>
+      <a href="/salary-calculator/">연봉 실수령액</a>
+      <a href="/about.html">사이트 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </nav>
+    <p>© 2026 희철리서치랩 · 생활·재테크 계산기 허브</p>
+    <p class="disclaimer">
+      이 페이지의 계산 결과는 일반적인 정보 제공을 위한 참고용 모의 계산이며, 고용노동부·고용센터의 공식 안내나 법률·재무 자문이 아닙니다.
+      실제 수급자격과 지급액은 이직확인서상 임금·이직사유, 피보험단위기간, 관할 고용센터의 심사로 확정됩니다.
+      최종 확인은 고용24(work24.go.kr)·관할 고용센터·고용노동부 고객상담센터(1350)에서 하세요.
+    </p>
+    <p class="disclaimer">
+      이 사이트의 글·계산기·화면은 100% 직접 작성·제작한 것이며, 다른 사이트의 코드나 문구를 복제하지 않았습니다.
+      입력값은 브라우저 안에서만 계산되며 서버로 전송·저장되지 않습니다.
+    </p>
+    <p class="disclaimer">기준일 2026-12-21 · 2026년 최저임금 10,320원 · 구직급여 1일 상한 68,100원 · 하한(8시간) 66,048원 · 급여기초임금일액 상한 113,500원</p>
+  </div>
+</footer>
+
+<script src="/unemployment-benefit-calculator/calc.js"></script>
+</body>
+</html>
