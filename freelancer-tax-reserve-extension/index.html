@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>프리랜서·1인 사업자 3.3% 원천징수 &amp; 부가세·종소세 적립 트래커 — 크롬 확장프로그램 (3.3%·부가세 10%·간이 15~40% · 권장 적립 진행률 · 5월/1월/7월 D-day)</title>
+  <meta name="description" content="프리랜서·1인 사업자 수입을 기록하면 3.3% 원천징수(3% + 0.3%)·부가세 10%·간이과세 15~40%·권장 세금 통장 적립액을 자동 계산하는 크롬 확장프로그램. 5월 종합소득세·1월/7월 부가세 D-day, SVG 차트 3종, 경비 절세 시뮬레이터, 한국어·영어, EUC-KR CSV, JSON 백업, 100% 로컬(권한 storage 하나)." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/freelancer-tax-reserve-extension/" />
+  <meta property="og:title" content="프리랜서·1인 사업자 3.3% 원천징수 &amp; 부가세·종소세 적립 트래커 — 크롬 확장프로그램" />
+  <meta property="og:description" content="수입을 기록하면 3.3% 원천징수·부가세·권장 세금 통장 적립액이 한눈에. 5월 종소세·1월/7월 부가세 D-day, 경비 절세 시뮬레이터, 데이터는 브라우저에만 저장됩니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freebunker93-lab.github.io/freelancer-tax-reserve-extension/" />
+  <meta property="og:image" content="https://freebunker93-lab.github.io/freelancer-tax-reserve-extension/img/cover-1280x720.png" />
+  <meta property="og:site_name" content="희철리서치랩 생활·재테크 계산기" />
+  <link rel="icon" href="/freelancer-tax-reserve-extension/img/icon128.png" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6977259248859342" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "프리랜서·1인 사업자 3.3% 원천징수 & 부가세·종소세 적립 트래커 (Freelancer 3.3% Tax & VAT Reserve Tracker)",
+  "url": "https://freebunker93-lab.github.io/freelancer-tax-reserve-extension/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Chrome, Edge, Brave, Whale (Chromium)",
+  "softwareVersion": "1.0.0",
+  "inLanguage": [
+    "ko",
+    "en"
+  ],
+  "description": "수입을 기록하면 3.3% 원천징수(소득세 3% + 지방소득세 0.3%), 부가세 일반 10%·간이과세 업종별 부가가치율 15~40%, 기타소득 8.8%를 자동 계산하고, 권장 세금 통장 적립액과 적립률 진행률, 5월 종합소득세·1월/7월 부가세 D-day, 경비 반영 절세 시뮬레이터를 보여 주는 크롬 확장프로그램. 100% 로컬.",
+  "featureList": "수입 기록(거래처·유형·거래일·공급가액·간이과세 업종·3.3% 동시 원천징수·메모) 추가·수정·삭제, 연도·유형 필터와 정렬 4종, 프리랜서 3.3% 원천징수(소득세 3% + 지방소득세 0.3%), 부가세 일반과세 10%, 간이과세 업종별 부가가치율 15/20/25/30/40%, 기타소득 8.8%(필요경비 60%·5만원 이하 면제), 비과세·면세, 권장 세금 통장 적립액과 적립률 진행률 바, 5월 종합소득세·1월/7월 부가세·4월/10월 예정고지 D-day, 월별 매출 스택 막대·세금 적립 도넛·거래처 Top 8 SVG 차트, 종합소득세·경비 절세 시뮬레이터, 한국어·영어 전환, EUC-KR·UTF-8 BOM CSV 내보내기와 가져오기, JSON 백업·복원, 툴바 배지",
+  "offers": {
+    "@type": "Offer",
+    "price": "5",
+    "priceCurrency": "USD",
+    "url": "https://bunkerfree2.gumroad.com/l/freelancer-tax-reserve-extension"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "희철리서치랩"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "프리랜서 3.3% 원천징수는 어떻게 계산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "프리랜서가 계속·반복적으로 제공하는 인적용역 사업소득에는 소득세 3%(소득세법 제129조 제1항 제3호)와 그 10%인 개인지방소득세 0.3%(지방세법 제103조의13 제1항)를 합친 3.3%가 원천징수됩니다. 공급가액 3,000,000원이면 소득세 90,000원, 지방소득세 9,000원을 뺀 2,901,000원이 들어옵니다. 확장은 소득세 = floor(공급가액 × 3%), 지방소득세 = floor(소득세 × 10%)로 계산합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "부가세 일반과세 10%와 간이과세는 어떻게 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "일반과세자는 공급가액의 10%가 부가세입니다(부가가치세법 제30조). 부가세 = floor(공급가액 × 10%), 청구액 = 공급가액 + 부가세입니다. 간이과세자는 공급대가(공급가액 × 1.1)에 업종별 부가가치율과 10%를 곱합니다(부가가치세법 제63조 제2항, 시행령 제111조 제2항). 업종별 부가가치율은 소매·음식점업 15%, 제조·농림어업 20%, 숙박업 25%, 건설·운수·정보통신업 30%, 금융·전문과학기술·부동산임대업 40%, 그 밖의 서비스업 30%이고, 확장에 6개 업종이 들어 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "세금계산서를 발행하면서 3.3% 원천징수도 함께 떼이는 경우는요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "부가세 일반과세·간이과세 행에서 '3.3% 원천징수도 함께 적용' 상자를 켜면 됩니다. 부가세는 공급가액의 10%(또는 간이과세 납부세액)로, 원천징수는 공급가액의 3.3%로 같은 행에서 함께 계산됩니다. 예를 들어 공급가액 2,000,000원이면 부가세 200,000원, 청구액 2,200,000원, 원천징수 66,000원, 실입금 2,134,000원입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "기타소득 8.8%와 비과세·면세는 어떻게 처리되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "강연료처럼 일시적으로 제공한 인적용역은 기타소득입니다. 지급액의 60%를 필요경비로 보고(소득세법 시행령 제87조) 남은 기타소득금액에 20%(소득세법 제129조 제1항 제6호 라목)와 지방소득세 10%를 적용해 지급액의 8.8%를 원천징수합니다. 기타소득금액이 건별 5만원 이하(지급액 125,000원 이하)면 과세가 면제되어 원천징수가 0원입니다(소득세법 제84조 제3호). 비과세·면세 수입은 세금 없이 기록합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "권장 세금 통장 적립액은 어떻게 계산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "행별로 그 거래의 부가세와, 연간 예상 과세표준의 한계세율(지방소득세 포함)에서 이미 원천징수된 세율을 뺀 금액을 공급가액에 곱한 금액을 더합니다. 예를 들어 연간 과세표준이 15% 구간이면 지방소득세를 포함한 16.5%에서 이미 떼인 3.3%를 뺀 13.2%를 추가로 모으라고 알려 줍니다. 세금 통장에 모아둔 금액과 비교해 적립률 진행률 바(100% 이상 틸·50% 이상 앰버·미만 레드)와 부족·초과액을 보여 줍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "5월 종합소득세와 1월·7월 부가세 납부일은 어떻게 표시되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "종합소득세 확정신고·납부는 다음 해 5월 1일~5월 31일(소득세법 제70조, 성실신고확인대상자는 6월 30일)이고, 부가세 확정신고는 1기 7월 1일~7월 25일, 2기 다음 해 1월 1일~1월 25일입니다(부가가치세법 제49조). 일반과세자 개인은 4월 25일·10월 25일 예정고지가 있습니다. 확장은 오늘 날짜 기준 다음 4개 일정을 D-day와 함께 보여 주고, 과세 유형을 간이과세자로 바꾸면 1월·7월 일정만 남습니다. 주말이면 다음 월요일로 조정합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "종합소득세 시뮬레이터와 경비 절세 시뮬레이터는 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "사업소득금액 = 프리랜서·부가세 과세 공급가액 합계 − 연간 필요경비, 기타소득금액 = 기타소득 지급액의 40%, 종합소득금액 = 사업소득금액 + 기타소득금액, 과세표준 = 종합소득금액 − 소득공제입니다. 산출세액은 기본세율 6~45%(소득세법 제55조)에서 누진공제를 뺀 금액이고, 표준세액공제 7만원(성실사업자 12만원, 제59조의4 제9항)과 개인지방소득세 10%를 반영한 뒤 기납부 원천징수를 빼 추가 납부(음수면 환급)를 보여 줍니다. 필요경비를 0원으로 했을 때와 비교한 절세액, 추가로 반영할 경비를 넣었을 때의 절세액과 한계세율도 함께 계산합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "시뮬레이터에 반영하지 않은 것은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "단순경비율·기준경비율 추계와 복식부기 의무, 4대보험(국민연금·건강보험·고용보험·산재보험), 소득공제 항목의 상세 한도, 자녀·연금계좌·기부금 등 세액공제와 감면, 가산세와 분납, 기타소득금액 연 300만원 이하 분리과세 선택, 간이과세자 공급대가 4,800만원 미만 납부의무 면제, 매입세액 공제를 반영하지 않았습니다. 공휴일 보정은 하지 않고 주말만 다음 월요일로 조정합니다. 실제 세액은 국세청 홈택스(126)·세무 전문가로 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "CSV·백업·툴바 배지와 100% 로컬 동작은 어떻게 되나요? 가격과 환불은요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "요청 권한은 storage 하나뿐이고 host 권한·콘텐츠 스크립트·분석·광고가 없으며 외부 네트워크 요청을 보내지 않습니다. 입력한 수입 기록과 설정은 이 브라우저의 확장 저장소에만 저장됩니다. CSV는 12열(거래일, 거래처, 유형, 공급가액, 부가세, 청구액, 원천징수세액, 실입금액, 권장 적립액, 간이과세 업종, 3.3% 원천징수, 메모)이고 EUC-KR(한국 엑셀용)·UTF-8 BOM으로 내보내며 엑셀에서 고친 CSV를 다시 가져올 수 있습니다. JSON 백업·복원과 2단계 전체 지우기, 한국어·영어 전환을 지원합니다. 툴바 배지는 세금 통장 적립률(적립 잔액 ÷ 권장 적립)을 보여 줍니다. 검로드에서 5달러에 판매하며 설치 후 계정 로그인은 필요 없고, 30일 안에는 영수증에 회신하면 전액 환불됩니다. 참고용 수입 기록·모의 계산 도구이며 세무·법률 자문이 아닙니다."
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+    .hero h1 { margin-bottom: 6px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 20px; }
+    .chips span { font-size: 13px; font-weight: 700; color: var(--text); background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 6px 13px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0 8px; }
+    .cta-row .small { font-size: 12.5px; color: var(--muted); }
+    .screens { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 800px) { .screens { grid-template-columns: 1fr; } }
+    .shot { margin: 0; }
+    .shot img { width: 100%; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 8px 24px rgba(16, 26, 60, .10); }
+    .shot.wide { margin: 18px 0 6px; }
+    .shot.wide img { max-width: 780px; }
+    .shot figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
+    .tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 700px) { .tool-grid { grid-template-columns: 1fr; } }
+    .tool-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px 17px; box-shadow: var(--shadow); }
+    .tool-card h3 { margin: 4px 0 8px; font-size: 16px; }
+    .tool-card p { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+    .tool-card .tagline { display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: .02em; color: #0a544d; background: #dff5f1; border-radius: 999px; padding: 3px 9px; }
+    .tool-card .meta { font-size: 12.5px; color: #7d879d; margin: 0; }
+    .steps { counter-reset: s; list-style: none; padding: 0; }
+    .steps li { counter-increment: s; position: relative; padding-left: 44px; margin-bottom: 14px; }
+    .steps li::before { content: counter(s); position: absolute; left: 0; top: -2px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: #e8edff; color: #1b2559; font-weight: 800; font-size: 13px; }
+    code.f { background: #f2f3f7; border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; font-size: 13px; }
+    table.calc { width: 100%; border-collapse: collapse; }
+    table.calc th, table.calc td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; font-size: 14px; vertical-align: top; }
+    table.calc th { color: var(--muted); font-size: 12.5px; }
+    .table-scroll { overflow-x: auto; }
+    .privacy-list { padding-left: 20px; }
+    .privacy-list li { font-size: 14.5px; }
+    .faq details { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 9px; }
+    .faq summary { cursor: pointer; font-weight: 800; font-size: 14.5px; }
+    .faq details p { margin: 9px 0 0; }
+    .rel { display: grid; gap: 10px; }
+    .rel a { display: block; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 13px 15px; }
+    .rel a strong { display: block; font-size: 14.8px; color: var(--primary); }
+    .rel a span { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+    pre.sample { background: #101a30; color: #dfe7ff; border-radius: 12px; padding: 14px 16px; font-size: 13px; overflow-x: auto; line-height: 1.55; }
+    pre.sample b { color: #6fe3c0; font-weight: 700; }
+    pre.sample i { color: #f2b73d; font-style: normal; }
+    main, p, li, td, th { word-break: keep-all; }
+    .ad-slot { margin: 18px 0; }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>희철리서치랩</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/freelancer-tax-refund-calculator/">프리랜서 환급</a>
+      <a href="/vat-simple-tax-calculator/">간이 부가세</a>
+      <a href="/yearend-tax-calculator/">연말정산 환급</a>
+      <a href="/freelancer-tax-reserve-extension/" aria-current="page">3.3% 적립 확장</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">Chrome 확장프로그램 · v1.0.0 · Manifest V3 · $5</span>
+    <h1>3.3% 원천징수·부가세·종소세 적립을 한 화면에</h1>
+    <p class="lead">
+      프리랜서·1인 사업자의 <strong>수입</strong>을 한 팝업에서 기록하는 <strong>3.3% 원천징수 &amp; 부가세·종소세 적립 트래커</strong>입니다.
+      공급가액을 넣으면 <strong>3.3% 원천징수</strong>(소득세 3% + 지방소득세 0.3%)·<strong>부가세 일반 10%</strong>·<strong>간이과세 15~40%</strong>·<strong>기타소득 8.8%</strong>가 자동 계산되고,
+      <strong>권장 세금 통장 적립액</strong>과 적립률 진행률, <strong>5월 종합소득세·1월/7월 부가세 D-day</strong>가 바로 보입니다.
+      <strong>SVG 차트 3종</strong>, <strong>경비 절세 시뮬레이터</strong>, <strong>한국어·영어 전환</strong>, <strong>EUC-KR CSV 내보내기·가져오기</strong>, <strong>JSON 백업</strong>까지 지원합니다.
+      요청 권한은 <strong>storage 하나</strong>, 네트워크 요청은 <strong>0건</strong>입니다.
+    </p>
+    <div class="chips">
+      <span>3.3% 원천징수 (3% + 0.3%)</span>
+      <span>부가세 일반 10% · 간이 15~40%</span>
+      <span>권장 세금 통장 적립 진행률</span>
+      <span>5월 종소세 · 1월/7월 부가세 D-day</span>
+      <span>SVG 차트 3종</span>
+      <span>경비 절세 시뮬레이터</span>
+      <span>한국어·영어 · EUC-KR CSV · JSON 백업</span>
+      <span>권한 storage 하나 · 100% 로컬</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn" href="https://bunkerfree2.gumroad.com/l/freelancer-tax-reserve-extension" target="_blank" rel="noopener">Gumroad에서 내려받기 ($5)</a>
+      <a class="btn secondary" href="#install">설치 방법 보기</a>
+      <span class="small">ZIP 67.3KB · 한국어/영어 UI · 설치 후 계정 로그인 없음</span>
+    </div>
+  </section>
+
+  <div class="note" role="note">
+    <strong>참고용 수입 기록·모의 계산 도구입니다.</strong> 세무·법률 자문이 아닙니다.
+    프리랜서 3.3% 원천징수(소득세 3% + 지방소득세 0.3%), 부가세 일반 10%·간이과세 업종별 부가가치율 15~40%, 기타소득 8.8%(필요경비 60%),
+    종합소득세 기본세율 6~45%·표준세액공제는 세법을 단순화한 참고 모델입니다.
+    단순경비율·복식부기 의무·4대보험·소득공제 한도·각종 세액공제·기타소득 분리과세 선택·공휴일 보정은 반영하지 않았습니다.
+    실제 세액은 국세청 홈택스(126)·세무 전문가 확인으로 확정하세요.
+    확인일은 2026-12-21입니다.
+  </div>
+
+  <div class="ad-slot">광고 영역 (상단)</div>
+
+  <h2>화면 미리보기</h2>
+  <section class="screens">
+    <figure class="shot">
+      <img src="/freelancer-tax-reserve-extension/img/popup-rec.png" width="780" height="600" loading="lazy"
+           alt="수입 기록 화면 — 올해 매출 43,500,000원, 원천징수 1,133,000원, 부가세 899,000원, 권장 세금 통장 적립 6,740,000원, 적립률 89.0%, 다음 납부 D-35" />
+      <figcaption><strong>① 수입 기록</strong> — 매출·원천징수·부가세·권장 적립 카드, 세금 통장 적립률 진행률(89.0%), 다음 납부 D-35와 4개 납부 일정.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="/freelancer-tax-reserve-extension/img/popup-report.png" width="780" height="600" loading="lazy"
+           alt="세금 리포트 화면 — KPI 4개와 월별 매출 유형별 누적 막대 차트" />
+      <figcaption><strong>② 세금 리포트</strong> — KPI 카드 4개와 월별 매출(공급가액) SVG 스택 차트(프리랜서 틸·부가세 일반 블루·간이 앰버·기타 코랄·비과세 그레이).</figcaption>
+    </figure>
+  </section>
+  <figure class="shot wide">
+    <img src="/freelancer-tax-reserve-extension/img/popup-charts.png" width="780" height="600" loading="lazy"
+         alt="세금 적립 구성 도넛(부가세 899,000원 13.3% · 종합소득세 추가 적립 5,841,000원 86.7%)과 거래처별 매출 Top 8 막대 차트" />
+    <figcaption><strong>③ 세금 적립 구성 · 거래처별 Top 8</strong> — 부가세 899,000원(13.3%)과 종합소득세 추가 적립 5,841,000원(86.7%) 도넛, 거래처별 매출 막대((주)한빛컴퍼니 1,820만원 등).</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/freelancer-tax-reserve-extension/img/popup-sim.png" width="780" height="600" loading="lazy"
+         alt="종합소득세·경비 반영 절세 시뮬레이터 — 예상 추가 납부 2,964,500원, 과세표준 33,700,000원, 추가 경비 1,000,000원 반영 시 165,000원 절세" />
+    <figcaption><strong>④ 종합소득세 · 경비 절세 시뮬레이터</strong> — 사업소득금액·과세표준·산출세액·표준세액공제·지방소득세·기납부 원천징수를 계산해 추가 납부 2,964,500원을 보여 주고, 추가 경비 1,000,000원을 넣으면 165,000원 절세를 계산합니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/freelancer-tax-reserve-extension/img/popup-list.png" width="780" height="600" loading="lazy"
+         alt="저장한 수입 기록 목록 — 거래처·유형, 거래일, 공급가액, 원천징수, 부가세, 권장 적립, 수정·삭제 버튼" />
+    <figcaption><strong>⑤ 저장한 수입 기록</strong> — 거래처·유형 태그(프리랜서 3.3% · 부가세 일반 10% · 간이과세 · 기타소득 · 비과세), 공급가액·원천징수·부가세·권장 적립을 한 행에 보여 줍니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/freelancer-tax-reserve-extension/img/popup-form.png" width="780" height="600" loading="lazy"
+         alt="수입 기록 추가 폼 — 거래처·프로젝트, 소득 유형, 거래일, 공급가액, 메모, 실시간 미리보기" />
+    <figcaption><strong>⑥ 수입 기록 추가</strong> — 소득 유형을 고르면 간이과세 업종·3.3% 원천징수 함께 적용 칸이 나타나고, 실시간 미리보기가 원천징수·부가세·권장 적립액을 문장으로 보여 줍니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/freelancer-tax-reserve-extension/img/popup-low.png" width="780" height="600" loading="lazy"
+         alt="세금 통장 1,000,000원일 때 적립률 14.8%, 부족 5,740,000원, 진행률 바 레드, 배지 14%" />
+    <figcaption><strong>⑦ 적립 부족 상태</strong> — 세금 통장 금액을 1,000,000원으로 바꾸면 적립률 14.8%, 부족 5,740,000원, 진행률 바가 레드로 바뀌고 툴바 배지도 14%로 표시됩니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/freelancer-tax-reserve-extension/img/popup-export.png" width="780" height="600" loading="lazy"
+         alt="내보내기·가져오기 화면 — CSV 다운로드(EUC-KR·엑셀용), CSV 다운로드(UTF-8 BOM), JSON 백업 다운로드, CSV 가져오기, JSON 백업 복원, 전체 지우기" />
+    <figcaption><strong>⑧ 내보내기 · 가져오기</strong> — EUC-KR CSV(한국 엑셀용), UTF-8 BOM CSV, 엑셀에서 고친 CSV 다시 가져오기, JSON 백업과 복원(설정 포함).</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/freelancer-tax-reserve-extension/img/popup-en.png" width="780" height="600" loading="lazy"
+         alt="영어 UI 수입 기록 화면 — ₩43,500,000 revenue, ₩1,133,000 withheld, ₩899,000 VAT, ₩6,740,000 recommended reserve, 89.0%" />
+    <figcaption><strong>⑨ 한국어 · 영어 전환</strong> — 버튼 하나로 화면·표·차트·CSV 헤더까지 영어로 바뀌고, 선택한 언어는 다음에 열 때도 유지됩니다.</figcaption>
+  </figure>
+
+  <h2>왜 만들었나 — 3.3%는 예납일 뿐입니다</h2>
+  <pre class="sample">예시 19건 · 2026년 귀속 (프리랜서 12 · 부가세 일반 3 · 간이 2 · 기타소득 1 · 비과세 1)
+매출(공급가액) <b>43,500,000원</b> · 원천징수 <b>1,133,000원</b> (실효 2.60%) · 부가세 <b>899,000원</b>
+권장 세금 통장 적립 <b>6,740,000원</b> = 부가세 899,000원 + 종합소득세 추가 적립 5,841,000원 (한계세율 15% → 16.5% − 3.3% = 13.2%)
+세금 통장 6,000,000원 → 적립률 <b>89.0%</b> · 부족 740,000원 · 다음 납부 <b>D-35</b> (부가세 확정신고 2027-01-25)
+시뮬레이터: 과세표준 33,700,000원 → 산출세액 3,795,000원 − 표준세액공제 70,000원 + 지방소득세 372,500원 = 4,097,500원
+            기납부 1,133,000원 차감 → 추가 납부 <b>2,964,500원</b> · 부가세 899,000원 → 세금 계좌 필요액 3,863,500원</pre>
+  <p class="small" style="color:var(--muted)">거래처는 대부분 수수료를 뗀 <strong>실입금액</strong>만 통장에 넣고, 부가세와 종합소득세는 따로 계산해야 합니다.
+  3.3% 원천징수는 사업소득세의 예납일 뿐이라 5월 종합소득세(6~45%)에서 정산되고, 부가세는 1월·7월에 따로 냅니다.
+  이 확장은 <strong>거래처·유형·거래일·공급가액</strong>만 넣으면 <strong>원천징수·부가세·권장 적립액·적립률·납부 D-day·절세 시뮬레이션</strong>을 저절로 계산합니다.
+  위 숫자는 확장 안에 들어 있는 19건 예시 데이터이며 실제 거래처·금액이 아닙니다.</p>
+
+  <div class="ad-slot">광고 영역 (중단)</div>
+
+  <h2>이럴 때 씁니다</h2>
+  <div class="tool-grid">
+    <div class="tool-card">
+      <span class="tagline">프리랜서 3.3%</span>
+      <h3>떼인 3.3%, 얼마가 들어오나</h3>
+      <p>소득세 3% + 개인지방소득세 0.3% = 3.3%. 공급가액 3,000,000원이면 99,000원이 빠지고 2,901,000원이 들어옵니다. 원천징수·실입금·실효세율이 행마다 자동으로 표시됩니다.</p>
+      <p class="meta">소득세법 제129조 제1항 제3호 · 지방세법 제103조의13 제1항. 원 미만은 버림(floor).</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">부가세 10% · 간이 15~40%</span>
+      <h3>일반과세와 간이과세를 한 팝업에서</h3>
+      <p>일반과세는 공급가액 × 10%, 간이과세는 공급대가(공급가액 × 1.1) × 업종별 부가가치율 × 10%입니다. 소매·음식점 15%, 제조·농림어업 20%, 숙박 25%, 건설·운수·정보통신 30%, 금융·전문·부동산임대 40%, 그 밖의 서비스업 30% 프리셋이 들어 있습니다.</p>
+      <p class="meta">부가가치세법 제30조 · 제63조 제2항 · 시행령 제111조 제2항.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">3.3% + 부가세 함께</span>
+      <h3>세금계산서를 내면서 원천징수도 될 때</h3>
+      <p>부가세 과세 행에서는 '3.3% 원천징수도 함께 적용' 한 번으로 공급가액의 3.3%까지 같이 계산합니다. 공급가액 2,000,000원 → 부가세 200,000원, 청구액 2,200,000원, 원천징수 66,000원, 실입금 2,134,000원.</p>
+      <p class="meta">사업소득 인적용역은 계속·반복 제공일 때 원천징수 대상입니다(소득세법 시행령 제184조).</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">기타소득 8.8% · 비과세</span>
+      <h3>강연료·일회성 원고료, 면세 지원금</h3>
+      <p>기타소득은 지급액의 60%를 필요경비로 뺀 기타소득금액의 20% + 지방소득세 10% → 지급액의 8.8%입니다. 기타소득금액 5만원 이하(지급액 125,000원 이하)면 원천징수 0원. 비과세·면세는 세금 없이 기록합니다.</p>
+      <p class="meta">소득세법 제129조 제1항 제6호 라목 · 시행령 제87조 · 제84조 제3호.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">권장 세금 통장 적립</span>
+      <h3>3.3%만 떼면 부족합니다 — 얼마를 더 모을까</h3>
+      <p>행별로 부가세 + (한계세율 × 1.1 − 이미 원천징수된 세율) × 공급가액을 권장 적립액으로 계산합니다. 15% 구간이면 16.5% − 3.3% = 13.2%를 추가 적립. 세금 통장 잔액을 넣으면 적립률 진행률 바와 부족·초과액을 보여 줍니다.</p>
+      <p class="meta">툴바 배지: 100% 이상 틸, 50% 이상 앰버, 50% 미만 레드.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">납부 D-day · 절세 시뮬레이터</span>
+      <h3>5월 종소세, 1월·7월 부가세를 놓치지 않기</h3>
+      <p>다음 4개 납부 일정을 D-day로 보여 줍니다: 부가세 확정신고(1/25·7/25), 일반과세자 예정고지(4/25·10/25), 종합소득세 확정신고(5/31). 경비를 반영한 절세액과 추가 경비의 절세 효과도 계산합니다.</p>
+      <p class="meta">소득세법 제70조 · 부가가치세법 제48조·제49조·제67조. 주말은 다음 월요일로 조정.</p>
+    </div>
+  </div>
+
+  <h2>숫자를 읽는 법</h2>
+  <div class="table-scroll">
+    <table class="calc">
+      <thead>
+        <tr><th>지표</th><th>계산식</th><th>기준</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>프리랜서 소득세</td><td>floor(공급가액 × 3 / 100)</td><td>소득세법 제129조 제1항 제3호(3%)</td></tr>
+        <tr><td>프리랜서 지방소득세</td><td>floor(소득세 × 10 / 100) = 공급가액의 0.3%</td><td>지방세법 제103조의13 제1항</td></tr>
+        <tr><td>프리랜서 원천징수 합계</td><td>소득세 + 지방소득세 (공급가액의 약 3.3%)</td><td>실입금 = 공급가액 − 원천징수</td></tr>
+        <tr><td>부가세 일반과세</td><td>floor(공급가액 × 10 / 100)</td><td>부가가치세법 제30조 · 청구액 = 공급가액 + 부가세</td></tr>
+        <tr><td>부가세 간이과세</td><td>공급대가 = round(공급가액 × 1.1) · 납부세액 = floor(공급대가 × 부가가치율 / 100 × 10 / 100)</td><td>부가가치세법 제63조 제2항 · 시행령 제111조 제2항(15/20/25/30/40%)</td></tr>
+        <tr><td>부가세 유형 + 3.3%</td><td>공급가액 × 3% + floor(소득세 × 10%)</td><td>세금계산서 발행 + 인적용역 원천징수</td></tr>
+        <tr><td>기타소득</td><td>필요경비 = floor(지급액 × 60 / 100) · 기타소득금액 = 지급액 − 필요경비 · 세금 = floor(기타소득금액 × 20 / 100) + 지방 10%</td><td>시행령 제87조 · 제129조 제1항 제6호 라목 · 기타소득금액 5만원 이하 면제(제84조 제3호)</td></tr>
+        <tr><td>권장 적립액 (행별)</td><td>부가세 + floor(공급가액 × max(0, 한계세율 × 110 − 원천징수 세율(bp)) / 10000)</td><td>한계세율 = 연간 예상 과세표준의 기본세율 구간(6~45%)</td></tr>
+        <tr><td>적립률</td><td>세금 통장 잔액 ÷ 권장 적립 합계 × 100</td><td>100% 이상 틸 · 50% 이상 앰버 · 미만 레드</td></tr>
+        <tr><td>사업소득금액</td><td>max(0, 프리랜서·부가세 과세 공급가액 합계 − 연간 필요경비)</td><td>기타소득금액은 따로 더함</td></tr>
+        <tr><td>과세표준</td><td>max(0, 종합소득금액 − 소득공제)</td><td>소득공제는 직접 입력(기본공제 등)</td></tr>
+        <tr><td>산출세액</td><td>floor(과세표준 × 세율 − 누진공제)</td><td>소득세법 제55조 제1항(6~45%)</td></tr>
+        <tr><td>표준세액공제</td><td>min(산출세액, 70,000) · 성실사업자 120,000</td><td>소득세법 제59조의4 제9항(종합소득자, 근로소득자 제외)</td></tr>
+        <tr><td>지방소득세 · 추가 납부</td><td>floor(결정세액 × 10 / 100) · 결정세액 + 지방세 − 기납부 원천징수</td><td>음수면 환급</td></tr>
+        <tr><td>납부 일정</td><td>1/25 부가세 2기 · 4/25 예정고지 · 5/31 종합소득세 · 7/25 부가세 1기 · 10/25 예정고지</td><td>간이과세자는 1/25·7/25(세금계산서 발급 시) · 주말은 다음 월요일</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>세율·기준 한눈에 보기 (2026년 귀속 확인)</h2>
+  <div class="table-scroll">
+    <table class="calc">
+      <thead>
+        <tr><th>항목</th><th>기준</th><th>근거</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>원천징수대상 사업소득</td><td>소득세 3% + 개인지방소득세 0.3% = 3.3%</td><td>소득세법 제129조 제1항 제3호 · 지방세법 제103조의13 제1항</td></tr>
+        <tr><td>기타소득</td><td>필요경비 60% · 기타소득금액 20% + 지방 10% = 지급액의 8.8% · 건별 5만원 이하 면제</td><td>시행령 제87조 제1호의2 · 제129조 제1항 제6호 라목 · 제84조 제3호</td></tr>
+        <tr><td>기타소득 분리과세(미반영)</td><td>기타소득금액 연 300만원 이하 분리과세 선택</td><td>소득세법 제14조 제3항 제8호 가목</td></tr>
+        <tr><td>부가세 일반과세</td><td>10%</td><td>부가가치세법 제30조</td></tr>
+        <tr><td>부가세 간이과세</td><td>공급대가 × 업종별 부가가치율(15/20/25/30/40%) × 10% · 기준 공급대가 1억 400만원 미만</td><td>부가가치세법 제63조 제2항 · 시행령 제111조 제2항 · 제61조 제1항</td></tr>
+        <tr><td>간이과세 납부의무 면제(미반영)</td><td>공급대가 4,800만원 미만</td><td>부가가치세법 제69조 제1항</td></tr>
+        <tr><td>종합소득세 기본세율</td><td>6 / 15 / 24 / 35 / 38 / 40 / 42 / 45% (누진공제 0~6,594만원)</td><td>소득세법 제55조 제1항</td></tr>
+        <tr><td>표준세액공제</td><td>종합소득자(근로소득자 제외) 7만원 · 성실사업자 12만원</td><td>소득세법 제59조의4 제9항 [개정 2025.12.23.]</td></tr>
+        <tr><td>신고·납부 기한</td><td>종합소득세 5/1~5/31(성실신고 6/30) · 부가세 7/1~7/25 · 다음 해 1/1~1/25 · 간이 1/1~1/25</td><td>소득세법 제70조 · 부가가치세법 제49조·제67조 · 국세청</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small" style="color:var(--muted)">위 기준은 2026-12-21 확인한 현행 법령·국세청 안내입니다. 공휴일 보정은 하지 않고 주말만 다음 월요일로 조정합니다.</p>
+
+  <h2>CSV 형식과 EUC-KR 내보내기·가져오기</h2>
+  <pre class="sample">거래일,거래처,유형,공급가액(원),부가세(원),청구액(원),원천징수세액(원),실입금액(원),권장 적립액(원),간이과세 업종,3.3% 원천징수,메모
+<b>2026-01-15</b>,(주)한빛컴퍼니,프리랜서 3.3%,3000000,0,3000000,<i>99000</i>,<i>2901000</i>,<i>396000</i>,,예,브랜드 웹사이트 1월
+<b>2026-06-10</b>,파란디자인,부가세 일반 10%,2000000,200000,2200000,<i>66000</i>,<i>2134000</i>,<i>464000</i>,,예,세금계산서 + 3.3% 원천징수
+<b>2026-05-20</b>,동네서점,부가세 간이과세,1500000,<i>49500</i>,1650000,0,1650000,<i>297000</i>,그 밖의 서비스업 (30%),아니오,간이과세 세금계산서
+<b>2026-08-05</b>,한국콘텐츠협회,기타소득 8.8%,500000,0,500000,<i>44000</i>,<i>456000</i>,0,,아니오,강연료 (기타소득)</pre>
+  <p class="small" style="color:var(--muted)">열은 12개입니다. <strong>EUC-KR CSV</strong>는 한국 엑셀에서 한글이 깨지지 않는 형식(CP949)이고, <strong>UTF-8 CSV</strong>는 BOM을 붙여 구글시트·메모장에서 바로 열립니다.
+  가져오기는 EUC-KR과 UTF-8(BOM 포함)을 모두 읽으며, 이미 계산된 부가세·청구액·원천징수세액·실입금액·권장 적립액 열은 무시하고 입력값 열(거래일·거래처·유형·공급가액·간이과세 업종·3.3% 원천징수·메모)을 읽습니다.
+  형식이 맞지 않는 행(거래처 없음·알 수 없는 유형·날짜 오류·공급가액 0 이하)은 건너뛰고 개수를 알려 줍니다.</p>
+
+  <h2 id="install">설치 방법 (2분)</h2>
+  <div class="tool-grid">
+    <div class="tool-card">
+      <ol class="steps">
+        <li><strong>ZIP 풀기</strong> — 내려받은 파일의 압축을 풀면 <code class="f">freelancer-tax-reserve</code> 폴더가 나옵니다.</li>
+        <li><strong>확장 페이지 열기</strong> — 크롬 주소창에 <code class="f">chrome://extensions</code>를 입력합니다. 엣지·브레이브·웨일도 같은 방식입니다.</li>
+        <li><strong>개발자 모드 켜기</strong> — 오른쪽 위 스위치를 켭니다.</li>
+        <li><strong>압축해제된 확장 로드</strong> — <code class="f">Load unpacked</code>를 누르고 1번의 폴더를 고릅니다.</li>
+        <li><strong>고정하고 열기</strong> — 툴바의 퍼즐 아이콘에서 압정을 눌러 고정한 뒤 아이콘을 클릭합니다.</li>
+      </ol>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">업데이트·문제 해결</span>
+      <h3>설치가 안 될 때</h3>
+      <p><strong>“Manifest file is missing or unreadable”</strong> — 폴더를 잘못 골랐을 때 나옵니다. <code class="f">manifest.json</code>이 바로 들어 있는 <code class="f">freelancer-tax-reserve</code> 폴더를 고르세요.</p>
+      <p><strong>처음에 보이는 화면</strong> — 빈 목록입니다. 수입 기록 탭의 <strong>예시 데이터</strong>를 누르면 19건 예시와 설정(필요경비 7,000,000원·소득공제 1,500,000원·세금 통장 6,000,000원)이 들어오고, 내보내기 탭의 <strong>전체 지우기</strong>로 모두 지운 뒤 시작하면 됩니다.</p>
+      <p class="meta">최신 Chromium 브라우저(Chrome, Edge, Brave, Whale)에서 동작합니다.</p>
+    </div>
+  </div>
+
+  <h2>프라이버시</h2>
+  <ul class="privacy-list">
+    <li><strong>권한</strong> — <code class="f">storage</code> 하나. host 권한·tabs·콘텐츠 스크립트를 요청하지 않습니다.</li>
+    <li><strong>네트워크</strong> — 없음. 팝업·스크립트·아이콘이 프로그램의 전부이며, 어떤 요청도 보내지 않습니다. 세율·환율·거래 내역을 자동으로 가져오지 않습니다.</li>
+    <li><strong>계정</strong> — 없음. 은행·증권사 로그인·가입·동기화·분석·광고가 없습니다.</li>
+    <li><strong>툴바 배지</strong> — 백그라운드 서비스 워커가 같은 로컬 저장소만 읽어 세금 통장 적립률(적립 잔액 ÷ 권장 적립)을 아이콘에 표시합니다.</li>
+    <li><strong>저장 위치</strong> — 이 브라우저의 확장 저장소(<code class="f">chrome.storage.local</code>). 다른 기기와 자동으로 공유되지 않습니다.</li>
+    <li><strong>삭제</strong> — 내보내기 탭의 <strong>전체 지우기</strong>(두 번 누르면 적용) 또는 확장 삭제. 삭제하면 저장된 수입 기록과 설정이 함께 사라집니다.</li>
+  </ul>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="faq">
+    <details><summary>프리랜서 3.3% 원천징수는 어떻게 계산되나요?</summary><p>프리랜서가 계속·반복적으로 제공하는 인적용역 사업소득에는 소득세 3%(소득세법 제129조 제1항 제3호)와 그 10%인 개인지방소득세 0.3%(지방세법 제103조의13 제1항)를 합친 3.3%가 원천징수됩니다. 공급가액 3,000,000원이면 소득세 90,000원, 지방소득세 9,000원을 뺀 2,901,000원이 들어옵니다. 확장은 소득세 = floor(공급가액 × 3%), 지방소득세 = floor(소득세 × 10%)로 계산합니다.</p></details>
+    <details><summary>부가세 일반과세 10%와 간이과세는 어떻게 다른가요?</summary><p>일반과세자는 공급가액의 10%가 부가세입니다(부가가치세법 제30조). 부가세 = floor(공급가액 × 10%), 청구액 = 공급가액 + 부가세입니다. 간이과세자는 공급대가(공급가액 × 1.1)에 업종별 부가가치율과 10%를 곱합니다(부가가치세법 제63조 제2항, 시행령 제111조 제2항). 업종별 부가가치율은 소매·음식점업 15%, 제조·농림어업 20%, 숙박업 25%, 건설·운수·정보통신업 30%, 금융·전문과학기술·부동산임대업 40%, 그 밖의 서비스업 30%이고, 확장에 6개 업종이 들어 있습니다.</p></details>
+    <details><summary>세금계산서를 발행하면서 3.3% 원천징수도 함께 떼이는 경우는요?</summary><p>부가세 일반과세·간이과세 행에서 &#x27;3.3% 원천징수도 함께 적용&#x27; 상자를 켜면 됩니다. 부가세는 공급가액의 10%(또는 간이과세 납부세액)로, 원천징수는 공급가액의 3.3%로 같은 행에서 함께 계산됩니다. 예를 들어 공급가액 2,000,000원이면 부가세 200,000원, 청구액 2,200,000원, 원천징수 66,000원, 실입금 2,134,000원입니다.</p></details>
+    <details><summary>기타소득 8.8%와 비과세·면세는 어떻게 처리되나요?</summary><p>강연료처럼 일시적으로 제공한 인적용역은 기타소득입니다. 지급액의 60%를 필요경비로 보고(소득세법 시행령 제87조) 남은 기타소득금액에 20%(소득세법 제129조 제1항 제6호 라목)와 지방소득세 10%를 적용해 지급액의 8.8%를 원천징수합니다. 기타소득금액이 건별 5만원 이하(지급액 125,000원 이하)면 과세가 면제되어 원천징수가 0원입니다(소득세법 제84조 제3호). 비과세·면세 수입은 세금 없이 기록합니다.</p></details>
+    <details><summary>권장 세금 통장 적립액은 어떻게 계산되나요?</summary><p>행별로 그 거래의 부가세와, 연간 예상 과세표준의 한계세율(지방소득세 포함)에서 이미 원천징수된 세율을 뺀 금액을 공급가액에 곱한 금액을 더합니다. 예를 들어 연간 과세표준이 15% 구간이면 지방소득세를 포함한 16.5%에서 이미 떼인 3.3%를 뺀 13.2%를 추가로 모으라고 알려 줍니다. 세금 통장에 모아둔 금액과 비교해 적립률 진행률 바(100% 이상 틸·50% 이상 앰버·미만 레드)와 부족·초과액을 보여 줍니다.</p></details>
+    <details><summary>5월 종합소득세와 1월·7월 부가세 납부일은 어떻게 표시되나요?</summary><p>종합소득세 확정신고·납부는 다음 해 5월 1일~5월 31일(소득세법 제70조, 성실신고확인대상자는 6월 30일)이고, 부가세 확정신고는 1기 7월 1일~7월 25일, 2기 다음 해 1월 1일~1월 25일입니다(부가가치세법 제49조). 일반과세자 개인은 4월 25일·10월 25일 예정고지가 있습니다. 확장은 오늘 날짜 기준 다음 4개 일정을 D-day와 함께 보여 주고, 과세 유형을 간이과세자로 바꾸면 1월·7월 일정만 남습니다. 주말이면 다음 월요일로 조정합니다.</p></details>
+    <details><summary>종합소득세 시뮬레이터와 경비 절세 시뮬레이터는 어떻게 계산하나요?</summary><p>사업소득금액 = 프리랜서·부가세 과세 공급가액 합계 − 연간 필요경비, 기타소득금액 = 기타소득 지급액의 40%, 종합소득금액 = 사업소득금액 + 기타소득금액, 과세표준 = 종합소득금액 − 소득공제입니다. 산출세액은 기본세율 6~45%(소득세법 제55조)에서 누진공제를 뺀 금액이고, 표준세액공제 7만원(성실사업자 12만원, 제59조의4 제9항)과 개인지방소득세 10%를 반영한 뒤 기납부 원천징수를 빼 추가 납부(음수면 환급)를 보여 줍니다. 필요경비를 0원으로 했을 때와 비교한 절세액, 추가로 반영할 경비를 넣었을 때의 절세액과 한계세율도 함께 계산합니다.</p></details>
+    <details><summary>시뮬레이터에 반영하지 않은 것은 무엇인가요?</summary><p>단순경비율·기준경비율 추계와 복식부기 의무, 4대보험(국민연금·건강보험·고용보험·산재보험), 소득공제 항목의 상세 한도, 자녀·연금계좌·기부금 등 세액공제와 감면, 가산세와 분납, 기타소득금액 연 300만원 이하 분리과세 선택, 간이과세자 공급대가 4,800만원 미만 납부의무 면제, 매입세액 공제를 반영하지 않았습니다. 공휴일 보정은 하지 않고 주말만 다음 월요일로 조정합니다. 실제 세액은 국세청 홈택스(126)·세무 전문가로 확인하세요.</p></details>
+    <details><summary>CSV·백업·툴바 배지와 100% 로컬 동작은 어떻게 되나요? 가격과 환불은요?</summary><p>요청 권한은 storage 하나뿐이고 host 권한·콘텐츠 스크립트·분석·광고가 없으며 외부 네트워크 요청을 보내지 않습니다. 입력한 수입 기록과 설정은 이 브라우저의 확장 저장소에만 저장됩니다. CSV는 12열(거래일, 거래처, 유형, 공급가액, 부가세, 청구액, 원천징수세액, 실입금액, 권장 적립액, 간이과세 업종, 3.3% 원천징수, 메모)이고 EUC-KR(한국 엑셀용)·UTF-8 BOM으로 내보내며 엑셀에서 고친 CSV를 다시 가져올 수 있습니다. JSON 백업·복원과 2단계 전체 지우기, 한국어·영어 전환을 지원합니다. 툴바 배지는 세금 통장 적립률(적립 잔액 ÷ 권장 적립)을 보여 줍니다. 검로드에서 5달러에 판매하며 설치 후 계정 로그인은 필요 없고, 30일 안에는 영수증에 회신하면 전액 환불됩니다. 참고용 수입 기록·모의 계산 도구이며 세무·법률 자문이 아닙니다.</p></details>
+  </div>
+
+  <h2>함께 보면 좋은 것</h2>
+  <div class="rel">
+    <a href="/freelancer-tax-refund-calculator/"><strong>프리랜서 3.3% 종합소득세 환급·추가납부 계산기 (무료)</strong><span>3.3% 원천징수만 있고 경비·공제가 없다면 5월에 얼마를 더 내거나 돌려받는지 계산해 보세요.</span></a>
+    <a href="/vat-simple-tax-calculator/"><strong>간이과세 부가세 계산기 (무료)</strong><span>업종별 부가가치율과 공급대가로 간이과세 납부세액을 계산하는 무료 도구.</span></a>
+    <a href="/invoice-receivable-tracker-extension/"><strong>프리랜서·N잡러 인보이스 &amp; 미수금 트래커 ($5)</strong><span>청구서 발행과 입금·미수금을 관리하는 자매 확장프로그램 — 3.3% 적립 트래커와 함께 쓰면 좋습니다.</span></a>
+    <a href="/marketplace-margin-calculator-extension/"><strong>스마트스토어·오픈마켓 셀러 마진·수수료·손익분기 계산기 ($5)</strong><span>판매 수수료와 원가를 반영한 실제 마진을 계산하는 자매 확장프로그램.</span></a>
+    <a href="/quick-calc-extension/"><strong>2026 퀵 재테크 계산기 (무료 확장)</strong><span>3.3% 실수령·부가세·양도세 22%·복리를 툴바에서 바로 계산합니다.</span></a>
+    <a href="/yearend-tax-calculator/"><strong>2026 연말정산 환급액 계산기 (무료)</strong><span>총급여·공제 항목으로 결정세액과 환급액을 미리 확인하세요.</span></a>
+    <a href="/guide-may-tax-filing.html"><strong>5월 종합소득세 신고 가이드</strong><span>종합소득세 확정신고 대상과 절차를 정리했습니다.</span></a>
+    <a href="https://www.jaenung.net/view/129645" target="_blank" rel="noopener"><strong>2026 자동화 가계부·월말결산 엑셀 템플릿 (재능넷 19,000원)</strong><span>이 사이트 운영자가 직접 판매하는 자체 제작 엑셀 템플릿입니다 — 제휴 링크가 아닙니다.</span></a>
+    <a href="https://www.jaenung.net/view/129646" target="_blank" rel="noopener"><strong>미국주식 포트폴리오·양도소득세 자동계산 엑셀 템플릿 (재능넷 19,000원)</strong><span>이 사이트 운영자가 직접 판매하는 자체 제작 엑셀 템플릿입니다 — 제휴 링크가 아닙니다.</span></a>
+  </div>
+  <p class="small" style="color:var(--muted)">위 재능넷 상품 2종은 이 사이트 운영자가 직접 제작·판매하는 자체 상품이며 제휴 링크가 아닙니다. 가격·구성·환불 조건은 각 판매 페이지의 최신 안내를 확인하세요. 다른 확장프로그램 링크도 이 사이트 운영자가 직접 만든 자체 상품입니다.</p>
+
+  <h2>함께 많이 찾는 책</h2>
+  <div class="books">
+    <a class="book-card" href="https://link.coupang.com/a/jwFhJ48H1O" target="_blank" rel="noopener sponsored">
+      <span class="tag">세무·절세</span>
+      <h3>프리랜서·1인 사업자 세무 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>3.3% 원천징수, 부가세, 종합소득세 신고를 정리할 때 참고할 책을 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+    <a class="book-card" href="https://link.coupang.com/a/jwNBtv7N12" target="_blank" rel="noopener sponsored">
+      <span class="tag">가계부·재테크</span>
+      <h3>가계부·재테크 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>프리랜서 수입 관리와 세금 통장 적립, 노후 준비를 설계할 때 참고할 책을 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+  </div>
+  <p class="affiliate-disclosure">
+    이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    위 링크는 특정 상품이 아닌 쿠팡 검색 결과로 연결되며, 가격·재고·배송 조건은 쿠팡에서 확인하세요.
+  </p>
+
+  <section class="tool-grid" style="margin-top:18px">
+    <div class="tool-card">
+      <span class="tagline">v1.0.0 · 2026-12-21</span>
+      <h3>이 버전에서 확인한 것</h3>
+      <p>실제 크로미움에 확장을 로드해 팝업 <strong>207개 항목</strong>, 배포 ZIP <strong>86개 항목</strong>, 총 <strong>293개 자동 검사</strong>를 통과했습니다.
+      원천징수·부가세·권장 적립·기준선·시뮬레이터 기대값은 이 페이지와 별도로 작성한 파이썬 모델에서 가져와 대조했고, 19건 예시 데이터·경계값·EUC-KR/UTF-8 CSV 왕복·JSON 복원·툴바 배지·납부 D-day·경비 절세 시뮬레이터를 실제 팝업에서 확인했습니다.</p>
+      <p class="meta">외부 요청 0건, 콘솔 오류 0건, 780px·390px 가로 넘침 0건, 저장 후 새로고침 유지까지 확인했습니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">만든 방식</span>
+      <h3>100% 자체 제작</h3>
+      <p>화면·계산 엔진·부가세·종합소득세 시뮬레이터·CSV 가져오기 파서·EUC-KR 변환기·차트·아이콘·커버를 모두 직접 만들었습니다. 외부 이미지·아이콘 세트·타사 코드·생성형 AI 이미지가 들어 있지 않고, 폰트는 시스템 폰트만 씁니다.</p>
+      <p class="meta">수록된 19건 예시 데이터는 기능을 보여 주기 위한 가상의 샘플이며 실제 거래처·금액이 아닙니다.</p>
+    </div>
+  </section>
+
+  <div class="ad-slot">광고 영역 (하단)</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><strong>희철리서치랩</strong> · 생활·재테크 계산기와 직접 만든 디지털 상품</p>
+    <p><a href="/">홈</a> · <a href="/about.html">소개</a> · <a href="/privacy.html">개인정보처리방침</a> · <a href="https://bunkerfree2.gumroad.com/l/freelancer-tax-reserve-extension" target="_blank" rel="noopener">Gumroad 상품 페이지</a></p>
+    <p class="small">프리랜서·1인 사업자 3.3% 원천징수 &amp; 부가세·종소세 적립 트래커 v1.0.0 · 2026-12-21 · 참고용 수입 기록·모의 계산 도구 · 세무·법률 자문 아님</p>
+  </div>
+</footer>
+
+</body>
+</html>
