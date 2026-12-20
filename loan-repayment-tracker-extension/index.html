@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>대출·주담대·전세대출 원리금 &amp; 중도상환수수료 비교 트래커 — 크롬 확장프로그램 (월 상환액·총 이자·DSR·중도상환 시뮬레이터)</title>
+  <meta name="description" content="주담대·전세대출·신용대출을 등록하면 월 상환액·총 이자·잔여 원금·연간 원리금·DSR(40%·50% 기준선)을 자동 계산하고 중도상환수수료와 절감 이자·순이익·손익분기 개월 수를 비교하는 크롬 확장프로그램. 원리금균등·원금균등·만기일시, SVG 차트 3종, 한국어·영어, EUC-KR CSV, JSON 백업, 100% 로컬(권한 storage 하나)." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/loan-repayment-tracker-extension/" />
+  <meta property="og:title" content="대출·주담대·전세대출 원리금 &amp; 중도상환수수료 비교 트래커 — 크롬 확장프로그램" />
+  <meta property="og:description" content="대출을 등록하면 월 상환액·총 이자·DSR이 한눈에. 중도상환수수료와 절감 이자·손익분기 개월을 비교합니다. 데이터는 브라우저에만 저장됩니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freebunker93-lab.github.io/loan-repayment-tracker-extension/" />
+  <meta property="og:image" content="https://freebunker93-lab.github.io/loan-repayment-tracker-extension/img/cover-1280x720.png" />
+  <meta property="og:site_name" content="희철리서치랩 생활·재테크 계산기" />
+  <link rel="icon" href="/loan-repayment-tracker-extension/img/icon128.png" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6977259248859342" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "대출·주담대·전세대출 원리금 & 중도상환수수료 비교 트래커 (Loan, Mortgage & Prepayment Fee Tracker)",
+  "url": "https://freebunker93-lab.github.io/loan-repayment-tracker-extension/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Chrome, Edge, Brave, Whale (Chromium)",
+  "softwareVersion": "1.0.0",
+  "inLanguage": [
+    "ko",
+    "en"
+  ],
+  "description": "주담대·전세대출·신용대출·기타 대출을 여러 건 등록하면 월 상환액·총 이자·잔여 원금·잔여 이자·향후 12개월 원리금과 연소득 대비 DSR(40%·50% 기준선)을 자동 계산하고, 중도상환수수료 vs 남은 기간 절감 이자·순이익·손익분기 개월 수를 비교하는 크롬 확장프로그램. 100% 로컬.",
+  "featureList": "대출 다건 등록·수정·삭제(주담대·전세대출·신용대출·기타, 원금·연이율·기간·상환방식[원리금균등/원금균등/만기일시]·경과회차·중도상환수수료율·메모), 월 상환액·다음 회차·총 이자·누적/잔여 이자·잔여 원금·총 상환액·연간 원리금 합계·가중평균 금리, DSR(연간 원리금 ÷ 연소득) 진행률 게이지와 40%·50% 기준선·40% 한도액 판정, 중도상환 시뮬레이터(중도상환수수료·절감 이자·순이익·손익분기 개월·기간 단축/월 납입금 감소), SVG 차트 3종(대출별 잔여 원금 도넛·원금 vs 이자 비율·다음 12개월 월별 상환 추이), 한국어·영어 전환, 예시 데이터 4건, EUC-KR·UTF-8 BOM CSV 내보내기(16열), JSON 백업·복원, 툴바 DSR 배지",
+  "offers": {
+    "@type": "Offer",
+    "price": "5",
+    "priceCurrency": "USD",
+    "url": "https://bunkerfree2.gumroad.com/l/loan-repayment-tracker-extension"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "희철리서치랩"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "원리금균등·원금균등·만기일시 상환액은 어떻게 계산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "원리금균등은 매월 같은 총액을 내는 방식으로, 월 이율 r = 연이율 ÷ 100 ÷ 12일 때 월 납입액 A = P·r·(1+r)ⁿ ÷ ((1+r)ⁿ−1)입니다(원금 P, 기간 n개월, r이 0이면 P ÷ n). 매월 이자는 round(잔여 원금 × r)이고 원금은 A − 이자이며, 마지막 회차는 남은 원금을 모두 상환해 반올림 오차를 흡수합니다. 원금균등은 매월 원금 = round(P·k/n) − round(P·(k−1)/n)으로 원금을 똑같이 나누고 이자는 남은 원금에만 붙습니다. 만기일시는 매월 이자만 내고 마지막 회차에 원금 전액을 갚습니다. 예를 들어 3억 원·연 3.85%·360개월 원리금균등이면 월 1,406,425원, 총 이자 206,312,793원입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이자·원금의 원 단위 반올림은 어떻게 처리하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "월 이자 = round(잔여 원금 × 연이율 ÷ 100 ÷ 12)로 원 단위 반올림합니다. 원리금균등은 월 납입액 A도 원 단위로 반올림한 값을 쓰고, 매월 원금 = A − 이자로 계산한 뒤 마지막 회차에서 남은 원금을 모두 상환합니다. 원금균등은 원금 누계를 반올림해(P·k/n을 반올림한 값의 차이) 합계가 정확히 원금이 되도록 하고, 만기일시는 매월 같은 이자를 냅니다. 실제 금융기관은 절사·거치기간·변동금리·우대금리를 적용하므로 약정서와 몇 원에서 수십 원 차이가 날 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "DSR은 어떻게 계산하고 40%·50% 기준은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이 확장의 DSR은 참고 지표로, 전체 대출의 향후 12개월 원리금 합계 ÷ 연소득 × 100입니다. 40% 이하는 안정(틸), 40~50%는 주의(앰버), 50% 초과는 과다(레드)로 표시하고 진행률 바에 40%·50% 기준선을 그립니다. 40% 기준 한도액(연소득 × 0.4)과 그 선을 얼마나 넘거나 남았는지도 보여 줍니다. 금융기관의 공식 DSR은 대출별 잔여만기·스트레스 금리·신용카드 할부와 마이너스통장 등 기타 대출을 반영해 산정하므로 이 값과 다를 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "중도상환수수료와 절감 이자는 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "중도상환수수료 = 추가로 상환하는 원금 × 입력한 중도상환수수료율입니다(예: 20,000,000원 × 1.2% = 240,000원). 절감 이자는 상환 전 남은 기간의 이자 합계에서 상환 후 남은 기간의 이자 합계를 뺀 금액입니다. 순이익 = 절감 이자 − 중도상환수수료입니다. 예를 들어 주택담보대출 20,000,000원을 기간 단축으로 추가 상환하면 수수료 240,000원, 절감 이자 33,195,528원, 순이익 32,955,528원입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "손익분기 개월 수는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "상환 전 이자와 상환 후 이자의 차이를 회차별로 누적했을 때, 그 누적 절감액이 처음으로 중도상환수수료 이상이 되는 회차입니다. 위 예시에서는 4개월째에 수수료 240,000원을 회수합니다. 수수료율이 0%면 즉시(0개월)로 표시하고, 남은 기간 안에 절감 이자가 수수료를 넘지 못하면 '회수 불가'로 표시하며 손실 금액을 알려 줍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "기간 단축과 월 납입금 감소는 어떻게 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "기간 단축은 기존 월 납입금(원리금균등)이나 월 원금(원금균등)을 그대로 두고 잔여 원금이 빨리 줄어드는 방식이라 남은 개월이 짧아지고 절감 이자가 큽니다. 월 납입금 감소는 남은 기간을 그대로 두고 매달 내는 금액을 다시 계산해 줄여 줍니다. 같은 20,000,000원을 갚아도 예시 주택담보대출에서는 기간 단축의 절감 이자가 33,195,528원, 월 납입금 감소가 12,193,660원으로 차이가 납니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "만기일시 대출(전세자금대출)은 시뮬레이터에서 어떻게 보이나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "만기일시 대출은 매월 이자만 내다가 마지막 회차에 원금을 한꺼번에 갚는 구조입니다. 이자만 내는 기간에는 추가 상환하면 그만큼 월 이자가 줄어들고(예: 20,000,000원 상환 시 월 이자 513,000원 → 456,000원) 만기에 갚을 원금도 줄어듭니다. 표의 월별 상환 추이 차트에서는 만기가 들어오는 회차에 원금이 한꺼번에 잡혀 막대가 커집니다. 입력한 금액이 잔여 원금보다 크면 잔여 원금 전액으로 자동 조정하고 안내 문구를 보여 줍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이 확장이 반영하지 않는 것은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "변동금리·우대금리·거치기간·금융기관별 원 단위 절사, 은행별 중도상환수수료 산정 방식(잔존기간 비례 감소, 면제 한도, 최초 3년 등), 공식 DSR의 스트레스 금리와 기타 대출, 세금(이자소득세·양도소득세·종합소득세 등), 인지세·보험료·근저당 설정비, 전세대출 보증보험료는 반영하지 않았습니다. 실제 금리·월 상환액·수수료·DSR은 거래 금융기관의 약정 조건으로 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "CSV·백업·툴바 배지와 100% 로컬 동작은 어떻게 되나요? 가격과 환불은요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "요청 권한은 storage 하나뿐이고 host 권한·콘텐츠 스크립트·분석·광고가 없으며 외부 네트워크 요청을 보내지 않습니다. 입력한 대출 정보와 연소득은 이 브라우저의 확장 저장소에만 저장됩니다. CSV는 16개 열(대출명, 유형, 상환방식, 원금, 연이율, 기간, 경과회차, 중도상환수수료율, 월상환액, 잔여원금, 누적이자, 잔여이자, 총이자, 총상환액, 연간원리금, 메모)이고 EUC-KR(한국 엑셀용)·UTF-8 BOM으로 내보내며, JSON 백업·복원과 2단계 전체 지우기, 한국어·영어 전환을 지원합니다. 툴바 배지는 DSR(연간 원리금 ÷ 연소득)을 40% 이하 틸·50% 이하 앰버·초과 레드로 보여 줍니다. 검로드에서 5달러에 판매하며 설치 후 계정 로그인은 필요 없고, 30일 안에는 영수증에 회신하면 전액 환불됩니다. 참고용 대출 계산기이며 금융·대출·세무 자문이 아닙니다."
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+    .hero h1 { margin-bottom: 6px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 20px; }
+    .chips span { font-size: 13px; font-weight: 700; color: var(--text); background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 6px 13px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0 8px; }
+    .cta-row .small { font-size: 12.5px; color: var(--muted); }
+    .screens { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 800px) { .screens { grid-template-columns: 1fr; } }
+    .shot { margin: 0; }
+    .shot img { width: 100%; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 8px 24px rgba(16, 26, 60, .10); }
+    .shot.wide { margin: 18px 0 6px; }
+    .shot.wide img { max-width: 780px; }
+    .shot figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
+    .tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 700px) { .tool-grid { grid-template-columns: 1fr; } }
+    .tool-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px 17px; box-shadow: var(--shadow); }
+    .tool-card h3 { margin: 4px 0 8px; font-size: 16px; }
+    .tool-card p { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+    .tool-card .tagline { display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: .02em; color: #0a544d; background: #dff5f1; border-radius: 999px; padding: 3px 9px; }
+    .tool-card .meta { font-size: 12.5px; color: #7d879d; margin: 0; }
+    .steps { counter-reset: s; list-style: none; padding: 0; }
+    .steps li { counter-increment: s; position: relative; padding-left: 44px; margin-bottom: 14px; }
+    .steps li::before { content: counter(s); position: absolute; left: 0; top: -2px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: #e8edff; color: #1b2559; font-weight: 800; font-size: 13px; }
+    code.f { background: #f2f3f7; border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; font-size: 13px; }
+    table.calc { width: 100%; border-collapse: collapse; }
+    table.calc th, table.calc td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; font-size: 14px; vertical-align: top; }
+    table.calc th { color: var(--muted); font-size: 12.5px; }
+    .table-scroll { overflow-x: auto; }
+    .privacy-list { padding-left: 20px; }
+    .privacy-list li { font-size: 14.5px; }
+    .faq details { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 9px; }
+    .faq summary { cursor: pointer; font-weight: 800; font-size: 14.5px; }
+    .faq details p { margin: 9px 0 0; }
+    .rel { display: grid; gap: 10px; }
+    .rel a { display: block; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 13px 15px; }
+    .rel a strong { display: block; font-size: 14.8px; color: var(--primary); }
+    .rel a span { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+    pre.sample { background: #101a30; color: #dfe7ff; border-radius: 12px; padding: 14px 16px; font-size: 13px; overflow-x: auto; line-height: 1.55; }
+    pre.sample b { color: #6fe3c0; font-weight: 700; }
+    pre.sample i { color: #f2b73d; font-style: normal; }
+    main, p, li, td, th { word-break: keep-all; }
+    .ad-slot { margin: 18px 0; }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>희철리서치랩</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/loan-calculator/">대출 계산기</a>
+      <a href="/jeonse-wolse-conversion-calculator/">전월세 전환율</a>
+      <a href="/yearend-tax-calculator/">연말정산 환급</a>
+      <a href="/loan-repayment-tracker-extension/" aria-current="page">대출 원리금·중도상환 확장</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">Chrome 확장프로그램 · v1.0.0 · Manifest V3 · $5</span>
+    <h1>대출·주담대·전세대출 원리금, 중도상환수수료까지 한 화면에</h1>
+    <p class="lead">
+      주담대·전세대출·신용대출·기타 대출을 여러 건 등록해 두면 <strong>월 상환액</strong>·<strong>총 이자</strong>·<strong>잔여 원금</strong>·<strong>연간 원리금</strong>·<strong>DSR</strong>을 자동으로 계산하는
+      <strong>대출 원리금 &amp; 중도상환수수료 비교 트래커</strong>입니다.
+      <strong>원리금균등·원금균등·만기일시</strong>를 모두 지원하고, <strong>DSR 게이지(40%·50% 기준선)</strong>와
+      <strong>중도상환 시뮬레이터</strong>(중도상환수수료 vs 남은 기간 절감 이자·순이익·손익분기 개월 수)가 바로 보입니다.
+      <strong>SVG 차트 3종</strong>, <strong>한국어·영어 전환</strong>, <strong>EUC-KR CSV</strong>, <strong>JSON 백업</strong>까지 지원합니다.
+      요청 권한은 <strong>storage 하나</strong>, 네트워크 요청은 <strong>0건</strong>입니다.
+    </p>
+    <div class="chips">
+      <span>원리금균등 · 원금균등 · 만기일시</span>
+      <span>월 상환액 · 총 이자 · 잔여 원금</span>
+      <span>DSR 게이지 (40%·50% 기준선)</span>
+      <span>중도상환수수료 vs 절감 이자·손익분기</span>
+      <span>SVG 차트 3종</span>
+      <span>한국어·영어 · EUC-KR CSV · JSON 백업</span>
+      <span>권한 storage 하나 · 100% 로컬</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn" href="https://bunkerfree2.gumroad.com/l/loan-repayment-tracker-extension" target="_blank" rel="noopener">Gumroad에서 내려받기 ($5)</a>
+      <a class="btn secondary" href="#install">설치 방법 보기</a>
+      <span class="small">ZIP 59.1KB · 한국어/영어 UI · 설치 후 계정 로그인 없음</span>
+    </div>
+  </section>
+
+  <div class="note" role="note">
+    <strong>참고용 대출 계산기입니다.</strong> 금융·대출·세무 자문이 아닙니다.
+    월 이자 = round(잔여 원금 × 연이율 ÷ 12)를 기준으로 원리금균등·원금균등·만기일시 상환 스케줄을 계산하며,
+    DSR은 향후 12개월 원리금 합계 ÷ 연소득으로 단순화한 참고 지표입니다. 중도상환수수료는 추가 상환 원금 × 입력한 수수료율로 계산합니다.
+    변동·우대금리, 거치기간, 은행별 수수료 산정 방식(잔존기간 비례·면제 한도), 세금·보험료·인지세는 반영하지 않았습니다.
+    실제 조건은 금융기관 약정으로 확인하세요. 확인일은 2026-12-21입니다.
+  </div>
+
+  <div class="ad-slot">광고 영역 (상단)</div>
+
+  <h2>화면 미리보기</h2>
+  <section class="screens">
+    <figure class="shot">
+      <img src="/loan-repayment-tracker-extension/img/popup-rec.png" width="780" height="600" loading="lazy"
+           alt="대출 관리 화면 — 총 잔여 원금 502,422,907원, 월 상환액 3,090,436원, 연간 원리금 36,936,285원, DSR 41.0% 주의" />
+      <figcaption><strong>① 대출 관리</strong> — 총 잔여 원금·월 상환액·연간 원리금·DSR 요약 카드와 DSR 게이지(41.0% 주의, 40% 기준 한도액 36,000,000원).</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="/loan-repayment-tracker-extension/img/popup-report.png" width="780" height="600" loading="lazy"
+           alt="리포트 화면 — KPI 4개, 대출별 잔여 원금 도넛(잔여 원금 5억), 원금 70.3% vs 이자 29.7% 스택 바" />
+      <figcaption><strong>② 리포트</strong> — 잔여 원금·총 이자·잔여 이자·DSR KPI와 대출별 잔여 원금 도넛, 원금 vs 이자 비율(원금 70.3% · 이자 29.7%).</figcaption>
+    </figure>
+  </section>
+  <figure class="shot wide">
+    <img src="/loan-repayment-tracker-extension/img/popup-charts.png" width="780" height="600" loading="lazy"
+         alt="다음 12개월 월별 상환 추이 차트 — 12월부터 11월까지 매월 원리금 309만원, 원금과 이자 스택 막대" />
+    <figcaption><strong>③ 월별 상환 추이</strong> — 다음 12개월의 원금·이자 스택 막대(매월 약 309만원, 12개월 합계 원금 17,934,667원 · 이자 19,001,618원).</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/loan-repayment-tracker-extension/img/popup-sim.png" width="780" height="600" loading="lazy"
+         alt="중도상환 시뮬레이터 — 주택담보대출 20,000,000원 추가 상환, 수수료 240,000원, 절감 이자 33,195,528원, 순이익 32,955,528원, 손익분기 4개월" />
+    <figcaption><strong>④ 중도상환 시뮬레이터</strong> — 20,000,000원을 기간 단축으로 추가 상환하면 수수료 240,000원, 절감 이자 33,195,528원, 순이익 32,955,528원, 손익분기 4개월, 남은 기간 324 → 287개월.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/loan-repayment-tracker-extension/img/popup-list.png" width="780" height="600" loading="lazy"
+         alt="등록한 대출 목록 — 주담대·전세대출·신용대출·자동차 할부 4건, 원금·잔여, 이율·기간, 상환방식·수수료, 월 상환액, 총 이자" />
+    <figcaption><strong>⑤ 등록한 대출</strong> — 대출명·유형 태그, 원금·잔여 원금, 이율·기간·경과 회차, 상환방식·수수료율, 월 상환액, 총 이자·잔여 이자를 한 행에 보여 줍니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/loan-repayment-tracker-extension/img/popup-form.png" width="780" height="600" loading="lazy"
+         alt="대출 추가 폼 — 대출명, 대출 유형, 상환방식, 원금, 연이율, 기간, 경과 회차, 중도상환수수료율, 메모, 실시간 미리보기" />
+    <figcaption><strong>⑥ 대출 추가</strong> — 원금·연이율·기간·상환방식을 넣으면 실시간 미리보기가 예상 월 상환액·총 이자·총 상환액을 보여 줍니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/loan-repayment-tracker-extension/img/popup-risky.png" width="780" height="600" loading="lazy"
+         alt="DSR 123.1% 과다 상태 — 연소득 30,000,000원 입력 시 DSR 123.1%, 40% 기준 한도액 12,000,000원, 진행률 바 레드" />
+    <figcaption><strong>⑦ DSR 과다 상태</strong> — 연소득을 30,000,000원으로 바꾸면 DSR 123.1%, 과다(50% 초과), 진행률 바가 레드로 바뀌고 툴바 배지도 123%로 표시됩니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/loan-repayment-tracker-extension/img/popup-export.png" width="780" height="600" loading="lazy"
+         alt="내보내기·설정 화면 — CSV 다운로드(EUC-KR·엑셀용), CSV 다운로드(UTF-8 BOM), JSON 백업 다운로드, JSON 백업 복원, 전체 지우기" />
+    <figcaption><strong>⑧ 내보내기 · 설정</strong> — EUC-KR CSV(한국 엑셀용), UTF-8 BOM CSV, JSON 백업과 복원(연소득 포함), 2단계 전체 지우기.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/loan-repayment-tracker-extension/img/popup-en.png" width="780" height="600" loading="lazy"
+           alt="영어 UI 대출 관리 화면 — ₩502,422,907 total outstanding, ₩3,090,436 monthly, ₩36,936,285 annual, DSR 41.0% Caution" />
+    <figcaption><strong>⑨ 한국어 · 영어 전환</strong> — 버튼 하나로 화면·표·차트·CSV 헤더까지 영어로 바뀌고, 선택한 언어는 다음에 열 때도 유지됩니다.</figcaption>
+  </figure>
+
+  <h2>왜 만들었나 — 원금은 보여도 이자와 수수료는 안 보입니다</h2>
+  <pre class="sample">예시 대출 4건 · 가상의 샘플 (주담대 3억·전세대출 1.8억·신용대출 3천만·자동차 할부 2,500만) · 연소득 90,000,000원
+총 잔여 원금 <b>502,422,907원</b> · 월 상환액 합계 <b>3,090,436원</b> · 연간 원리금 <b>36,936,285원</b>
+총 이자 <b>226,498,035원</b> · 잔여 이자 <b>184,115,506원</b> · 가중평균 금리 3.87%
+DSR = 36,936,285 ÷ 90,000,000 = <b>41.0%</b> (주의) · 40% 기준 한도액 36,000,000원 대비 936,285원 초과
+중도상환: 주택담보대출 20,000,000원 추가 상환(기간 단축) → 수수료 240,000원 · 절감 이자 33,195,528원
+          순이익 <b>32,955,528원</b> · 손익분기 <b>4개월</b> · 남은 기간 324개월 → 287개월</pre>
+  <p class="small" style="color:var(--muted)">월 상환액만 보면 대출이 얼마나 남았는지, 이자가 얼마나 붙는지, 지금 갚으면 수수료를 내고도 이득인지 알기 어렵습니다.
+  이 확장은 <strong>대출명·유형·원금·연이율·기간·상환방식·경과 회차·중도상환수수료율</strong>만 넣으면 <strong>월 상환액·총 이자·잔여 원금·잔여 이자·연간 원리금·DSR·중도상환 손익</strong>을 저절로 계산합니다.
+  위 숫자는 확장 안에 들어 있는 4건 예시 데이터이며 실제 금융기관 상품이 아닙니다.</p>
+
+  <div class="ad-slot">광고 영역 (중단)</div>
+
+  <h2>이럴 때 씁니다</h2>
+  <div class="tool-grid">
+    <div class="tool-card">
+      <span class="tagline">원리금균등 · 원금균등 · 만기일시</span>
+      <h3>상환방식마다 다른 월 상환액과 총 이자</h3>
+      <p>원리금균등은 매월 같은 총액, 원금균등은 매월 같은 원금(월 상환액이 점점 줄어듦), 만기일시는 매월 이자만 내고 만기에 원금 전액. 같은 3억·3.85%·360개월이라도 방식에 따라 월 상환액과 이자 구조가 달라집니다.</p>
+      <p class="meta">월 이자 = round(잔여 원금 × 연이율 ÷ 12) · 마지막 회차가 반올림 오차를 흡수해 잔액이 정확히 0원.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">DSR 게이지</span>
+      <h3>연간 원리금 ÷ 연소득, 40%와 50% 선</h3>
+      <p>연소득을 넣으면 향후 12개월 원리금 합계 ÷ 연소득으로 DSR을 계산해 40%·50% 기준선이 그어진 게이지로 보여 줍니다. 40% 이하 안정·40~50% 주의·50% 초과 과다는 색과 함께 표시하고, 40% 기준 한도액(연소득 × 0.4)과 초과·여유액을 알려 줍니다.</p>
+      <p class="meta">참고 지표입니다. 공식 DSR은 스트레스 금리·기타 대출·잔여만기를 반영해 금융기관이 산정합니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">중도상환 시뮬레이터</span>
+      <h3>지금 갚으면 수수료를 내고도 이득인가?</h3>
+      <p>대출을 고르고 추가로 상환할 원금을 넣으면 중도상환수수료(추가 상환 원금 × 수수료율), 남은 기간 절감 이자, 순이익, 손익분기 개월 수를 계산합니다. 수수료가 절감 이자보다 크면 손실 금액과 '회수 불가'를 그대로 보여 줍니다.</p>
+      <p class="meta">수수료율 0%면 즉시 이득. 입력 금액이 잔여 원금보다 크면 잔여 원금 전액으로 자동 조정.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">기간 단축 vs 월 납입금 감소</span>
+      <h3>같은 금액이라도 결과가 다릅니다</h3>
+      <p>기간 단축은 월 납입금(또는 월 원금)을 유지하고 남은 개월을 줄여 절감 이자가 큽니다. 월 납입금 감소는 남은 기간을 유지하고 매달 내는 금액을 줄입니다. 예시 주담대 20,000,000원 기준 절감 이자는 33,195,528원 vs 12,193,660원, 월 상환액은 1,406,425원 → 1,307,062원으로 달라집니다.</p>
+      <p class="meta">만기일시(전세자금대출)는 월 이자 감소와 만기 상환액 감소로 표시됩니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">SVG 차트 3종</span>
+      <h3>잔여 원금 비중 · 원금 vs 이자 · 월별 상환</h3>
+      <p>대출별 잔여 원금 도넛, 총 상환액 대비 원금 vs 이자 스택 바, 다음 12개월의 원금·이자 스택 막대를 보여 줍니다. 만기일시 대출의 만기 회차에는 원금이 한꺼번에 잡혀 막대가 커집니다. 모든 차트는 로컬 SVG입니다.</p>
+      <p class="meta">차트·표·계산은 브라우저 안에서만 그려지고 아무것도 전송하지 않습니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">CSV 16열 · JSON 백업</span>
+      <h3>엑셀에서 열고, 백업해 두고, 다시 복원</h3>
+      <p>대출명·유형·상환방식·원금·연이율·기간·경과회차·수수료율·월상환액·잔여원금·누적이자·잔여이자·총이자·총상환액·연간원리금·메모 16개 열 CSV를 EUC-KR(한국 엑셀용) 또는 UTF-8 BOM으로 내보냅니다. JSON 백업·복원과 2단계 전체 지우기, 한국어·영어 전환을 지원합니다.</p>
+      <p class="meta">형식이 맞지 않는 백업 항목은 건너뛰고 개수를 알려 줍니다.</p>
+    </div>
+  </div>
+
+  <h2>숫자를 읽는 법</h2>
+  <div class="table-scroll">
+    <table class="calc">
+      <thead>
+        <tr><th>지표</th><th>계산식</th><th>비고</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>월 이자</td><td>round(잔여 원금 × 연이율 ÷ 100 ÷ 12)</td><td>원 단위 반올림</td></tr>
+        <tr><td>원리금균등 월 납입액</td><td>A = P·r·(1+r)ⁿ ÷ ((1+r)ⁿ − 1), r = 연이율 ÷ 1200</td><td>r = 0이면 P ÷ n · 마지막 회차는 잔여 원금 전액</td></tr>
+        <tr><td>원금균등</td><td>월 원금 = round(P·k/n) − round(P·(k−1)/n) · 이자 = round((P − round(P·(k−1)/n)) × r)</td><td>월 상환액은 첫 회차가 가장 크고 점점 줄어듦</td></tr>
+        <tr><td>만기일시</td><td>매월 이자 = round(P × r) · 마지막 회차에 원금 P + 이자</td><td>전세자금대출 등 일시상환</td></tr>
+        <tr><td>총 이자 · 총 상환액</td><td>기간 전체 이자 합계 · 원금 + 총 이자</td><td>—</td></tr>
+        <tr><td>잔여 원금</td><td>경과 회차 m회 이후 잔여 원금 (0회면 원금 전액)</td><td>경과 회차가 기간과 같으면 0원(완납)</td></tr>
+        <tr><td>누적 이자 · 잔여 이자</td><td>1~m회차 이자 합계 · 총 이자 − 누적 이자</td><td>—</td></tr>
+        <tr><td>연간 원리금 합계</td><td>다음 회차부터 12개 회차(또는 만기까지) 납입액 합계</td><td>원금균등은 회차마다 달라 다음 12개월을 합산</td></tr>
+        <tr><td>DSR (참고)</td><td>연간 원리금 합계 ÷ 연소득 × 100</td><td>≤40% 안정 · 40~50% 주의 · &gt;50% 과다</td></tr>
+        <tr><td>40% 기준 한도액</td><td>연소득 × 0.4</td><td>연간 원리금과 비교해 초과·여유액 표시</td></tr>
+        <tr><td>가중평균 금리</td><td>Σ(잔여 원금 × 연이율) ÷ Σ잔여 원금</td><td>—</td></tr>
+        <tr><td>중도상환수수료 (참고)</td><td>추가 상환 원금 × 중도상환수수료율</td><td>은행별 잔존기간 비례·면제 한도 미반영</td></tr>
+        <tr><td>절감 이자</td><td>상환 전 남은 기간 이자 합계 − 상환 후 남은 기간 이자 합계</td><td>—</td></tr>
+        <tr><td>순이익</td><td>절감 이자 − 중도상환수수료</td><td>0보다 작으면 손실 안내</td></tr>
+        <tr><td>손익분기 개월</td><td>회차별 누적 절감 이자(상환 전 이자 − 상환 후 이자)가 수수료 이상이 되는 첫 회차</td><td>수수료 0원이면 즉시 · 회수 못 하면 '회수 불가'</td></tr>
+        <tr><td>기간 단축</td><td>원리금균등: 기존 A 유지 후 잔여 원금이 0이 될 때까지 / 원금균등: n' = ceil(잔여원금 ÷ (P÷n)) / 만기일시: 기간 유지</td><td>월 납입금은 그대로, 남은 개월이 줄어듦</td></tr>
+        <tr><td>월 납입금 감소</td><td>남은 기간 유지, 잔여 원금으로 월 납입액(또는 월 원금)을 다시 계산</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>예시 대출 4건 계산 결과 (가상 샘플 · 연소득 90,000,000원)</h2>
+  <div class="table-scroll">
+    <table class="calc">
+      <thead>
+        <tr><th>대출</th><th>상환방식</th><th>월 상환액</th><th>잔여 원금</th><th>총 이자</th><th>잔여 이자</th><th>연간 원리금</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>우리은행 주택담보대출 (3억·3.85%·360개월·36회 경과)</td><td>원리금균등</td><td>1,406,425원</td><td>283,087,909원</td><td>206,312,793원</td><td>172,593,584원</td><td>16,877,100원</td></tr>
+        <tr><td>전세자금대출 (1.8억·3.42%·24개월·10회 경과)</td><td>만기일시</td><td>513,000원</td><td>180,000,000원</td><td>12,312,000원</td><td>7,182,000원</td><td>6,156,000원</td></tr>
+        <tr><td>신용대출 (3천만·6.5%·60개월·12회 경과)</td><td>원리금균등</td><td>586,984원</td><td>24,751,665원</td><td>5,219,073원</td><td>3,423,600원</td><td>7,043,808원</td></tr>
+        <tr><td>자동차 할부 (2,500만·5.2%·48개월·20회 경과)</td><td>원금균등</td><td>584,027원 (다음 회차)</td><td>14,583,333원</td><td>2,654,169원</td><td>916,322원</td><td>6,859,377원</td></tr>
+        <tr><td><strong>합계</strong></td><td>—</td><td><strong>3,090,436원</strong></td><td><strong>502,422,907원</strong></td><td><strong>226,498,035원</strong></td><td><strong>184,115,506원</strong></td><td><strong>36,936,285원</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small" style="color:var(--muted)">주택담보대출 20,000,000원을 기간 단축으로 추가 상환하면 수수료 240,000원(1.2%) · 절감 이자 33,195,528원 · 순이익 32,955,528원 · 손익분기 4개월 · 남은 기간 324 → 287개월입니다.
+  같은 금액을 월 납입금 감소로 상환하면 절감 이자 12,193,660원 · 순이익 11,953,660원 · 월 상환액 1,406,425원 → 1,307,062원입니다. 신용대출 5,000,000원을 추가 상환하면 수수료 35,000원 · 절감 이자 1,310,483원 · 순이익 1,275,483원 · 손익분기 2개월입니다.</p>
+
+  <h2>주요 기준 한눈에 보기 (2026-12-21 확인)</h2>
+  <div class="table-scroll">
+    <table class="calc">
+      <thead>
+        <tr><th>항목</th><th>기준</th><th>비고</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>DSR 관리 기준선</td><td>40% (40% 이하 안정 · 40~50% 주의 · 50% 초과 과다)</td><td>금융위원회·금융감독원 가계대출 관리에서 참고하는 40% 선을 표시 기준으로 사용. 이 확장의 DSR은 향후 12개월 원리금 ÷ 연소득으로 단순화한 참고 지표</td></tr>
+        <tr><td>원리금균등 공식</td><td>A = P·r·(1+r)ⁿ ÷ ((1+r)ⁿ − 1)</td><td>원리금균등분할상환의 일반식 · r = 연이율 ÷ 1200</td></tr>
+        <tr><td>원금균등</td><td>매월 원금 균등 분할, 이자는 남은 원금에만 부과</td><td>월 상환액은 매월 감소</td></tr>
+        <tr><td>만기일시</td><td>매월 이자만 납부, 만기에 원금 전액 상환</td><td>전세자금대출·일시상환 대출</td></tr>
+        <tr><td>중도상환수수료</td><td>추가 상환 원금 × 입력한 수수료율</td><td>은행별 실제 산정은 잔존기간 비례·면제 한도·최초 3년 등 약정 조건에 따라 다름</td></tr>
+        <tr><td>반영하지 않는 것</td><td>변동·우대금리, 거치기간, 기관별 절사, 스트레스 DSR, 세금·보험료·인지세, 전세 보증보험료</td><td>실제 조건은 금융기관 약정으로 확인</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small" style="color:var(--muted)">위 기준은 2026-12-21 확인한 공개 안내와 일반적인 원리금 계산 방식을 정리한 것입니다. 제도와 금융기관 조건은 달라질 수 있습니다.</p>
+
+  <h2>CSV 형식과 EUC-KR 내보내기</h2>
+  <pre class="sample">대출명,유형,상환방식,원금(원),연이율(%),기간(개월),경과회차,중도상환수수료율(%),월상환액(원),잔여원금(원),누적이자(원),잔여이자(원),총이자(원),총상환액(원),연간원리금(원),메모
+<b>우리은행 주택담보대출</b>,주담대,원리금균등,300000000,3.85,360,36,1.2,<i>1406425</i>,<i>283087909</i>,<i>33719209</i>,<i>172593584</i>,<i>206312793</i>,<i>506312793</i>,<i>16877100</i>,아파트 담보 · 2024년 실행
+<b>전세자금대출 (보증기관)</b>,전세대출,만기일시,180000000,3.42,24,10,1,<i>513000</i>,<i>180000000</i>,<i>5130000</i>,<i>7182000</i>,<i>12312000</i>,<i>192312000</i>,<i>6156000</i>,만기 일시상환 · 2년
+<b>신용대출 (직장인)</b>,신용대출,원리금균등,30000000,6.5,60,12,0.7,<i>586984</i>,<i>24751665</i>,<i>1795473</i>,<i>3423600</i>,<i>5219073</i>,<i>35219073</i>,<i>7043808</i>,마이너스통장 아님
+<b>자동차 할부</b>,기타,원금균등,25000000,5.2,48,20,0.5,<i>584027</i>,<i>14583333</i>,<i>1737847</i>,<i>916322</i>,<i>2654169</i>,<i>27654169</i>,<i>6859377</i>,48개월 할부</pre>
+  <p class="small" style="color:var(--muted)">열은 16개입니다. <strong>EUC-KR CSV</strong>는 한국 엑셀에서 한글이 깨지지 않는 형식(CP949)이고, <strong>UTF-8 CSV</strong>는 BOM을 붙여 구글시트·메모장에서 바로 열립니다.
+  CSV는 내보내기 전용이며, 백업과 복원은 JSON 파일로 합니다(대출 목록과 연소득 포함, 형식이 맞지 않는 항목은 건너뛰고 개수 안내).</p>
+
+  <h2 id="install">설치 방법 (2분)</h2>
+  <div class="tool-grid">
+    <div class="tool-card">
+      <ol class="steps">
+        <li><strong>ZIP 풀기</strong> — 내려받은 파일의 압축을 풀면 <code class="f">loan-repayment-tracker</code> 폴더가 나옵니다.</li>
+        <li><strong>확장 페이지 열기</strong> — 크롬 주소창에 <code class="f">chrome://extensions</code>를 입력합니다. 엣지·브레이브·웨일도 같은 방식입니다.</li>
+        <li><strong>개발자 모드 켜기</strong> — 오른쪽 위 스위치를 켭니다.</li>
+        <li><strong>압축해제된 확장 로드</strong> — <code class="f">Load unpacked</code>를 누르고 1번의 폴더를 고릅니다.</li>
+        <li><strong>고정하고 열기</strong> — 툴바의 퍼즐 아이콘에서 압정을 눌러 고정한 뒤 아이콘을 클릭합니다.</li>
+      </ol>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">업데이트·문제 해결</span>
+      <h3>설치가 안 될 때</h3>
+      <p><strong>“Manifest file is missing or unreadable”</strong> — 폴더를 잘못 골랐을 때 나옵니다. <code class="f">manifest.json</code>이 바로 들어 있는 <code class="f">loan-repayment-tracker</code> 폴더를 고르세요.</p>
+      <p><strong>처음에 보이는 화면</strong> — 빈 목록입니다. 대출 관리 탭의 <strong>예시 데이터</strong>를 누르면 4건 예시와 연소득 90,000,000원이 들어오고, 내보내기·설정 탭의 <strong>전체 지우기</strong>로 모두 지운 뒤 시작하면 됩니다.</p>
+      <p class="meta">최신 Chromium 브라우저(Chrome, Edge, Brave, Whale)에서 동작합니다.</p>
+    </div>
+  </div>
+
+  <h2>프라이버시</h2>
+  <ul class="privacy-list">
+    <li><strong>권한</strong> — <code class="f">storage</code> 하나. host 권한·tabs·콘텐츠 스크립트를 요청하지 않습니다.</li>
+    <li><strong>네트워크</strong> — 없음. 팝업·스크립트·아이콘이 프로그램의 전부이며, 어떤 요청도 보내지 않습니다. 금리·환율·대출 잔액을 자동으로 가져오지 않습니다.</li>
+    <li><strong>계정</strong> — 없음. 은행·금융기관 로그인·가입·동기화·분석·광고가 없습니다.</li>
+    <li><strong>툴바 배지</strong> — 백그라운드 서비스 워커가 같은 로컬 저장소만 읽어 DSR(연간 원리금 ÷ 연소득)을 아이콘에 표시합니다.</li>
+    <li><strong>저장 위치</strong> — 이 브라우저의 확장 저장소(<code class="f">chrome.storage.local</code>). 다른 기기와 자동으로 공유되지 않습니다.</li>
+    <li><strong>삭제</strong> — 내보내기·설정 탭의 <strong>전체 지우기</strong>(두 번 누르면 적용) 또는 확장 삭제. 삭제하면 저장된 대출 정보와 연소득이 함께 사라집니다.</li>
+  </ul>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="faq">
+    <details><summary>원리금균등·원금균등·만기일시 상환액은 어떻게 계산되나요?</summary><p>원리금균등은 매월 같은 총액을 내는 방식으로, 월 이율 r = 연이율 ÷ 100 ÷ 12일 때 월 납입액 A = P·r·(1+r)ⁿ ÷ ((1+r)ⁿ−1)입니다(원금 P, 기간 n개월, r이 0이면 P ÷ n). 매월 이자는 round(잔여 원금 × r)이고 원금은 A − 이자이며, 마지막 회차는 남은 원금을 모두 상환해 반올림 오차를 흡수합니다. 원금균등은 매월 원금 = round(P·k/n) − round(P·(k−1)/n)으로 원금을 똑같이 나누고 이자는 남은 원금에만 붙습니다. 만기일시는 매월 이자만 내고 마지막 회차에 원금 전액을 갚습니다. 예를 들어 3억 원·연 3.85%·360개월 원리금균등이면 월 1,406,425원, 총 이자 206,312,793원입니다.</p></details>
+    <details><summary>이자·원금의 원 단위 반올림은 어떻게 처리하나요?</summary><p>월 이자 = round(잔여 원금 × 연이율 ÷ 100 ÷ 12)로 원 단위 반올림합니다. 원리금균등은 월 납입액 A도 원 단위로 반올림한 값을 쓰고, 매월 원금 = A − 이자로 계산한 뒤 마지막 회차에서 남은 원금을 모두 상환합니다. 원금균등은 원금 누계를 반올림해(P·k/n을 반올림한 값의 차이) 합계가 정확히 원금이 되도록 하고, 만기일시는 매월 같은 이자를 냅니다. 실제 금융기관은 절사·거치기간·변동금리·우대금리를 적용하므로 약정서와 몇 원에서 수십 원 차이가 날 수 있습니다.</p></details>
+    <details><summary>DSR은 어떻게 계산하고 40%·50% 기준은 무엇인가요?</summary><p>이 확장의 DSR은 참고 지표로, 전체 대출의 향후 12개월 원리금 합계 ÷ 연소득 × 100입니다. 40% 이하는 안정(틸), 40~50%는 주의(앰버), 50% 초과는 과다(레드)로 표시하고 진행률 바에 40%·50% 기준선을 그립니다. 40% 기준 한도액(연소득 × 0.4)과 그 선을 얼마나 넘거나 남았는지도 보여 줍니다. 금융기관의 공식 DSR은 대출별 잔여만기·스트레스 금리·신용카드 할부와 마이너스통장 등 기타 대출을 반영해 산정하므로 이 값과 다를 수 있습니다.</p></details>
+    <details><summary>중도상환수수료와 절감 이자는 어떻게 계산하나요?</summary><p>중도상환수수료 = 추가로 상환하는 원금 × 입력한 중도상환수수료율입니다(예: 20,000,000원 × 1.2% = 240,000원). 절감 이자는 상환 전 남은 기간의 이자 합계에서 상환 후 남은 기간의 이자 합계를 뺀 금액입니다. 순이익 = 절감 이자 − 중도상환수수료입니다. 예를 들어 주택담보대출 20,000,000원을 기간 단축으로 추가 상환하면 수수료 240,000원, 절감 이자 33,195,528원, 순이익 32,955,528원입니다.</p></details>
+    <details><summary>손익분기 개월 수는 무엇인가요?</summary><p>상환 전 이자와 상환 후 이자의 차이를 회차별로 누적했을 때, 그 누적 절감액이 처음으로 중도상환수수료 이상이 되는 회차입니다. 위 예시에서는 4개월째에 수수료 240,000원을 회수합니다. 수수료율이 0%면 즉시(0개월)로 표시하고, 남은 기간 안에 절감 이자가 수수료를 넘지 못하면 &#x27;회수 불가&#x27;로 표시하며 손실 금액을 알려 줍니다.</p></details>
+    <details><summary>기간 단축과 월 납입금 감소는 어떻게 다른가요?</summary><p>기간 단축은 기존 월 납입금(원리금균등)이나 월 원금(원금균등)을 그대로 두고 잔여 원금이 빨리 줄어드는 방식이라 남은 개월이 짧아지고 절감 이자가 큽니다. 월 납입금 감소는 남은 기간을 그대로 두고 매달 내는 금액을 다시 계산해 줄여 줍니다. 같은 20,000,000원을 갚아도 예시 주택담보대출에서는 기간 단축의 절감 이자가 33,195,528원, 월 납입금 감소가 12,193,660원으로 차이가 납니다.</p></details>
+    <details><summary>만기일시 대출(전세자금대출)은 시뮬레이터에서 어떻게 보이나요?</summary><p>만기일시 대출은 매월 이자만 내다가 마지막 회차에 원금을 한꺼번에 갚는 구조입니다. 이자만 내는 기간에는 추가 상환하면 그만큼 월 이자가 줄어들고(예: 20,000,000원 상환 시 월 이자 513,000원 → 456,000원) 만기에 갚을 원금도 줄어듭니다. 표의 월별 상환 추이 차트에서는 만기가 들어오는 회차에 원금이 한꺼번에 잡혀 막대가 커집니다. 입력한 금액이 잔여 원금보다 크면 잔여 원금 전액으로 자동 조정하고 안내 문구를 보여 줍니다.</p></details>
+    <details><summary>이 확장이 반영하지 않는 것은 무엇인가요?</summary><p>변동금리·우대금리·거치기간·금융기관별 원 단위 절사, 은행별 중도상환수수료 산정 방식(잔존기간 비례 감소, 면제 한도, 최초 3년 등), 공식 DSR의 스트레스 금리와 기타 대출, 세금(이자소득세·양도소득세·종합소득세 등), 인지세·보험료·근저당 설정비, 전세대출 보증보험료는 반영하지 않았습니다. 실제 금리·월 상환액·수수료·DSR은 거래 금융기관의 약정 조건으로 확인하세요.</p></details>
+    <details><summary>CSV·백업·툴바 배지와 100% 로컬 동작은 어떻게 되나요? 가격과 환불은요?</summary><p>요청 권한은 storage 하나뿐이고 host 권한·콘텐츠 스크립트·분석·광고가 없으며 외부 네트워크 요청을 보내지 않습니다. 입력한 대출 정보와 연소득은 이 브라우저의 확장 저장소에만 저장됩니다. CSV는 16개 열(대출명, 유형, 상환방식, 원금, 연이율, 기간, 경과회차, 중도상환수수료율, 월상환액, 잔여원금, 누적이자, 잔여이자, 총이자, 총상환액, 연간원리금, 메모)이고 EUC-KR(한국 엑셀용)·UTF-8 BOM으로 내보내며, JSON 백업·복원과 2단계 전체 지우기, 한국어·영어 전환을 지원합니다. 툴바 배지는 DSR(연간 원리금 ÷ 연소득)을 40% 이하 틸·50% 이하 앰버·초과 레드로 보여 줍니다. 검로드에서 5달러에 판매하며 설치 후 계정 로그인은 필요 없고, 30일 안에는 영수증에 회신하면 전액 환불됩니다. 참고용 대출 계산기이며 금융·대출·세무 자문이 아닙니다.</p></details>
+  </div>
+
+  <h2>함께 보면 좋은 것</h2>
+  <div class="rel">
+    <a href="/loan-calculator/"><strong>대출 이자 계산기 (무료)</strong><span>대출 금액·금리·기간으로 회차별 상환표와 총 이자를 바로 계산하는 무료 도구.</span></a>
+    <a href="/jeonse-wolse-conversion-calculator/"><strong>전월세 전환율 계산기 (무료)</strong><span>전세 보증금을 월세로 바꿀 때 법정 상한(연 5.25%)과 실제 전환율을 비교합니다.</span></a>
+    <a href="/housing-score-extension/"><strong>청약 가점 계산기 확장 ($5)</strong><span>주택을 살 때 함께 확인하는 청약 가점을 계산하는 자매 확장프로그램.</span></a>
+    <a href="/monthly-budget-analyzer-extension/"><strong>월별 가계부·고정비 리포트 확장 ($5)</strong><span>월 상환액이 수입에서 차지하는 비중을 50/30/20으로 점검하는 자매 확장프로그램.</span></a>
+    <a href="/card-csv-cleaner-extension/"><strong>카드 명세서 CSV 정리기 확장 ($5)</strong><span>카드·은행 명세서를 정리해 생활비와 대출 이자 지출을 함께 보고 싶을 때.</span></a>
+    <a href="/freelancer-tax-reserve-extension/"><strong>프리랜서 3.3% 원천징수 &amp; 부가세·종소세 적립 트래커 ($5)</strong><span>수입의 3.3% 원천징수·부가세·권장 세금 통장 적립액을 관리하는 자매 확장프로그램.</span></a>
+    <a href="/quick-calc-extension/"><strong>2026 퀵 재테크 계산기 (무료 확장)</strong><span>3.3% 실수령·부가세·양도세 22%·복리를 툴바에서 바로 계산합니다.</span></a>
+    <a href="https://www.jaenung.net/view/129645" target="_blank" rel="noopener"><strong>2026 자동화 가계부·월말결산 엑셀 템플릿 (재능넷 19,000원)</strong><span>이 사이트 운영자가 직접 판매하는 자체 제작 엑셀 템플릿입니다 — 제휴 링크가 아닙니다.</span></a>
+    <a href="https://www.jaenung.net/view/129646" target="_blank" rel="noopener"><strong>미국주식 포트폴리오·양도소득세 자동계산 엑셀 템플릿 (재능넷 19,000원)</strong><span>이 사이트 운영자가 직접 판매하는 자체 제작 엑셀 템플릿입니다 — 제휴 링크가 아닙니다.</span></a>
+  </div>
+  <p class="small" style="color:var(--muted)">위 재능넷 상품 2종은 이 사이트 운영자가 직접 제작·판매하는 자체 상품이며 제휴 링크가 아닙니다. 가격·구성·환불 조건은 각 판매 페이지의 최신 안내를 확인하세요. 다른 확장프로그램 링크도 이 사이트 운영자가 직접 만든 자체 상품입니다.</p>
+
+  <h2>함께 많이 찾는 책</h2>
+  <div class="books">
+    <a class="book-card" href="https://link.coupang.com/a/jwFhJ48H1O" target="_blank" rel="noopener sponsored">
+      <span class="tag">재테크·절세</span>
+      <h3>재테크·절세 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>대출 상환 계획, DSR 관리와 절세를 정리할 때 참고할 책을 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+    <a class="book-card" href="https://link.coupang.com/a/jwNBtv7N12" target="_blank" rel="noopener sponsored">
+      <span class="tag">가계부·노후</span>
+      <h3>가계부·노후 준비 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>월 상환액과 고정비를 정리하고 노후 자금을 설계할 때 참고할 책을 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+  </div>
+  <p class="affiliate-disclosure">
+    이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    위 링크는 특정 상품이 아닌 쿠팡 검색 결과로 연결되며, 가격·재고·배송 조건은 쿠팡에서 확인하세요.
+  </p>
+
+  <section class="tool-grid" style="margin-top:18px">
+    <div class="tool-card">
+      <span class="tagline">v1.0.0 · 2026-12-21</span>
+      <h3>이 버전에서 확인한 것</h3>
+      <p>실제 크로미움에 확장을 로드해 302개 팝업 항목 + 80개 ZIP 항목 = 382개 자동 검사를 통과했습니다.
+      원리금·이자·DSR·중도상환 시뮬레이터 기대값은 이 페이지와 별도로 작성한 파이썬 모델에서 가져와 대조했고, 4건 예시 데이터·경계값(0% 금리·1개월·DSR 40%·50% 경계)·EUC-KR/UTF-8 CSV·JSON 복원·툴바 배지·손익분기·손실 시나리오를 실제 팝업에서 확인했습니다.</p>
+      <p class="meta">외부 요청 0건, 콘솔 오류 0건, 780px·390px 가로 넘침 0건, 저장 후 새로고침 유지까지 확인했습니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">만든 방식</span>
+      <h3>100% 자체 제작</h3>
+      <p>화면·계산 엔진·상환 스케줄·중도상환 시뮬레이터·CSV 변환기·EUC-KR 변환기·차트·아이콘·커버를 모두 직접 만들었습니다. 외부 이미지·아이콘 세트·타사 코드·생성형 AI 이미지가 들어 있지 않고, 폰트는 시스템 폰트만 씁니다.</p>
+      <p class="meta">수록된 4건 예시 대출은 기능을 보여 주기 위한 가상의 샘플이며 실제 금융기관 상품·금액이 아닙니다.</p>
+    </div>
+  </section>
+
+  <div class="ad-slot">광고 영역 (하단)</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><strong>희철리서치랩</strong> · 생활·재테크 계산기와 직접 만든 디지털 상품</p>
+    <p><a href="/">홈</a> · <a href="/about.html">소개</a> · <a href="/privacy.html">개인정보처리방침</a> · <a href="https://bunkerfree2.gumroad.com/l/loan-repayment-tracker-extension" target="_blank" rel="noopener">Gumroad 상품 페이지</a></p>
+    <p class="small">대출·주담대·전세대출 원리금 &amp; 중도상환수수료 비교 트래커 v1.0.0 · 2026-12-21 · 참고용 대출 계산기 · 금융·대출·세무 자문 아님</p>
+  </div>
+</footer>
+
+</body>
+</html>
