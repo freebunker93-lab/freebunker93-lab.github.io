@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>해외주식 양도세 &amp; 손익통산 250만원 트래커 — 크롬 확장프로그램 (기본공제 250만원 · 예상 세액 22% · Loss Harvesting)</title>
+  <meta name="description" content="해외주식 실현 매매를 넣으면 250만원 기본공제 진행률과 잔여 비과세 한도, 예상 세액 22%(양도소득세 20% + 지방소득세 2%), 연말 손익통산 절세액을 계산하는 크롬 확장프로그램. 종목별·연도별 합산, SVG 차트, EUC-KR CSV 내보내기·가져오기, JSON 백업, 한국어·영어, 100% 로컬(권한 storage 하나)." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/us-stock-tax-tracker-extension/" />
+  <meta property="og:title" content="해외주식 양도세 &amp; 손익통산 250만원 트래커 — 크롬 확장프로그램" />
+  <meta property="og:description" content="실현 매매(USD·KRW)를 넣으면 250만원 공제 진행률, 잔여 비과세 한도, 예상 세액 22%, 손익통산 절세액이 한눈에. 데이터는 브라우저에만 저장됩니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freebunker93-lab.github.io/us-stock-tax-tracker-extension/" />
+  <meta property="og:image" content="https://freebunker93-lab.github.io/us-stock-tax-tracker-extension/img/cover-1280x720.png" />
+  <meta property="og:site_name" content="희철리서치랩 생활·재테크 계산기" />
+  <link rel="icon" href="/us-stock-tax-tracker-extension/img/icon128.png" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6977259248859342" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "해외주식 양도세 & 손익통산 250만원 트래커 (US Stock Capital Gains & 2.5M Tax Tracker)",
+  "url": "https://freebunker93-lab.github.io/us-stock-tax-tracker-extension/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Chrome, Edge, Brave, Whale (Chromium)",
+  "softwareVersion": "1.0.0",
+  "inLanguage": [
+    "ko",
+    "en"
+  ],
+  "description": "해외주식 실현 매매를 기록하고 250만원 기본공제 진행률·잔여 비과세 한도·예상 세액(22%)·연말 손익통산 절세액을 계산하는 크롬 확장프로그램. 종목별·연도별 합산, SVG 차트, EUC-KR CSV 내보내기/가져오기, JSON 백업, 한국어·영어 UI.",
+  "featureList": "해외주식 실현 매매 기록(USD·KRW·수수료·적용 환율), 종목별·연도별 실현손익 합산, 양도소득 기본공제 250만원 진행률 바와 잔여 비과세 한도(익절·손절 여력), 과세표준·예상 세액 22%(양도소득세 20% + 지방소득세 2%), 연말 손익통산(Loss Harvesting) 시뮬레이터, 종목별 실현손익 막대·도넛 차트와 250만원 공제 대비 누적 추이 차트, 한국어·영어 전환, EUC-KR·UTF-8 BOM CSV 내보내기와 가져오기, JSON 백업·복원, 툴바 배지",
+  "offers": {
+    "@type": "Offer",
+    "price": "5",
+    "priceCurrency": "USD",
+    "url": "https://bunkerfree2.gumroad.com/l/us-stock-tax-tracker-extension"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "희철리서치랩"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "250만원 기본공제와 22% 세액은 어떻게 계산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "해외주식 양도소득은 매도일이 같은 해인 실현손익을 모두 합산한 뒤 250만원을 뺀 금액(과세표준)에 22%를 적용합니다. 양도소득세는 과세표준의 20%(원 단위 절사), 지방소득세는 양도소득세의 10%(= 과세표준의 2%)입니다. 예를 들어 2026년 실현손익이 4,036,017원이면 과세표준은 1,536,017원, 양도소득세 307,203원 + 지방소득세 30,720원 = 예상 세액 337,923원입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "실현손익은 어떻게 계산하나요? (USD·KRW·수수료·환율)",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "실현손익 = (매도금액 − 매수금액 − 매매수수료) × 적용 환율입니다. 달러 거래는 달러 금액을 센트 단위로 반올림한 뒤 입력한 적용 환율을 곱해 원화로 바꾸고, 원화 거래는 그대로 계산합니다. 수익률은 실현손익 ÷ (매수금액 + 수수료)로 표시합니다. 환율은 자동으로 가져오지 않으며 거래마다 직접 입력한 값을 씁니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "잔여 비과세 한도(익절·손절 여력)는 무슨 뜻인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "올해 실현손익이 아직 250만원에 못 미치면 그 차액만큼 세금 없이 더 실현할 수 있는 이익(익절 여력)이 남아 있습니다. 실현 손실이 있으면 그만큼 한도가 늘어나고, 이미 250만원을 넘었다면 '세금 0까지 필요 손실'(손절 여력)을 초과분만큼 보여 줍니다. 진행률 바는 실현손익이 250만원의 몇 %인지 나타냅니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "손익통산(Loss Harvesting) 시뮬레이터는 어떻게 쓰나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "'손익통산 시뮬레이터' 탭에서 추가로 실현할 것으로 예상되는 손익(원, 손실은 음수)을 입력하거나 빠른 버튼(−100만·−50만·−20만·+50만·+100만)을 누르면, 적용 전후의 실현손익·과세표준·예상 세액·세후 실현손익을 나란히 비교하고 절세액(또는 증가 세액)을 보여 줍니다. '세금 0으로 되돌리기' 버튼은 초과분만큼의 손실을, '비과세 한도까지 채우기' 버튼은 남은 한도만큼의 이익을 자동으로 넣습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "연도별 합산과 차트는 무엇을 보여 주나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "과세 연도 선택으로 연도별 실현손익·과세표준·예상 세액을 따로 볼 수 있고, 연도별 요약 표에 모든 연도가 함께 나옵니다. 손익 리포트에는 종목별 실현손익 막대, 250만원 공제 대비 누적 추이(매도일 순, 공제 한도선과 초과 구간 표시), 종목별 손익 비중 도넛, 종목별 요약 표가 들어 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "CSV 가져오기·내보내기는 어떤 형식인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "종목 티커, 매도일, 수량, 통화, 매수가, 매도가, 매매수수료, 적용 환율, 실현손익(통화), 실현손익(원), 수익률(%), 메모 12개 열입니다. EUC-KR은 한국 엑셀에서 한글이 깨지지 않는 형식(CP949)이고 UTF-8은 BOM을 붙여 구글시트·메모장에서 바로 열립니다. 내보낸 CSV를 엑셀에서 고쳐 다시 가져오면 목록이 그 내용으로 바뀌고, 형식이 맞지 않는 행은 건너뛰고 개수를 알려 줍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "툴바 배지와 100% 로컬 동작은 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "요청 권한은 storage 하나뿐이고 host 권한·콘텐츠 스크립트·분석·광고가 없으며 외부 네트워크 요청을 보내지 않습니다. 입력한 매매 기록은 이 브라우저의 chrome.storage.local에만 저장됩니다. 툴바 배지는 올해 남은 비과세 한도를 만원 단위 숫자로 보여 주고, 올해 순실현손익이 250만원을 넘으면 '과세'로 바뀝니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이 계산은 실제 세금과 같은가요? 가격과 환불은요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아닙니다. 참고용 모의 계산 도구이며 세무·법률 자문이나 자본시장법상 투자 권유가 아닙니다. 실제 신고는 홈택스·증권사 양도소득세 계산내역 및 세무사 확인을 거쳐야 하며, 필요경비·환율 적용 기준·미국 원천징수 등에 따라 실제 세액은 달라질 수 있습니다. 검로드에서 5달러에 판매하며 설치 후 계정 로그인은 필요 없고, 30일 안에는 영수증에 회신하면 전액 환불됩니다."
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+    .hero h1 { margin-bottom: 6px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 20px; }
+    .chips span { font-size: 13px; font-weight: 700; color: var(--text); background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 6px 13px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0 8px; }
+    .cta-row .small { font-size: 12.5px; color: var(--muted); }
+    .screens { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 800px) { .screens { grid-template-columns: 1fr; } }
+    .shot { margin: 0; }
+    .shot img { width: 100%; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 8px 24px rgba(16, 26, 60, .10); }
+    .shot.wide { margin: 18px 0 6px; }
+    .shot.wide img { max-width: 780px; }
+    .shot figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
+    .tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 700px) { .tool-grid { grid-template-columns: 1fr; } }
+    .tool-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px 17px; box-shadow: var(--shadow); }
+    .tool-card h3 { margin: 4px 0 8px; font-size: 16px; }
+    .tool-card p { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+    .tool-card .tagline { display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: .02em; color: #1b2559; background: #e8edff; border-radius: 999px; padding: 3px 9px; }
+    .tool-card .meta { font-size: 12.5px; color: #7d879d; margin: 0; }
+    .steps { counter-reset: s; list-style: none; padding: 0; }
+    .steps li { counter-increment: s; position: relative; padding-left: 44px; margin-bottom: 14px; }
+    .steps li::before { content: counter(s); position: absolute; left: 0; top: -2px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: #e8edff; color: #1b2559; font-weight: 800; font-size: 13px; }
+    code.f { background: #f2f3f7; border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; font-size: 13px; }
+    table.calc { width: 100%; border-collapse: collapse; }
+    table.calc th, table.calc td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; font-size: 14px; vertical-align: top; }
+    table.calc th { color: var(--muted); font-size: 12.5px; }
+    .table-scroll { overflow-x: auto; }
+    .privacy-list { padding-left: 20px; }
+    .privacy-list li { font-size: 14.5px; }
+    .faq details { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 9px; }
+    .faq summary { cursor: pointer; font-weight: 800; font-size: 14.5px; }
+    .faq details p { margin: 9px 0 0; }
+    .rel { display: grid; gap: 10px; }
+    .rel a { display: block; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 13px 15px; }
+    .rel a strong { display: block; font-size: 14.8px; color: var(--primary); }
+    .rel a span { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+    pre.sample { background: #101a30; color: #dfe7ff; border-radius: 12px; padding: 14px 16px; font-size: 13px; overflow-x: auto; line-height: 1.55; }
+    pre.sample b { color: #6fe3c0; font-weight: 700; }
+    pre.sample i { color: #f2b73d; font-style: normal; }
+    main, p, li, td, th { word-break: keep-all; }
+    .ad-slot { margin: 18px 0; }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>희철리서치랩</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/us-stock-tax-calculator/">양도세 계산기</a>
+      <a href="/guide-loss-harvesting.html">손익통산 가이드</a>
+      <a href="/yearend-tax-calculator/">연말정산</a>
+      <a href="/pension-cap-tracker-extension/">연금·ISA 한도 확장</a>
+      <a href="/us-stock-tax-tracker-extension/" aria-current="page">양도세 트래커 확장</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">Chrome 확장프로그램 · v1.0.0 · Manifest V3 · $5</span>
+    <h1>250만원 공제·예상 세액 22%, 한 팝업에</h1>
+    <p class="lead">
+      해외주식 실현 매매를 넣으면 <strong>실현손익(원화 환산)</strong>과 <strong>양도소득 기본공제 250만원 진행률</strong>,
+      남은 <strong>비과세 한도(익절·손절 여력)</strong>, <strong>예상 세액 22%</strong>(양도소득세 20% + 지방소득세 2%)가 자동으로 계산됩니다.
+      연말 <strong>손익통산(Loss Harvesting) 시뮬레이터</strong>로 추가 손익을 넣었을 때의 과세표준·세액 변화를 비교하고,
+      <strong>종목별 막대·도넛 차트</strong>와 <strong>250만원 공제 대비 누적 추이 차트</strong>, <strong>EUC-KR CSV 내보내기·가져오기</strong>까지.
+      요청 권한은 <strong>storage 하나</strong>, 네트워크 요청은 <strong>0건</strong>입니다.
+    </p>
+    <div class="chips">
+      <span>기본공제 250만원 진행률</span>
+      <span>예상 세액 22%</span>
+      <span>손익통산 시뮬레이터</span>
+      <span>종목별·연도별 합산</span>
+      <span>누적 추이 차트</span>
+      <span>종목별 막대·도넛</span>
+      <span>한국어·영어 · EUC-KR CSV</span>
+      <span>CSV 가져오기 · JSON 백업</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn" href="https://bunkerfree2.gumroad.com/l/us-stock-tax-tracker-extension" target="_blank" rel="noopener">Gumroad에서 내려받기 ($5)</a>
+      <a class="btn secondary" href="#install">설치 방법 보기</a>
+      <span class="small">ZIP 52.3KB · 한국어/영어 UI · 설치 후 계정 로그인 없음</span>
+    </div>
+  </section>
+
+  <div class="note" role="note">
+    <strong>참고용 모의 계산 도구입니다.</strong> 세무·법률 자문이나 자본시장법상 투자 권유가 아닙니다.
+    실제 신고는 홈택스·증권사 양도소득세 계산내역 및 세무사 확인을 거쳐야 합니다.
+    세율(양도소득세 20% + 지방소득세 2%)과 250만원 기본공제는 거주자의 해외주식 양도소득을 단순화한 참고 모델이며,
+    필요경비·환율 적용 기준·미국 원천징수 등에 따라 실제 세액은 달라질 수 있습니다.
+    판매 페이지 기준 확인일은 2026-12-20입니다.
+  </div>
+
+  <div class="ad-slot">광고 영역 (상단)</div>
+
+  <h2>화면 미리보기</h2>
+  <section class="screens">
+    <figure class="shot">
+      <img src="/us-stock-tax-tracker-extension/img/popup-trades.png" width="780" height="600" loading="lazy"
+           alt="매매 기록 화면 — 2026년 실현손익 합계 +4,036,017원, 과세표준 1,536,017원, 예상 세액 337,923원, 잔여 비과세 한도 0원, 250만원 공제 진행률 161.4%" />
+      <figcaption><strong>① 매매 기록 · 250만원 진행률</strong> — 실현손익 합계·과세표준·예상 세액·잔여 비과세 한도와 250만원 기본공제 진행률 바, 실현 매매 입력 폼.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="/us-stock-tax-tracker-extension/img/popup-report.png" width="780" height="600" loading="lazy"
+           alt="손익 리포트 화면 — 실현손익 +4,036,017원, 과세표준 1,536,017원, 예상 세액 337,923원(양도소득세 307,203원 + 지방소득세 30,720원), 세후 실현손익 +3,698,094원, 종목별 실현손익 막대 차트" />
+      <figcaption><strong>② 손익 리포트</strong> — 양도소득세·지방소득세를 나눠 보여 주고, 종목별 실현손익 막대 차트를 그립니다.</figcaption>
+    </figure>
+  </section>
+  <figure class="shot wide">
+    <img src="/us-stock-tax-tracker-extension/img/popup-charts.png" width="780" height="600" loading="lazy"
+         alt="250만원 공제 대비 누적 추이 차트(매도일 순, 공제 한도선과 초과 구간)와 종목별 손익 비중 도넛 차트" />
+    <figcaption><strong>③ 250만원 공제 대비 누적 추이 · 종목별 손익 비중</strong> — 매도일 순으로 누적 실현손익을 그려 공제 한도선(250만원)과 초과 구간(빨간 점)을 보여 주고, 종목별 손익 비중을 도넛으로 정리합니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/us-stock-tax-tracker-extension/img/popup-harvest.png" width="780" height="600" loading="lazy"
+         alt="연말 손익통산 시뮬레이터 화면 — 추가 예상 실현손익 −1,000,000원 입력 시 과세표준 536,017원, 예상 세액 117,923원, 절세 효과 220,000원" />
+    <figcaption><strong>④ 손익통산 시뮬레이터</strong> — 추가 예상 실현손익(−100만원 등)을 넣으면 적용 전후의 실현손익·과세표준·예상 세액·세후 실현손익을 나란히 비교하고 절세액을 보여 줍니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/us-stock-tax-tracker-extension/img/popup-export.png" width="780" height="600" loading="lazy"
+         alt="내보내기·가져오기 화면 — CSV 다운로드(EUC-KR·엑셀용), CSV 다운로드(UTF-8 BOM), JSON 백업 다운로드, CSV 가져오기, JSON 백업 복원, 전체 지우기" />
+    <figcaption><strong>⑤ 내보내기 · 가져오기</strong> — EUC-KR CSV(한국 엑셀용), UTF-8 BOM CSV, 엑셀에서 고친 CSV 다시 가져오기, JSON 백업과 복원.</figcaption>
+  </figure>
+
+  <h2>왜 만들었나 — 양도세는 "얼마를 팔았나"보다 "연말에 얼마가 남았나"입니다</h2>
+  <pre class="sample">2026년 실현손익 <b>4,036,017원</b>   과세표준 <b>1,536,017원</b>   예상 세액 <b>337,923원</b> (양도소득세 307,203 + 지방소득세 30,720)
+기본공제 250만원 진행률 <b>161.4%</b>   잔여 비과세 한도 <b>0원</b>   세금 0까지 필요 손실 <b>1,536,017원</b>
+손실 1,536,017원 손익통산 → 과세표준 0원 · 예상 세액 0원 (절세 <b>337,923원</b>)
+2025년 실현손익 <i>81,347원</i> → 과세표준 0원 · 예상 세액 0원 · 남은 비과세 한도 2,418,653원</pre>
+  <p class="small" style="color:var(--muted)">엑셀 양도세 장부는 매도 기록·환율·수수료를 손으로 다시 계산해야 합니다. 이 확장은 <strong>종목 티커·매도일·수량·매수가·매도가·수수료·적용 환율</strong>만 넣으면
+  <strong>실현손익·수익률·250만원 공제 진행률·과세표준·예상 세액·손익통산 절세액</strong>을 저절로 계산하고, 연말에 어느 종목을 더 팔거나 손절해야 하는지 <strong>숫자로</strong> 보여 줍니다.
+  위 숫자는 확장 안에 들어 있는 18개 예시 데이터(2026년 15건 · 2025년 3건)이며 실제 수치가 아닙니다.</p>
+
+  <h2>이럴 때 씁니다</h2>
+  <div class="tool-grid">
+    <div class="tool-card">
+      <span class="tagline">250만원 공제</span>
+      <h3>올해 기본공제를 얼마나 채웠나</h3>
+      <p>실현손익 합계가 250만원의 몇 %인지 진행률 바로 보여 주고, 남은 비과세 한도(익절 여력)와 이미 넘었다면 세금 0까지 필요한 손실(손절 여력)을 함께 계산합니다.</p>
+      <p class="meta">실현손익이 마이너스면 기본공제 250만원에 손실을 더해 상계 여력을 보여 줍니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">예상 세액 22%</span>
+      <h3>과세표준과 세금을 바로</h3>
+      <p>과세표준 = 실현손익 − 250만원(최소 0원). 양도소득세 20%는 원 단위 절사, 지방소득세는 양도소득세의 10%입니다. 세후 실현손익과 실효세율도 함께 보여 줍니다.</p>
+      <p class="meta">세율·공제는 단순화한 참고 모델이며 실제 신고는 홈택스와 증권사 계산내역을 확인하세요.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">손익통산</span>
+      <h3>연말에 손절할지, 더 팔지 미리 계산</h3>
+      <p>추가 예상 실현손익(−100만·−50만·−20만·+50만·+100만 또는 직접 입력)을 넣으면 적용 전후의 실현손익·과세표준·예상 세액·세후 실현손익을 나란히 비교하고 절세액(또는 증가 세액)을 보여 줍니다.</p>
+      <p class="meta">'세금 0으로 되돌리기'로 필요한 손실액을 자동 입력할 수 있습니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">종목·연도</span>
+      <h3>어느 종목이 이익을 냈고 어느 해에 얼마 썼나</h3>
+      <p>종목별 실현손익(건수·매수금액·매도금액·수수료·수익률·비중)과 연도별 요약(실현손익·과세표준·예상 세액·실효세율)을 표로 정리하고, 과세 연도를 바꿔 지난해 기록도 함께 봅니다.</p>
+      <p class="meta">매도일이 속한 연도로 합산합니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">차트</span>
+      <h3>한 해의 누적 흐름을 한눈에</h3>
+      <p>종목별 실현손익 막대, 종목별 손익 비중 도넛, 250만원 공제 대비 누적 추이 선형 차트를 모두 SVG로 그립니다. 공제 한도를 넘는 순간 이후의 점은 빨간색으로 표시됩니다.</p>
+      <p class="meta">표시 금액은 모두 입력한 적용 환율로 원화 환산한 값입니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">CSV·백업</span>
+      <h3>엑셀에서 고쳐 다시 가져오기</h3>
+      <p>12개 열의 CSV로 내보내고(EUC-KR 또는 UTF-8 BOM), 엑셀에서 고친 CSV를 그대로 가져올 수 있습니다. JSON 백업으로 다른 크롬에 목록을 그대로 옮깁니다. 한국어·영어 전환을 지원합니다.</p>
+      <p class="meta">형식이 맞지 않는 행은 건너뛰고 개수를 알려 줍니다.</p>
+    </div>
+  </div>
+
+  <h2>숫자를 읽는 법</h2>
+  <div class="table-scroll">
+    <table class="calc">
+      <thead>
+        <tr><th>지표</th><th>계산식</th><th>기준</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>실현손익 (원)</td><td>(매도금액 − 매수금액 − 매매수수료) × 적용 환율</td><td>USD 거래는 센트 단위 반올림 후 환율을 곱하고, KRW 거래는 그대로</td></tr>
+        <tr><td>수익률</td><td>실현손익 ÷ (매수금액 + 수수료, 원화) × 100</td><td>거래별 수익률</td></tr>
+        <tr><td>연간 실현손익</td><td>매도일이 같은 해인 거래의 실현손익 합계</td><td>손실은 음수로 합산(손익통산)</td></tr>
+        <tr><td>과세표준</td><td>max(0, 연간 실현손익 − 2,500,000)</td><td>양도소득 기본공제 250만원</td></tr>
+        <tr><td>양도소득세</td><td>floor(과세표준 × 20%)</td><td>원 단위 절사</td></tr>
+        <tr><td>지방소득세</td><td>floor(양도소득세 × 10%)</td><td>과세표준의 약 2%</td></tr>
+        <tr><td>예상 세액</td><td>양도소득세 + 지방소득세 (≈ 과세표준 × 22%)</td><td>세후 실현손익 = 실현손익 − 예상 세액</td></tr>
+        <tr><td>진행률</td><td>실현손익 ÷ 2,500,000 × 100%</td><td>100%를 넘으면 초과분만큼 과세</td></tr>
+        <tr><td>잔여 비과세 한도</td><td>max(0, 2,500,000 − 연간 실현손익)</td><td>손실이 나면 그만큼 한도가 늘어남(익절·손절 여력)</td></tr>
+        <tr><td>세금 0까지 필요 손실</td><td>max(0, 연간 실현손익 − 2,500,000)</td><td>이만큼 손실을 더 실현하면 과세표준 0원</td></tr>
+        <tr><td>손익통산 시뮬레이션</td><td>taxFor(연간 실현손익 + 추가 손익) − taxFor(연간 실현손익)</td><td>절세액(+) 또는 증가 세액(−)</td></tr>
+        <tr><td>툴바 배지</td><td>올해 남은 비과세 한도(만원) / 250만원 초과 시 '과세'</td><td>현재 연도 실현손익 기준</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>세율 구간 예시</h2>
+  <div class="table-scroll">
+    <table class="calc">
+      <thead>
+        <tr><th>연간 실현손익</th><th>과세표준</th><th>양도소득세 20%</th><th>지방소득세 2%</th><th>예상 세액</th><th>세후 실현손익</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>2,000,000원</td><td>0원</td><td>0원</td><td>0원</td><td>0원</td><td>2,000,000원</td></tr>
+        <tr><td>2,500,000원</td><td>0원</td><td>0원</td><td>0원</td><td>0원</td><td>2,500,000원</td></tr>
+        <tr><td>3,000,000원</td><td>500,000원</td><td>100,000원</td><td>10,000원</td><td>110,000원</td><td>2,890,000원</td></tr>
+        <tr><td>4,036,017원 (예시)</td><td>1,536,017원</td><td>307,203원</td><td>30,720원</td><td>337,923원</td><td>3,698,094원</td></tr>
+        <tr><td>5,036,017원</td><td>2,536,017원</td><td>507,203원</td><td>50,720원</td><td>557,923원</td><td>4,478,094원</td></tr>
+        <tr><td>10,000,000원</td><td>7,500,000원</td><td>1,500,000원</td><td>150,000원</td><td>1,650,000원</td><td>8,350,000원</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small" style="color:var(--muted)">실제 해외주식 양도소득세는 필요경비·환율 적용 기준·미국 원천징수·손익통산 방법(선입선출 등)에 따라 달라질 수 있습니다. 위 표는 확장의 계산식을 그대로 적용한 참고값입니다.</p>
+
+  <h2>CSV 형식과 EUC-KR 내보내기·가져오기</h2>
+  <pre class="sample">종목 티커,매도일,수량,통화,매수가,매도가,매매수수료,적용 환율,실현손익(통화),실현손익(원),수익률(%),메모
+<b>NVDA</b>,2026-01-22,20,USD,118.5,142,6.5,1385,<i>463.5</i>,641948,19.50,1차 익절 · 20주
+<b>TSLA</b>,2026-03-13,8,USD,352,318,4.8,1404,<i>-276.8</i>,-388627,-9.81,손절
+<b>PLTR</b>,2026-07-10,50,KRW,18500,21300,2500,1,<i>137500</i>,137500,14.82,원화 환산 입력</pre>
+  <p class="small" style="color:var(--muted)">열은 12개입니다. <strong>EUC-KR CSV</strong>는 한국 엑셀에서 한글이 깨지지 않는 형식(CP949)이고, <strong>UTF-8 CSV</strong>는 BOM을 붙여 구글시트·메모장에서 바로 열립니다.
+  가져오기는 EUC-KR과 UTF-8(BOM 포함)을 모두 읽으며, 이미 계산된 실현손익(통화)·실현손익(원)·수익률 열은 무시하고 종목 티커·매도일·수량·통화·매수가·매도가·매매수수료·적용 환율·메모를 읽습니다.
+  형식이 맞지 않는 행(잘못된 티커·날짜, 수량 0 이하, 가격 없음, USD인데 환율 없음)은 건너뛰고 개수를 알려 줍니다.</p>
+
+  <h2 id="install">설치 방법 (2분)</h2>
+  <div class="tool-grid">
+    <div class="tool-card">
+      <ol class="steps">
+        <li><strong>ZIP 풀기</strong> — 내려받은 파일의 압축을 풀면 <code class="f">us-stock-tax-tracker</code> 폴더가 나옵니다.</li>
+        <li><strong>확장 페이지 열기</strong> — 크롬 주소창에 <code class="f">chrome://extensions</code>를 입력합니다. 엣지·브레이브·웨일도 같은 방식입니다.</li>
+        <li><strong>개발자 모드 켜기</strong> — 오른쪽 위 스위치를 켭니다.</li>
+        <li><strong>압축해제된 확장 로드</strong> — <code class="f">Load unpacked</code>를 누르고 1번의 폴더를 고릅니다.</li>
+        <li><strong>고정하고 열기</strong> — 툴바의 퍼즐 아이콘에서 압정을 눌러 고정한 뒤 아이콘을 클릭합니다.</li>
+      </ol>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">업데이트·문제 해결</span>
+      <h3>설치가 안 될 때</h3>
+      <p><strong>“Manifest file is missing or unreadable”</strong> — 폴더를 잘못 골랐을 때 나옵니다. <code class="f">manifest.json</code>이 바로 들어 있는 <code class="f">us-stock-tax-tracker</code> 폴더를 고르세요.</p>
+      <p><strong>처음에 보이는 화면</strong> — 빈 목록입니다. 매매 기록 카드의 <strong>예시 데이터</strong>를 누르면 18개 예시(2026년 15건 · 2025년 3건)가 들어오고, 내보내기 탭의 <strong>전체 지우기</strong>로 모두 지운 뒤 시작하면 됩니다.</p>
+      <p class="meta">최신 Chromium 브라우저(Chrome, Edge, Brave, Whale)에서 동작합니다.</p>
+    </div>
+  </div>
+
+  <h2>프라이버시</h2>
+  <ul class="privacy-list">
+    <li><strong>권한</strong> — <code class="f">storage</code> 하나. host 권한·tabs·콘텐츠 스크립트를 요청하지 않습니다.</li>
+    <li><strong>네트워크</strong> — 없음. 팝업·스크립트·아이콘이 프로그램의 전부이며, 어떤 요청도 보내지 않습니다. 환율도 자동으로 가져오지 않고 직접 입력합니다.</li>
+    <li><strong>계정</strong> — 없음. 가입·동기화·분석·광고가 없습니다.</li>
+    <li><strong>툴바 배지</strong> — 백그라운드 서비스 워커가 같은 로컬 저장소만 읽어 올해 남은 비과세 한도(만원) 또는 '과세'를 아이콘에 표시합니다.</li>
+    <li><strong>저장 위치</strong> — 이 브라우저의 확장 저장소(<code class="f">chrome.storage.local</code>). 다른 기기와 자동으로 공유되지 않습니다.</li>
+    <li><strong>삭제</strong> — 내보내기 탭의 <strong>전체 지우기</strong>(두 번 누르면 적용) 또는 확장 삭제. 삭제하면 저장된 매매 기록이 함께 사라집니다.</li>
+  </ul>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="faq">
+    <details><summary>250만원 기본공제와 22% 세액은 어떻게 계산되나요?</summary><p>해외주식 양도소득은 매도일이 같은 해인 실현손익을 모두 합산한 뒤 250만원을 뺀 금액(과세표준)에 22%를 적용합니다. 양도소득세는 과세표준의 20%(원 단위 절사), 지방소득세는 양도소득세의 10%(= 과세표준의 2%)입니다. 예를 들어 2026년 실현손익이 4,036,017원이면 과세표준은 1,536,017원, 양도소득세 307,203원 + 지방소득세 30,720원 = 예상 세액 337,923원입니다.</p></details>
+    <details><summary>실현손익은 어떻게 계산하나요? (USD·KRW·수수료·환율)</summary><p>실현손익 = (매도금액 − 매수금액 − 매매수수료) × 적용 환율입니다. 달러 거래는 달러 금액을 센트 단위로 반올림한 뒤 입력한 적용 환율을 곱해 원화로 바꾸고, 원화 거래는 그대로 계산합니다. 수익률은 실현손익 ÷ (매수금액 + 수수료)로 표시합니다. 환율은 자동으로 가져오지 않으며 거래마다 직접 입력한 값을 씁니다.</p></details>
+    <details><summary>잔여 비과세 한도(익절·손절 여력)는 무슨 뜻인가요?</summary><p>올해 실현손익이 아직 250만원에 못 미치면 그 차액만큼 세금 없이 더 실현할 수 있는 이익(익절 여력)이 남아 있습니다. 실현 손실이 있으면 그만큼 한도가 늘어나고, 이미 250만원을 넘었다면 &#x27;세금 0까지 필요 손실&#x27;(손절 여력)을 초과분만큼 보여 줍니다. 진행률 바는 실현손익이 250만원의 몇 %인지 나타냅니다.</p></details>
+    <details><summary>손익통산(Loss Harvesting) 시뮬레이터는 어떻게 쓰나요?</summary><p>&#x27;손익통산 시뮬레이터&#x27; 탭에서 추가로 실현할 것으로 예상되는 손익(원, 손실은 음수)을 입력하거나 빠른 버튼(−100만·−50만·−20만·+50만·+100만)을 누르면, 적용 전후의 실현손익·과세표준·예상 세액·세후 실현손익을 나란히 비교하고 절세액(또는 증가 세액)을 보여 줍니다. &#x27;세금 0으로 되돌리기&#x27; 버튼은 초과분만큼의 손실을, &#x27;비과세 한도까지 채우기&#x27; 버튼은 남은 한도만큼의 이익을 자동으로 넣습니다.</p></details>
+    <details><summary>연도별 합산과 차트는 무엇을 보여 주나요?</summary><p>과세 연도 선택으로 연도별 실현손익·과세표준·예상 세액을 따로 볼 수 있고, 연도별 요약 표에 모든 연도가 함께 나옵니다. 손익 리포트에는 종목별 실현손익 막대, 250만원 공제 대비 누적 추이(매도일 순, 공제 한도선과 초과 구간 표시), 종목별 손익 비중 도넛, 종목별 요약 표가 들어 있습니다.</p></details>
+    <details><summary>CSV 가져오기·내보내기는 어떤 형식인가요?</summary><p>종목 티커, 매도일, 수량, 통화, 매수가, 매도가, 매매수수료, 적용 환율, 실현손익(통화), 실현손익(원), 수익률(%), 메모 12개 열입니다. EUC-KR은 한국 엑셀에서 한글이 깨지지 않는 형식(CP949)이고 UTF-8은 BOM을 붙여 구글시트·메모장에서 바로 열립니다. 내보낸 CSV를 엑셀에서 고쳐 다시 가져오면 목록이 그 내용으로 바뀌고, 형식이 맞지 않는 행은 건너뛰고 개수를 알려 줍니다.</p></details>
+    <details><summary>툴바 배지와 100% 로컬 동작은 어떻게 되나요?</summary><p>요청 권한은 storage 하나뿐이고 host 권한·콘텐츠 스크립트·분석·광고가 없으며 외부 네트워크 요청을 보내지 않습니다. 입력한 매매 기록은 이 브라우저의 chrome.storage.local에만 저장됩니다. 툴바 배지는 올해 남은 비과세 한도를 만원 단위 숫자로 보여 주고, 올해 순실현손익이 250만원을 넘으면 &#x27;과세&#x27;로 바뀝니다.</p></details>
+    <details><summary>이 계산은 실제 세금과 같은가요? 가격과 환불은요?</summary><p>아닙니다. 참고용 모의 계산 도구이며 세무·법률 자문이나 자본시장법상 투자 권유가 아닙니다. 실제 신고는 홈택스·증권사 양도소득세 계산내역 및 세무사 확인을 거쳐야 하며, 필요경비·환율 적용 기준·미국 원천징수 등에 따라 실제 세액은 달라질 수 있습니다. 검로드에서 5달러에 판매하며 설치 후 계정 로그인은 필요 없고, 30일 안에는 영수증에 회신하면 전액 환불됩니다.</p></details>
+  </div>
+
+  <h2>함께 보면 좋은 것</h2>
+  <div class="rel">
+    <a href="/us-stock-tax-calculator/"><strong>미국주식 양도소득세·손익통산 계산기 (무료 웹 계산기)</strong><span>브라우저에서 바로 쓰는 무료 계산기 — 종목별 매수·매도 금액을 넣어 예상 세액과 손익통산 절세액을 확인하세요.</span></a>
+    <a href="/guide-loss-harvesting.html"><strong>연말 손익통산(Loss Harvesting) 절세 가이드</strong><span>손실을 실현해 이익과 상계하는 방법, T+1 결제와 연말 기준일, 주의할 점을 정리했습니다.</span></a>
+    <a href="/guide-capital-gains-tax.html"><strong>미국주식 양도소득세 완벽 가이드</strong><span>과세 대상, 22% 세율 구조, 취득가액과 필요경비, 환율 적용 기준일, 선입선출과 이동평균의 차이까지.</span></a>
+    <a href="/yearend-tax-calculator/"><strong>2026 연말정산 환급액 계산기</strong><span>연말정산 예상 환급액과 공제 항목을 함께 확인하세요.</span></a>
+    <a href="/pension-cap-tracker-extension/"><strong>연금저축·IRP·ISA 납입 한도 트래커 ($5)</strong><span>600만·900만·ISA 1억 한도와 16.5%/13.2% 예상 절감액을 한 팝업에서.</span></a>
+    <a href="https://www.jaenung.net/view/129646" target="_blank" rel="noopener"><strong>미국주식 포트폴리오·양도소득세 자동계산 엑셀 템플릿 (재능넷 19,000원)</strong><span>이 사이트 운영자가 직접 판매하는 자체 제작 엑셀 템플릿입니다 — 제휴 링크가 아닙니다.</span></a>
+    <a href="https://www.jaenung.net/view/129645" target="_blank" rel="noopener"><strong>2026 자동화 가계부·월말결산 엑셀 템플릿 (재능넷 19,000원)</strong><span>이 사이트 운영자가 직접 판매하는 자체 제작 엑셀 템플릿입니다 — 제휴 링크가 아닙니다.</span></a>
+  </div>
+  <p class="small" style="color:var(--muted)">위 재능넷 상품 2종은 이 사이트 운영자가 직접 제작·판매하는 자체 상품이며 제휴 링크가 아닙니다. 가격·구성·환불 조건은 각 판매 페이지의 최신 안내를 확인하세요.</p>
+
+  <section class="tool-grid" style="margin-top:18px">
+    <div class="tool-card">
+      <span class="tagline">v1.0.0 · 2026-12-20</span>
+      <h3>이 버전에서 확인한 것</h3>
+      <p>실제 크로미움에 확장을 로드해 팝업 <strong>249개 항목</strong>, 배포 ZIP <strong>72개 항목</strong>, 총 <strong>321개 자동 검사</strong>를 통과했습니다.
+      세액·과세표준·진행률·손익통산 기대값은 이 페이지와 별도로 작성한 파이썬 모델에서 가져와 대조했고, 18개 예시 데이터·250만원 경계값·EUC-KR/UTF-8 CSV 왕복·JSON 복원·툴바 배지를 실제 팝업에서 확인했습니다.</p>
+      <p class="meta">외부 요청 0건, 콘솔 오류 0건, 780px·420px 가로 넘침 0건, 저장 후 새로고침 유지까지 확인했습니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">만든 방식</span>
+      <h3>100% 자체 제작</h3>
+      <p>화면·계산 엔진·CSV 가져오기 파서·EUC-KR 변환기·차트·아이콘·커버를 모두 직접 만들었습니다. 외부 이미지·아이콘 세트·타사 코드·생성형 AI 이미지가 들어 있지 않고, 폰트는 시스템 폰트만 씁니다.</p>
+      <p class="meta">수록된 18개 예시 데이터는 기능을 보여 주기 위한 가상의 샘플입니다.</p>
+    </div>
+  </section>
+
+  <div class="ad-slot">광고 영역 (하단)</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><strong>희철리서치랩</strong> · 생활·재테크 계산기와 직접 만든 디지털 상품</p>
+    <p><a href="/">홈</a> · <a href="/about.html">소개</a> · <a href="/privacy.html">개인정보처리방침</a> · <a href="https://bunkerfree2.gumroad.com/l/us-stock-tax-tracker-extension" target="_blank" rel="noopener">Gumroad 상품 페이지</a></p>
+    <p class="small">해외주식 양도세 &amp; 손익통산 250만원 트래커 v1.0.0 · 2026-12-20 · 참고용 모의 계산 도구 · 세무·법률 자문 아님</p>
+  </div>
+</footer>
+
+</body>
+</html>
