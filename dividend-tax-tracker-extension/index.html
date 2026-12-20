@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>국내·미국 주식 배당금 &amp; 금융소득 2,000만원 종합과세 트래커 — 크롬 확장프로그램 (배당 원천징수 15.4%·미국 15% · 2,000만원 진행률 · 월별 SVG 차트)</title>
+  <meta name="description" content="국내·미국 주식 배당금을 기록하면 원천징수(국내 15.4%·미국 15%)·실수령액과 금융소득 2,000만원 종합과세 기준선 진행률을 계산하는 크롬 확장프로그램. 월별 배당금 SVG 차트, 비교과세 시뮬레이터, 한국어·영어, EUC-KR CSV 내보내기·가져오기, JSON 백업, 100% 로컬(권한 storage 하나)." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/dividend-tax-tracker-extension/" />
+  <meta property="og:title" content="국내·미국 주식 배당금 &amp; 금융소득 2,000만원 종합과세 트래커 — 크롬 확장프로그램" />
+  <meta property="og:description" content="배당 입금을 기록하면 국내 15.4%·미국 15% 원천징수와 2,000만원 기준선 진행률이 한눈에. 월별 SVG 차트, 비교과세 시뮬레이터, 데이터는 브라우저에만 저장됩니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freebunker93-lab.github.io/dividend-tax-tracker-extension/" />
+  <meta property="og:image" content="https://freebunker93-lab.github.io/dividend-tax-tracker-extension/img/cover-1280x720.png" />
+  <meta property="og:site_name" content="희철리서치랩 생활·재테크 계산기" />
+  <link rel="icon" href="/dividend-tax-tracker-extension/img/icon128.png" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6977259248859342" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "국내·미국 주식 배당금 & 금융소득 2,000만원 종합과세 트래커 (Dividend & 20M Tax Tracker)",
+  "url": "https://freebunker93-lab.github.io/dividend-tax-tracker-extension/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Chrome, Edge, Brave, Whale (Chromium)",
+  "softwareVersion": "1.0.0",
+  "inLanguage": [
+    "ko",
+    "en"
+  ],
+  "description": "배당 입금을 기록하면 국내 15.4%(소득세 14% + 지방소득세 1.4%)·미국 15%(한·미 조세조약) 원천징수와 실수령액을 계산하고, 연간 금융소득(배당+이자)의 2,000만원 종합과세 기준선 진행률을 보여 주는 크롬 확장프로그램. 월별 배당금 SVG 차트, 비교과세 시뮬레이터, 한국어·영어 UI, EUC-KR CSV 내보내기·가져오기, JSON 백업.",
+  "featureList": "국내·미국 배당 기록(종목·시장·지급일·세전 배당금·환율·미국 원천징수율·수령 경로·메모) 추가·수정·삭제, 국내 원천징수 14% + 지방소득세 1.4% = 15.4% 자동 계산, 미국 원천징수 기본 15%(조세조약·W-8BEN, 0~30% 수정)와 원화 환산, 미국 배당 국내 추가 원천징수 여부(소득세법 제129조 제4항), 금융소득 2,000만원 종합과세 기준선 진행률 바·남은 한도·초과액, 해외 증권사 직접 수령 국외 배당 신고 경고, 월별 배당금 수령액 SVG 누적 막대 차트, 국내·미국 구성 도넛, 종목별 Top 8 막대, 종합과세 비교과세 시뮬레이터(소득세법 제62조, 배당가산·배당세액공제·지방소득세·기납부 원천징수), 한국어·영어 전환, EUC-KR·UTF-8 BOM CSV 내보내기와 가져오기, JSON 백업·복원, 툴바 배지",
+  "offers": {
+    "@type": "Offer",
+    "price": "5",
+    "priceCurrency": "USD",
+    "url": "https://bunkerfree2.gumroad.com/l/dividend-tax-tracker-extension"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "희철리서치랩"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "국내 배당 원천징수 15.4%는 어떻게 계산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "국내 배당은 소득세 14%(소득세법 제129조 제1항 제2호 나목)와 그 10%인 개인지방소득세 1.4%(지방세법 제103조의13 제1항)를 합친 15.4%가 원천징수됩니다. 배당금 100,000원이면 소득세 14,000원, 지방소득세 1,400원을 뺀 84,600원이 들어옵니다. 확장은 소득세 = floor(배당금 × 14%), 지방소득세 = floor(소득세 × 10%)로 계산하고 원 미만은 버립니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "미국 배당의 15% 원천징수와 환율은 어떻게 반영되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "한·미 조세조약 제12조에 따라 일반 배당은 W-8BEN을 제출한 한국 거주자에게 15% 제한세율이 적용됩니다. 확장은 미국 원천징수 = round(배당금(USD) × 원천징수율, 센트 단위)로 계산하며, 원천징수율은 기본 15%이고 0~30% 사이에서 직접 수정할 수 있습니다(조약 미적용 시 미국 기본 30%). 원화 금액은 입력한 환율(원/달러)을 곱해 환산합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "미국 배당에 국내에서 세금을 또 떼나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "국내 증권사를 통해 받는 미국 배당은 국내 원천징수세율 14%에서 외국에서 낸 세액을 뺀 금액만 원천징수합니다(소득세법 제129조 제4항). 미국 원천징수가 15%면 14%보다 크므로 국내 추가 원천징수는 0원입니다. 반면 해외 증권사에서 직접 받은 국외 배당은 국내에서 원천징수되지 않아 2,000만원 이하라도 종합소득세 확정신고 대상이며, 확장은 해당 행이 있으면 경고를 표시합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "금융소득 2,000만원 기준선은 무엇을 더하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "배당만 세는 것이 아닙니다. 이자소득과 배당소득(세전 금액)의 합계가 연 2,000만원을 초과하면 초과분이 다른 종합소득과 합산되어 종합과세됩니다(소득세법 제14조 제3항 제6호). 확장은 국내·미국 배당의 세전 원화 환산액과 '연간 이자소득' 입력값을 더해 진행률 바와 남은 한도·초과액을 보여 주고, 2,000만원 이하이고 국내에서 원천징수된 소득은 15.4% 원천징수로 납세가 종결됨을 안내합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2,000만원을 넘으면 세금은 얼마나 늘어나나요? 시뮬레이터는 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "금융소득이 2,000만원을 넘으면 소득세법 제62조 비교과세로 ① 2,000만원 × 14% + (초과 금융소득 + 배당가산액 + 다른 종합소득 과세표준) × 기본세율(6~45%) − 배당세액공제와 ② 금융소득 × 14% + 다른 종합소득 산출세액 중 큰 금액을 적용합니다. 배당가산은 기준금액을 초과하는 국내 배당에만 2026년 10%(2027년부터 11%) 붙고 기준금액은 이자 → 미국 배당 → 국내 배당 순으로 채웁니다(시행령 제116조의2). 확장은 여기에 개인지방소득세 10%를 더하고 기납부 국내 원천징수를 빼 '예상 추가 납부'를 보여 줍니다. 예시 15건에 이자 9,000,000원·다른 종합소득 과세표준 45,000,000원을 넣으면 추가 납부 예상액은 7,873,456원입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "시뮬레이터에 반영하지 않은 것은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "외국납부세액공제(소득세법 제57조: 한도 = 종합소득산출세액 × 국외원천소득 ÷ 종합소득금액, 초과분 10년 이월), 고배당기업 배당소득 분리과세(조특법 제104조의27, 2026년 시행·신청 선택제), ISA·비과세·분리과세 금융소득, 건강보험료, 각종 세액공제·감면, 소득공제를 반영하지 않았습니다. 입력하는 다른 종합소득 과세표준은 소득공제를 반영한 뒤의 값입니다. 실제 납부세액은 원천징수영수증·홈택스·세무 전문가 확인으로 확정하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "월별 차트와 CSV에는 무엇이 들어가나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "배당 리포트는 월별 배당금 수령액을 국내(틸)·미국(코랄) 누적 막대 12개로 그리고 막대 위에 그 달의 세전 합계를 표시하며, 국내·미국 구성 도넛과 종목별 Top 8 막대를 함께 보여 줍니다. CSV는 12열(종목명, 시장, 지급일, 배당금(입력통화), 환율(원/달러), 미국 원천징수율(%), 미국 수령 경로, 원화 환산 배당금(원), 원천징수세액(원), 실수령액(원), 실효세율(%), 메모)이고 EUC-KR(한국 엑셀용)·UTF-8 BOM으로 내보낼 수 있으며, 엑셀에서 고친 CSV를 다시 가져올 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "툴바 배지와 100% 로컬 동작은 어떻게 되나요? 가격과 환불은요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "요청 권한은 storage 하나뿐이고 host 권한·콘텐츠 스크립트·분석·광고가 없으며 외부 네트워크 요청을 보내지 않습니다. 입력한 배당 기록과 설정은 이 브라우저의 확장 저장소에만 저장됩니다. 툴바 배지는 선택 연도 금융소득의 2,000만원 기준선 사용률(예: 72%, 70% 이상 앰버)을 보여 주고 기준을 넘으면 '초과'로 바뀝니다. 검로드에서 5달러에 판매하며 설치 후 계정 로그인은 필요 없고, 30일 안에는 영수증에 회신하면 전액 환불됩니다. 참고용 배당 기록·모의 계산 도구이며 세무·법률·투자 자문이 아닙니다."
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+    .hero h1 { margin-bottom: 6px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 20px; }
+    .chips span { font-size: 13px; font-weight: 700; color: var(--text); background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 6px 13px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0 8px; }
+    .cta-row .small { font-size: 12.5px; color: var(--muted); }
+    .screens { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 800px) { .screens { grid-template-columns: 1fr; } }
+    .shot { margin: 0; }
+    .shot img { width: 100%; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 8px 24px rgba(16, 26, 60, .10); }
+    .shot.wide { margin: 18px 0 6px; }
+    .shot.wide img { max-width: 780px; }
+    .shot figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
+    .tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 700px) { .tool-grid { grid-template-columns: 1fr; } }
+    .tool-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px 17px; box-shadow: var(--shadow); }
+    .tool-card h3 { margin: 4px 0 8px; font-size: 16px; }
+    .tool-card p { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+    .tool-card .tagline { display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: .02em; color: #0a544d; background: #dff5f1; border-radius: 999px; padding: 3px 9px; }
+    .tool-card .meta { font-size: 12.5px; color: #7d879d; margin: 0; }
+    .steps { counter-reset: s; list-style: none; padding: 0; }
+    .steps li { counter-increment: s; position: relative; padding-left: 44px; margin-bottom: 14px; }
+    .steps li::before { content: counter(s); position: absolute; left: 0; top: -2px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: #e8edff; color: #1b2559; font-weight: 800; font-size: 13px; }
+    code.f { background: #f2f3f7; border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; font-size: 13px; }
+    table.calc { width: 100%; border-collapse: collapse; }
+    table.calc th, table.calc td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; font-size: 14px; vertical-align: top; }
+    table.calc th { color: var(--muted); font-size: 12.5px; }
+    .table-scroll { overflow-x: auto; }
+    .privacy-list { padding-left: 20px; }
+    .privacy-list li { font-size: 14.5px; }
+    .faq details { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 9px; }
+    .faq summary { cursor: pointer; font-weight: 800; font-size: 14.5px; }
+    .faq details p { margin: 9px 0 0; }
+    .rel { display: grid; gap: 10px; }
+    .rel a { display: block; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 13px 15px; }
+    .rel a strong { display: block; font-size: 14.8px; color: var(--primary); }
+    .rel a span { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+    pre.sample { background: #101a30; color: #dfe7ff; border-radius: 12px; padding: 14px 16px; font-size: 13px; overflow-x: auto; line-height: 1.55; }
+    pre.sample b { color: #6fe3c0; font-weight: 700; }
+    pre.sample i { color: #f2b73d; font-style: normal; }
+    main, p, li, td, th { word-break: keep-all; }
+    .ad-slot { margin: 18px 0; }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>희철리서치랩</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/us-stock-tax-calculator/">미국주식 양도세</a>
+      <a href="/pension-tax-credit-calculator/">연금 세액공제</a>
+      <a href="/us-stock-tax-tracker-extension/">양도세 확장</a>
+      <a href="/dividend-tax-tracker-extension/" aria-current="page">배당세 확장</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">Chrome 확장프로그램 · v1.0.0 · Manifest V3 · $5</span>
+    <h1>배당금 기록으로 2,000만원 종합과세까지</h1>
+    <p class="lead">
+      국내·미국 주식 <strong>배당금</strong>을 한 팝업에서 기록하는 <strong>배당금 &amp; 금융소득 2,000만원 종합과세 트래커</strong>입니다.
+      배당금(세전)을 넣으면 <strong>국내 원천징수 15.4%</strong>(소득세 14% + 지방소득세 1.4%)와 <strong>미국 원천징수 15%</strong>(한·미 조세조약·W-8BEN)가 자동 계산되고,
+      <strong>금융소득(배당+이자) 2,000만원 기준선 진행률</strong>이 바로 보입니다.
+      <strong>월별 배당금 SVG 차트</strong>, <strong>비교과세 시뮬레이터</strong>, <strong>한국어·영어 전환</strong>, <strong>EUC-KR CSV 내보내기·가져오기</strong>, <strong>JSON 백업</strong>까지 지원합니다.
+      요청 권한은 <strong>storage 하나</strong>, 네트워크 요청은 <strong>0건</strong>입니다.
+    </p>
+    <div class="chips">
+      <span>국내 15.4% · 미국 15% 원천징수</span>
+      <span>2,000만원 기준선 진행률</span>
+      <span>월별 배당금 SVG 차트</span>
+      <span>종합과세 비교과세 시뮬레이터</span>
+      <span>해외 증권사 신고 경고</span>
+      <span>한국어·영어 · EUC-KR CSV · JSON 백업</span>
+      <span>권한 storage 하나 · 100% 로컬</span>
+      <span>툴바 배지 (기준선 사용률 · 초과)</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn" href="https://bunkerfree2.gumroad.com/l/dividend-tax-tracker-extension" target="_blank" rel="noopener">Gumroad에서 내려받기 ($5)</a>
+      <a class="btn secondary" href="#install">설치 방법 보기</a>
+      <span class="small">ZIP 63.2KB · 한국어/영어 UI · 설치 후 계정 로그인 없음</span>
+    </div>
+  </section>
+
+  <div class="note" role="note">
+    <strong>참고용 배당 기록·모의 계산 도구입니다.</strong> 세무·법률·투자 자문이 아닙니다.
+    국내 배당 원천징수 15.4%(소득세 14% + 지방소득세 1.4%)와 미국 원천징수 기본 15%(한·미 조세조약 제12조, W-8BEN)는 세법·조약을 단순화한 참고 모델입니다.
+    금융소득 2,000만원 초과 시 세액은 소득세법 제62조 비교과세를 따르며, 외국납부세액공제·고배당기업 분리과세·ISA·건강보험료 등은 시뮬레이터에 반영하지 않았습니다.
+    실제 세액은 금융회사 원천징수영수증과 국세청 홈택스(126)·세무 전문가 확인으로 확정하세요.
+    확인일은 2026-12-21입니다.
+  </div>
+
+  <div class="ad-slot">광고 영역 (상단)</div>
+
+  <h2>화면 미리보기</h2>
+  <section class="screens">
+    <figure class="shot">
+      <img src="/dividend-tax-tracker-extension/img/popup-rec.png" width="780" height="600" loading="lazy"
+           alt="배당 기록 화면 — 올해 배당금 13,152,060원, 원천징수 2,013,769원, 실수령 11,138,291원, 금융소득 14,352,060원, 2,000만원 기준선 71.8%, 남은 한도 5,647,940원" />
+      <figcaption><strong>① 배당 기록</strong> — 올해 배당·원천징수·실수령·월평균 카드와 금융소득 2,000만원 기준선 진행률(71.8%), 해외 증권사 직접 수령 경고.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="/dividend-tax-tracker-extension/img/popup-report.png" width="780" height="600" loading="lazy"
+           alt="배당 리포트 화면 — 총 배당금 13,152,060원, 원천징수 2,013,769원, 실수령 11,138,291원, 최다 배당 월 8월, 월별 배당금 수령액 누적 막대 차트" />
+      <figcaption><strong>② 배당 리포트</strong> — KPI 카드 4개와 월별 배당금 수령액 SVG 차트(국내 틸·미국 코랄 누적 막대, 막대 위 월 합계).</figcaption>
+    </figure>
+  </section>
+  <figure class="shot wide">
+    <img src="/dividend-tax-tracker-extension/img/popup-charts.png" width="780" height="600" loading="lazy"
+         alt="국내·미국 배당 구성 도넛(국내 77.9%·미국 22.1%)과 종목별 배당금 Top 8 막대 차트" />
+    <figcaption><strong>③ 국내·미국 구성 · 종목별 Top 8</strong> — 국내 10,240,000원(77.9%)·미국 2,912,060원(22.1%) 도넛과 종목별 배당금 막대(삼성전자 546만원 등).</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/dividend-tax-tracker-extension/img/popup-sim.png" width="780" height="600" loading="lazy"
+         alt="금융소득 2,000만원 초과 시 종합과세 시뮬레이터 — 예상 추가 납부 7,873,456원, ① 종합과세 8,429,883원, ② 분리과세 상당 8,591,288원" />
+    <figcaption><strong>④ 종합과세 시뮬레이터</strong> — 소득세법 제62조 비교과세로 ①·②를 계산해 큰 금액을 적용하고, 지방소득세 10%와 기납부 국내 원천징수를 차감한 예상 추가 납부를 보여 줍니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/dividend-tax-tracker-extension/img/popup-list.png" width="780" height="600" loading="lazy"
+         alt="저장한 배당 기록 목록 — 지급일·배당금(세전)·원천징수·실수령액과 미국 배당 USD 환산 행" />
+    <figcaption><strong>⑤ 저장한 배당 기록</strong> — 국내·미국 행을 지급일·금액·종목명 순으로 정렬하고, 미국 배당은 US$ 금액과 환율, 원천징수율을 함께 표시합니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/dividend-tax-tracker-extension/img/popup-export.png" width="780" height="600" loading="lazy"
+         alt="내보내기·가져오기 화면 — CSV 다운로드(EUC-KR·엑셀용), CSV 다운로드(UTF-8 BOM), JSON 백업 다운로드, CSV 가져오기, JSON 백업 복원, 전체 지우기" />
+    <figcaption><strong>⑥ 내보내기 · 가져오기</strong> — EUC-KR CSV(한국 엑셀용), UTF-8 BOM CSV, 엑셀에서 고친 CSV 다시 가져오기, JSON 백업과 복원(설정 포함).</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/dividend-tax-tracker-extension/img/popup-en.png" width="780" height="600" loading="lazy"
+         alt="영어 UI 배당 기록 화면 — ₩13,152,060 gross dividends, ₩2,013,769 withheld, ₩11,138,291 net, 71.8% of the ₩20,000,000 threshold" />
+    <figcaption><strong>⑦ 한국어 · 영어 전환</strong> — 버튼 하나로 화면·표·차트·CSV 헤더·툴바 배지까지 영어로 바뀌고, 선택한 언어는 다음에 열 때도 유지됩니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/dividend-tax-tracker-extension/img/popup-over.png" width="780" height="600" loading="lazy"
+         alt="2,000만원 기준선 초과 화면 — 금융소득 110.8%, 2,152,060원 초과, 종합과세 대상, 진행률 바 빨간색 100%" />
+    <figcaption><strong>⑧ 기준선 초과 상태</strong> — 이자소득을 9,000,000원으로 바꾸면 금융소득 22,152,060원(110.8%)으로 기준선을 넘어 진행률 바가 빨간색 100%가 되고, 상태가 '종합과세 대상', 남은 한도 자리에 '+2,152,060원'이 표시됩니다.</figcaption>
+  </figure>
+
+  <h2>왜 만들었나 — 배당은 원천징수로 끝나지 않습니다</h2>
+  <pre class="sample">예시 15건 · 2026년 귀속 (국내 10건 + 미국 5건) + 연간 이자소득 1,200,000원
+세전 배당 <b>13,152,060원</b> · 원천징수 <b>2,013,769원</b> (실효세율 15.31%) · 실수령 <b>11,138,291원</b>
+국내 10,240,000원 (15.4% = 14% + 1.4%) · 미국 US$2,110 @환율 (15% → US$316.50)
+미국 배당 1건은 해외 증권사 직접 수령 <i>US$950 → 2,000만원 이하라도 종합소득세 확정신고 대상</i>
+금융소득 14,352,060원 → 2,000만원 기준선의 <b>71.8%</b> · 남은 한도 5,647,940원
+최다 배당 월 <b>8월</b> 2,889,100원 · 최대 종목 <b>삼성전자</b> 5,460,000원 (41.5%)
+기준 초과 예시(이자 9,000,000원 + 과세표준 45,000,000원) → 예상 추가 납부 <b>7,873,456원</b></pre>
+  <p class="small" style="color:var(--muted)">국내 증권사 앱은 배당을 <strong>세후 금액</strong>으로 보여 주고, 연간 이자·배당 합계와 2,000만원 기준선은 따로 계산해야 합니다.
+  이 확장은 <strong>종목·시장·지급일·세전 배당금·환율·원천징수율</strong>만 넣으면 <strong>원천징수·실수령·금융소득 합계·2,000만원 진행률·월별 배당 차트</strong>를 저절로 계산하고,
+  기준을 넘으면 <strong>비교과세 참고 세액</strong>까지 보여 줍니다. 위 숫자는 확장 안에 들어 있는 15건 예시 데이터이며 실제 보유 종목이 아닙니다.</p>
+
+  <h2>이럴 때 씁니다</h2>
+  <div class="tool-grid">
+    <div class="tool-card">
+      <span class="tagline">국내 배당 15.4%</span>
+      <h3>배당금에서 얼마가 빠지나</h3>
+      <p>국내 배당은 소득세 14% + 개인지방소득세 1.4% = 15.4%가 원천징수됩니다. 배당금 100,000원이면 15,400원이 빠지고 84,600원이 들어옵니다. 원천징수·실수령·실효세율이 행마다 자동으로 표시됩니다.</p>
+      <p class="meta">원 미만은 버림(floor)으로 단순화했습니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">미국 배당 15%</span>
+      <h3>달러 배당과 환율을 원화로</h3>
+      <p>배당금을 US$로 넣고 환율(원/달러)을 입력하면 원화 환산 배당금·원천징수·실수령액이 계산됩니다. 원천징수율은 한·미 조세조약 제12조의 15%가 기본이며 0~30%에서 직접 고칠 수 있습니다.</p>
+      <p class="meta">미국 원천징수(15%)가 국내 원천징수세율(14%)보다 크면 국내 추가 원천징수는 0원입니다(소득세법 제129조 제4항).</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">2,000만원 기준선</span>
+      <h3>금융소득이 기준선에 얼마나 가까운가</h3>
+      <p>배당(세전 원화 환산)과 연간 이자소득(직접 입력)을 더해 연 2,000만원 기준선의 진행률·남은 한도·초과액을 보여 줍니다. 기준은 배당만이 아니라 이자+배당 합계입니다.</p>
+      <p class="meta">2,000만원 이하이고 국내에서 원천징수된 소득은 15.4% 원천징수로 납세가 종결됩니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">해외 증권사 경고</span>
+      <h3>직접 받은 국외 배당은 신고 대상</h3>
+      <p>미국 배당의 수령 경로를 '국내 증권사'와 '해외 증권사'로 구분합니다. 해외 증권사에서 직접 받은 국외 배당이 있으면 2,000만원 이하라도 종합소득세 확정신고 대상임을 경고합니다.</p>
+      <p class="meta">국세청 「해외주식과 세금」 Ⅲ-3, 소득세법 제14조 제3항 제6호.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">종합과세 시뮬레이터</span>
+      <h3>기준을 넘으면 세금은 얼마나 늘까</h3>
+      <p>소득세법 제62조 비교과세로 ① 종합과세 방식과 ② 분리과세 상당 방식(하한)을 계산해 큰 금액을 적용합니다. 다른 종합소득 과세표준을 넣으면 한계세율과 예상 추가 납부(국세+지방세, 외국납부세액공제 전)를 보여 줍니다.</p>
+      <p class="meta">배당가산 10%(2026년 지급분)·11%(2027년부터)는 기준금액을 넘는 국내 배당에만 적용합니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">차트·CSV·백업</span>
+      <h3>월별로 보고, 엑셀에서 고쳐 다시 가져오기</h3>
+      <p>월별 배당금 수령액 누적 막대, 국내·미국 구성 도넛, 종목별 Top 8 막대를 SVG로 그립니다. 12열 CSV를 EUC-KR·UTF-8 BOM으로 내보내고 가져오며, JSON 백업·복원과 2단계 전체 지우기를 지원합니다.</p>
+      <p class="meta">한국어·영어 전환, 툴바 배지(기준선 사용률 72%·초과).</p>
+    </div>
+  </div>
+
+  <h2>숫자를 읽는 법</h2>
+  <div class="table-scroll">
+    <table class="calc">
+      <thead>
+        <tr><th>지표</th><th>계산식</th><th>기준</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>국내 소득세</td><td>floor(배당금 × 14 / 100)</td><td>소득세법 제129조 제1항 제2호 나목(14%)</td></tr>
+        <tr><td>국내 지방소득세</td><td>floor(소득세 × 10 / 100) = 배당금의 1.4%</td><td>지방세법 제103조의13 제1항</td></tr>
+        <tr><td>국내 원천징수 합계</td><td>소득세 + 지방소득세 (배당금의 약 15.4%)</td><td>실수령 = 배당금 − 원천징수</td></tr>
+        <tr><td>미국 원천징수</td><td>round(배당금(USD) × 원천징수율%, 센트 단위)</td><td>기본 15%(한·미 조세조약 제12조·W-8BEN), 0~30% 수정</td></tr>
+        <tr><td>미국 배당 원화 환산</td><td>round(USD 배당금 × 환율) · round(USD 원천징수 × 환율)</td><td>입력한 환율(원/달러) 하나 사용</td></tr>
+        <tr><td>미국 배당 국내 추가 원천징수</td><td>max(0, floor(원화 배당금 × 14 / 100) − 외국 원천징수)</td><td>국내 증권사 경유, 15%면 0원(소득세법 제129조 제4항)</td></tr>
+        <tr><td>금융소득</td><td>Σ 배당금(원화 환산, 세전) + 연간 이자소득(입력)</td><td>이자+배당 합계</td></tr>
+        <tr><td>2,000만원 진행률</td><td>금융소득 ÷ 20,000,000 × 100</td><td>기준 초과는 <code class="f">&gt;</code> 2,000만원(소득세법 제14조 제3항 제6호)</td></tr>
+        <tr><td>초과액 · 남은 한도</td><td>max(0, 금융소득 − 2,000만원) · max(0, 2,000만원 − 금융소득)</td><td>초과 시 진행률 바 빨간색</td></tr>
+        <tr><td>배당가산액</td><td>floor(기준 초과 국내 배당 × 가산율)</td><td>2026년 지급분 10% · 2027년부터 11%(소득세법 제17조 제3항)</td></tr>
+        <tr><td>기준금액 채우는 순서</td><td>이자 → 미국 배당 → 국내 배당</td><td>소득세법 시행령 제116조의2</td></tr>
+        <tr><td>① 종합과세 방식</td><td>2,800,000 + 산출세액(초과분 + 배당가산액 + 다른 종합소득 과세표준) − 배당세액공제</td><td>2,000만원 × 14% + 기본세율 6~45%(소득세법 제55조)</td></tr>
+        <tr><td>② 분리과세 상당 방식</td><td>floor(금융소득 × 14 / 100) + 산출세액(다른 종합소득 과세표준)</td><td>비교과세 하한(소득세법 제62조)</td></tr>
+        <tr><td>적용 산출세액 · 지방세</td><td>max(①, ②) · floor(산출세액 × 10 / 100)</td><td>기납부 국내 원천징수(국세 14% + 지방세 1.4%) 차감</td></tr>
+        <tr><td>툴바 배지</td><td>선택 연도 금융소득 ÷ 2,000만원 × 100 (70% 이상 앰버) / 초과 시 '초과'</td><td>저장 기록 없으면 빈 배지</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>세율·기준 한눈에 보기 (2026년 귀속 확인)</h2>
+  <div class="table-scroll">
+    <table class="calc">
+      <thead>
+        <tr><th>항목</th><th>기준</th><th>근거</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>국내 배당 원천징수</td><td>소득세 14% + 개인지방소득세 1.4% = 15.4%</td><td>소득세법 제129조 제1항 제2호 나목 · 지방세법 제103조의13 제1항</td></tr>
+        <tr><td>미국 배당 원천징수</td><td>15%(조약 제한세율, W-8BEN) · 조약 미적용 시 미국 기본 30%</td><td>한·미 조세조약 제12조</td></tr>
+        <tr><td>금융소득 종합과세 기준</td><td>이자소득 + 배당소득 합계 2,000만원 <strong>초과</strong> 시 초과분 합산</td><td>소득세법 제14조 제3항 제6호 [시행 2026.7.1.]</td></tr>
+        <tr><td>국외 미원천징수 소득</td><td>2,000만원 이하라도 종합소득세 확정신고 대상</td><td>국세청 「2026년 신고안내 해외주식과 세금(개인투자자용)」 Ⅲ-3</td></tr>
+        <tr><td>비교과세</td><td>① 종합과세 산출세액 vs ② 원천징수세율 상당 세액 중 큰 금액</td><td>소득세법 제62조 [시행 2026.7.1.]</td></tr>
+        <tr><td>배당가산율</td><td>2026.12.31. 이전 지급분 10% · 2027.1.1. 이후 11%(외국법인 배당 제외)</td><td>소득세법 제17조 제3항 · 부칙(법률 제21221호) 제14조</td></tr>
+        <tr><td>기본세율</td><td>6 / 15 / 24 / 35 / 38 / 40 / 42 / 45% (누진공제 126만~6,594만원)</td><td>소득세법 제55조 제1항</td></tr>
+        <tr><td>고배당기업 배당 분리과세(미반영)</td><td>2026.1.1. 이후 배당부터 2028년 사업연도까지, 신청 선택제, 14~30%</td><td>조세특례제한법 제104조의27 [시행 2026.9.18.]</td></tr>
+        <tr><td>외국납부세액공제(미반영)</td><td>한도 = 종합소득산출세액 × 국외원천소득 ÷ 종합소득금액, 초과분 10년 이월</td><td>소득세법 제57조</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small" style="color:var(--muted)">위 기준은 2026-12-21 확인한 현행 법령·국세청 안내입니다. 2026년 8월 세제개편안·국회 논의 중인 개정은 확장 v1.0.0에 반영하지 않았으며, 시행되면 업데이트가 필요합니다.</p>
+
+  <h2>CSV 형식과 EUC-KR 내보내기·가져오기</h2>
+  <pre class="sample">종목명,시장,지급일,배당금(입력통화),환율(원/달러),미국 원천징수율(%),미국 수령 경로,원화 환산 배당금(원),원천징수세액(원),실수령액(원),실효세율(%),메모
+<b>삼성전자</b>,국내,2026-04-17,1820000,,,,1820000,<i>280280</i>,<i>1539720</i>,15.40,분기 배당
+<b>SCHD</b>,미국,2026-03-27,320,1380,15,국내 증권사,441600,<i>66240</i>,<i>375360</i>,15.00,분기 배당
+<b>JEPI</b>,미국,2026-08-07,950,1378,15,해외 증권사,1309100,<i>196365</i>,<i>1112735</i>,15.00,해외 증권사 직접 수령</pre>
+  <p class="small" style="color:var(--muted)">열은 12개입니다. <strong>EUC-KR CSV</strong>는 한국 엑셀에서 한글이 깨지지 않는 형식(CP949)이고, <strong>UTF-8 CSV</strong>는 BOM을 붙여 구글시트·메모장에서 바로 열립니다.
+  가져오기는 EUC-KR과 UTF-8(BOM 포함)을 모두 읽으며, 이미 계산된 원화 환산·원천징수세액·실수령액·실효세율 열은 무시하고 입력값 열을 읽습니다.
+  형식이 맞지 않는 행(종목명 없음·지급일 형식 오류·배당금 0 이하·미국 배당인데 환율 없음/5,000 초과·원천징수율 30% 초과·시장 오류)은 건너뛰고 개수를 알려 줍니다.</p>
+
+  <h2 id="install">설치 방법 (2분)</h2>
+  <div class="tool-grid">
+    <div class="tool-card">
+      <ol class="steps">
+        <li><strong>ZIP 풀기</strong> — 내려받은 파일의 압축을 풀면 <code class="f">dividend-tax-tracker</code> 폴더가 나옵니다.</li>
+        <li><strong>확장 페이지 열기</strong> — 크롬 주소창에 <code class="f">chrome://extensions</code>를 입력합니다. 엣지·브레이브·웨일도 같은 방식입니다.</li>
+        <li><strong>개발자 모드 켜기</strong> — 오른쪽 위 스위치를 켭니다.</li>
+        <li><strong>압축해제된 확장 로드</strong> — <code class="f">Load unpacked</code>를 누르고 1번의 폴더를 고릅니다.</li>
+        <li><strong>고정하고 열기</strong> — 툴바의 퍼즐 아이콘에서 압정을 눌러 고정한 뒤 아이콘을 클릭합니다.</li>
+      </ol>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">업데이트·문제 해결</span>
+      <h3>설치가 안 될 때</h3>
+      <p><strong>“Manifest file is missing or unreadable”</strong> — 폴더를 잘못 골랐을 때 나옵니다. <code class="f">manifest.json</code>이 바로 들어 있는 <code class="f">dividend-tax-tracker</code> 폴더를 고르세요.</p>
+      <p><strong>처음에 보이는 화면</strong> — 빈 목록입니다. 배당 기록 탭의 <strong>예시 데이터</strong>를 누르면 15건 예시와 설정(연간 이자소득 1,200,000원·다른 종합소득 과세표준 45,000,000원)이 들어오고, 내보내기 탭의 <strong>전체 지우기</strong>로 모두 지운 뒤 시작하면 됩니다.</p>
+      <p class="meta">최신 Chromium 브라우저(Chrome, Edge, Brave, Whale)에서 동작합니다.</p>
+    </div>
+  </div>
+
+  <h2>프라이버시</h2>
+  <ul class="privacy-list">
+    <li><strong>권한</strong> — <code class="f">storage</code> 하나. host 권한·tabs·콘텐츠 스크립트를 요청하지 않습니다.</li>
+    <li><strong>네트워크</strong> — 없음. 팝업·스크립트·아이콘이 프로그램의 전부이며, 어떤 요청도 보내지 않습니다. 환율·주가·배당 일정도 자동으로 가져오지 않습니다.</li>
+    <li><strong>계정</strong> — 없음. 증권사 로그인·가입·동기화·분석·광고가 없습니다.</li>
+    <li><strong>툴바 배지</strong> — 백그라운드 서비스 워커가 같은 로컬 저장소만 읽어 선택 연도의 2,000만원 기준선 사용률(또는 초과)을 아이콘에 표시합니다.</li>
+    <li><strong>저장 위치</strong> — 이 브라우저의 확장 저장소(<code class="f">chrome.storage.local</code>). 다른 기기와 자동으로 공유되지 않습니다.</li>
+    <li><strong>삭제</strong> — 내보내기 탭의 <strong>전체 지우기</strong>(두 번 누르면 적용) 또는 확장 삭제. 삭제하면 저장된 배당 기록과 설정이 함께 사라집니다.</li>
+  </ul>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="faq">
+    <details><summary>국내 배당 원천징수 15.4%는 어떻게 계산되나요?</summary><p>국내 배당은 소득세 14%(소득세법 제129조 제1항 제2호 나목)와 그 10%인 개인지방소득세 1.4%(지방세법 제103조의13 제1항)를 합친 15.4%가 원천징수됩니다. 배당금 100,000원이면 소득세 14,000원, 지방소득세 1,400원을 뺀 84,600원이 들어옵니다. 확장은 소득세 = floor(배당금 × 14%), 지방소득세 = floor(소득세 × 10%)로 계산하고 원 미만은 버립니다.</p></details>
+    <details><summary>미국 배당의 15% 원천징수와 환율은 어떻게 반영되나요?</summary><p>한·미 조세조약 제12조에 따라 일반 배당은 W-8BEN을 제출한 한국 거주자에게 15% 제한세율이 적용됩니다. 확장은 미국 원천징수 = round(배당금(USD) × 원천징수율, 센트 단위)로 계산하며, 원천징수율은 기본 15%이고 0~30% 사이에서 직접 수정할 수 있습니다(조약 미적용 시 미국 기본 30%). 원화 금액은 입력한 환율(원/달러)을 곱해 환산합니다.</p></details>
+    <details><summary>미국 배당에 국내에서 세금을 또 떼나요?</summary><p>국내 증권사를 통해 받는 미국 배당은 국내 원천징수세율 14%에서 외국에서 낸 세액을 뺀 금액만 원천징수합니다(소득세법 제129조 제4항). 미국 원천징수가 15%면 14%보다 크므로 국내 추가 원천징수는 0원입니다. 반면 해외 증권사에서 직접 받은 국외 배당은 국내에서 원천징수되지 않아 2,000만원 이하라도 종합소득세 확정신고 대상이며, 확장은 해당 행이 있으면 경고를 표시합니다.</p></details>
+    <details><summary>금융소득 2,000만원 기준선은 무엇을 더하나요?</summary><p>배당만 세는 것이 아닙니다. 이자소득과 배당소득(세전 금액)의 합계가 연 2,000만원을 초과하면 초과분이 다른 종합소득과 합산되어 종합과세됩니다(소득세법 제14조 제3항 제6호). 확장은 국내·미국 배당의 세전 원화 환산액과 &#x27;연간 이자소득&#x27; 입력값을 더해 진행률 바와 남은 한도·초과액을 보여 주고, 2,000만원 이하이고 국내에서 원천징수된 소득은 15.4% 원천징수로 납세가 종결됨을 안내합니다.</p></details>
+    <details><summary>2,000만원을 넘으면 세금은 얼마나 늘어나나요? 시뮬레이터는 어떻게 계산하나요?</summary><p>금융소득이 2,000만원을 넘으면 소득세법 제62조 비교과세로 ① 2,000만원 × 14% + (초과 금융소득 + 배당가산액 + 다른 종합소득 과세표준) × 기본세율(6~45%) − 배당세액공제와 ② 금융소득 × 14% + 다른 종합소득 산출세액 중 큰 금액을 적용합니다. 배당가산은 기준금액을 초과하는 국내 배당에만 2026년 10%(2027년부터 11%) 붙고 기준금액은 이자 → 미국 배당 → 국내 배당 순으로 채웁니다(시행령 제116조의2). 확장은 여기에 개인지방소득세 10%를 더하고 기납부 국내 원천징수를 빼 &#x27;예상 추가 납부&#x27;를 보여 줍니다. 예시 15건에 이자 9,000,000원·다른 종합소득 과세표준 45,000,000원을 넣으면 추가 납부 예상액은 7,873,456원입니다.</p></details>
+    <details><summary>시뮬레이터에 반영하지 않은 것은 무엇인가요?</summary><p>외국납부세액공제(소득세법 제57조: 한도 = 종합소득산출세액 × 국외원천소득 ÷ 종합소득금액, 초과분 10년 이월), 고배당기업 배당소득 분리과세(조특법 제104조의27, 2026년 시행·신청 선택제), ISA·비과세·분리과세 금융소득, 건강보험료, 각종 세액공제·감면, 소득공제를 반영하지 않았습니다. 입력하는 다른 종합소득 과세표준은 소득공제를 반영한 뒤의 값입니다. 실제 납부세액은 원천징수영수증·홈택스·세무 전문가 확인으로 확정하세요.</p></details>
+    <details><summary>월별 차트와 CSV에는 무엇이 들어가나요?</summary><p>배당 리포트는 월별 배당금 수령액을 국내(틸)·미국(코랄) 누적 막대 12개로 그리고 막대 위에 그 달의 세전 합계를 표시하며, 국내·미국 구성 도넛과 종목별 Top 8 막대를 함께 보여 줍니다. CSV는 12열(종목명, 시장, 지급일, 배당금(입력통화), 환율(원/달러), 미국 원천징수율(%), 미국 수령 경로, 원화 환산 배당금(원), 원천징수세액(원), 실수령액(원), 실효세율(%), 메모)이고 EUC-KR(한국 엑셀용)·UTF-8 BOM으로 내보낼 수 있으며, 엑셀에서 고친 CSV를 다시 가져올 수 있습니다.</p></details>
+    <details><summary>툴바 배지와 100% 로컬 동작은 어떻게 되나요? 가격과 환불은요?</summary><p>요청 권한은 storage 하나뿐이고 host 권한·콘텐츠 스크립트·분석·광고가 없으며 외부 네트워크 요청을 보내지 않습니다. 입력한 배당 기록과 설정은 이 브라우저의 확장 저장소에만 저장됩니다. 툴바 배지는 선택 연도 금융소득의 2,000만원 기준선 사용률(예: 72%, 70% 이상 앰버)을 보여 주고 기준을 넘으면 &#x27;초과&#x27;로 바뀝니다. 검로드에서 5달러에 판매하며 설치 후 계정 로그인은 필요 없고, 30일 안에는 영수증에 회신하면 전액 환불됩니다. 참고용 배당 기록·모의 계산 도구이며 세무·법률·투자 자문이 아닙니다.</p></details>
+  </div>
+
+  <h2>함께 보면 좋은 것</h2>
+  <div class="rel">
+    <a href="/us-stock-tax-tracker-extension/"><strong>해외주식 양도세 &amp; 손익통산 250만원 트래커 ($5)</strong><span>해외주식 실현 매매의 양도소득 250만원 공제 진행률과 예상 세액 22%를 계산하는 자매 확장프로그램.</span></a>
+    <a href="/us-stock-tax-calculator/"><strong>미국주식 양도소득세 계산기 (무료)</strong><span>양도소득 기본공제 250만원과 22% 세율로 매도 시 예상 세액을 계산해 보세요.</span></a>
+    <a href="/guide-capital-gains-tax.html"><strong>해외주식 양도소득세 가이드</strong><span>배당소득으로 분류되는 미국 배당금과 15% 원천징수, 금융소득 종합과세를 정리했습니다.</span></a>
+    <a href="/guide-may-tax-filing.html"><strong>5월 종합소득세 신고 가이드</strong><span>금융소득 2,000만원 초과 시 종합과세 신고 대상과 절차를 확인하세요.</span></a>
+    <a href="/pension-tax-credit-calculator/"><strong>2026 연금저축·IRP 세액공제 계산기 (무료)</strong><span>연금저축 600만·IRP 합산 900만 한도와 예상 세액공제를 계산해 보세요.</span></a>
+    <a href="/yearend-tax-calculator/"><strong>2026 연말정산 환급액 계산기 (무료)</strong><span>총급여·공제 항목으로 결정세액과 환급액을 미리 확인하세요.</span></a>
+    <a href="/quick-calc-extension/"><strong>2026 퀵 재테크 계산기 (무료 확장)</strong><span>양도세 22%·3.3% 실수령·부가세·복리를 툴바에서 바로 계산합니다.</span></a>
+    <a href="https://www.jaenung.net/view/129646" target="_blank" rel="noopener"><strong>미국주식 포트폴리오·양도소득세 자동계산 엑셀 템플릿 (재능넷 19,000원)</strong><span>이 사이트 운영자가 직접 판매하는 자체 제작 엑셀 템플릿입니다 — 제휴 링크가 아닙니다.</span></a>
+    <a href="https://www.jaenung.net/view/129645" target="_blank" rel="noopener"><strong>2026 자동화 가계부·월말결산 엑셀 템플릿 (재능넷 19,000원)</strong><span>이 사이트 운영자가 직접 판매하는 자체 제작 엑셀 템플릿입니다 — 제휴 링크가 아닙니다.</span></a>
+  </div>
+  <p class="small" style="color:var(--muted)">위 재능넷 상품 2종은 이 사이트 운영자가 직접 제작·판매하는 자체 상품이며 제휴 링크가 아닙니다. 가격·구성·환불 조건은 각 판매 페이지의 최신 안내를 확인하세요. 다른 확장프로그램 링크도 이 사이트 운영자가 직접 만든 자체 상품입니다.</p>
+
+  <section class="tool-grid" style="margin-top:18px">
+    <div class="tool-card">
+      <span class="tagline">v1.0.0 · 2026-12-21</span>
+      <h3>이 버전에서 확인한 것</h3>
+      <p>실제 크로미움에 확장을 로드해 팝업 <strong>278개 항목</strong>, 배포 ZIP <strong>84개 항목</strong>, 총 <strong>362개 자동 검사</strong>를 통과했습니다.
+      원천징수·실수령·금융소득·기준선·시뮬레이터 기대값은 이 페이지와 별도로 작성한 파이썬 모델에서 가져와 대조했고, 15건 예시 데이터·경계값·EUC-KR/UTF-8 CSV 왕복·JSON 복원·툴바 배지·비교과세 시뮬레이터를 실제 팝업에서 확인했습니다.</p>
+      <p class="meta">외부 요청 0건, 콘솔 오류 0건, 780px·390px 가로 넘침 0건, 저장 후 새로고침 유지까지 확인했습니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">만든 방식</span>
+      <h3>100% 자체 제작</h3>
+      <p>화면·계산 엔진·비교과세 시뮬레이터·CSV 가져오기 파서·EUC-KR 변환기·차트·아이콘·커버를 모두 직접 만들었습니다. 외부 이미지·아이콘 세트·타사 코드·생성형 AI 이미지가 들어 있지 않고, 폰트는 시스템 폰트만 씁니다.</p>
+      <p class="meta">수록된 15건 예시 데이터는 기능을 보여 주기 위한 가상의 샘플이며 실제 보유 종목이 아닙니다.</p>
+    </div>
+  </section>
+
+  <div class="ad-slot">광고 영역 (하단)</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><strong>희철리서치랩</strong> · 생활·재테크 계산기와 직접 만든 디지털 상품</p>
+    <p><a href="/">홈</a> · <a href="/about.html">소개</a> · <a href="/privacy.html">개인정보처리방침</a> · <a href="https://bunkerfree2.gumroad.com/l/dividend-tax-tracker-extension" target="_blank" rel="noopener">Gumroad 상품 페이지</a></p>
+    <p class="small">국내·미국 주식 배당금 &amp; 금융소득 2,000만원 종합과세 트래커 v1.0.0 · 2026-12-21 · 참고용 배당 기록·모의 계산 도구 · 세무·법률·투자 자문 아님</p>
+  </div>
+</footer>
+
+</body>
+</html>
