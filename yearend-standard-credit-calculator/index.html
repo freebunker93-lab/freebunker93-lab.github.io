@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 연말정산 표준세액공제 13만원 vs 특별소득·세액공제 유리 판정 계산기 | 항목별 공제 손익분기</title>
+  <meta name="description" content="2026년 귀속 연말정산에서 표준세액공제 13만원과 특별소득공제(건강·고용·장기요양보험료, 주택자금)·특별세액공제(보장성보험·의료비·교육비·기부금)·월세액 세액공제 중 어느 쪽이 유리한지 계산합니다. 소득세법 제59조의4 제9항(표준세액공제), 제52조(특별소득공제), 제61조, 조세특례제한법 제87조·제95조의2와 국세청 2026년 연말정산 신고안내 그대로 반영합니다." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/yearend-standard-credit-calculator/" />
+  <meta property="og:title" content="2026 연말정산 표준세액공제 13만원 vs 특별소득·세액공제 유리 판정 계산기" />
+  <meta property="og:description" content="건강보험료·보장성보험·의료비·월세 공제를 하나라도 신청하면 표준세액공제 13만원은 통째로 사라집니다. 내 항목별 공제 절세액과 비교해 유리한 쪽을 고르세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freebunker93-lab.github.io/yearend-standard-credit-calculator/" />
+  <meta property="og:site_name" content="희철리서치랩 생활·재테크 계산기" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Cpath d='M9 17l7-7 7 7v8h-5v-5h-4v5H9z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6977259248859342" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2026 연말정산 표준세액공제 13만원 vs 특별소득·세액공제 유리 판정 계산기",
+    "url": "https://freebunker93-lab.github.io/yearend-standard-credit-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko",
+    "description": "2026년 귀속 연말정산에서 표준세액공제 13만원(소득세법 제59조의4 제9항)과 항목별 공제(특별소득공제: 건강보험료·장기요양보험료·고용보험료·주택자금 / 특별세액공제: 보장성보험료·의료비·교육비·기부금 / 월세액 세액공제) 중 어느 쪽이 유리한지 비교하는 무료 계산기. 하나라도 신청하면 표준세액공제를 받을 수 없다는 점과 한계세율별 손익분기, 지방소득세 10% 포함 절세액 차이를 보여줍니다.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "publisher": { "@type": "Organization", "name": "희철리서치랩" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "표준세액공제 13만원은 어떤 사람이 받나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "근로소득이 있는 거주자(일용근로자는 제외)로서 특별소득공제, 특별세액공제(보장성보험료·의료비·교육비·기부금), 월세액 세액공제를 신청하지 않은 사람이 받습니다(소득세법 제59조의4 제9항 제1호). 금액은 연 13만원이고, 근로소득 없이 종합소득만 있으면 성실사업자 연 12만원, 그 외 연 7만원입니다(같은 항 제2호). 산출세액이 13만원보다 작으면 산출세액 한도까지만 적용됩니다(제61조)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "표준세액공제와 특별소득공제를 함께 받을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 특별소득공제(건강보험료·노인장기요양보험료·고용보험료, 주택임차차입금 원리금, 장기주택저당차입금 이자, 주택청약종합저축)를 하나라도 신청하면 표준세액공제 13만원은 받을 수 없습니다. 두 공제 중 실제 세금을 더 줄여 주는 쪽 하나만 적용됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "건강보험료를 내면 표준세액공제는 못 받나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "직장가입자로 실제 건강보험료·고용보험료·장기요양보험료를 냈고 그 소득공제를 신청하면 표준세액공제와 택일입니다. 다만 공제액이 표준세액공제 13만원보다 작으면 표준세액공제가 유리합니다. 한계세율 6% 구간에서는 건강보험료 등 특별소득공제 합계가 2,166,667원을 넘어야 표준세액공제를 이기고, 15% 구간에서는 866,667원을 넘으면 이깁니다. 국민연금보험료는 연금보험료공제(소득세법 제51조의3)라서 표준세액공제와 함께 받습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "보장성보험료만 있는데 표준세액공제가 유리한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "보장성보험료 100만원을 내면 세액공제는 12%인 12만원입니다. 이 경우 다른 특별소득공제·특별세액공제·월세액 세액공제가 없다면 표준세액공제 13만원이 1만원 더 유리합니다. 보장성보험료는 연 100만원 한도·12%라서 그 자체로는 최대 12만원에 그치므로, 의료비·교육비·기부금이나 건강보험료 소득공제가 더해져야 항목별 공제가 유리해집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "월세 세액공제를 받으면 표준세액공제는 못 받나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 조세특례제한법 제95조의2 제3항에 따른 월세액 세액공제를 신청하면 소득세법 제59조의4 제9항 제1호에 따라 표준세액공제 13만원을 받을 수 없습니다. 다만 월세액 세액공제는 총급여 5,500만원 이하 17%, 총급여 8,000만원 이하 15%로 연 1,000만원 한도(최대 170만원·150만원)라서 대부분 13만원보다 큽니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "고향사랑기부금·정치자금기부금 세액공제도 표준세액공제와 택일인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 고향사랑기부금(조세특례제한법 제58조), 정치자금기부금(제76조), 우리사주조합기부금(제88조의4 제13항) 세액공제는 소득세법 제59조의4 제9항 제1호가 배제하는 대상에 들어 있지 않아 표준세액공제와 중복 적용할 수 있습니다. 국세청 연말정산 신고안내도 고향사랑기부금 세액공제는 표준세액공제와 중복 적용 가능하다고 안내합니다. 반면 특례·일반·종교단체 기부금 세액공제(소득세법 제59조의4 제4항)는 특별세액공제이므로 표준세액공제와 택일입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "국민연금보험료·신용카드 소득공제·연금저축 세액공제는 표준세액공제와 함께 받을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 국민연금보험료는 연금보험료공제(소득세법 제51조의3), 신용카드 등 사용금액 소득공제는 조세특례제한법 제126조의2, 연금계좌 세액공제는 소득세법 제59조의3에 따른 것으로 표준세액공제와 함께 받을 수 있습니다. 기본공제, 근로소득세액공제, 자녀세액공제도 마찬가지입니다. 표준세액공제와 택일이 되는 것은 특별소득공제, 특별세액공제, 월세액 세액공제뿐입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "소득공제와 세액공제는 어떻게 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "소득공제는 과세표준(세금을 매기는 기준 금액)을 줄여 소득세를 낮춥니다. 예를 들어 한계세율 15% 구간에서 특별소득공제 100만원은 소득세를 15만원 줄입니다. 세액공제는 계산된 산출세액에서 직접 금액을 뺍니다. 같은 조건에서 세액공제 100만원은 소득세를 100만원 줄입니다. 지방소득세는 소득세의 10%이므로 두 경우 모두 절세 효과가 10% 더해집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "산출세액보다 세액공제가 크면 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "세액공제액이 산출세액을 넘으면 그 초과분은 없는 것으로 봅니다(소득세법 제61조). 표준세액공제도 산출세액 한도까지만 적용되며, 특별세액공제·월세액 세액공제도 산출세액 한도 안에서만 반영됩니다. 이 계산기는 한도를 넘는 금액을 자동으로 잘라 반영합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "표준세액공제는 따로 신청해야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "근로소득자는 공제신고서에 특별소득공제·특별세액공제·월세액 세액공제를 신청하지 않으면 표준세액공제 13만원이 적용됩니다. 국세청 연말정산 모의계산은 표준세액공제와 항목별 공제 중 유리한 쪽을 자동으로 선택하지만, 실제 신고는 공제신고서 기재 내용을 따르므로 이 계산기로 미리 비교해 두는 것이 안전합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "일용근로자나 비거주자도 표준세액공제를 받을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 소득세법 제59조의4는 근로소득이 있는 거주자 중 일용근로자를 제외하고 적용되며, 비거주자는 특별소득공제·특별세액공제와 함께 표준세액공제를 받을 수 없습니다. 근로소득 없이 종합소득만 있으면 조세특례제한법 제122조의3에 따른 세액공제를 신청하지 않은 경우 성실사업자 연 12만원, 그 외 연 7만원을 받습니다."
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+    .tool, .card { word-break: keep-all; }
+    h1, h2, h3, .hero .lead, .faq p, .card li, .card p { word-break: keep-all; overflow-wrap: break-word; }
+    [hidden] { display: none !important; }
+    .tool { background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow); margin-bottom:18px; }
+    .tool h2 { margin-top:0; }
+    .field { margin-bottom:16px; }
+    .field label.lbl { display:block; font-size:13px; font-weight:700; color:#374151; margin-bottom:6px; }
+    .hint { font-size:12px; color:var(--muted); margin-top:5px; line-height:1.55; }
+    .money { position:relative; }
+    .money input { width:100%; padding:12px 44px 12px 13px; border:1px solid #d1d5db; border-radius:11px; font-size:17px; font-weight:700; letter-spacing:-0.01em; }
+    .money .unit { position:absolute; right:13px; top:50%; transform:translateY(-50%); font-size:14px; color:var(--muted); font-weight:600; }
+    input[type="text"], input[type="number"], input[type="date"], select { width:100%; padding:11px 12px; border:1px solid #d1d5db; border-radius:11px; font-size:15px; background:#fff; color:var(--text); }
+    input:focus, select:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(29,78,216,.12); }
+    .chips { display:flex; gap:8px; flex-wrap:wrap; margin-top:9px; }
+    .hero .chips { margin-top:14px; }
+    .hero .chips span { background:#fff; border:1px solid #c7d5ee; color:#1d4ed8; font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:999px; }
+    .chip { border:1px solid #c7d5ee; background:#fff; color:var(--primary); font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:999px; cursor:pointer; }
+    .chip:hover { background:var(--primary-soft); }
+    .chip-mini { display:inline-block; font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:999px; background:#eef2ff; color:#3730a3; white-space:nowrap; }
+    .grid2 { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; }
+    .grid3 { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; }
+    .grid4 { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:14px; }
+    @media (max-width:720px){ .grid2, .grid3, .grid4 { grid-template-columns:1fr; } }
+    .subhead { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:800; color:var(--primary-dark); margin:22px 0 12px; padding-top:16px; border-top:1px dashed var(--border); }
+    .subhead:first-of-type { margin-top:4px; padding-top:0; border-top:0; }
+    .subhead .no { width:22px; height:22px; border-radius:50%; background:var(--primary); color:#fff; font-size:12px; display:inline-flex; align-items:center; justify-content:center; flex:none; }
+    .result-hero { background:linear-gradient(135deg,#1e3a8a,#2563eb); color:#fff; border-radius:16px; padding:24px; margin-bottom:16px; }
+    .result-hero .cap { font-size:13px; opacity:.85; }
+    .result-hero .big { font-size:30px; font-weight:800; letter-spacing:-0.035em; line-height:1.2; margin:2px 0 6px; }
+    .result-hero .big.win-standard { color:#fde68a; }
+    .result-hero .sub { font-size:13.5px; opacity:.92; line-height:1.6; }
+    .result-hero .mini { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-top:18px; }
+    .result-hero .mini div { background:rgba(255,255,255,.13); border-radius:11px; padding:10px 12px; }
+    .result-hero .mini .k { font-size:11.5px; opacity:.85; }
+    .result-hero .mini .v { font-size:16px; font-weight:800; margin-top:2px; }
+    @media (max-width:620px){ .result-hero .big { font-size:22px; } .result-hero .mini { grid-template-columns:1fr 1fr; } }
+    .verdict { display:block; background:#f8fafc; border:1px solid var(--border); border-left:5px solid var(--primary); border-radius:0 12px 12px 0; padding:12px 14px; font-size:13.5px; color:#374151; margin:0 0 16px; line-height:1.65; }
+    .verdict.warn { border-left-color:var(--warn); background:var(--warn-soft); color:#5b4a20; }
+    .verdict.ok { border-left-color:#059669; background:#f0fdf4; color:#065f46; }
+    .verdict strong { display:inline; }
+    table.detail th:first-child, table.detail td:first-child { width:auto; }
+    table.detail td.num { text-align:right; font-weight:700; white-space:nowrap; }
+    table.detail td.muted { font-size:12px; color:var(--muted); }
+    table.detail { min-width:720px; }
+    .table-scroll { overflow-x:auto; }
+    @media (max-width:620px){
+      table th, table td { padding:9px 6px; font-size:12.5px; }
+      table.detail td.num { font-size:12px; }
+      .scroll-hint { display:block; }
+    }
+    .scroll-hint { display:none; font-size:12px; color:var(--muted); margin:-6px 0 10px; }
+    tr.total-row th, tr.total-row td { background:#f3f6fb; font-weight:800; }
+    .note-mini { font-size:12.5px; color:var(--muted); margin-top:12px; word-break:keep-all; }
+    .tiny { font-size:11px; font-weight:600; color:var(--muted); }
+    .faq h3 { font-size:15.5px; margin:18px 0 5px; }
+    .faq p { font-size:14px; color:#4b5563; margin:0; }
+    .rel { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    @media (max-width:620px){ .rel { grid-template-columns:1fr; } }
+    .rel a { display:block; background:#fff; border:1px solid var(--border); border-radius:14px; padding:16px; }
+    .rel a:hover { border-color:#c7d5ee; text-decoration:none; }
+    .rel strong { display:block; font-size:15px; margin-bottom:3px; }
+    .rel span { font-size:13px; color:var(--muted); }
+    .disclaimer-box {
+      word-break: keep-all;
+      border:1px solid #f3d9a4; border-left:5px solid var(--warn); background:var(--warn-soft);
+      border-radius:0 12px 12px 0; padding:14px 16px; margin:0 0 18px; font-size:13.5px; color:#5b4a20;
+    }
+    .disclaimer-box strong { display:block; color:#8a5a06; font-size:14px; margin-bottom:3px; }
+    .disclaimer-box span { display:block; margin-top:6px; font-size:12.5px; color:#7a6a45; }
+    .badge { display:inline-block; font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:999px; background:#eef2ff; color:#3730a3; margin-left:6px; vertical-align:middle; }
+    .stat-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:16px; }
+    @media (max-width:620px){ .stat-row { grid-template-columns:1fr 1fr; } }
+    .stat { background:#fff; border:1px solid var(--border); border-radius:12px; padding:12px 14px; }
+    .stat .k { font-size:11.5px; color:var(--muted); font-weight:700; }
+    .stat .v { font-size:16.5px; font-weight:800; margin-top:3px; letter-spacing:-0.02em; }
+    .btn-reset { margin-top:6px; border:1px solid #c7d5ee; background:#fff; color:var(--primary); font-size:12.5px; font-weight:700; padding:7px 13px; border-radius:999px; cursor:pointer; }
+    .btn-reset:hover { background:var(--primary-soft); }
+    .btn-preset { margin-top:6px; border:1px solid #c7d5ee; background:#fff; color:#1e3a8a; font-size:12.5px; font-weight:700; padding:7px 13px; border-radius:999px; cursor:pointer; }
+    .btn-preset:hover { background:var(--primary-soft); }
+    a, .formula { overflow-wrap:break-word; }
+    .src-list li { margin-bottom:8px; }
+    .steps { counter-reset:step; list-style:none; padding-left:0; margin:0; }
+    .steps li { position:relative; padding-left:30px; margin-bottom:9px; font-size:14px; }
+    .steps li::before { counter-increment:step; content:counter(step); position:absolute; left:0; top:2px; width:20px; height:20px; border-radius:50%; background:var(--primary); color:#fff; font-size:11.5px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+    .formula { background:#f8fafc; border:1px solid var(--border); border-radius:11px; padding:12px 14px; font-size:13px; line-height:1.8; margin:0 0 14px; }
+    .ex-box { border:1px dashed #c7d5ee; border-radius:12px; padding:14px 16px; background:#fbfcff; margin:0 0 14px; }
+    .ex-box h3 { margin:0 0 6px; font-size:15px; }
+    .ex-box p { font-size:13px; color:#4b5563; margin:0 0 8px; }
+    .ex-box ul { font-size:13px; color:#4b5563; margin:0; padding-left:20px; }
+    .preset-row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:4px 0 14px; }
+    .preset-row .lbl2 { font-size:12.5px; font-weight:700; color:var(--muted); }
+    .two-col { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    @media (max-width:720px){ .two-col { grid-template-columns:1fr; } }
+    .callout { border:1px solid #c7d5ee; background:#f8fbff; border-radius:12px; padding:12px 14px; font-size:13px; color:#374151; line-height:1.65; margin:0 0 14px; }
+    .callout strong { color:var(--primary-dark); }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>희철리서치랩</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/yearend-standard-credit-calculator/" aria-current="page">표준세액공제 판정</a>
+      <a href="/yearend-tax-calculator/">연말정산 환급액</a>
+      <a href="/yearend-donation-insurance-calculator/">기부금·보장성보험</a>
+      <a href="/yearend-card-deduction-calculator/">카드 소득공제</a>
+      <a href="/yearend-rent-tax-credit-calculator/">월세액 공제</a>
+      <a href="/yearend-checklist-extension/">연말정산 체크리스트</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">2026년 귀속 · 2027년 연말정산 기준 · 소득세법 제59조의4 제9항·제52조·제61조, 조세특례제한법 제87조·제95조의2 · 국세청 「2026년 귀속 연말정산 종합 안내」 · 무료 · 기준일 2026-12-20</span>
+    <h1>2026 연말정산 표준세액공제 13만원 vs 특별소득·세액공제 유리 판정 계산기</h1>
+    <p class="lead">
+      표준세액공제 <strong>13만원</strong>은 <strong>특별소득공제(건강보험료·고용보험료·장기요양보험료·주택자금),
+      특별세액공제(보장성보험료·의료비·교육비·기부금), 월세액 세액공제</strong> 중 <strong>하나라도 신청하면 통째로 받을 수 없습니다</strong>(소득세법 제59조의4 제9항).
+      반대로 <strong>국민연금보험료(연금보험료공제)·기본공제·신용카드 소득공제·연금저축 세액공제·자녀세액공제·
+      고향사랑기부금·정치자금기부금 세액공제</strong>는 표준세액공제와 함께 받습니다.
+      아래에서 내 총급여와 공제 항목을 넣으면 <strong>표준세액공제 13만원</strong>과 <strong>항목별 공제 절세액</strong>을
+      지방소득세 10%까지 포함해 비교하고, <strong>어느 쪽이 유리한지</strong>와 <strong>손익분기 금액</strong>을 알려 드립니다.
+    </p>
+    <div class="chips">
+      <span>표준세액공제 13만원 (지방세 포함 143,000원)</span>
+      <span>하나라도 신청하면 13만원 통째로 포기</span>
+      <span>소득공제는 한계세율만큼 · 세액공제는 100% 절세</span>
+      <span>고향사랑·정치자금·우리사주 기부금은 중복 가능</span>
+      <span>산출세액 한도 적용 (소득세법 제61조)</span>
+    </div>
+  </section>
+
+  <div class="disclaimer-box" role="note">
+    <strong>⚠ 참고용 모의 계산입니다 · 국세청 안내가 아닙니다</strong>
+    이 계산기는 <strong style="display:inline">2026년 12월 20일 기준</strong> 소득세법 제47조·제50조·제51조의3·제52조·제55조·제59조의4·제61조(법률 제21221호, 시행 2026. 7. 1.),
+    조세특례제한법 제87조 제2항·제5항, 제95조의2(법률 제21467호, 시행 2026. 9. 18.)와
+    국세청 「2026년 귀속 연말정산 종합 안내」·국세상담센터 Q&A로 만든 추정치이며 <strong style="display:inline">세무 자문이 아닙니다.</strong>
+    실제 적용되는 공제와 세액은 회사의 연말정산 결과와 과세관청의 확인으로 확정됩니다.
+    <span>최종 확인은 회사 급여 담당자, 국세상담센터(126), 홈택스(hometax.go.kr)에서 하세요.</span>
+  </div>
+
+  <div class="ad-slot">광고 영역 (상단)</div>
+
+  <div class="stat-row">
+    <div class="stat"><div class="k">표준세액공제 (근로소득자)</div><div class="v">연 13만원</div></div>
+    <div class="stat"><div class="k">항목 중 하나라도 신청하면</div><div class="v">13만원 포기</div></div>
+    <div class="stat"><div class="k">지방소득세 포함 표준 절세</div><div class="v">143,000원</div></div>
+    <div class="stat"><div class="k">손익분기 (한계세율 6~45%)</div><div class="v">288,889~2,166,667원</div></div>
+  </div>
+
+  <!-- ① 소득·과세표준 -->
+  <section class="tool">
+    <h2 style="margin-top:0"><span class="badge">①</span> 내 소득과 과세표준 (특별소득공제 전)</h2>
+    <p class="hint" style="margin-top:0;margin-bottom:14px">근거: 소득세법 제47조(근로소득공제)·제50조(기본공제 1명당 150만원)·제51조의3(연금보험료공제)·제55조(세율) · 국세청 「2026년 귀속 연말정산 종합 안내」</p>
+
+    <div class="preset-row">
+      <span class="lbl2">예시 불러오기:</span>
+      <button type="button" class="btn-preset" data-preset="fresh">사회초년생 (총급여 2,500만·보험만)</button>
+      <button type="button" class="btn-preset" data-preset="office">직장인 (총급여 5,000만·4대보험+보장성보험+의료비)</button>
+      <button type="button" class="btn-preset" data-preset="high">고소득 직장인 (총급여 6,800만·청약+주택담보+기부금)</button>
+      <button type="button" class="btn-preset" data-preset="renter">월세 거주자 (총급여 4,000만·월세 800만)</button>
+    </div>
+
+    <div class="grid2">
+      <div class="field">
+        <label class="lbl" for="gross">2026년 총급여액 (비과세 제외)</label>
+        <div class="money"><input id="gross" class="money-input" type="text" inputmode="numeric" value="50,000,000" /><span class="unit">원</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-fill="gross" data-value="30000000">3,000만</button>
+          <button type="button" class="chip" data-fill="gross" data-value="40000000">4,000만</button>
+          <button type="button" class="chip" data-fill="gross" data-value="50000000">5,000만</button>
+          <button type="button" class="chip" data-fill="gross" data-value="68000000">6,800만</button>
+          <button type="button" class="chip" data-fill="gross" data-value="80000000">8,000만</button>
+          <button type="button" class="chip" data-fill="gross" data-value="100000000">1억</button>
+        </div>
+        <div class="hint">근로소득공제(최대 2,000만원)와 근로소득금액, 의료비 3% 문턱, 월세액 공제율(5,500만원 기준)·청약저축 요건(7,000만원 기준)에 쓰입니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="basicHeads">기본공제 인원 (본인 포함)</label>
+        <select id="basicHeads">
+          <option value="1" selected>1명 — 본인만</option>
+          <option value="2">2명 — 본인 + 배우자·부양가족 1명</option>
+          <option value="3">3명</option>
+          <option value="4">4명</option>
+          <option value="5">5명</option>
+          <option value="6">6명</option>
+        </select>
+        <div class="hint">1명당 150만원. 경로우대(100만원)·장애인(200만원)·부녀자·한부모 추가공제는 반영하지 않으므로, 해당되면 과세표준을 직접 입력하세요.</div>
+      </div>
+    </div>
+
+    <div class="grid3">
+      <div class="field">
+        <label class="lbl" for="pension">국민연금보험료 (연간, 근로자 부담분)</label>
+        <div class="money"><input id="pension" class="money-input" type="text" inputmode="numeric" value="2,375,000" /><span class="unit">원</span></div>
+        <div class="hint">연금보험료공제(제51조의3) — <strong>특별소득공제가 아니어서 표준세액공제와 함께</strong> 받을 수 있습니다. 급여명세서의 국민연금 근로자 부담 합계.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="otherDeduction">그 밖의 소득공제 (연간 합계)</label>
+        <div class="money"><input id="otherDeduction" class="money-input" type="text" inputmode="numeric" value="0" /><span class="unit">원</span></div>
+        <div class="hint">신용카드 등 사용금액 소득공제, 연금저축 소득공제 등. 표준세액공제와 무관한 공제로, 과세표준·한계세율을 정확히 맞추는 데만 씁니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="taxBaseManual">과세표준 직접 입력 (선택)</label>
+        <div class="money"><input id="taxBaseManual" class="money-input" type="text" inputmode="numeric" value="" placeholder="모르면 비워 두세요" /><span class="unit">원</span></div>
+        <div class="hint">원천징수영수증의 과세표준을 넣으면 위 기본공제·국민연금·그 밖의 소득공제 대신 이 값을 그대로 씁니다. 비우면 자동 추정합니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ② 특별소득공제 -->
+  <section class="tool">
+    <h2 style="margin-top:0"><span class="badge">②</span> 특별소득공제 — 소득에서 빼는 공제 (신청하면 표준세액공제 포기)</h2>
+    <p class="hint" style="margin-top:0;margin-bottom:14px">근거: 소득세법 제52조(특별소득공제), 조세특례제한법 제87조 제2항·제5항(주택청약종합저축) · 국세청 「원천징수의무자를 위한 2026년 연말정산 신고안내」 107~122쪽</p>
+
+    <div class="subhead"><span class="no">1</span> 보험료 (근로자 본인 부담분, 연간)</div>
+    <div class="grid3">
+      <div class="field">
+        <label class="lbl" for="health">건강보험료 (근로자 부담)</label>
+        <div class="money"><input id="health" class="money-input" type="text" inputmode="numeric" value="1,797,500" /><span class="unit">원</span></div>
+        <div class="hint">직장가입자 본인 부담분 전액 소득공제 (제52조①). 급여명세서 건강보험 근로자 부담 합계.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="ltc">노인장기요양보험료 (근로자 부담)</label>
+        <div class="money"><input id="ltc" class="money-input" type="text" inputmode="numeric" value="236,192" /><span class="unit">원</span></div>
+        <div class="hint">건강보험료와 별도로 표시된 장기요양보험료 본인 부담분 전액.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="emp">고용보험료 (근로자 부담)</label>
+        <div class="money"><input id="emp" class="money-input" type="text" inputmode="numeric" value="450,000" /><span class="unit">원</span></div>
+        <div class="hint">고용보험 근로자 부담분 전액 소득공제 (제52조①).</div>
+      </div>
+    </div>
+
+    <div class="subhead"><span class="no">2</span> 주택자금 — 무주택 세대주 등 요건을 충족할 때만</div>
+    <div class="grid4">
+      <div class="field">
+        <label class="lbl" for="savings">주택청약종합저축 납입액 (연간)</label>
+        <div class="money"><input id="savings" class="money-input" type="text" inputmode="numeric" value="0" /><span class="unit">원</span></div>
+        <div class="hint">납입액의 40%, 납입한도 연 300만원(최대 120만원). 총급여 7,000만원 이하·무주택 세대주 또는 그 배우자.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="savingsEligible">청약저축 공제 요건</label>
+        <select id="savingsEligible">
+          <option value="yes" selected>충족 — 무주택 세대주(또는 배우자)</option>
+          <option value="no">미충족 — 유주택 등</option>
+        </select>
+        <div class="hint">총급여 7,000만원을 넘으면 자동으로 0원 처리됩니다(조특법 제87조②).</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="rentLoan">주택임차차입금 원리금 상환액 (연간)</label>
+        <div class="money"><input id="rentLoan" class="money-input" type="text" inputmode="numeric" value="0" /><span class="unit">원</span></div>
+        <div class="hint">전세자금대출 원금+이자 상환액의 40%. 청약저축 공제와 합산해 연 400만원 한도.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="rentLoanEligible">임차차입금 공제 요건</label>
+        <select id="rentLoanEligible">
+          <option value="yes" selected>충족 — 무주택 세대주</option>
+          <option value="no">미충족 — 유주택 등</option>
+        </select>
+        <div class="hint">국민주택규모 이하(주거용 오피스텔 포함) 주택 임차 목적의 차입금.</div>
+      </div>
+    </div>
+
+    <div class="grid4">
+      <div class="field">
+        <label class="lbl" for="mortgageInterest">장기주택저당차입금 이자상환액 (연간)</label>
+        <div class="money"><input id="mortgageInterest" class="money-input" type="text" inputmode="numeric" value="0" /><span class="unit">원</span></div>
+        <div class="hint">주택담보대출 이자상환액. 아래 대출 유형별 한도와 청약·임차 공제를 합산한 한도를 적용합니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="mortgageType">장기주택저당차입금 유형 (한도)</label>
+        <select id="mortgageType">
+          <option value="none" selected>없음 / 해당 없음</option>
+          <option value="both15">15년 이상 · 고정금리 + 비거치식 → 2,000만원</option>
+          <option value="one15">15년 이상 · 고정금리 또는 비거치식 → 1,800만원</option>
+          <option value="base15">15년 이상 · 기타 → 800만원</option>
+          <option value="one10">10년 이상 · 고정금리 또는 비거치식 → 600만원</option>
+        </select>
+        <div class="hint">소득세법 제52조⑤ 단서·⑥. 취득 당시 기준시가 6억원 이하 주택, 세대 기준 1주택 이하 요건이 있습니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="mortgageEligible">장기주택저당 공제 요건</label>
+        <select id="mortgageEligible">
+          <option value="yes" selected>충족 — 무주택·1주택 세대주 등</option>
+          <option value="no">미충족 — 2주택 이상 등</option>
+        </select>
+        <div class="hint">세대 구성원 보유 주택을 포함해 과세기간 종료일(12.31) 현재 2주택 이상이면 적용되지 않습니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl"> </label>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <button type="button" class="btn-reset" id="resetBtn">모든 입력 초기화</button>
+        </div>
+        <div class="hint">입력값은 서버로 전송되지 않고 브라우저 안에서만 계산됩니다.</div>
+      </div>
+    </div>
+    <p class="note-mini" style="margin-top:0">※ 특별소득공제를 하나라도 신청(공제신고서에 기재)하면 표준세액공제 13만원은 받을 수 없습니다. 반대로 <strong>국민연금보험료(연금보험료공제)</strong>와 <strong>기본공제</strong>는 특별소득공제가 아니므로 표준세액공제와 함께 적용됩니다.</p>
+  </section>
+
+  <!-- ③ 특별세액공제 -->
+  <section class="tool">
+    <h2 style="margin-top:0"><span class="badge">③</span> 특별세액공제 · 월세액 세액공제 — 세액에서 직접 빼는 공제 (신청하면 표준세액공제 포기)</h2>
+    <p class="hint" style="margin-top:0;margin-bottom:14px">근거: 소득세법 제59조의4 제1항~제4항(보장성보험료·의료비·교육비·기부금), 제61조(산출세액 한도), 조세특례제한법 제95조의2(월세액) · 국세청 「원천징수의무자를 위한 2026년 연말정산 신고안내」 169~204쪽</p>
+
+    <div class="subhead"><span class="no">1</span> 보장성보험료 (연간 납입액)</div>
+    <div class="grid2">
+      <div class="field">
+        <label class="lbl" for="lifeIns">보장성보험료</label>
+        <div class="money"><input id="lifeIns" class="money-input" type="text" inputmode="numeric" value="500,000" /><span class="unit">원</span></div>
+        <div class="hint">기본공제대상자를 피보험자로 하는 보장성보험. 납입액의 12%, 연 100만원 한도(최대 12만원). 저축성·만기환급금이 납입보험료를 넘는 보험은 제외.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="disabledIns">장애인전용보장성보험료</label>
+        <div class="money"><input id="disabledIns" class="money-input" type="text" inputmode="numeric" value="0" /><span class="unit">원</span></div>
+        <div class="hint">기본공제대상자 중 장애인을 피보험자·수익자로 하는 전용보험. 납입액의 15%, 연 100만원 한도(최대 15만원).</div>
+      </div>
+    </div>
+
+    <div class="subhead"><span class="no">2</span> 의료비 (연간 지급액, 실손보험금 등 차감 후)</div>
+    <div class="grid4">
+      <div class="field">
+        <label class="lbl" for="mGeneral">그 외 부양가족 의료비</label>
+        <div class="money"><input id="mGeneral" class="money-input" type="text" inputmode="numeric" value="2,000,000" /><span class="unit">원</span></div>
+        <div class="hint">총급여 3% 초과분 × 15%, 연 700만원 한도.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="mSelfGroup">본인·6세 이하·65세 이상·장애인 의료비</label>
+        <div class="money"><input id="mSelfGroup" class="money-input" type="text" inputmode="numeric" value="0" /><span class="unit">원</span></div>
+        <div class="hint">한도 없음 × 15%. 총급여 3% 문턱은 그 외 부양가족 의료비부터 먼저 채웁니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="mPreterm">미숙아·선천성이상아 의료비</label>
+        <div class="money"><input id="mPreterm" class="money-input" type="text" inputmode="numeric" value="0" /><span class="unit">원</span></div>
+        <div class="hint">× 20%. 남은 3% 문턱을 차감합니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="mInfertility">난임시술비</label>
+        <div class="money"><input id="mInfertility" class="money-input" type="text" inputmode="numeric" value="0" /><span class="unit">원</span></div>
+        <div class="hint">× 30%. 남은 3% 문턱을 차감합니다.</div>
+      </div>
+    </div>
+
+    <div class="subhead"><span class="no">3</span> 교육비 (연간 지급액) · 15%</div>
+    <div class="grid4">
+      <div class="field">
+        <label class="lbl" for="eSelf">본인 교육비</label>
+        <div class="money"><input id="eSelf" class="money-input" type="text" inputmode="numeric" value="0" /><span class="unit">원</span></div>
+        <div class="hint">한도 없음. 대학·대학원, 직업능력개발훈련 수강료, 학자금대출 원리금 포함.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="ePreschool">취학 전 아동 교육비 합계</label>
+        <div class="money"><input id="ePreschool" class="money-input" type="text" inputmode="numeric" value="0" /><span class="unit">원</span></div>
+        <div class="hint">1명당 연 300만원 한도.</div>
+        <label class="lbl" for="ePreschoolN" style="margin-top:8px">취학 전 아동 수</label>
+        <select id="ePreschoolN"><option value="0" selected>0명</option><option value="1">1명</option><option value="2">2명</option><option value="3">3명</option><option value="4">4명</option><option value="5">5명</option></select>
+      </div>
+      <div class="field">
+        <label class="lbl" for="eSchool">초·중·고등학생 교육비 합계</label>
+        <div class="money"><input id="eSchool" class="money-input" type="text" inputmode="numeric" value="0" /><span class="unit">원</span></div>
+        <div class="hint">1명당 연 300만원 한도. 교복·체험학습비 포함.</div>
+        <label class="lbl" for="eSchoolN" style="margin-top:8px">초·중·고 학생 수</label>
+        <select id="eSchoolN"><option value="0" selected>0명</option><option value="1">1명</option><option value="2">2명</option><option value="3">3명</option><option value="4">4명</option><option value="5">5명</option></select>
+      </div>
+      <div class="field">
+        <label class="lbl" for="eCollege">대학생 교육비 합계</label>
+        <div class="money"><input id="eCollege" class="money-input" type="text" inputmode="numeric" value="0" /><span class="unit">원</span></div>
+        <div class="hint">1명당 연 900만원 한도. 대학원 교육비는 제외.</div>
+        <label class="lbl" for="eCollegeN" style="margin-top:8px">대학생 수</label>
+        <select id="eCollegeN"><option value="0" selected>0명</option><option value="1">1명</option><option value="2">2명</option><option value="3">3명</option><option value="4">4명</option><option value="5">5명</option></select>
+      </div>
+    </div>
+    <div class="field">
+      <label class="lbl" for="eDisabled">장애인 특수교육비</label>
+      <div class="money"><input id="eDisabled" class="money-input" type="text" inputmode="numeric" value="0" /><span class="unit">원</span></div>
+      <div class="hint">한도 없음 × 15%. 기본공제대상자인 장애인을 위한 사회복지시설·발달재활서비스 등의 특수교육비.</div>
+    </div>
+
+    <div class="subhead"><span class="no">4</span> 기부금 · 월세액 세액공제</div>
+    <div class="grid2">
+      <div class="field">
+        <label class="lbl" for="donation">공제대상 기부금 — 특례·일반·종교단체 (한도 적용 후 금액)</label>
+        <div class="money"><input id="donation" class="money-input" type="text" inputmode="numeric" value="0" /><span class="unit">원</span></div>
+        <div class="hint">1천만원까지 15%, 1천만원 초과분 30%(소득세법 제59조의4④). 소득금액 한도(일반 30% 등)를 적용한 뒤의 금액을 적으세요. <strong>고향사랑기부금·정치자금기부금·우리사주조합기부금은 표준세액공제와 중복 가능</strong>하므로 이 칸에 넣지 않습니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="monthlyRent">연간 월세액 (2026년 중 지급)</label>
+        <div class="money"><input id="monthlyRent" class="money-input" type="text" inputmode="numeric" value="0" /><span class="unit">원</span></div>
+        <div class="hint">총급여 5,500만원 이하 17%, 5,500만원 초과~8,000만원 이하 15%, 월세액 연 1,000만원 한도(최대 170만·150만원). 아래 요건을 충족해야 합니다.</div>
+        <label class="lbl" for="rentEligible" style="margin-top:8px">월세액 세액공제 요건</label>
+        <select id="rentEligible">
+          <option value="no" selected>미충족 / 해당 없음</option>
+          <option value="yes">충족 — 무주택 세대주, 국민주택규모 또는 기준시가 4억원 이하 주택</option>
+        </select>
+        <div class="hint">임대차계약서 주소지와 주민등록표 등본 주소지가 같아야 하고, 2026년에는 요건을 갖춘 세대주의 배우자도 추가 공제됩니다(조특법 제95조의2 제2항 신설). 자세한 요건은 <a href="/yearend-rent-tax-credit-calculator/">월세액 세액공제 계산기</a>에서 확인하세요.</div>
+      </div>
+    </div>
+
+    <div class="result-hero">
+      <div class="cap">2026년 귀속 · 표준세액공제 vs 항목별 공제 판정</div>
+      <div class="big" id="bigVerdict">계산 중…</div>
+      <div class="sub" id="bigSub">입력값을 바꾸면 바로 다시 계산됩니다.</div>
+      <div class="mini">
+        <div><div class="k">표준세액공제 절세 (지방세 포함)</div><div class="v" id="miniA">0원</div></div>
+        <div><div class="k">항목별 공제 절세 (지방세 포함)</div><div class="v" id="miniB">0원</div></div>
+        <div><div class="k">차이 (항목별 − 표준)</div><div class="v" id="miniDiff">0원</div></div>
+        <div><div class="k">내 한계세율 구간</div><div class="v" id="miniRate">-</div></div>
+      </div>
+    </div>
+
+    <div class="verdict" id="verdictTop"></div>
+    <p class="note-mini" id="estimateInfo">산출세액을 입력하지 않으면 총급여로 추정합니다.</p>
+
+    <h3 style="margin:18px 0 8px;font-size:15px">두 방식 비교</h3>
+    <div class="table-scroll">
+      <table class="detail">
+        <thead>
+          <tr><th>구분</th><th style="text-align:right">표준세액공제 안</th><th style="text-align:right">항목별 공제 안</th><th>설명</th></tr>
+        </thead>
+        <tbody id="detailBody"></tbody>
+      </table>
+    </div>
+    <p class="scroll-hint">표를 좌우로 밀면 설명까지 볼 수 있습니다.</p>
+
+    <h3 style="margin:18px 0 8px;font-size:15px">항목별 공제 명세 (항목별 공제 안)</h3>
+    <div class="table-scroll">
+      <table class="detail">
+        <thead>
+          <tr><th>공제 항목</th><th style="text-align:right">입력 금액</th><th style="text-align:right">공제대상</th><th style="text-align:right">세액공제</th><th>계산 근거</th></tr>
+        </thead>
+        <tbody id="itemBody"></tbody>
+      </table>
+    </div>
+    <p class="note-mini">
+      ※ 소득공제(특별소득공제)는 <strong>과세표준을 줄여 한계세율만큼</strong>(지방소득세 포함 시 한계세율 × 1.1) 세금을 줄이고, 세액공제(특별세액공제·월세)는 <strong>산출세액에서 직접</strong> 뺍니다.
+      이 계산기는 다른 세액공제(근로소득세액공제·자녀세액공제·연금계좌세액공제·고향사랑·정치자금·우리사주조합기부금 세액공제)와 감면은 두 방식에 똑같이 적용되므로 비교에서 뺐습니다.
+      다만 그 공제까지 합쳐 산출세액을 넘으면 한도에서 소멸하므로, 세금이 거의 없는 분은 결과가 달라질 수 있습니다.
+    </p>
+  </section>
+
+  <div class="ad-slot">광고 영역 (중단)</div>
+
+  <h2>표준세액공제 13만원 한 표 — 무엇과 택일이고, 무엇과 함께 받나</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>구분</th><th>공제 항목</th><th>표준세액공제와</th><th>근거</th></tr>
+        </thead>
+        <tbody>
+          <tr class="total-row"><td><strong>표준세액공제</strong></td><td>근로소득자 연 13만원 (종합소득만 있는 사업소득자는 성실사업자 12만원·그 외 7만원)</td><td>—</td><td>소득세법 제59조의4 제9항</td></tr>
+          <tr><td>특별소득공제</td><td>건강보험료·노인장기요양보험료·고용보험료, 주택임차차입금 원리금 상환액, 장기주택저당차입금 이자상환액, 주택청약종합저축</td><td><strong>택일</strong> — 신청하면 표준세액공제 불가</td><td>제52조, 제59조의4 제9항 제1호</td></tr>
+          <tr><td>특별세액공제</td><td>보장성보험료(12%), 의료비(15% 등), 교육비(15%), 기부금 — 특례·일반·종교단체(15%/30%)</td><td><strong>택일</strong> — 하나라도 신청하면 표준세액공제 불가</td><td>제59조의4 제1항~제4항·제6항</td></tr>
+          <tr><td>월세액 세액공제</td><td>총급여 8,000만원 이하 15%, 5,500만원 이하 17%, 연 1,000만원 한도</td><td><strong>택일</strong></td><td>조세특례제한법 제95조의2 제3항</td></tr>
+          <tr><td>함께 받을 수 있음</td><td>국민연금보험료(연금보험료공제), 기본공제·추가공제, 신용카드 등 소득공제, 연금저축 소득공제, 근로소득세액공제, 자녀세액공제, 연금계좌 세액공제</td><td><strong>중복 가능</strong></td><td>제51조의3, 제50조, 조특법 제126조의2, 제59조, 제59조의2·제59조의3</td></tr>
+          <tr><td>함께 받을 수 있음 (조특법 기부금)</td><td>고향사랑기부금 세액공제, 정치자금기부금 세액공제, 우리사주조합기부금 세액공제</td><td><strong>중복 가능</strong> — 국세청 연말정산 신고안내 명시</td><td>조특법 제58조·제76조·제88조의4 제13항</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">출처: 소득세법 제59조의4 제9항 제1호(제6항, 제52조 제8항, 조세특례제한법 제95조의2 제3항에 따른 신청을 하지 아니한 근로소득자에게 연 13만원), 국세청 국세상담센터 Q&amp;A 「표준세액공제」, 국세청 「2026년 귀속 연말정산 종합 안내」.</p>
+  </div>
+
+  <h2>한계세율별 손익분기 — 특별소득공제로 표준세액공제 13만원을 넘으려면</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>과세표준 구간 (한계세율)</th><th style="text-align:right">특별소득공제 최소 금액</th><th style="text-align:right">특별세액공제·월세 최소 금액</th><th>설명</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1,400만원 이하 (6%)</td><td style="text-align:right">2,166,667원</td><td style="text-align:right">130,000원</td><td>소득공제 1원당 소득세 절세 0.06원</td></tr>
+          <tr><td>1,400만원 초과 ~ 5,000만원 (15%)</td><td style="text-align:right">866,667원</td><td style="text-align:right">130,000원</td><td>직장인 다수가 이 구간 — 건강보험료 소득공제만으로 쉽게 넘음</td></tr>
+          <tr><td>5,000만원 초과 ~ 8,800만원 (24%)</td><td style="text-align:right">541,667원</td><td style="text-align:right">130,000원</td><td></td></tr>
+          <tr><td>8,800만원 초과 ~ 1.5억원 (35%)</td><td style="text-align:right">371,429원</td><td style="text-align:right">130,000원</td><td></td></tr>
+          <tr><td>1.5억원 초과 ~ 3억원 (38%)</td><td style="text-align:right">342,106원</td><td style="text-align:right">130,000원</td><td></td></tr>
+          <tr><td>3억원 초과 ~ 5억원 (40%)</td><td style="text-align:right">325,000원</td><td style="text-align:right">130,000원</td><td></td></tr>
+          <tr><td>5억원 초과 ~ 10억원 (42%)</td><td style="text-align:right">309,524원</td><td style="text-align:right">130,000원</td><td></td></tr>
+          <tr><td>10억원 초과 (45%)</td><td style="text-align:right">288,889원</td><td style="text-align:right">130,000원</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">표준세액공제 13만원(지방소득세 포함 143,000원)과 같아지는 최소 금액입니다. 소득공제는 금액 × 한계세율, 세액공제는 금액 그대로 소득세를 줄이므로 지방소득세 10%를 포함해도 두 값 모두 × 1.1이 되어 비율은 같습니다. 과세표준이 구간을 넘나드는 경우에는 이 계산기처럼 산출세액 차이로 정확히 계산하세요.</p>
+  </div>
+
+  <h2>계산식</h2>
+  <div class="card">
+    <div class="formula">
+      ① (자동) 과세표준 = 근로소득금액(총급여 − 근로소득공제) − 기본공제(150만원 × 인원) − 국민연금보험료 − 그 밖의 소득공제<br />
+      ② 특별소득공제 = 보험료(건강·장기요양·고용) + 주택자금(주택청약 40%·최대 120만 + 임차차입금 40% → 합산 400만원 한도 + 장기주택저당 이자 → 유형별 한도)<br />
+      ③ <strong>표준세액공제 안</strong> 절세 = min(130,000, 산출세액) + 지방소득세 10%<br />
+      ④ <strong>항목별 공제 안</strong> 절세 = (특별소득공제 전후 산출세액 차이) + min(특별세액공제 + 월세액 세액공제, 특별소득공제 후 산출세액) + 지방소득세 10%<br />
+      ⑤ 차이 = 항목별 안 절세 − 표준 안 절세 → 양수면 항목별 유리, 음수면 표준세액공제 유리
+    </div>
+    <ol class="steps">
+      <li><strong>소득·과세표준</strong> — 총급여에서 근로소득공제(제47조)를 빼 근로소득금액을 구하고, 기본공제·국민연금보험료·그 밖의 소득공제를 빼 특별소득공제 전 과세표준과 산출세액(제55조)을 구합니다.</li>
+      <li><strong>특별소득공제</strong> — 보험료는 전액, 주택자금은 법정 공제율·한도(청약 40%·연 300만 납입한도, 임차차입 40%, 합산 400만, 장기주택저당 유형별 한도)를 적용합니다. 이 금액만큼 과세표준이 낮아져 소득세가 한계세율만큼 줄어듭니다.</li>
+      <li><strong>특별세액공제·월세</strong> — 보장성보험 12%·장애인전용 15%(각 연 100만 한도), 의료비(총급여 3% 초과분, 15%·20%·30%), 교육비 15%(1명당 한도), 기부금 15%/30%, 월세 17%/15%(연 1,000만 한도)를 계산하고 산출세액 한도(제61조)를 적용합니다.</li>
+      <li><strong>비교</strong> — 표준세액공제 13만원(지방세 포함 143,000원)과 항목별 안의 소득세 절감액 + 지방소득세 10%를 비교합니다. 부족하면 세액공제를 얼마나 더 챙기거나 소득공제를 얼마나 더 늘려야 유리해지는지(손익분기)도 알려 드립니다.</li>
+    </ol>
+  </div>
+
+  <div class="ex-box">
+    <h3>계산 예시 1 — 사회초년생: 총급여 2,500만원, 보장성보험료 30만원만</h3>
+    <p>국민연금 1,187,500원 · 건강보험료 898,750원 · 장기요양보험료 118,096원 · 고용보험료 225,000원 · 보장성보험료 300,000원 · 그 외 공제 없음.</p>
+    <ul>
+      <li>근로소득공제 9,000,000원 → 근로소득금액 16,000,000원 → 과세표준 13,312,500원 → 산출세액 798,750원 (6% 구간)</li>
+      <li><strong>표준세액공제 안</strong>: 130,000원 + 지방소득세 13,000원 = <strong>143,000원</strong></li>
+      <li><strong>항목별 공제 안</strong>: 특별소득공제 1,241,846원 × 6% = 74,511원 + 보장성보험료 300,000원 × 12% = 36,000원 → 소득세 110,511원 + 지방소득세 11,051원 = <strong>121,562원</strong></li>
+      <li>결론: <strong>표준세액공제가 21,438원 유리</strong>. 6% 구간에서는 특별소득공제가 2,166,667원을 넘어야 13만원을 이기는데, 건강보험료 등 합계가 1,241,846원이라 못 미치고 보장성보험료 12%도 36,000원뿐입니다.</li>
+    </ul>
+    <p style="margin-top:8px">이 계산기에서 「사회초년생」 버튼을 누르면 같은 값이 나옵니다(단위 테스트로 대조).</p>
+  </div>
+
+  <div class="ex-box">
+    <h3>계산 예시 2 — 직장인: 총급여 5,000만원, 4대보험 + 보장성보험 + 의료비</h3>
+    <p>국민연금 2,375,000원 · 건강보험료 1,797,500원 · 장기요양보험료 236,192원 · 고용보험료 450,000원 · 보장성보험료 500,000원 · 그 외 부양가족 의료비 2,000,000원.</p>
+    <ul>
+      <li>근로소득공제 12,250,000원 → 근로소득금액 37,750,000원 → 과세표준 33,875,000원 → 산출세액 3,821,250원 (15% 구간)</li>
+      <li><strong>표준세액공제 안</strong>: 130,000원 + 지방소득세 13,000원 = <strong>143,000원</strong></li>
+      <li><strong>항목별 공제 안</strong>: 특별소득공제 2,483,692원 → 과세표준 31,391,308원 → 산출세액 3,448,696원 (절세 372,554원) + 보장성보험료 60,000원 + 의료비 (2,000,000 − 1,500,000) × 15% = 75,000원 → 소득세 507,554원 + 지방소득세 50,755원 = <strong>558,309원</strong></li>
+      <li>결론: <strong>항목별 공제가 415,309원 유리</strong>. 건강보험료 등만으로도 13만원 문턱을 넘습니다.</li>
+    </ul>
+    <p style="margin-top:8px">이 계산기 기본값(「직장인」 버튼)과 같은 값입니다.</p>
+  </div>
+
+  <div class="ex-box">
+    <h3>계산 예시 3 — 월세 거주자: 총급여 4,000만원, 월세 연 800만원</h3>
+    <p>국민연금 1,900,000원 · 건강보험료 1,438,000원 · 장기요양보험료 188,953원 · 고용보험료 360,000원 · 월세 요건 충족.</p>
+    <ul>
+      <li>근로소득공제 11,250,000원 → 근로소득금액 28,750,000원 → 과세표준 25,350,000원 → 산출세액 2,542,500원 (15% 구간)</li>
+      <li><strong>표준세액공제 안</strong>: <strong>143,000원</strong></li>
+      <li><strong>항목별 공제 안</strong>: 특별소득공제 1,986,953원 → 절세 298,043원 + 월세 8,000,000원 × 17% = 1,360,000원 → 소득세 1,658,043원 + 지방소득세 165,804원 = <strong>1,823,847원</strong></li>
+      <li>결론: <strong>항목별 공제가 1,680,847원 유리</strong>. 월세 세액공제를 받으면 표준세액공제는 포기해야 하지만, 월세 공제액 자체가 13만원을 훌쩍 넘습니다.</li>
+    </ul>
+  </div>
+
+  <h2>자주 틀리는 계산 7가지</h2>
+  <div class="card">
+    <ol>
+      <li><strong>“하나라도 신청하면 13만원은 통째로 사라진다”</strong> — 표준세액공제는 특별소득공제·특별세액공제·월세액 세액공제를 <strong>모두 신청하지 않은</strong> 근로자에게 주는 공제입니다(소득세법 제59조의4 제9항 제1호). 예를 들어 보장성보험료 100만원(공제 12만원)만 신청해도 13만원이 통째로 빠지므로, 12만원 < 13만원이라 그대로 두면 <strong>표준세액공제가 1만원 유리</strong>합니다.</li>
+      <li><strong>“직장인은 무조건 항목별이 유리”</strong> — 아닙니다. 한계세율 6% 구간(과세표준 1,400만원 이하)에서는 특별소득공제가 <strong>2,166,667원</strong>을 넘어야 표준세액공제 13만원을 이깁니다. 사회초년생처럼 총급여 3,000만원대·보험만 있는 경우 표준세액공제가 유리할 수 있습니다.</li>
+      <li><strong>“국민연금보험료도 신청하면 표준세액공제를 못 받는다”</strong> — 아닙니다. 국민연금 등 공적연금 보험료는 <strong>연금보험료공제</strong>(소득세법 제51조의3)로 특별소득공제가 아니어서 표준세액공제와 함께 받습니다. 특별소득공제는 건강보험료·장기요양보험료·고용보험료와 주택자금입니다.</li>
+      <li><strong>“고향사랑·정치자금 기부금도 표준세액공제와 택일”</strong> — 아닙니다. 조세특례제한법 제58조(고향사랑)·제76조(정치자금)·제88조의4 제13항(우리사주조합) 기부금 세액공제는 소득세법 제59조의4 제9항 제1호의 배제 목록에 없어 <strong>표준세액공제와 중복 적용</strong>됩니다. 국세청 연말정산 신고안내도 고향사랑기부금 세액공제는 표준세액공제와 중복 적용 가능하다고 안내합니다. 반면 <strong>특례·일반·종교단체 기부금</strong>(제59조의4 제4항)은 특별세액공제라서 택일입니다.</li>
+      <li><strong>“월세 세액공제는 표준세액공제와 별개”</strong> — 아닙니다. 조세특례제한법 제95조의2 제3항에 따른 신청을 하지 않아야 표준세액공제를 받을 수 있으므로 <strong>택일</strong>입니다. 다만 월세 공제액이 13만원보다 크면 월세 세액공제를 받는 편이 유리합니다.</li>
+      <li><strong>“소득공제와 세액공제는 같은 효과”</strong> — 아닙니다. 소득공제(특별소득공제)는 과세표준을 줄여 <strong>한계세율만큼</strong>(6~45%) 절세되고, 세액공제(특별세액공제·월세·표준세액공제)는 <strong>산출세액에서 100%</strong> 바로 뺍니다. 지방소득세는 소득세의 10%라 두 경우 모두 절세액이 10% 더해집니다.</li>
+      <li><strong>“공제는 산출세액을 넘어도 다 받는다”</strong> — 아닙니다. 세액공제액이 산출세액을 넘으면 초과분은 없는 것으로 봅니다(소득세법 제61조). 근로소득이 적거나 다른 세액공제가 많으면 표준세액공제도 산출세액 한도까지만 적용됩니다.</li>
+    </ol>
+  </div>
+
+  <h2>신청 방법 — 공제신고서 작성 팁</h2>
+  <div class="card">
+    <ul>
+      <li><strong>표준세액공제를 받으려면</strong> — 공제신고서에 특별소득공제·특별세액공제·월세액 세액공제를 <strong>신청하지 않으면</strong> 표준세액공제 13만원이 적용됩니다(소득세법 제59조의4 제9항). 국세청 연말정산 모의계산은 유리한 쪽을 자동으로 선택하지만, 실제 신고는 공제신고서 기재 내용을 따르므로 직접 비교해 정하는 것이 안전합니다.</li>
+      <li><strong>항목별 공제를 받으려면</strong> — 국세청 연말정산 간소화 서비스(매년 1월 15일 개통, 1월 20일 최종 확정자료)에서 조회되는 보험료·의료비·교육비·기부금·주택자금 자료를 확인하고, 간소화에 나오지 않는 항목은 영수증을 회사에 제출합니다.</li>
+      <li><strong>고향사랑·정치자금·우리사주조합 기부금</strong> — 표준세액공제와 중복 가능하므로, 표준세액공제를 받더라도 영수증을 챙겨 공제신고서에 적으면 세금을 더 줄일 수 있습니다. 고향사랑기부금 영수증은 고향사랑e음에서 발급받습니다.</li>
+      <li><strong>과세표준·세액 확인</strong> — 회사가 보내 주는 원천징수영수증(또는 홈택스 근로소득 지급명세서)의 과세표준·산출세액을 이 계산기의 ‘과세표준 직접 입력’에 넣으면 더 정확합니다.</li>
+      <li><strong>중도퇴사·이직</strong> — 전·현 근무지 급여를 합산한 총급여로 판정합니다. <a href="/midyear-resignation-tax-calculator/">중도퇴사자 연말정산 계산기</a>에서 합산 결과를 확인하세요.</li>
+    </ul>
+  </div>
+
+  <h2>2026년에 달라진 점과 놓치기 쉬운 주의</h2>
+  <div class="card">
+    <ul>
+      <li><strong>월세 세액공제 배우자 추가 공제(2026년 신설)</strong> — 세대주의 배우자가 요건을 모두 갖추면 세대주·배우자의 월세액을 합해 연 1,000만원 한도로 공제받을 수 있습니다(조세특례제한법 제95조의2 제2항). 기본공제대상 자녀·손자녀가 3명 이상이면 면적 요건도 100제곱미터 이하로 완화됩니다.</li>
+      <li><strong>2026년 1월 1일 이후 고향사랑기부금</strong> — 10만원 초과 20만원 이하 구간 공제율이 15%에서 40%로 올랐습니다(조특법 제58조). 이 공제는 표준세액공제와 중복 가능하므로 계산에서 빼고 따로 챙기세요.</li>
+      <li><strong>표준세액공제 금액은 그대로 13만원</strong> — 2026년에도 근로소득자 표준세액공제는 연 13만원입니다(종합소득만 있는 사업소득자는 성실사업자 12만원, 그 외 7만원).</li>
+      <li><strong>일용근로자·비거주자</strong> — 일용근로자는 특별소득공제·특별세액공제와 표준세액공제 대상에서 제외됩니다(소득세법 제59조의4 본문, 제52조①). 비거주자도 표준세액공제를 받을 수 없습니다.</li>
+      <li><strong>신용카드 소득공제와 월세</strong> — 월세액 세액공제를 받은 월세액은 신용카드 등 사용금액 소득공제에서 제외됩니다(조특법 제126조의2). ‘그 밖의 소득공제’에 카드 사용액을 넣을 때는 월세 현금영수증을 뺄지 확인하세요.</li>
+      <li><strong>산출세액 한도</strong> — 세액공제가 산출세액을 넘으면 초과분은 사라집니다(소득세법 제61조). 부양가족 공제·연금계좌 세액공제 등 다른 공제가 큰 분은 ‘과세표준 직접 입력’으로 산출세액을 확인하세요.</li>
+    </ul>
+  </div>
+
+  <h2>근거 자료 (1차 출처)</h2>
+  <div class="card">
+    <ul class="src-list">
+      <li><a href="https://www.law.go.kr/법령/소득세법" target="_blank" rel="noopener">소득세법 제59조의4(특별세액공제) 제9항·제10항</a> — 표준세액공제: 근로소득이 있는 거주자로서 제6항(제1항~제4항 특별세액공제 신청), 제52조 제8항(특별소득공제 신청), 조세특례제한법 제95조의2 제3항(월세액 세액공제 신청)에 따른 소득공제나 세액공제 신청을 하지 아니한 경우 연 13만원. 종합소득만 있는 자는 성실사업자 12만원·그 외 7만원. 제1항~제4항: 보장성보험료 12%·장애인전용 15%(각 연 100만원), 의료비 15%·20%·30%(총급여 3% 초과분, 일반 700만원 한도), 교육비 15%(1명당 300만/900만원), 기부금 15%·1천만원 초과분 30%. [시행 2026. 1. 1.] [법률 제21221호, 2025. 12. 23., 일부개정] (확인 2026-12-20)</li>
+      <li><a href="https://www.law.go.kr/법령/소득세법" target="_blank" rel="noopener">소득세법 제52조(특별소득공제)</a> — ① 건강보험료·고용보험료·노인장기요양보험료(근로자 부담분) 전액, ④ 주택임차차입금 원리금 상환액 40%(주택청약종합저축 공제와 합산 연 400만원 한도), ⑤·⑥ 장기주택저당차입금 이자상환액(15년 이상 800만원 / 고정금리+비거치식 2,000만원 / 고정금리 또는 비거치식 1,800만원 / 10년 이상 고정금리 또는 비거치식 600만원), ⑧ 신청한 경우 적용·종합소득금액 한도, ⑩ 특별소득공제 정의. [시행 2026. 7. 1.] [법률 제21221호] (확인 2026-12-20)</li>
+      <li><a href="https://www.law.go.kr/법령/소득세법" target="_blank" rel="noopener">소득세법 제51조의3(연금보험료공제)·제61조(세액감면액 및 세액공제액의 산출세액 초과 시 적용방법)</a> — 국민연금 등 공적연금 보험료는 특별소득공제와 별개의 연금보험료공제. 세액공제액이 산출세액을 초과하면 초과분은 없는 것으로 봄(제1항: 제59조의4①~③ 및 조특법 제95조의2, 제2항: 자녀·연금계좌·제59조의4·조특법 제58조·제76조·제88조의4⑬). [시행 2026. 7. 1.] [법률 제21221호] (확인 2026-12-20)</li>
+      <li><a href="https://www.law.go.kr/법령/조세특례제한법" target="_blank" rel="noopener">조세특례제한법 제87조 제2항·제5항(주택청약종합저축 등 소득공제)</a> — 총급여 7,000만원 이하 무주택 세대주 또는 배우자, 납입액 40%·연 300만원 납입한도, 2028.12.31.까지. 제52조 제4항 공제와 합산 연 400만원, 장기주택저당차입금 공제와 합산 한도. [시행 2026. 9. 18.] [법률 제21467호] (확인 2026-12-20)</li>
+      <li><a href="https://www.law.go.kr/법령/조세특례제한법" target="_blank" rel="noopener">조세특례제한법 제95조의2(월세액에 대한 세액공제)</a> — 총급여 8,000만원 이하(종합소득금액 7,000만원 초과자 제외) 15%, 총급여 5,500만원 이하(종합소득금액 4,500만원 초과자 제외) 17%, 월세액 연 1,000만원 한도. 2026년 신설: 세대주의 배우자 추가 공제(합산 1,000만원 한도). [시행 2026. 9. 18.] [법률 제21467호] (확인 2026-12-20)</li>
+      <li><a href="https://www.law.go.kr/법령/조세특례제한법" target="_blank" rel="noopener">조세특례제한법 제58조(고향사랑 기부금에 대한 세액공제)·제76조(정치자금기부금)·제88조의4 제13항(우리사주조합기부금)</a> — 소득세법 제59조의4 제9항 제1호의 배제 목록에 없는 별도 세액공제로 표준세액공제와 중복 적용 가능. [시행 2026. 9. 18.] [법률 제21467호] (확인 2026-12-20)</li>
+      <li><a href="https://www.law.go.kr/법령/소득세법" target="_blank" rel="noopener">소득세법 제47조(근로소득공제)·제50조(기본공제)·제55조(세율)</a> — 근로소득공제 구간별 70%·40%·15%·5%·2%(최대 2,000만원), 기본공제 1명당 150만원, 종합소득세율 6~45%. [시행 2026. 7. 1.] [법률 제21221호] (확인 2026-12-20)</li>
+      <li><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239021&mi=2304" target="_blank" rel="noopener">국세청 「2026년 귀속 연말정산 종합 안내」</a> — 특별소득공제(보험료·주택자금), 특별세액공제(보장성보험료·의료비·교육비·기부금), 월세액 세액공제, 고향사랑기부금 세액공제 표준세액공제 중복 적용. (확인 2026-12-20)</li>
+      <li><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239033&mi=40681" target="_blank" rel="noopener">국세청 근로소득 안내 — 특별소득공제·장기주택저당차입금 한도</a> — 보험료·주택자금 공제대상, 장기주택저당차입금 공제한도(15년 이상 고정금리+비거치 2,000만원 / 고정금리 또는 비거치 1,800만원 / 기타 800만원 / 10년 이상 고정금리 또는 비거치 600만원). (확인 2026-12-20)</li>
+      <li><a href="https://call.nts.go.kr/call/qna/selectQnaInfo.do?ctgId=CTG11912&mi=1318" target="_blank" rel="noopener">국세청 국세상담센터 Q&amp;A 「표준세액공제」</a> — 특별소득공제(건강·고용보험료, 주택임차·장기주택저당차입금)·특별세액공제(보험료, 의료비, 교육비, 기부금)·월세액 세액공제를 신청하지 않은 근로자에게 연 13만원, 중복 적용 불가, 유리한 쪽을 적용. (확인 2026-12-20)</li>
+      <li><a href="https://www.hometax.go.kr" target="_blank" rel="noopener">홈택스</a> — 연말정산 간소화 서비스, 근로소득 원천징수영수증·지급명세서 조회, 연말정산 모의계산. (확인 2026-12-20)</li>
+    </ul>
+    <p style="margin-bottom:0;font-size:13px;color:var(--muted)">
+      ※ 법령과 국세청 안내는 개정될 수 있습니다. 신고 직전에 국가법령정보센터와 국세청 자료에서 시행 중인 기준을 다시 확인하세요.
+    </p>
+  </div>
+
+  <h2>함께 보면 좋은 계산기</h2>
+  <div class="rel">
+    <a href="/yearend-tax-calculator/"><strong>2026 연말정산 환급액 계산기</strong><span>카드·연금·월세·부양가족 공제를 합친 예상 환급액</span></a>
+    <a href="/yearend-donation-insurance-calculator/"><strong>기부금·보장성보험 세액공제 계산기</strong><span>고향사랑·정치자금·특례·일반·종교단체 기부금, 보장성보험료 12%·15%</span></a>
+    <a href="/yearend-medical-edu-calculator/"><strong>의료비·교육비 세액공제 계산기</strong><span>총급여 3% 문턱·700만원 한도·교육비 1명당 한도</span></a>
+    <a href="/yearend-rent-tax-credit-calculator/"><strong>월세액 세액공제·주택임차차입금 비교 계산기</strong><span>총급여 8,000만원 이하 17%·15%, 연 1,000만원 한도, 2026년 배우자 추가 공제</span></a>
+    <a href="/yearend-mortgage-housing-calculator/"><strong>주택담보대출 이자·주택청약 소득공제 계산기</strong><span>장기주택저당차입금 이자상환액·주택청약종합저축</span></a>
+    <a href="/pension-tax-credit-calculator/"><strong>2026 연금저축·IRP 세액공제 계산기</strong><span>연금저축 600만·IRP 합산 900만 한도, 15%/12%, ISA 만기 전환</span></a>
+    <a href="/midyear-resignation-tax-calculator/"><strong>2026 중도퇴사자 연말정산 계산기</strong><span>중도퇴사 정산·전·현 근무지 합산·공제신고서 미제출 손해액</span></a>
+    <a href="/yearend-checklist-extension/"><strong>2026 연말정산 서류·공제 체크리스트 (크롬 확장)</strong><span>간소화자료에 안 나오는 서류 40항목 점검</span></a>
+  </div>
+
+  <h2>함께 보면 좋은 것 — 직접 만든 디지털 상품</h2>
+  <div class="rel">
+    <a href="https://bunkerfree2.gumroad.com/l/2026-yearend-tax-planner-kr" target="_blank" rel="noopener"><strong>2026 연말정산 절세 플래너 (PDF 8쪽 + 자동 엑셀 8시트 · $7)</strong><span>부양가족·카드·연금·월세·주택자금 공제를 한 장에 정리하는 체크리스트와 자동 계산 엑셀 — 이 사이트 운영자 직접 제작(검로드).</span></a>
+    <a href="https://www.jaenung.net/view/129645" target="_blank" rel="noopener"><strong>2026 자동화 가계부·월말결산 엑셀 템플릿 (재능넷 19,000원)</strong><span>연말정산 전에 1년 지출을 정리할 때 쓰는 자동화 가계부 — 이 사이트 운영자 직접 판매.</span></a>
+    <a href="https://www.jaenung.net/view/129676" target="_blank" rel="noopener"><strong>겨울 살림·육아 &amp; 월말 결산 올인원 플래너 PDF (재능넷 10,000원)</strong><span>연말 가계 정리와 함께 쓰는 인쇄용 플래너 — 이 사이트 운영자 직접 판매.</span></a>
+    <a href="/"><strong>희철리서치랩 생활·재테크 계산기 허브</strong><span>연봉 실수령액·연말정산·정부지원금·전월세 전환율 등 계산기 28종을 한곳에서.</span></a>
+  </div>
+  <p class="affiliate-disclosure" style="margin-top:10px">
+    위 검로드·재능넷 상품은 이 사이트 운영자가 직접 제작·판매하는 상품이며 제휴 링크가 아닙니다. 가격·구성·환불 조건은 각 판매 페이지의 최신 안내를 확인하세요.
+  </p>
+
+  <h2>함께 많이 찾는 책</h2>
+  <div class="books">
+    <a class="book-card" href="https://link.coupang.com/a/jwFhJ48H1O" target="_blank" rel="noopener sponsored">
+      <span class="tag">연말정산·소득공제</span>
+      <h3>연말정산 서류·소득공제 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>소득공제와 세액공제 항목을 정리하고 소득·세액공제신고서를 준비할 때 참고할 책을 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+    <a class="book-card" href="https://link.coupang.com/a/jwNBtv7N12" target="_blank" rel="noopener sponsored">
+      <span class="tag">저축·노후</span>
+      <h3>연금저축·노후자금 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>표준세액공제와 별개로 함께 받을 수 있는 연금계좌 세액공제(12%·15%)를 챙길 때 볼 책을 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+  </div>
+  <p class="affiliate-disclosure">
+    이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    위 링크는 특정 상품이 아닌 쿠팡 검색 결과로 연결되며, 가격·재고·배송 조건은 쿠팡에서 확인하세요.
+  </p>
+
+  <div class="ad-slot">광고 영역 (하단)</div>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="card faq" id="faq">
+    <h3>표준세액공제 13만원은 어떤 사람이 받나요?</h3>
+    <p>근로소득이 있는 거주자(일용근로자는 제외)로서 특별소득공제, 특별세액공제(보장성보험료·의료비·교육비·기부금), 월세액 세액공제를 신청하지 않은 사람이 받습니다(소득세법 제59조의4 제9항 제1호). 금액은 연 13만원이고, 근로소득 없이 종합소득만 있으면 성실사업자 연 12만원, 그 외 연 7만원입니다(같은 항 제2호). 산출세액이 13만원보다 작으면 산출세액 한도까지만 적용됩니다(제61조).</p>
+    <h3>표준세액공제와 특별소득공제를 함께 받을 수 있나요?</h3>
+    <p>아니요. 특별소득공제(건강보험료·노인장기요양보험료·고용보험료, 주택임차차입금 원리금, 장기주택저당차입금 이자, 주택청약종합저축)를 하나라도 신청하면 표준세액공제 13만원은 받을 수 없습니다. 두 공제 중 실제 세금을 더 줄여 주는 쪽 하나만 적용됩니다.</p>
+    <h3>건강보험료를 내면 표준세액공제는 못 받나요?</h3>
+    <p>직장가입자로 실제 건강보험료·고용보험료·장기요양보험료를 냈고 그 소득공제를 신청하면 표준세액공제와 택일입니다. 다만 공제액이 표준세액공제 13만원보다 작으면 표준세액공제가 유리합니다. 한계세율 6% 구간에서는 건강보험료 등 특별소득공제 합계가 2,166,667원을 넘어야 표준세액공제를 이기고, 15% 구간에서는 866,667원을 넘으면 이깁니다. 국민연금보험료는 연금보험료공제(소득세법 제51조의3)라서 표준세액공제와 함께 받습니다.</p>
+    <h3>보장성보험료만 있는데 표준세액공제가 유리한가요?</h3>
+    <p>보장성보험료 100만원을 내면 세액공제는 12%인 12만원입니다. 이 경우 다른 특별소득공제·특별세액공제·월세액 세액공제가 없다면 표준세액공제 13만원이 1만원 더 유리합니다. 보장성보험료는 연 100만원 한도·12%라서 그 자체로는 최대 12만원에 그치므로, 의료비·교육비·기부금이나 건강보험료 소득공제가 더해져야 항목별 공제가 유리해집니다.</p>
+    <h3>월세 세액공제를 받으면 표준세액공제는 못 받나요?</h3>
+    <p>네. 조세특례제한법 제95조의2 제3항에 따른 월세액 세액공제를 신청하면 소득세법 제59조의4 제9항 제1호에 따라 표준세액공제 13만원을 받을 수 없습니다. 다만 월세액 세액공제는 총급여 5,500만원 이하 17%, 총급여 8,000만원 이하 15%로 연 1,000만원 한도(최대 170만원·150만원)라서 대부분 13만원보다 큽니다.</p>
+    <h3>고향사랑기부금·정치자금기부금 세액공제도 표준세액공제와 택일인가요?</h3>
+    <p>아니요. 고향사랑기부금(조세특례제한법 제58조), 정치자금기부금(제76조), 우리사주조합기부금(제88조의4 제13항) 세액공제는 소득세법 제59조의4 제9항 제1호가 배제하는 대상에 들어 있지 않아 표준세액공제와 중복 적용할 수 있습니다. 국세청 연말정산 신고안내도 고향사랑기부금 세액공제는 표준세액공제와 중복 적용 가능하다고 안내합니다. 반면 특례·일반·종교단체 기부금 세액공제(소득세법 제59조의4 제4항)는 특별세액공제이므로 표준세액공제와 택일입니다.</p>
+    <h3>국민연금보험료·신용카드 소득공제·연금저축 세액공제는 표준세액공제와 함께 받을 수 있나요?</h3>
+    <p>네. 국민연금보험료는 연금보험료공제(소득세법 제51조의3), 신용카드 등 사용금액 소득공제는 조세특례제한법 제126조의2, 연금계좌 세액공제는 소득세법 제59조의3에 따른 것으로 표준세액공제와 함께 받을 수 있습니다. 기본공제, 근로소득세액공제, 자녀세액공제도 마찬가지입니다. 표준세액공제와 택일이 되는 것은 특별소득공제, 특별세액공제, 월세액 세액공제뿐입니다.</p>
+    <h3>소득공제와 세액공제는 어떻게 다른가요?</h3>
+    <p>소득공제는 과세표준(세금을 매기는 기준 금액)을 줄여 소득세를 낮춥니다. 예를 들어 한계세율 15% 구간에서 특별소득공제 100만원은 소득세를 15만원 줄입니다. 세액공제는 계산된 산출세액에서 직접 금액을 뺍니다. 같은 조건에서 세액공제 100만원은 소득세를 100만원 줄입니다. 지방소득세는 소득세의 10%이므로 두 경우 모두 절세 효과가 10% 더해집니다.</p>
+    <h3>산출세액보다 세액공제가 크면 어떻게 되나요?</h3>
+    <p>세액공제액이 산출세액을 넘으면 그 초과분은 없는 것으로 봅니다(소득세법 제61조). 표준세액공제도 산출세액 한도까지만 적용되며, 특별세액공제·월세액 세액공제도 산출세액 한도 안에서만 반영됩니다. 이 계산기는 한도를 넘는 금액을 자동으로 잘라 반영합니다.</p>
+    <h3>표준세액공제는 따로 신청해야 하나요?</h3>
+    <p>근로소득자는 공제신고서에 특별소득공제·특별세액공제·월세액 세액공제를 신청하지 않으면 표준세액공제 13만원이 적용됩니다. 국세청 연말정산 모의계산은 표준세액공제와 항목별 공제 중 유리한 쪽을 자동으로 선택하지만, 실제 신고는 공제신고서 기재 내용을 따르므로 이 계산기로 미리 비교해 두는 것이 안전합니다.</p>
+    <h3>일용근로자나 비거주자도 표준세액공제를 받을 수 있나요?</h3>
+    <p>아니요. 소득세법 제59조의4는 근로소득이 있는 거주자 중 일용근로자를 제외하고 적용되며, 비거주자는 특별소득공제·특별세액공제와 함께 표준세액공제를 받을 수 없습니다. 근로소득 없이 종합소득만 있으면 조세특례제한법 제122조의3에 따른 세액공제를 신청하지 않은 경우 성실사업자 연 12만원, 그 외 연 7만원을 받습니다.</p>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="푸터 메뉴">
+      <a href="/">홈</a>
+      <a href="/yearend-standard-credit-calculator/">표준세액공제 유리 판정 계산기</a>
+      <a href="/yearend-tax-calculator/">연말정산 계산기</a>
+      <a href="/yearend-donation-insurance-calculator/">기부금·보장성보험 세액공제</a>
+      <a href="/yearend-rent-tax-credit-calculator/">월세액 세액공제</a>
+      <a href="/yearend-checklist-extension/">연말정산 체크리스트</a>
+      <a href="/about.html">사이트 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </nav>
+    <p>© 2026 희철리서치랩 · 생활·재테크 계산기 허브</p>
+    <p class="disclaimer">
+      이 페이지의 계산 결과는 일반적인 정보 제공을 위한 참고용 모의 계산이며, 국세청의 공식 안내나 세무 자문이 아닙니다.
+      실제 공제 여부와 세액은 회사의 연말정산 결과와 과세관청의 확인으로 확정됩니다.
+      신고 전 회사 급여 담당자·국세상담센터(126)·홈택스에서 확인하세요.
+    </p>
+    <p class="disclaimer">
+      이 사이트의 글·계산기·화면은 100% 직접 작성·제작한 것이며, 다른 사이트의 코드나 문구를 복제하지 않았습니다.
+    </p>
+  </div>
+</footer>
+
+<script src="/yearend-standard-credit-calculator/calc.js"></script>
+</body>
+</html>
