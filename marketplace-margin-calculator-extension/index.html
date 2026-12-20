@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>스마트스토어·오픈마켓 셀러 마진·수수료·손익분기점 계산기 — 크롬 확장프로그램 (플랫폼 수수료 · 부가세 일반/간이 · ROAS 광고비 · 손익분기 판매가)</title>
+  <meta name="description" content="스마트스토어·쿠팡·11번가·G마켓 등 오픈마켓 셀러가 판매가·매입원가·플랫폼·결제 수수료·배송비·부가세(일반/간이)·광고비(ROAS)를 넣으면 순이익·마진율·손익분기 판매가를 계산하는 크롬 확장프로그램. 상품별 비교 저장, SVG 차트, 한국어·영어, EUC-KR CSV 내보내기·가져오기, JSON 백업, 100% 로컬(권한 storage 하나)." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/marketplace-margin-calculator-extension/" />
+  <meta property="og:title" content="스마트스토어·오픈마켓 셀러 마진·수수료·손익분기점 계산기 — 크롬 확장프로그램" />
+  <meta property="og:description" content="판매가·매입원가·수수료·배송비·부가세·광고비(ROAS)를 넣으면 순이익·마진율·손익분기 판매가가 한눈에. 상품별 비교와 SVG 차트, 데이터는 브라우저에만 저장됩니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freebunker93-lab.github.io/marketplace-margin-calculator-extension/" />
+  <meta property="og:image" content="https://freebunker93-lab.github.io/marketplace-margin-calculator-extension/img/cover-1280x720.png" />
+  <meta property="og:site_name" content="희철리서치랩 생활·재테크 계산기" />
+  <link rel="icon" href="/marketplace-margin-calculator-extension/img/icon128.png" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6977259248859342" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "스마트스토어·오픈마켓 셀러 마진·수수료·손익분기점 계산기 (Marketplace Seller Margin & Fee Calculator)",
+  "url": "https://freebunker93-lab.github.io/marketplace-margin-calculator-extension/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Chrome, Edge, Brave, Whale (Chromium)",
+  "softwareVersion": "1.0.0",
+  "inLanguage": [
+    "ko",
+    "en"
+  ],
+  "description": "판매가·매입원가·플랫폼·결제 수수료·배송비·부가세(일반/간이)·광고비(ROAS)를 반영해 개당 순이익·마진율·손익분기 판매가를 계산하는 크롬 확장프로그램. 상품별 비교 저장, SVG 차트, 한국어·영어 UI, EUC-KR CSV 내보내기·가져오기, JSON 백업.",
+  "featureList": "상품별 판매가·매입원가·배송비·기타비용·플랫폼 수수료율·결제수수료율 입력, 일반과세(10% 매출세액−매입세액)와 간이과세(업종 부가가치율 15~40%×10%−매입 0.5%) 계산, 광고비 ROAS·건당 금액 반영과 손익분기 ROAS, 개당 순이익·마진율, 손익분기 판매가(이진 탐색)와 100원 단위 권장가, 안전마진·안전마진율 진행률 바, 월 고정비 기준 손익분기 판매 수량, 상품별 비교 표와 KPI, 순이익 막대·판매가 구성 스택·손익분기 불릿 SVG 차트, 한국어·영어 전환, EUC-KR·UTF-8 BOM CSV 내보내기와 가져오기, JSON 백업·복원, 툴바 배지",
+  "offers": {
+    "@type": "Offer",
+    "price": "5",
+    "priceCurrency": "USD",
+    "url": "https://bunkerfree2.gumroad.com/l/marketplace-margin-calculator-extension"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "희철리서치랩"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "순이익과 마진율은 어떻게 계산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "매출 부가세를 빼고 플랫폼 수수료·결제 수수료·광고비·배송비·기타 비용을 모두 차감한 금액이 순이익입니다. 일반과세는 (판매가 − 판매가÷1.1) − (매입원가 − 매입원가÷1.1), 간이과세는 공급대가 × 업종 부가가치율 × 10% − 매입 공급대가 × 0.5%로 부가세를 계산합니다. 마진율은 순이익 ÷ 판매가 × 100입니다. 예를 들어 판매가 32,000원·매입원가 14,000원·배송비 3,500원·기타 1,000원·자사몰 PG 2.5%·간이과세 제조업(2.0%)이면 순이익 12,124원, 마진율 37.9%입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "손익분기 판매가는 어떻게 구하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "순이익이 0원 이상이 되는 가장 작은 정수 판매가를 같은 계산식으로 이진 탐색해 찾습니다. 위 예시(고정비 제외)의 손익분기 판매가는 19,305원이고, 100원 단위로 올린 권장 판매가는 19,400원입니다. 현재 판매가가 손익분기보다 높으면 그 차액(안전마진)과 비율을, 낮으면 부족액과 손실 구간을 진행률 바로 보여 줍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "부가세 일반과세와 간이과세는 어떻게 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "일반과세자는 매출세액(판매가 − 판매가÷1.1)에서 매입세액(매입원가 − 매입원가÷1.1)을 뺀 금액이 부가세입니다. 간이과세자는 공급대가 × 업종 부가가치율 × 10%에서 매입 공급대가의 0.5%를 뺀 금액을 냅니다. 업종 부가가치율은 소매·음식점 15%, 제조·농림어업 20%, 숙박 25%, 건설·운수·정보통신 30%, 금융·전문·부동산 40%, 기타 서비스 30%로 계산합니다. 연간 납부의무 면제, 신용카드 발행세액공제, 예정고지는 반영하지 않은 단순화 모델입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "광고비 ROAS는 어떻게 반영되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ROAS(%)는 광고 매출 ÷ 광고비 × 100입니다. ROAS 500%를 넣으면 광고비가 판매가의 20%(판매가 × 100 ÷ 500)로 차감되고, ROAS 300%면 판매가의 약 33.3%가 광고비가 됩니다. 건당 광고비를 직접 입력하는 방식과 광고비 없음도 고를 수 있습니다. 광고비를 빼고도 흑자라면 손익분기 ROAS(그 광고비까지만 써도 손해가 나지 않는 ROAS)를 함께 보여 줍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "플랫폼 수수료율은 실제 요율인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아닙니다. 플랫폼 선택 시 채워지는 값(스마트스토어 2%·2.2%, 쿠팡 10.8% 등)은 시작점을 위한 참고 예시이며 공식 요율표가 아닙니다. 실제 수수료율은 카테고리·계약·프로모션에 따라 달라지므로 판매자센터에 표시된 실제 요율로 바꿔 입력하세요. 모든 요율 칸은 직접 수정할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "상품 비교와 차트는 무엇을 보여 주나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "저장한 상품을 마진율·순이익·상품명·판매가 순으로 정렬해 비교 표로 보여 주고, 상품 수·평균 마진율·가중 마진율·순이익 합계·최고 마진 상품 KPI를 계산합니다. 차트는 상품별 순이익 막대(이익 초록·손실 빨강), 선택한 상품의 판매가 구성(매입원가·부가세·플랫폼 수수료·결제 수수료·광고비·배송비·기타·순이익), 현재 판매가와 손익분기 판매가를 비교하는 불릿 차트 세 가지를 SVG로 그립니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "CSV 가져오기·내보내기는 어떤 형식인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "상품명, 플랫폼, 부가세유형, 간이업종, 판매가, 매입원가, 배송비, 기타비용, 플랫폼수수료율(%), 결제수수료율(%), 광고방식, ROAS(%), 광고비(원), 월고정비, 순이익, 마진율(%), 손익분기판매가, 메모 18개 열입니다. EUC-KR은 한국 엑셀에서 한글이 깨지지 않는 형식(CP949)이고 UTF-8은 BOM을 붙여 구글시트·메모장에서 바로 열립니다. 내보낸 CSV를 엑셀에서 고쳐 다시 가져오면 목록이 그 내용으로 바뀌고, 형식이 맞지 않는 행은 건너뛰고 개수를 알려 줍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "툴바 배지와 100% 로컬 동작은 어떻게 되나요? 가격과 환불은요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "요청 권한은 storage 하나뿐이고 host 권한·콘텐츠 스크립트·분석·광고가 없으며 외부 네트워크 요청을 보내지 않습니다. 입력한 상품 정보는 이 브라우저의 chrome.storage.local에만 저장됩니다. 툴바 배지는 저장한 상품의 평균 마진율(예: 24%)을 보여 주고, 적자 상품이 하나라도 있으면 '적자'로 바뀝니다. 검로드에서 5달러에 판매하며 설치 후 계정 로그인은 필요 없고, 30일 안에는 영수증에 회신하면 전액 환불됩니다. 참고용 모의 계산 도구이며 세무·회계·법률 자문이 아닙니다."
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+    .hero h1 { margin-bottom: 6px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 20px; }
+    .chips span { font-size: 13px; font-weight: 700; color: var(--text); background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 6px 13px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0 8px; }
+    .cta-row .small { font-size: 12.5px; color: var(--muted); }
+    .screens { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 800px) { .screens { grid-template-columns: 1fr; } }
+    .shot { margin: 0; }
+    .shot img { width: 100%; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 8px 24px rgba(16, 26, 60, .10); }
+    .shot.wide { margin: 18px 0 6px; }
+    .shot.wide img { max-width: 780px; }
+    .shot figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
+    .tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 700px) { .tool-grid { grid-template-columns: 1fr; } }
+    .tool-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px 17px; box-shadow: var(--shadow); }
+    .tool-card h3 { margin: 4px 0 8px; font-size: 16px; }
+    .tool-card p { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+    .tool-card .tagline { display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: .02em; color: #0a544d; background: #dff5f1; border-radius: 999px; padding: 3px 9px; }
+    .tool-card .meta { font-size: 12.5px; color: #7d879d; margin: 0; }
+    .steps { counter-reset: s; list-style: none; padding: 0; }
+    .steps li { counter-increment: s; position: relative; padding-left: 44px; margin-bottom: 14px; }
+    .steps li::before { content: counter(s); position: absolute; left: 0; top: -2px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: #e8edff; color: #1b2559; font-weight: 800; font-size: 13px; }
+    code.f { background: #f2f3f7; border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; font-size: 13px; }
+    table.calc { width: 100%; border-collapse: collapse; }
+    table.calc th, table.calc td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; font-size: 14px; vertical-align: top; }
+    table.calc th { color: var(--muted); font-size: 12.5px; }
+    .table-scroll { overflow-x: auto; }
+    .privacy-list { padding-left: 20px; }
+    .privacy-list li { font-size: 14.5px; }
+    .faq details { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 9px; }
+    .faq summary { cursor: pointer; font-weight: 800; font-size: 14.5px; }
+    .faq details p { margin: 9px 0 0; }
+    .rel { display: grid; gap: 10px; }
+    .rel a { display: block; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 13px 15px; }
+    .rel a strong { display: block; font-size: 14.8px; color: var(--primary); }
+    .rel a span { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+    pre.sample { background: #101a30; color: #dfe7ff; border-radius: 12px; padding: 14px 16px; font-size: 13px; overflow-x: auto; line-height: 1.55; }
+    pre.sample b { color: #6fe3c0; font-weight: 700; }
+    pre.sample i { color: #f2b73d; font-style: normal; }
+    main, p, li, td, th { word-break: keep-all; }
+    .ad-slot { margin: 18px 0; }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>희철리서치랩</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/vat-simple-tax-calculator/">부가세·간이과세</a>
+      <a href="/freelancer-tax-refund-calculator/">프리랜서 3.3%</a>
+      <a href="/invoice-receivable-tracker-extension/">인보이스 확장</a>
+      <a href="/marketplace-margin-calculator-extension/" aria-current="page">셀러 마진 확장</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">Chrome 확장프로그램 · v1.0.0 · Manifest V3 · $5</span>
+    <h1>판매가로 순이익·손익분기까지</h1>
+    <p class="lead">
+      스마트스토어·쿠팡·11번가·G마켓 같은 오픈마켓 셀러를 위한 <strong>마진·수수료·손익분기점 계산기</strong>입니다.
+      판매가·매입원가·플랫폼 수수료·결제 수수료·배송비·<strong>부가세(일반과세/간이과세)</strong>·<strong>광고비(ROAS 또는 건당 금액)</strong>를 넣으면
+      <strong>개당 순이익·마진율·손익분기 판매가·안전마진</strong>이 바로 계산됩니다.
+      상품을 저장해 <strong>비교 표와 SVG 차트</strong>(순이익 막대 · 판매가 구성 · 손익분기 불릿)로 보고,
+      <strong>한국어·영어 전환</strong>, <strong>EUC-KR CSV 내보내기·가져오기</strong>, <strong>JSON 백업</strong>까지 지원합니다.
+      요청 권한은 <strong>storage 하나</strong>, 네트워크 요청은 <strong>0건</strong>입니다.
+    </p>
+    <div class="chips">
+      <span>개당 순이익·마진율</span>
+      <span>손익분기 판매가·권장가</span>
+      <span>안전마진 진행률</span>
+      <span>ROAS 광고비·손익분기 ROAS</span>
+      <span>일반·간이 부가세</span>
+      <span>BEP 판매 수량</span>
+      <span>상품별 비교·SVG 차트</span>
+      <span>한국어·영어 · EUC-KR CSV · JSON 백업</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn" href="https://bunkerfree2.gumroad.com/l/marketplace-margin-calculator-extension" target="_blank" rel="noopener">Gumroad에서 내려받기 ($5)</a>
+      <a class="btn secondary" href="#install">설치 방법 보기</a>
+      <span class="small">ZIP 52.6KB · 한국어/영어 UI · 설치 후 계정 로그인 없음</span>
+    </div>
+  </section>
+
+  <div class="note" role="note">
+    <strong>참고용 모의 계산 도구입니다.</strong> 세무·회계·법률 자문이 아닙니다.
+    플랫폼 수수료율·결제수수료율은 카테고리·계약·프로모션에 따라 달라지며, 확장에 들어 있는 값은 <strong>참고용 예시</strong>입니다. 판매자센터의 실제 요율로 바꿔 입력하세요.
+    부가세(일반 10%·간이 업종별 부가가치율)와 매입세액 공제는 단순화한 참고 모델이며, 실제 신고 세액은 거래처 세금계산서 수취 여부·납부의무 면제·신용카드 발행세액공제·예정고지 등에 따라 달라집니다.
+    판매 페이지 기준 확인일은 2026-12-20입니다.
+  </div>
+
+  <div class="ad-slot">광고 영역 (상단)</div>
+
+  <h2>화면 미리보기</h2>
+  <section class="screens">
+    <figure class="shot">
+      <img src="/marketplace-margin-calculator-extension/img/popup-calc.png" width="780" height="600" loading="lazy"
+           alt="상품 계산 화면 — 순이익 12,124원, 마진율 37.9%, 손익분기 판매가 19,305원, 손익분기 판매 수량 월 17개, 안전마진 12,695원, 진행률 60.3%" />
+      <figcaption><strong>① 상품 계산</strong> — 순이익·마진율·손익분기 판매가·BEP 판매 수량 카드와 현재 판매가 vs 손익분기 판매가 진행률, 상품 입력 폼.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="/marketplace-margin-calculator-extension/img/popup-compare.png" width="780" height="600" loading="lazy"
+           alt="비교 리포트 화면 — 상품 수 12, 평균 마진율 16.9%, 순이익 합계 58,204원, 최고 마진 상품 핸드메이드 도자기 머그, 상품별 순이익 막대와 판매가 구성 차트" />
+      <figcaption><strong>② 비교 리포트</strong> — KPI 카드 4개, 상품별 순이익 막대 차트, 선택한 상품의 판매가 구성 스택 차트.</figcaption>
+    </figure>
+  </section>
+  <figure class="shot wide">
+    <img src="/marketplace-margin-calculator-extension/img/popup-charts.png" width="780" height="600" loading="lazy"
+         alt="상품별 순이익 막대 차트(적자 상품은 빨간 막대)와 판매가 구성 스택 차트·범례" />
+    <figcaption><strong>③ 순이익 막대 · 판매가 구성</strong> — 이익은 초록, 손실은 빨간 막대로 구분하고, 판매가가 매입원가·부가세·수수료·광고비·배송비·기타·순이익으로 어떻게 나뉘는지 보여 줍니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/marketplace-margin-calculator-extension/img/popup-table.png" width="780" height="600" loading="lazy"
+         alt="상품별 비교 표 — 상품명, 플랫폼, 부가세, 판매가, 순이익, 마진율, 손익분기 판매가, 안전마진, BEP 수량과 현재 판매가 vs 손익분기 판매가 불릿 차트" />
+    <figcaption><strong>④ 상품별 비교 · 손익분기 불릿 차트</strong> — 판매가·순이익·마진율·손익분기 판매가·안전마진·BEP 수량을 한 표에서 비교하고, 판매가가 손익분기보다 낮은 상품은 빨간 막대로 표시합니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/marketplace-margin-calculator-extension/img/popup-export.png" width="780" height="600" loading="lazy"
+         alt="내보내기·가져오기 화면 — CSV 다운로드(EUC-KR·엑셀용), CSV 다운로드(UTF-8 BOM), JSON 백업 다운로드, CSV 가져오기, JSON 백업 복원, 전체 지우기" />
+    <figcaption><strong>⑤ 내보내기 · 가져오기</strong> — EUC-KR CSV(한국 엑셀용), UTF-8 BOM CSV, 엑셀에서 고친 CSV 다시 가져오기, JSON 백업과 복원.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/marketplace-margin-calculator-extension/img/popup-calc-en.png" width="780" height="600" loading="lazy"
+         alt="영어 UI 상품 계산 화면 — Net profit ₩12,124, margin 37.9%, break-even ₩19,305, 17 / mo" />
+    <figcaption><strong>⑥ 한국어 · 영어 전환</strong> — 버튼 하나로 화면·표·차트·CSV 헤더까지 영어로 바뀌고, 선택한 언어는 다음에 열 때도 유지됩니다.</figcaption>
+  </figure>
+
+  <h2>왜 만들었나 — 판매가는 매출이고, 순이익은 따로 계산해야 합니다</h2>
+  <pre class="sample">예시 12종 · 최고 마진 <b>핸드메이드 도자기 머그</b> (판매가 32,000원 · 매입원가 14,000원)
+배송비 3,500원 · 기타 1,000원 · 자사몰 PG 2.5% · 간이과세 제조업(2.0%)
+부가세 <i>576원</i> · 결제 수수료 800원 → 순이익 <b>12,124원</b> · 마진율 <b>37.9%</b>
+손익분기 판매가 <b>19,305원</b> (100원 단위 권장 19,400원) · 안전마진 12,695원 (39.7%)
+월 고정비 200,000원 → 손익분기 <b>월 17개</b>
+적자 상품 2종: 수제 대두 캔들 120g <i>-3,826원 (-20.2%)</i> · 천연 수세미 3종 세트 <i>-311원 (-3.1%)</i>
+평균 마진율 16.9% · 총 순이익 58,204원 (예시 데이터 12종)</pre>
+  <p class="small" style="color:var(--muted)">엑셀 정산서는 매출·수수료·배송비·부가세를 손으로 다시 나눠야 합니다. 이 확장은 <strong>판매가·매입원가·수수료율·배송비·부가세 유형·광고비</strong>만 넣으면
+  <strong>개당 순이익·마진율·손익분기 판매가·안전마진·BEP 판매 수량</strong>을 저절로 계산하고, 상품별로 나란히 비교해 어느 상품이 남고 어느 상품이 손해인지 <strong>숫자로</strong> 보여 줍니다.
+  위 숫자는 확장 안에 들어 있는 12종 예시 데이터이며 실제 수치가 아닙니다.</p>
+
+  <h2>이럴 때 씁니다</h2>
+  <div class="tool-grid">
+    <div class="tool-card">
+      <span class="tagline">순이익·마진율</span>
+      <h3>이 판매가로 얼마가 남나</h3>
+      <p>매출 부가세와 플랫폼·결제 수수료, 광고비, 배송비, 기타 비용을 차감한 개당 순이익과 마진율(순이익 ÷ 판매가)을 바로 계산합니다.</p>
+      <p class="meta">결과는 원 단위로 반올림한 값이며, 판매가의 몇 %가 수수료·광고비로 나가는지도 알려 줍니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">손익분기 판매가</span>
+      <h3>얼마까지 내려도 손해가 아닌가</h3>
+      <p>순이익이 0원 이상이 되는 가장 작은 판매가를 같은 계산식으로 이진 탐색해 찾고, 100원 단위 권장가와 안전마진(판매가 − 손익분기)을 함께 보여 줍니다.</p>
+      <p class="meta">진행률 바는 현재 판매가와 손익분기 판매가의 비율을 표시하고, 손실 구간이면 빨간색으로 바뀝니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">부가세 일반·간이</span>
+      <h3>과세 유형에 맞게 부가세를 차감</h3>
+      <p>일반과세는 매출세액(판매가−판매가÷1.1)에서 매입세액(매입원가−매입원가÷1.1)을 빼고, 간이과세는 공급대가 × 업종 부가가치율(15~40%) × 10%에서 매입 공급대가의 0.5%를 뺍니다.</p>
+      <p class="meta">상품마다 부가세 유형과 간이과세 업종을 따로 고를 수 있습니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">광고비 ROAS</span>
+      <h3>광고를 켜도 남는가</h3>
+      <p>ROAS 500%면 광고비가 판매가의 20%, 300%면 약 33.3%로 차감됩니다. 건당 광고비를 직접 넣거나 광고비 없음도 고를 수 있고, 손익분기 ROAS(그 이상 쓰면 손해)를 함께 계산합니다.</p>
+      <p class="meta">월 고정비를 넣으면 월 손익분기 판매 수량(ceil(고정비 ÷ 순이익))도 보여 줍니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">비교·차트</span>
+      <h3>어느 상품이 남고 어느 상품이 손해인가</h3>
+      <p>저장한 상품을 마진율·순이익·상품명·판매가 순으로 정렬해 비교 표로 보고, 상품별 순이익 막대·판매가 구성 스택·손익분기 불릿 차트를 SVG로 그립니다.</p>
+      <p class="meta">평균 마진율·가중 마진율·순이익 합계·최고 마진 상품 KPI와 적자 상품 경고를 보여 줍니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">CSV·백업</span>
+      <h3>엑셀에서 고쳐 다시 가져오기</h3>
+      <p>18개 열 CSV로 내보내고(EUC-KR 또는 UTF-8 BOM), 엑셀에서 고친 CSV를 그대로 가져옵니다. JSON 백업·복원, 2단계 전체 지우기, 한국어·영어 전환을 지원합니다.</p>
+      <p class="meta">형식이 맞지 않는 행은 건너뛰고 개수를 알려 줍니다.</p>
+    </div>
+  </div>
+
+  <h2>숫자를 읽는 법</h2>
+  <div class="table-scroll">
+    <table class="calc">
+      <thead>
+        <tr><th>지표</th><th>계산식</th><th>기준</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>매출 부가세·매입세액</td><td>판매가 − round(판매가 ÷ 1.1) · 매입원가 − round(매입원가 ÷ 1.1)</td><td>일반과세(10%). 매입원가는 부가세 포함 금액</td></tr>
+        <tr><td>일반과세 납부세액</td><td>매출 부가세 − 매입세액</td><td>매입세액이 크면 음수(환급 위치) 그대로 반영</td></tr>
+        <tr><td>간이과세 납부세액</td><td>max(0, round(공급대가 × 업종 부가가치율 × 10%) − round(매입 공급대가 × 0.5%))</td><td>업종 부가가치율 15~40% (소매·음식 15% … 금융·전문·부동산 40%)</td></tr>
+        <tr><td>플랫폼 수수료</td><td>round(판매가 × 플랫폼 수수료율 ÷ 100)</td><td>요율은 직접 수정 — 프리셋은 참고 예시</td></tr>
+        <tr><td>결제 수수료</td><td>round(판매가 × 결제수수료율 ÷ 100)</td><td>PG·결제 수수료율</td></tr>
+        <tr><td>광고비 (ROAS)</td><td>round(판매가 × 100 ÷ ROAS %)</td><td>ROAS 500% → 판매가의 20%</td></tr>
+        <tr><td>광고비 (고정)</td><td>건당 입력 금액</td><td>광고비 없음도 선택 가능</td></tr>
+        <tr><td>개당 순이익</td><td>판매가 − 매입원가 − 부가세 − 플랫폼 수수료 − 결제 수수료 − 광고비 − 배송비 − 기타 비용</td><td>원 단위 반올림</td></tr>
+        <tr><td>마진율</td><td>순이익 ÷ 판매가 × 100</td><td>소수 첫째 자리</td></tr>
+        <tr><td>손익분기 판매가</td><td>순이익 ≥ 0이 되는 가장 작은 정수 판매가 (이진 탐색)</td><td>없으면 "손익분기 없음"</td></tr>
+        <tr><td>권장 판매가</td><td>손익분기 판매가를 100원 단위로 올림</td><td>표시용</td></tr>
+        <tr><td>안전마진·안전마진율</td><td>판매가 − 손익분기 판매가 · ÷ 판매가 × 100</td><td>음수면 손실 구간</td></tr>
+        <tr><td>BEP 판매 수량</td><td>ceil(월 고정비 ÷ 순이익)</td><td>월 고정비 &gt; 0, 순이익 &gt; 0일 때</td></tr>
+        <tr><td>손익분기 ROAS</td><td>판매가 ÷ (순이익 + 광고비) × 100</td><td>광고 전 이익 &gt; 0일 때</td></tr>
+        <tr><td>툴바 배지</td><td>저장 상품 평균 마진율(20% 이상 초록·미만 앰버) / 적자 상품이 있으면 '적자'</td><td>저장 상품 없으면 빈 배지</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>플랫폼별 요율 참고 예시 (공식 요율표 아님)</h2>
+  <div class="table-scroll">
+    <table class="calc">
+      <thead>
+        <tr><th>플랫폼 프리셋</th><th>플랫폼 수수료율</th><th>결제수수료율</th><th>안내</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>스마트스토어(네이버)</td><td>2.0%</td><td>2.2%</td><td>매출연동 수수료와 결제 수수료를 나눠 입력하는 시작점</td></tr>
+        <tr><td>쿠팡 마켓플레이스</td><td>10.8%</td><td>0%</td><td>카테고리별 판매수수료 — 실제 요율로 수정하세요</td></tr>
+        <tr><td>11번가</td><td>8.0%</td><td>2.0%</td><td>카테고리·프로모션별 차이 있음</td></tr>
+        <tr><td>G마켓·옥션(ESM)</td><td>8.0%</td><td>2.0%</td><td>카테고리·프로모션별 차이 있음</td></tr>
+        <tr><td>위메프·티몬</td><td>10.0%</td><td>0%</td><td>카테고리별 차이 있음</td></tr>
+        <tr><td>자사몰(PG 결제)</td><td>0%</td><td>2.5%</td><td>PG 계약 요율로 수정</td></tr>
+        <tr><td>직접 입력</td><td>0%</td><td>0%</td><td>모든 칸을 직접 입력</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small" style="color:var(--muted)">위 요율은 플랫폼을 고를 때 칸을 채워 주는 <strong>참고 예시</strong>일 뿐 공식 요율표가 아닙니다. 실제 수수료율은 카테고리·계약·프로모션에 따라 달라지므로 판매자센터에 표시된 요율을 확인해 입력하세요. 모든 요율 칸은 언제든 수정할 수 있습니다.</p>
+
+  <h2>CSV 형식과 EUC-KR 내보내기·가져오기</h2>
+  <pre class="sample">상품명,플랫폼,부가세유형,간이업종,판매가,매입원가,배송비,기타비용,플랫폼수수료율(%),결제수수료율(%),광고방식,ROAS(%),광고비(원),월고정비,순이익,마진율(%),손익분기판매가,메모
+<b>무선 미니 가습기</b>,스마트스토어(네이버),일반과세,,29900,12500,3000,800,2,2.2,ROAS,500,,300000,<i>4782</i>,16.0,22731,겨울 성수기
+<b>수제 대두 캔들 120g</b>,스마트스토어(네이버),간이과세,소매업 · 음식점업,18900,11500,3000,900,2,2.2,ROAS,300,,0,<i>-3826</i>,-20.2,25176,광고 과다</pre>
+  <p class="small" style="color:var(--muted)">열은 18개입니다. <strong>EUC-KR CSV</strong>는 한국 엑셀에서 한글이 깨지지 않는 형식(CP949)이고, <strong>UTF-8 CSV</strong>는 BOM을 붙여 구글시트·메모장에서 바로 열립니다.
+  가져오기는 EUC-KR과 UTF-8(BOM 포함)을 모두 읽으며, 이미 계산된 순이익·마진율·손익분기판매가 열은 무시하고 입력값 열을 읽습니다.
+  형식이 맞지 않는 행(상품명 없음·판매가 0 이하·음수 원가·요율 범위 초과·ROAS 방식인데 ROAS 없음)은 건너뛰고 개수를 알려 줍니다.</p>
+
+  <h2 id="install">설치 방법 (2분)</h2>
+  <div class="tool-grid">
+    <div class="tool-card">
+      <ol class="steps">
+        <li><strong>ZIP 풀기</strong> — 내려받은 파일의 압축을 풀면 <code class="f">marketplace-margin-calculator</code> 폴더가 나옵니다.</li>
+        <li><strong>확장 페이지 열기</strong> — 크롬 주소창에 <code class="f">chrome://extensions</code>를 입력합니다. 엣지·브레이브·웨일도 같은 방식입니다.</li>
+        <li><strong>개발자 모드 켜기</strong> — 오른쪽 위 스위치를 켭니다.</li>
+        <li><strong>압축해제된 확장 로드</strong> — <code class="f">Load unpacked</code>를 누르고 1번의 폴더를 고릅니다.</li>
+        <li><strong>고정하고 열기</strong> — 툴바의 퍼즐 아이콘에서 압정을 눌러 고정한 뒤 아이콘을 클릭합니다.</li>
+      </ol>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">업데이트·문제 해결</span>
+      <h3>설치가 안 될 때</h3>
+      <p><strong>“Manifest file is missing or unreadable”</strong> — 폴더를 잘못 골랐을 때 나옵니다. <code class="f">manifest.json</code>이 바로 들어 있는 <code class="f">marketplace-margin-calculator</code> 폴더를 고르세요.</p>
+      <p><strong>처음에 보이는 화면</strong> — 빈 목록입니다. 상품 계산 탭의 <strong>예시 데이터</strong>를 누르면 12종 예시가 들어오고, 내보내기 탭의 <strong>전체 지우기</strong>로 모두 지운 뒤 시작하면 됩니다.</p>
+      <p class="meta">최신 Chromium 브라우저(Chrome, Edge, Brave, Whale)에서 동작합니다.</p>
+    </div>
+  </div>
+
+  <h2>프라이버시</h2>
+  <ul class="privacy-list">
+    <li><strong>권한</strong> — <code class="f">storage</code> 하나. host 권한·tabs·콘텐츠 스크립트를 요청하지 않습니다.</li>
+    <li><strong>네트워크</strong> — 없음. 팝업·스크립트·아이콘이 프로그램의 전부이며, 어떤 요청도 보내지 않습니다. 환율·수수료율도 자동으로 가져오지 않습니다.</li>
+    <li><strong>계정</strong> — 없음. 가입·동기화·분석·광고가 없습니다.</li>
+    <li><strong>툴바 배지</strong> — 백그라운드 서비스 워커가 같은 로컬 저장소만 읽어 저장한 상품의 평균 마진율(또는 적자)을 아이콘에 표시합니다.</li>
+    <li><strong>저장 위치</strong> — 이 브라우저의 확장 저장소(<code class="f">chrome.storage.local</code>). 다른 기기와 자동으로 공유되지 않습니다.</li>
+    <li><strong>삭제</strong> — 내보내기 탭의 <strong>전체 지우기</strong>(두 번 누르면 적용) 또는 확장 삭제. 삭제하면 저장된 상품 정보가 함께 사라집니다.</li>
+  </ul>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="faq">
+    <details><summary>순이익과 마진율은 어떻게 계산되나요?</summary><p>매출 부가세를 빼고 플랫폼 수수료·결제 수수료·광고비·배송비·기타 비용을 모두 차감한 금액이 순이익입니다. 일반과세는 (판매가 − 판매가÷1.1) − (매입원가 − 매입원가÷1.1), 간이과세는 공급대가 × 업종 부가가치율 × 10% − 매입 공급대가 × 0.5%로 부가세를 계산합니다. 마진율은 순이익 ÷ 판매가 × 100입니다. 예를 들어 판매가 32,000원·매입원가 14,000원·배송비 3,500원·기타 1,000원·자사몰 PG 2.5%·간이과세 제조업(2.0%)이면 순이익 12,124원, 마진율 37.9%입니다.</p></details>
+    <details><summary>손익분기 판매가는 어떻게 구하나요?</summary><p>순이익이 0원 이상이 되는 가장 작은 정수 판매가를 같은 계산식으로 이진 탐색해 찾습니다. 위 예시(고정비 제외)의 손익분기 판매가는 19,305원이고, 100원 단위로 올린 권장 판매가는 19,400원입니다. 현재 판매가가 손익분기보다 높으면 그 차액(안전마진)과 비율을, 낮으면 부족액과 손실 구간을 진행률 바로 보여 줍니다.</p></details>
+    <details><summary>부가세 일반과세와 간이과세는 어떻게 다른가요?</summary><p>일반과세자는 매출세액(판매가 − 판매가÷1.1)에서 매입세액(매입원가 − 매입원가÷1.1)을 뺀 금액이 부가세입니다. 간이과세자는 공급대가 × 업종 부가가치율 × 10%에서 매입 공급대가의 0.5%를 뺀 금액을 냅니다. 업종 부가가치율은 소매·음식점 15%, 제조·농림어업 20%, 숙박 25%, 건설·운수·정보통신 30%, 금융·전문·부동산 40%, 기타 서비스 30%로 계산합니다. 연간 납부의무 면제, 신용카드 발행세액공제, 예정고지는 반영하지 않은 단순화 모델입니다.</p></details>
+    <details><summary>광고비 ROAS는 어떻게 반영되나요?</summary><p>ROAS(%)는 광고 매출 ÷ 광고비 × 100입니다. ROAS 500%를 넣으면 광고비가 판매가의 20%(판매가 × 100 ÷ 500)로 차감되고, ROAS 300%면 판매가의 약 33.3%가 광고비가 됩니다. 건당 광고비를 직접 입력하는 방식과 광고비 없음도 고를 수 있습니다. 광고비를 빼고도 흑자라면 손익분기 ROAS(그 광고비까지만 써도 손해가 나지 않는 ROAS)를 함께 보여 줍니다.</p></details>
+    <details><summary>플랫폼 수수료율은 실제 요율인가요?</summary><p>아닙니다. 플랫폼 선택 시 채워지는 값(스마트스토어 2%·2.2%, 쿠팡 10.8% 등)은 시작점을 위한 참고 예시이며 공식 요율표가 아닙니다. 실제 수수료율은 카테고리·계약·프로모션에 따라 달라지므로 판매자센터에 표시된 실제 요율로 바꿔 입력하세요. 모든 요율 칸은 직접 수정할 수 있습니다.</p></details>
+    <details><summary>상품 비교와 차트는 무엇을 보여 주나요?</summary><p>저장한 상품을 마진율·순이익·상품명·판매가 순으로 정렬해 비교 표로 보여 주고, 상품 수·평균 마진율·가중 마진율·순이익 합계·최고 마진 상품 KPI를 계산합니다. 차트는 상품별 순이익 막대(이익 초록·손실 빨강), 선택한 상품의 판매가 구성(매입원가·부가세·플랫폼 수수료·결제 수수료·광고비·배송비·기타·순이익), 현재 판매가와 손익분기 판매가를 비교하는 불릿 차트 세 가지를 SVG로 그립니다.</p></details>
+    <details><summary>CSV 가져오기·내보내기는 어떤 형식인가요?</summary><p>상품명, 플랫폼, 부가세유형, 간이업종, 판매가, 매입원가, 배송비, 기타비용, 플랫폼수수료율(%), 결제수수료율(%), 광고방식, ROAS(%), 광고비(원), 월고정비, 순이익, 마진율(%), 손익분기판매가, 메모 18개 열입니다. EUC-KR은 한국 엑셀에서 한글이 깨지지 않는 형식(CP949)이고 UTF-8은 BOM을 붙여 구글시트·메모장에서 바로 열립니다. 내보낸 CSV를 엑셀에서 고쳐 다시 가져오면 목록이 그 내용으로 바뀌고, 형식이 맞지 않는 행은 건너뛰고 개수를 알려 줍니다.</p></details>
+    <details><summary>툴바 배지와 100% 로컬 동작은 어떻게 되나요? 가격과 환불은요?</summary><p>요청 권한은 storage 하나뿐이고 host 권한·콘텐츠 스크립트·분석·광고가 없으며 외부 네트워크 요청을 보내지 않습니다. 입력한 상품 정보는 이 브라우저의 chrome.storage.local에만 저장됩니다. 툴바 배지는 저장한 상품의 평균 마진율(예: 24%)을 보여 주고, 적자 상품이 하나라도 있으면 &#x27;적자&#x27;로 바뀝니다. 검로드에서 5달러에 판매하며 설치 후 계정 로그인은 필요 없고, 30일 안에는 영수증에 회신하면 전액 환불됩니다. 참고용 모의 계산 도구이며 세무·회계·법률 자문이 아닙니다.</p></details>
+  </div>
+
+  <h2>함께 보면 좋은 것</h2>
+  <div class="rel">
+    <a href="/vat-simple-tax-calculator/"><strong>2026 부가세·간이과세 계산기 (무료)</strong><span>부가세 신고 납부세액과 간이과세 업종 부가가치율·납부의무 면제를 확인하세요.</span></a>
+    <a href="/freelancer-tax-refund-calculator/"><strong>프리랜서 3.3% 종합소득세 환급 계산기 (무료)</strong><span>사업소득·인적용역 원천징수 3.3%와 5월 종합소득세 환급액을 미리 계산해 보세요.</span></a>
+    <a href="/invoice-receivable-tracker-extension/"><strong>프리랜서·N잡러 인보이스 &amp; 미수금 트래커 ($5)</strong><span>청구액·입금 D-Day·연체·미수금을 한 팝업에서 정리하는 크롬 확장프로그램.</span></a>
+    <a href="/expense-sorter-extension/"><strong>영수증·지출 분류 도우미 ($5)</strong><span>매입 영수증과 카드 명세서를 15개 분류로 정리해 부가세·공제 대상 합계를 CSV로 만듭니다.</span></a>
+    <a href="/monthly-budget-analyzer-extension/"><strong>월별 가계부·고정비 리포트 ($5)</strong><span>수입과 고정비·변동비를 50/30/20으로 진단하고 월별 추이를 봅니다.</span></a>
+    <a href="https://www.jaenung.net/view/129645" target="_blank" rel="noopener"><strong>2026 자동화 가계부·월말결산 엑셀 템플릿 (재능넷 19,000원)</strong><span>이 사이트 운영자가 직접 판매하는 자체 제작 엑셀 템플릿입니다 — 제휴 링크가 아닙니다.</span></a>
+    <a href="https://www.jaenung.net/view/129646" target="_blank" rel="noopener"><strong>미국주식 포트폴리오·양도소득세 자동계산 엑셀 템플릿 (재능넷 19,000원)</strong><span>이 사이트 운영자가 직접 판매하는 자체 제작 엑셀 템플릿입니다 — 제휴 링크가 아닙니다.</span></a>
+  </div>
+  <p class="small" style="color:var(--muted)">위 재능넷 상품 2종은 이 사이트 운영자가 직접 제작·판매하는 자체 상품이며 제휴 링크가 아닙니다. 가격·구성·환불 조건은 각 판매 페이지의 최신 안내를 확인하세요.</p>
+
+  <section class="tool-grid" style="margin-top:18px">
+    <div class="tool-card">
+      <span class="tagline">v1.0.0 · 2026-12-20</span>
+      <h3>이 버전에서 확인한 것</h3>
+      <p>실제 크로미움에 확장을 로드해 팝업 <strong>246개 항목</strong>, 배포 ZIP <strong>75개 항목</strong>, 총 <strong>321개 자동 검사</strong>를 통과했습니다.
+      순이익·부가세·손익분기 판매가·BEP 수량 기대값은 이 페이지와 별도로 작성한 파이썬 모델에서 가져와 대조했고, 12종 예시 데이터·경계값·EUC-KR/UTF-8 CSV 왕복·JSON 복원·툴바 배지를 실제 팝업에서 확인했습니다.</p>
+      <p class="meta">외부 요청 0건, 콘솔 오류 0건, 780px·420px 가로 넘침 0건, 저장 후 새로고침 유지까지 확인했습니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">만든 방식</span>
+      <h3>100% 자체 제작</h3>
+      <p>화면·계산 엔진·CSV 가져오기 파서·EUC-KR 변환기·차트·아이콘·커버를 모두 직접 만들었습니다. 외부 이미지·아이콘 세트·타사 코드·생성형 AI 이미지가 들어 있지 않고, 폰트는 시스템 폰트만 씁니다.</p>
+      <p class="meta">수록된 12종 예시 데이터는 기능을 보여 주기 위한 가상의 샘플입니다.</p>
+    </div>
+  </section>
+
+  <div class="ad-slot">광고 영역 (하단)</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><strong>희철리서치랩</strong> · 생활·재테크 계산기와 직접 만든 디지털 상품</p>
+    <p><a href="/">홈</a> · <a href="/about.html">소개</a> · <a href="/privacy.html">개인정보처리방침</a> · <a href="https://bunkerfree2.gumroad.com/l/marketplace-margin-calculator-extension" target="_blank" rel="noopener">Gumroad 상품 페이지</a></p>
+    <p class="small">스마트스토어·오픈마켓 셀러 마진·수수료·손익분기점 계산기 v1.0.0 · 2026-12-20 · 참고용 모의 계산 도구 · 세무·회계·법률 자문 아님</p>
+  </div>
+</footer>
+
+</body>
+</html>
