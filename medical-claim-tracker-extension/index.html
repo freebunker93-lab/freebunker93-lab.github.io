@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>가족·개인 의료비·실손보험 청구 &amp; 연말정산 세액공제 트래커 — 크롬 확장프로그램 (미청구 알림·총급여 3% 문턱·15%/20%/30% 세액공제)</title>
+  <meta name="description" content="진료·약국·난임·미숙아·안경·산후조리원 영수증을 기록하면 실손보험 청구 상태(미청구/청구중/수령완료/비급여제외)와 실손 수령액을 집계하고 미청구 건수를 툴바 배지로 알려 주며, 총급여 3% 문턱·15%/20%/30%·일반 700만원 한도 구조로 연말정산 의료비 세액공제를 계산하는 크롬 확장프로그램입니다. 안경·콘택트 1인당 연 50만원, 산후조리원 출산 1회당 200만원 한도, SVG 차트 3종, 한국어·영어, EUC-KR CSV, JSON 백업, 100% 로컬(권한 storage 하나)." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/medical-claim-tracker-extension/" />
+  <meta property="og:title" content="가족·개인 의료비·실손보험 청구 &amp; 연말정산 세액공제 트래커 — 크롬 확장프로그램" />
+  <meta property="og:description" content="진료·약국·안경·산후조리원 영수증으로 실손보험 미청구 알림과 연말정산 의료비 세액공제(총급여 3% 문턱·15%/20%/30%)를 계산합니다. 데이터는 브라우저에만 저장됩니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freebunker93-lab.github.io/medical-claim-tracker-extension/" />
+  <meta property="og:image" content="https://freebunker93-lab.github.io/medical-claim-tracker-extension/img/cover-1280x720.png" />
+  <meta property="og:site_name" content="희철리서치랩 생활·재테크 계산기" />
+  <link rel="icon" href="/medical-claim-tracker-extension/img/icon128.png" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6977259248859342" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "가족·개인 의료비·실손보험 청구 & 연말정산 세액공제 트래커 (Medical Expense & Indemnity Claim Tracker)",
+  "url": "https://freebunker93-lab.github.io/medical-claim-tracker-extension/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Chrome, Edge, Brave, Whale (Chromium)",
+  "softwareVersion": "1.0.0",
+  "inLanguage": [
+    "ko",
+    "en"
+  ],
+  "description": "진료·약국·난임·미숙아·안경·산후조리원 영수증을 기록하면 실손보험 청구 상태(미청구/청구중/수령완료/비급여제외)와 실손 수령액을 집계하고 미청구 건수를 툴바 배지로 알려 주며, 총급여 3% 문턱·15%/20%/30%·일반 700만원 한도 구조로 연말정산 의료비 세액공제를 계산하는 크롬 확장프로그램입니다. 안경·콘택트 1인당 연 50만원, 산후조리원 출산 1회당 200만원 한도, SVG 차트 3종, 한국어·영어, EUC-KR CSV, JSON 백업, 100% 로컬(권한 storage 하나).",
+  "featureList": "의료비 영수증 등록·수정·삭제(가족 6구분: 본인/배우자/6세 이하/65세 이상/장애인/기타 부양가족, 항목 6종: 진료/약국/난임/미숙아·선천성/안경·콘택트/산후조리원, 결제액, 실손보험 청구 상태 미청구/청구중/수령완료/비급여제외, 실손 수령액, 메모), 미청구 건수·금액 알림과 순 본인부담 대시보드, 연말정산 의료비 세액공제 시뮬레이터(총급여 3% 문턱, ① 일반 700만원 한도 15% → ② 본인·6세 이하·65세 이상·장애인 한도 없음 15% → ③ 미숙아·선천성이상아 20% → ④ 난임시술비 30% 순서로 문턱 차감, 안경·콘택트 1인당 연 500,000원, 산후조리원 출산 1회당 2,000,000원·출산 횟수), SVG 차트 3종(가족별·항목별 스택 막대·실손보험 청구 상태 도넛·3% 문턱 대비 공제액), 한국어·영어 전환, 예시 13건, EUC-KR·UTF-8 BOM CSV 10열, JSON 백업·복원, 툴바 미청구 건수 배지",
+  "offers": {
+    "@type": "Offer",
+    "price": "5",
+    "priceCurrency": "USD",
+    "url": "https://bunkerfree2.gumroad.com/l/medical-claim-tracker-extension"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "희철리서치랩"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "의료비 세액공제는 어떻게 계산하나요? — 3% 문턱과 15%·20%·30%",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "총급여의 3%를 넘는 의료비부터 공제합니다. 구간별로 ① 일반 기본공제대상자 의료비는 3% 문턱 초과분에 연 700만원 한도를 적용해 15%, ② 본인·6세 이하·65세 이상·장애인 의료비는 한도 없이 15%, ③ 미숙아·선천성이상아 의료비는 한도 없이 20%, ④ 난임시술비는 한도 없이 30%를 곱합니다. 예를 들어 총급여 55,000,000원이면 문턱은 1,650,000원이고, 예시 13건 기준으로 공제대상 의료비 9,415,000원에서 문턱 차감 후 7,765,000원, 예상 세액공제는 1,617,250원입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "실손보험 수령액은 어떻게 반영하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "소득세법 시행령 제118조의5 제1항은 실손의료보험금을 의료비에서 제외하므로, 실손보험 '수령완료'로 등록하고 수령액을 넣은 건은 결제액에서 수령액을 뺀 금액을 과세 대상 의료비로 씁니다. 미청구·청구중·비급여제외는 수령액 0원으로 처리합니다. 본인부담금 = 결제액 − 실손 수령액이며, 대시보드와 세액공제 시뮬레이터가 같은 금액을 씁니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "안경·콘택트렌즈와 산후조리원은 얼마까지 인정되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "시력보정용 안경·콘택트렌즈는 기본공제대상자 1명당 연 500,000원까지 인정됩니다(시행령 제118조의5 제1항 제4호). 산후조리원 비용은 출산 1회당 2,000,000원 한도로 인정되며, 2024년 1월 1일 이후 지출분부터 총급여 7천만원 이하 소득 요건이 폐지되어 소득과 무관합니다. 쌍둥이 출산은 출산 2회로 보아 4,000,000원까지 적용합니다(국세청 서면-2026-원천-0004)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "6세 이하·65세 이상·장애인은 왜 한도가 없나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "소득세법 제59조의4 제2항 제2호는 해당 거주자(본인), 과세기간 개시일 현재 6세 이하, 과세기간 종료일 현재 65세 이상, 장애인, 그리고 중증질환자·희귀난치성질환자·결핵환자의 의료비를 연 700만원 한도 없이 15% 공제합니다. 다만 일반 의료비가 총급여 3% 문턱에 미달하면 그 미달액만큼 한도 없는 의료비에서 먼저 차감합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "3% 문턱은 어느 구간에서 먼저 차감하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "일반 의료비(15%, 700만원 한도)에서 먼저 차감하고, 그것이 3%에 미달하면 그 미달액을 본인·6세 이하·65세 이상·장애인 의료비(15%)에서, 다시 미달하면 미숙아·선천성이상아 의료비(20%)에서, 마지막으로 난임시술비(30%)에서 차감합니다. 예를 들어 일반 의료비가 500,000원뿐이고 총급여가 50,000,000원(문턱 1,500,000원)이면 미달액 1,000,000원이 본인 의료비에서 빠집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "예시 13건의 계산 결과는 어떻게 나오나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "예시 13건(가상)의 결제액 합계는 15,295,000원, 실손 수령액은 4,560,000원, 순 본인부담금은 10,735,000원입니다. 총급여 55,000,000원 기준 3% 문턱은 1,650,000원이고, 항목 한도(안경 120,000원, 산후조리원 1,200,000원)를 적용한 공제대상 의료비는 9,415,000원입니다. 일반 3,680,000원 중 2,030,000원×15%=304,500원, 한도 없음 1,585,000원×15%=237,750원, 미숙아·선천성 1,700,000원×20%=340,000원, 난임 2,450,000원×30%=735,000원으로 예상 세액공제는 1,617,250원입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "미청구 알림과 툴바 배지는 어떻게 동작하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "청구 상태가 '미청구'인 지출의 건수와 결제액 합계를 상단 알림 막대와 리포트의 미청구 KPI에 보여 주고, '미청구만 보기' 버튼으로 목록을 걸러 볼 수 있습니다. 툴바 배지는 미청구 건수(예시 13건에서 3)를 코랄색으로 표시하며, 모두 청구중·수령완료·비급여제외로 바꾸면 배지가 비워집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "CSV·JSON 백업과 100% 로컬 동작은 어떻게 되나요? 가격과 환불은요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "요청 권한은 storage 하나뿐이고 host 권한·콘텐츠 스크립트·분석·광고가 없으며 외부 네트워크 요청을 보내지 않습니다. 입력한 지출 내역·총급여·출산 횟수는 이 브라우저의 확장 저장소에만 저장됩니다. CSV는 10개 열(지출일, 가족, 항목, 결제액(원), 청구상태, 실손수령액(원), 본인부담(원), 공제구분, 세액공제 반영액(원), 메모)이고 EUC-KR(한국 엑셀용)·UTF-8 BOM으로 내보내며, JSON 백업·복원과 2단계 전체 지우기, 한국어·영어 전환을 지원합니다. 검로드에서 5달러에 판매하며 설치 후 계정 로그인은 필요 없고, 30일 안에는 영수증에 회신하면 전액 환불됩니다. 참고용 계산기이며 세무·보험·의료 자문이 아닙니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이 확장이 반영하지 않는 것은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "국세청 간소화 자료와 회사 연말정산 처리, 본인부담상한제 사후환급금, 지방소득세 연동, 중증·희귀난치성·결핵 환자(산정특례) 구분은 반영하지 않았습니다. 미용·성형 수술, 건강증진 목적 의약품, 해외 의료기관, 간병비, 정부 바우처 결제분, 선글라스·미용 렌즈 등 세액공제 제외 항목은 자동 판별하지 않으므로 등록하지 않거나 사용자가 조정해야 합니다. 실손보험 약관별 담보 한도·자기부담금·청구 기한과 다른 세액공제(교육비·기부금·연금저축 등)도 계산하지 않습니다. 최종 금액은 국세청 간소화 자료, 보험사 약관, 회사 연말정산 처리로 확인하세요."
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+    .hero h1 { margin-bottom: 6px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 20px; }
+    .chips span { font-size: 13px; font-weight: 700; color: var(--text); background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 6px 13px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0 8px; }
+    .cta-row .small { font-size: 12.5px; color: var(--muted); }
+    .screens { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 800px) { .screens { grid-template-columns: 1fr; } }
+    .shot { margin: 0; }
+    .shot img { width: 100%; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 8px 24px rgba(16, 26, 60, .10); }
+    .shot.wide { margin: 18px 0 6px; }
+    .shot.wide img { max-width: 780px; }
+    .shot figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
+    .tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 700px) { .tool-grid { grid-template-columns: 1fr; } }
+    .tool-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px 17px; box-shadow: var(--shadow); }
+    .tool-card h3 { margin: 4px 0 8px; font-size: 16px; }
+    .tool-card p { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+    .tool-card .tagline { display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: .02em; color: #0a544d; background: #dff5f1; border-radius: 999px; padding: 3px 9px; }
+    .tool-card .meta { font-size: 12.5px; color: #7d879d; margin: 0; }
+    .steps { counter-reset: s; list-style: none; padding: 0; }
+    .steps li { counter-increment: s; position: relative; padding-left: 44px; margin-bottom: 14px; }
+    .steps li::before { content: counter(s); position: absolute; left: 0; top: -2px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: #e8edff; color: #1b2559; font-weight: 800; font-size: 13px; }
+    code.f { background: #f2f3f7; border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; font-size: 13px; }
+    table.calc { width: 100%; border-collapse: collapse; }
+    table.calc th, table.calc td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; font-size: 14px; vertical-align: top; }
+    table.calc th { color: var(--muted); font-size: 12.5px; }
+    .table-scroll { overflow-x: auto; }
+    .privacy-list { padding-left: 20px; }
+    .privacy-list li { font-size: 14.5px; }
+    .faq details { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 9px; }
+    .faq summary { cursor: pointer; font-weight: 800; font-size: 14.5px; }
+    .faq details p { margin: 9px 0 0; }
+    .rel { display: grid; gap: 10px; }
+    .rel a { display: block; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 13px 15px; }
+    .rel a strong { display: block; font-size: 14.8px; color: var(--primary); }
+    .rel a span { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+    pre.sample { background: #101a30; color: #dfe7ff; border-radius: 12px; padding: 14px 16px; font-size: 13px; overflow-x: auto; line-height: 1.55; }
+    pre.sample b { color: #6fe3c0; font-weight: 700; }
+    pre.sample i { color: #f2b73d; font-style: normal; }
+    main, p, li, td, th { word-break: keep-all; }
+    .ad-slot { margin: 18px 0; }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>희철리서치랩</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/yearend-tax-calculator/">연말정산 환급</a>
+      <a href="/yearend-medical-edu-calculator/">의료비·교육비 공제</a>
+      <a href="/yearend-checklist-extension/">연말정산 체크리스트 확장</a>
+      <a href="/medical-claim-tracker-extension/" aria-current="page">의료비·실손 청구 확장</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">Chrome 확장프로그램 · v1.0.0 · Manifest V3 · $5</span>
+    <h1>가족 의료비·실손보험 청구, 연말정산 세액공제까지 한 화면에</h1>
+    <p class="lead">
+      진료·약국·난임·미숙아·안경·산후조리원 영수증을 등록해 두면 <strong>실손보험 청구 상태</strong>(미청구/청구중/수령완료/비급여제외)와 <strong>실손 수령액</strong>을 집계하고
+      <strong>미청구 건수·금액</strong>을 알려 주는 <strong>의료비·실손보험 청구 &amp; 연말정산 세액공제 트래커</strong>입니다.
+      <strong>미청구 알림과 순 본인부담 대시보드</strong>, <strong>총급여 3% 문턱</strong>을 반영한 <strong>연말정산 의료비 세액공제 시뮬레이터</strong>(① 일반 700만원 한도 15% → ② 본인·6세 이하·65세 이상·장애인 한도 없음 15% → ③ 미숙아·선천성이상아 20% → ④ 난임시술비 30%),
+      <strong>안경·콘택트 1인당 연 50만원 한도</strong>와 <strong>산후조리원 출산 1회당 200만원 한도</strong>, <strong>SVG 차트 3종</strong>, <strong>한국어·영어 전환</strong>, <strong>EUC-KR CSV</strong>, <strong>JSON 백업</strong>까지 지원합니다.
+      요청 권한은 <strong>storage 하나</strong>, 네트워크 요청은 <strong>0건</strong>입니다.
+    </p>
+    <div class="chips">
+      <span>가족 6구분 · 항목 6종 영수증 관리</span>
+      <span>실손보험 미청구 알림 · 툴바 배지</span>
+      <span>총급여 3% 문턱 · 15%/20%/30% 세액공제</span>
+      <span>일반 700만원 한도 · 안경 50만원 · 산후조리원 200만원</span>
+      <span>SVG 차트 3종 (가족별·청구 상태·문턱 대비 공제)</span>
+      <span>한국어·영어 · EUC-KR CSV 10열 · JSON 백업</span>
+      <span>권한 storage 하나 · 100% 로컬</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn" href="https://bunkerfree2.gumroad.com/l/medical-claim-tracker-extension" target="_blank" rel="noopener">Gumroad에서 내려받기 ($5)</a>
+      <a class="btn secondary" href="#install">설치 방법 보기</a>
+      <span class="small">ZIP 57.6KB · 한국어/영어 UI · 설치 후 계정 로그인 없음</span>
+    </div>
+  </section>
+
+  <div class="note" role="note">
+    <strong>참고용 계산기이며 세무·보험·의료 자문이 아닙니다.</strong>
+    소득세법 제59조의4 제2항·같은 법 시행령 제118조의5의 일반 구조로 의료비 세액공제를 모의 계산합니다. 실제 연말정산·보험금 지급 판단은 국세청 간소화 자료, 급여명세, 보험사 약관, 회사의 연말정산 처리에 따라 달라질 수 있고,
+    비급여·미용·성형·건강증진 의약품·해외 의료기관·간병비·본인부담상한제 환급금·정부 바우처 결제분 등은 세액공제 대상에서 빠지거나 다르게 처리될 수 있습니다.
+    확인일은 2026-12-21입니다.
+  </div>
+
+  <div class="ad-slot">광고 영역 (상단)</div>
+
+  <h2>화면 미리보기</h2>
+  <section class="screens">
+    <figure class="shot">
+      <img src="/medical-claim-tracker-extension/img/popup-rec.png" width="780" height="600" loading="lazy" alt="① 내역 관리 — 미청구 3건 5,000,000원 알림, 미청구·청구중·실손 수령액·순 본인부담 요약, 지출 추가 폼" />
+      <figcaption><strong>① 내역 관리</strong> — 상단 알림 막대(미청구 3건 · 5,000,000원)와 미청구·청구중·실손 수령액·순 본인부담금 요약 카드, 지출 추가 폼.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="/medical-claim-tracker-extension/img/popup-report.png" width="780" height="600" loading="lazy" alt="② 리포트 — KPI 4개, 가족별·항목별 의료비 스택 막대, 실손보험 청구 상태 도넛" />
+      <figcaption><strong>② 리포트</strong> — 총 결제액 15,295,000원 · 실손 수령액 4,560,000원 · 순 본인부담금 10,735,000원 · 미청구 5,000,000원 KPI와 가족별·항목별 스택 막대, 실손보험 청구 상태 도넛.</figcaption>
+    </figure>
+  </section>
+  <figure class="shot wide">
+    <img src="/medical-claim-tracker-extension/img/popup-charts.png" width="780" height="600" loading="lazy" alt="③ 3% 문턱 대비 공제액 차트 — 문턱 1,650,000원, 공제대상 의료비 9,415,000원, 예상 세액공제 1,617,250원" />
+    <figcaption><strong>③ 3% 문턱 대비 공제액</strong> — 총급여 3% 문턱 1,650,000원 막대, 공제대상 의료비 9,415,000원(문턱 초과분 진한 색), 예상 세액공제 1,617,250원의 구간별 구성 막대.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/medical-claim-tracker-extension/img/popup-tax.png" width="780" height="600" loading="lazy" alt="④ 연말정산 의료비 세액공제 시뮬레이터 — 예상 세액공제 1,617,250원, 구간별 대상금액·차감 후·공제액" />
+    <figcaption><strong>④ 세액공제 시뮬레이터</strong> — 총급여 55,000,000원 → 일반 304,500원 · 한도없음 237,750원 · 미숙아·선천성 340,000원 · 난임 735,000원 = 예상 세액공제 1,617,250원(실효율 17.2%).</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/medical-claim-tracker-extension/img/popup-unclaimed.png" width="780" height="600" loading="lazy" alt="미청구만 보기 — 미청구 3건(소아과 장염 입원 1,180,000원, 시력보정용 안경 620,000원, 산후조리원 3,200,000원)" />
+    <figcaption><strong>⑤ 미청구만 보기</strong> — 필터를 '미청구'로 바꾸면 청구를 빠뜨린 3건(총 5,000,000원)만 모아 보여 줍니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/medical-claim-tracker-extension/img/popup-list.png" width="780" height="600" loading="lazy" alt="등록한 지출 목록 — 지출일·가족, 항목, 결제액, 실손 청구 상태, 실손 수령액, 본인부담, 수정·삭제" />
+    <figcaption><strong>⑥ 등록한 지출</strong> — 지출일·가족, 항목 태그, 결제액, 청구 상태 배지, 실손 수령액, 본인부담을 한 행에 보여 주고 수정·삭제할 수 있습니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/medical-claim-tracker-extension/img/popup-form.png" width="780" height="600" loading="lazy" alt="지출 추가 폼 — 지출일, 가족, 항목, 결제액, 실손보험 청구 상태, 실손보험 수령액, 메모와 실시간 미리보기" />
+    <figcaption><strong>⑦ 지출 추가</strong> — 지출일·가족·항목·결제액·청구 상태를 넣으면 실시간 미리보기가 본인부담과 항목 한도를 알려 줍니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/medical-claim-tracker-extension/img/popup-short.png" width="780" height="600" loading="lazy" alt="총급여 400,000,000원 입력 시 3% 문턱 12,000,000원 > 의료비 9,415,000원 → 부족 2,585,000원, 예상 세액공제 0원" />
+    <figcaption><strong>⑧ 문턱 미달 상태</strong> — 총급여 400,000,000원이면 문턱 12,000,000원이 의료비 9,415,000원을 넘어 2,585,000원 부족, 예상 세액공제 0원으로 경고합니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/medical-claim-tracker-extension/img/popup-export.png" width="780" height="600" loading="lazy" alt="내보내기·설정 — CSV 다운로드(EUC-KR·엑셀용), CSV 다운로드(UTF-8 BOM), JSON 백업 다운로드, JSON 백업 복원, 전체 지우기" />
+    <figcaption><strong>⑨ 내보내기 · 설정</strong> — EUC-KR CSV(한국 엑셀용), UTF-8 BOM CSV, JSON 백업과 복원(총급여·출산 횟수 포함), 2단계 전체 지우기.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/medical-claim-tracker-extension/img/popup-en.png" width="780" height="600" loading="lazy" alt="영어 UI 내역 관리 화면 — ₩5,000,000 not claimed, ₩10,735,000 net out-of-pocket, 3 unclaimed" />
+    <figcaption><strong>⑩ 한국어 · 영어 전환</strong> — 버튼 하나로 화면·표·차트·CSV 헤더까지 영어로 바뀌고, 선택한 언어는 다음에 열 때도 유지됩니다.</figcaption>
+  </figure>
+
+  <h2>왜 만들었나 — 병원비는 내고, 실손 청구와 세액공제는 놓칩니다</h2>
+  <pre class="sample">예시 13건 · 가상의 샘플 (총급여 55,000,000원 · 출산 1회)
+결제액 <b>15,295,000원</b> · 실손 수령액 <b>4,560,000원</b> · 순 본인부담금 <b>10,735,000원</b> · 미청구 <b>3건 5,000,000원</b>
+3% 문턱 <b>1,650,000원</b> · 공제대상 의료비(실손 차감·항목 한도 후) <b>9,415,000원</b> · 문턱 차감 후 7,765,000원
+① 일반 3,680,000원 → 2,030,000원 × 15% = <b>304,500원</b> (한도 사용 2,030,000원 · 남은 한도 4,970,000원)
+② 한도 없음 1,585,000원 × 15% = <b>237,750원</b> · ③ 미숙아·선천성 1,700,000원 × 20% = <b>340,000원</b>
+④ 난임 2,450,000원 × 30% = <b>735,000원</b> → 예상 세액공제 <b>1,617,250원</b> (실효율 17.2%)
+항목 한도로 제외 1,320,000원 (안경·콘택트 120,000원 / 산후조리원 1,200,000원)</pre>
+  <p class="small" style="color:var(--muted)">영수증을 모아 두어도 어떤 병원비가 아직 실손보험에 청구되지 않았는지, 공제에서 빠지는 항목 한도가 얼마인지, 총급여 3% 문턱을 넘겼는지 한눈에 보기 어렵습니다.
+  이 확장은 <strong>지출일·가족·항목·결제액·실손 청구 상태·실손 수령액</strong>만 넣으면 <strong>미청구 알림·순 본인부담·항목 한도·3% 문턱·예상 세액공제</strong>를 저절로 계산합니다.
+  위 숫자는 확장 안에 들어 있는 13건 예시 데이터(가상의 샘플)이며 실제 진료·보험금이 아닙니다.</p>
+
+  <div class="ad-slot">광고 영역 (중단)</div>
+
+  <h2>이럴 때 씁니다</h2>
+  <div class="tool-grid">
+    <div class="tool-card">
+      <span class="tagline">미청구 알림 · 툴바 배지</span>
+      <h3>아직 실손보험에 청구하지 않은 병원비</h3>
+      <p>청구 상태가 '미청구'인 지출의 건수와 결제액 합계를 상단 알림 막대·리포트 KPI·툴바 배지(예시 13건에서 3)로 보여 줍니다. '미청구만 보기'로 빠뜨린 영수증만 모아 볼 수 있습니다.</p>
+      <p class="meta">모두 청구중·수령완료·비급여제외로 바꾸면 툴바 배지가 비워집니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">본인부담 대시보드</span>
+      <h3>결제액 − 실손 수령액 = 순 본인부담금</h3>
+      <p>미청구·청구중·수령완료(실손 수령액)·비급여제외 금액을 상태별로 집계하고, 결제액에서 실손 수령액을 뺀 순 본인부담금을 자동 계산합니다. 예시 13건은 결제 15,295,000원 − 실손 4,560,000원 = 10,735,000원입니다.</p>
+      <p class="meta">실손의료보험금은 의료비 세액공제 대상에서 제외되므로 수령액을 먼저 차감합니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">총급여 3% 문턱</span>
+      <h3>총급여를 넣으면 문턱과 공제대상이 바로</h3>
+      <p>총급여를 입력하면 3% 문턱을 원 단위로 계산하고, ① 일반(700만원 한도) → ② 본인·6세 이하·65세 이상·장애인 → ③ 미숙아·선천성이상아 → ④ 난임시술비 순서로 문턱을 차감합니다. 문턱에 못 미치면 부족액과 예상 세액공제 0원을 알려 줍니다.</p>
+      <p class="meta">예: 총급여 55,000,000원 → 문턱 1,650,000원. 총급여 400,000,000원이면 문턱 12,000,000원 &gt; 의료비 9,415,000원 → 2,585,000원 부족, 0원.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">15% · 20% · 30%</span>
+      <h3>구간별 공제율과 한도 없음 대상</h3>
+      <p>일반은 3% 문턱 초과분에 연 700만원 한도를 적용해 15%, 본인·6세 이하·65세 이상·장애인은 한도 없이 15%, 미숙아·선천성이상아는 20%, 난임시술비는 30%를 적용합니다. 예시는 일반 304,500원 · 한도없음 237,750원 · 미숙아·선천성 340,000원 · 난임 735,000원입니다.</p>
+      <p class="meta">700만원 한도는 3%를 뺀 뒤 일반 의료비 합계에 한 번 적용합니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">항목 한도 2가지</span>
+      <h3>안경·콘택트 50만원, 산후조리원 200만원</h3>
+      <p>시력보정용 안경·콘택트렌즈는 기본공제대상자 1명당 연 500,000원, 산후조리원은 출산 1회당 2,000,000원까지 인정합니다. 2024년 1월 1일 이후 지출분부터 산후조리원의 총급여 7천만원 이하 요건은 폐지되어 소득과 무관합니다. 출산 횟수를 2로 넣으면 쌍둥이 4,000,000원까지 적용됩니다.</p>
+      <p class="meta">예시는 안경 120,000원, 산후조리원 1,200,000원이 한도로 제외되어 합계 1,320,000원입니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">SVG 차트 3종 · CSV 10열 · JSON</span>
+      <h3>가족별·청구 상태·문턱 대비 공제를 한 화면에</h3>
+      <p>가족별·항목별 스택 막대, 실손보험 청구 상태 도넛, 3% 문턱 대비 공제액 막대를 로컬 SVG로 그립니다. EUC-KR(한국 엑셀용)·UTF-8 BOM CSV 10열, JSON 백업·복원, 2단계 전체 지우기, 한국어·영어 전환을 지원합니다.</p>
+      <p class="meta">차트·표·계산은 브라우저 안에서만 그려지고 아무것도 전송하지 않습니다.</p>
+    </div>
+  </div>
+
+  <h2>숫자를 읽는 법</h2>
+  <div class="table-scroll">
+    <table class="calc">
+      <thead>
+        <tr><th>항목</th><th>계산식</th><th>비고</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>본인부담금</td><td>결제액 − 실손보험 수령액(수령완료 건만)</td><td>미청구·청구중·비급여제외는 수령액 0원</td></tr>
+        <tr><td>공제 검토 대상금액</td><td>위 본인부담금에 항목 한도를 적용한 금액</td><td>실손의료보험금은 의료비에서 제외(시행령 제118조의5 제1항)</td></tr>
+        <tr><td>안경·콘택트렌즈 한도</td><td>시력보정용 구입비 1명당 연 500,000원</td><td>같은 사람의 안경+콘택트 합산 · 선글라스·미용 렌즈 제외</td></tr>
+        <tr><td>산후조리원 한도</td><td>출산 1회당 2,000,000원</td><td>2024.1.1. 이후 지출분부터 총급여 요건 폐지 · 쌍둥이는 출산 2회</td></tr>
+        <tr><td>3% 문턱</td><td>round(총급여 × 3%)</td><td>원 단위 반올림</td></tr>
+        <tr><td>① 일반</td><td>min(max(0, 일반의료비 − 문턱), 7,000,000) × 15%</td><td>배우자·기타 부양가족의 진료·약국·안경·산후조리원</td></tr>
+        <tr><td>② 한도 없음</td><td>max(0, 한도의료비 − ①의 부족분) × 15%</td><td>본인·6세 이하·65세 이상·장애인</td></tr>
+        <tr><td>③ 미숙아·선천성이상아</td><td>max(0, 미숙아·선천성의료비 − ①②의 부족분) × 20%</td><td>한도 없음</td></tr>
+        <tr><td>④ 난임시술비</td><td>max(0, 난임의료비 − ①~③의 부족분) × 30%</td><td>관련 처방 의약품 포함 · 한도 없음</td></tr>
+        <tr><td>문턱 차감 순서</td><td>① 일반 → ② 한도 없음 → ③ 미숙아·선천성 → ④ 난임</td><td>공제율이 낮은 구간이 먼저 문턱을 채움</td></tr>
+        <tr><td>일반 700만원 한도</td><td>3% 문턱을 뺀 뒤 일반 의료비 합계에 한 번 적용</td><td>부양가족별이 아니라 합산 1회</td></tr>
+        <tr><td>6세 이하 · 65세 이상 기준일</td><td>6세 이하는 과세기간 개시일(1월 1일) · 65세 이상은 과세기간 종료일(12월 31일)</td><td>소득세법 제59조의4 제2항 제2호</td></tr>
+        <tr><td>출산 횟수</td><td>산후조리원 한도 2,000,000원 × 출산 횟수</td><td>쌍둥이는 2 입력(서면-2026-원천-0004)</td></tr>
+        <tr><td>예상 세액공제</td><td>① + ② + ③ + ④ (구간별 원 단위 반올림 후 합산)</td><td>실효율 = 예상 세액공제 ÷ 공제대상 의료비</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>예시 13건 내역과 계산 결과 (가상의 샘플 · 총급여 55,000,000원 · 출산 1회)</h2>
+  <div class="table-scroll">
+    <table class="calc">
+      <thead>
+        <tr><th>지출일</th><th>가족</th><th>항목</th><th>결제액</th><th>청구 상태</th><th>실손 수령액</th><th>본인부담</th><th>세액공제 반영액</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>2026-01-12</td><td>본인</td><td>진료</td><td>185,000</td><td>수령완료</td><td>142,000</td><td>43,000</td><td>43,000</td></tr>
+        <tr><td>2026-02-03</td><td>6세 이하</td><td>진료</td><td>96,000</td><td>수령완료</td><td>78,000</td><td>18,000</td><td>18,000</td></tr>
+        <tr><td>2026-02-20</td><td>배우자</td><td>진료</td><td>240,000</td><td>청구중</td><td>0</td><td>240,000</td><td>240,000</td></tr>
+        <tr><td>2026-03-05</td><td>배우자</td><td>산후조리원</td><td>3,200,000</td><td>미청구</td><td>0</td><td>3,200,000</td><td>2,000,000</td></tr>
+        <tr><td>2026-03-18</td><td>본인</td><td>약국</td><td>42,000</td><td>비급여제외</td><td>0</td><td>42,000</td><td>42,000</td></tr>
+        <tr><td>2026-04-02</td><td>배우자</td><td>안경·콘택트</td><td>620,000</td><td>미청구</td><td>0</td><td>620,000</td><td>500,000</td></tr>
+        <tr><td>2026-05-10</td><td>65세 이상</td><td>진료</td><td>840,000</td><td>수령완료</td><td>610,000</td><td>230,000</td><td>230,000</td></tr>
+        <tr><td>2026-06-21</td><td>배우자</td><td>난임</td><td>2,450,000</td><td>청구중</td><td>0</td><td>2,450,000</td><td>2,450,000</td></tr>
+        <tr><td>2026-07-15</td><td>6세 이하</td><td>진료</td><td>1,180,000</td><td>미청구</td><td>0</td><td>1,180,000</td><td>1,180,000</td></tr>
+        <tr><td>2026-08-09</td><td>장애인</td><td>약국</td><td>72,000</td><td>비급여제외</td><td>0</td><td>72,000</td><td>72,000</td></tr>
+        <tr><td>2026-09-14</td><td>배우자</td><td>진료</td><td>1,250,000</td><td>수령완료</td><td>420,000</td><td>830,000</td><td>830,000</td></tr>
+        <tr><td>2026-10-22</td><td>6세 이하</td><td>미숙아·선천성</td><td>4,800,000</td><td>수령완료</td><td>3,100,000</td><td>1,700,000</td><td>1,700,000</td></tr>
+        <tr><td>2026-11-03</td><td>기타 부양가족</td><td>진료</td><td>320,000</td><td>수령완료</td><td>210,000</td><td>110,000</td><td>110,000</td></tr>
+        <tr><td><strong>합계</strong></td><td>—</td><td>—</td><td><strong>15,295,000</strong></td><td>—</td><td><strong>4,560,000</strong></td><td><strong>10,735,000</strong></td><td><strong>9,415,000</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small" style="color:var(--muted)">결제액 합계 15,295,000원 · 실손 수령액 4,560,000원 · 순 본인부담금 10,735,000원 · 미청구 3건 5,000,000원 · 청구중 2건 2,690,000원 · 수령완료 6건 · 비급여제외 2건 114,000원.
+  세액공제 반영액 합계는 9,415,000원(안경·콘택트 120,000원, 산후조리원 1,200,000원 한도 제외 후)이고, 일반 3,680,000원 · 한도 없음 1,585,000원 · 미숙아·선천성 1,700,000원 · 난임 2,450,000원으로 나뉩니다.
+  출산 횟수를 2로 바꾸면 예상 세액공제는 1,797,250원, 0으로 바꾸면 1,317,250원입니다. 총급여를 30,000,000원으로 바꾸면 1,729,750원, 100,000,000원이면 1,414,750원, 200,000,000원이면 928,000원입니다.</p>
+
+  <h2>주요 기준 한눈에 보기 (2026-12-21 확인)</h2>
+  <div class="table-scroll">
+    <table class="calc">
+      <thead>
+        <tr><th>구분</th><th>한도 · 공제율</th><th>근거 · 비고</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>일반 기본공제대상자 의료비</td><td>연 700만원 한도 · 15%</td><td>3% 문턱 초과분에 적용 · 일반 부양가족 합산 1회 · 소득세법 제59조의4 제2항 제1호</td></tr>
+        <tr><td>본인·6세 이하·65세 이상·장애인</td><td>한도 없음 · 15%</td><td>제2호 · ①이 3%에 미달하면 그 미달액을 차감 · 6세 이하는 1월 1일, 65세 이상은 12월 31일 기준</td></tr>
+        <tr><td>미숙아·선천성이상아</td><td>한도 없음 · 20%</td><td>제3호 · ①+②가 3%에 미달하면 그 미달액을 차감</td></tr>
+        <tr><td>난임시술비</td><td>한도 없음 · 30%</td><td>제4호 · 난임시술과 관련해 처방받은 의약품 구입비 포함</td></tr>
+        <tr><td>산후조리원 비용</td><td>출산 1회당 200만원 한도 · 15%</td><td>시행령 제118조의5 제1항 제7호 · 2024.1.1. 이후 지출분부터 총급여 요건 폐지 · 쌍둥이는 출산 2회(서면-2026-원천-0004)</td></tr>
+        <tr><td>시력보정용 안경·콘택트렌즈</td><td>1명당 연 50만원 한도 · 15%</td><td>시행령 제118조의5 제1항 제4호 · 사용자 성명·시력교정용 표시·안경사 확인 영수증</td></tr>
+        <tr><td>반영하지 않는 것</td><td>본인부담상한제 사후환급금, 지방소득세, 중증·희귀난치성·결핵 산정특례, 미용·성형, 건강증진 의약품, 해외 의료기관, 간병비, 정부 바우처, 실손 약관별 지급 기준</td><td>실제 연말정산·보험금 지급은 국세청 간소화 자료·보험사 약관·회사 처리로 확인</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small" style="color:var(--muted)">위 기준은 2026-12-21 확인한 소득세법 제59조의4 제2항·같은 법 시행령 제118조의5, 국세청 연말정산 안내와 국세청 서면-2026-원천-0004(2026.4.27)를 정리한 것입니다. 제도와 회사 처리 방식은 달라질 수 있습니다.</p>
+
+  <h2>CSV 형식과 EUC-KR 내보내기</h2>
+  <pre class="sample">지출일,가족,항목,결제액(원),청구상태,실손수령액(원),본인부담(원),공제구분,세액공제 반영액(원),메모
+<b>2026-01-12</b>,본인,진료,185000,수령완료,<i>142000</i>,<i>43000</i>,본인·6세 이하·65세 이상·장애인,<i>43000</i>,정형외과 허리 진료
+<b>2026-03-05</b>,배우자,산후조리원,3200000,미청구,<i>0</i>,<i>3200000</i>,일반(연 700만원 한도),<i>2000000</i>,산후조리원 2주 (출산 1회)
+<b>2026-04-02</b>,배우자,안경·콘택트,620000,미청구,<i>0</i>,<i>620000</i>,일반(연 700만원 한도),<i>500000</i>,시력보정용 안경</pre>
+  <p class="small" style="color:var(--muted)">열은 10개입니다. <strong>EUC-KR CSV</strong>는 한국 엑셀에서 한글이 깨지지 않는 형식(CP949)이고, <strong>UTF-8 CSV</strong>는 BOM을 붙여 구글시트·메모장에서 바로 열립니다.
+  CSV는 내보내기 전용이며, 백업과 복원은 JSON 파일로 합니다(지출 목록·총급여·출산 횟수 포함, 형식이 맞지 않는 항목은 건너뛰고 개수 안내).</p>
+
+  <h2 id="install">설치 방법 (2분)</h2>
+  <div class="tool-grid">
+    <div class="tool-card">
+      <ol class="steps">
+        <li><strong>ZIP 풀기</strong> — 내려받은 파일의 압축을 풀면 <code class="f">medical-claim-tracker</code> 폴더가 나옵니다.</li>
+        <li><strong>확장 페이지 열기</strong> — 크롬 주소창에 <code class="f">chrome://extensions</code>를 입력합니다. 엣지·브레이브·웨일도 같은 방식입니다.</li>
+        <li><strong>개발자 모드 켜기</strong> — 오른쪽 위 스위치를 켭니다.</li>
+        <li><strong>압축해제된 확장 로드</strong> — <code class="f">Load unpacked</code>를 누르고 1번의 폴더를 고릅니다.</li>
+        <li><strong>고정하고 열기</strong> — 툴바의 퍼즐 아이콘에서 압정을 눌러 고정한 뒤 아이콘을 클릭합니다.</li>
+      </ol>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">업데이트·문제 해결</span>
+      <h3>설치가 안 될 때</h3>
+      <p><strong>“Manifest file is missing or unreadable”</strong> — 폴더를 잘못 골랐을 때 나옵니다. <code class="f">manifest.json</code>이 바로 들어 있는 <code class="f">medical-claim-tracker</code> 폴더를 고르세요.</p>
+      <p><strong>처음에 보이는 화면</strong> — 빈 목록입니다. 내역 관리 탭의 <strong>예시 데이터</strong>를 누르면 가상 예시 13건과 총급여 55,000,000원·출산 횟수 1이 들어오고, 내보내기·설정 탭의 <strong>전체 지우기</strong>로 모두 지운 뒤 시작하면 됩니다.</p>
+      <p class="meta">최신 Chromium 브라우저(Chrome, Edge, Brave, Whale)에서 동작합니다.</p>
+    </div>
+  </div>
+
+  <h2>프라이버시</h2>
+  <ul class="privacy-list">
+    <li><strong>권한</strong> — <code class="f">storage</code> 하나. host 권한·tabs·콘텐츠 스크립트를 요청하지 않습니다.</li>
+    <li><strong>네트워크</strong> — 없음. 팝업·스크립트·아이콘이 프로그램의 전부이며, 어떤 요청도 보내지 않습니다. 병원·보험사·국세청 자료를 자동으로 가져오지 않습니다.</li>
+    <li><strong>계정</strong> — 없음. 병원·보험사·정부24 로그인·가입·동기화·분석·광고가 없습니다.</li>
+    <li><strong>건강정보</strong> — 영수증 내역과 청구 상태는 이 브라우저의 확장 저장소에만 저장되고 어디에도 업로드·동기화되지 않습니다.</li>
+    <li><strong>툴바 배지</strong> — 백그라운드 서비스 워커가 같은 로컬 저장소만 읽어 미청구 건수를 아이콘에 표시합니다.</li>
+    <li><strong>삭제</strong> — 내보내기·설정 탭의 <strong>전체 지우기</strong>(두 번 누르면 적용) 또는 확장 삭제. 삭제하면 저장된 지출·총급여·출산 횟수가 함께 사라집니다.</li>
+  </ul>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="faq">
+    <details><summary>의료비 세액공제는 어떻게 계산하나요? — 3% 문턱과 15%·20%·30%</summary><p>총급여의 3%를 넘는 의료비부터 공제합니다. 구간별로 ① 일반 기본공제대상자 의료비는 3% 문턱 초과분에 연 700만원 한도를 적용해 15%, ② 본인·6세 이하·65세 이상·장애인 의료비는 한도 없이 15%, ③ 미숙아·선천성이상아 의료비는 한도 없이 20%, ④ 난임시술비는 한도 없이 30%를 곱합니다. 예를 들어 총급여 55,000,000원이면 문턱은 1,650,000원이고, 예시 13건 기준으로 공제대상 의료비 9,415,000원에서 문턱 차감 후 7,765,000원, 예상 세액공제는 1,617,250원입니다.</p></details>
+    <details><summary>실손보험 수령액은 어떻게 반영하나요?</summary><p>소득세법 시행령 제118조의5 제1항은 실손의료보험금을 의료비에서 제외하므로, 실손보험 '수령완료'로 등록하고 수령액을 넣은 건은 결제액에서 수령액을 뺀 금액을 과세 대상 의료비로 씁니다. 미청구·청구중·비급여제외는 수령액 0원으로 처리합니다. 본인부담금 = 결제액 − 실손 수령액이며, 대시보드와 세액공제 시뮬레이터가 같은 금액을 씁니다.</p></details>
+    <details><summary>안경·콘택트렌즈와 산후조리원은 얼마까지 인정되나요?</summary><p>시력보정용 안경·콘택트렌즈는 기본공제대상자 1명당 연 500,000원까지 인정됩니다(시행령 제118조의5 제1항 제4호). 산후조리원 비용은 출산 1회당 2,000,000원 한도로 인정되며, 2024년 1월 1일 이후 지출분부터 총급여 7천만원 이하 소득 요건이 폐지되어 소득과 무관합니다. 쌍둥이 출산은 출산 2회로 보아 4,000,000원까지 적용합니다(국세청 서면-2026-원천-0004).</p></details>
+    <details><summary>6세 이하·65세 이상·장애인은 왜 한도가 없나요?</summary><p>소득세법 제59조의4 제2항 제2호는 해당 거주자(본인), 과세기간 개시일 현재 6세 이하, 과세기간 종료일 현재 65세 이상, 장애인, 그리고 중증질환자·희귀난치성질환자·결핵환자의 의료비를 연 700만원 한도 없이 15% 공제합니다. 다만 일반 의료비가 총급여 3% 문턱에 미달하면 그 미달액만큼 한도 없는 의료비에서 먼저 차감합니다.</p></details>
+    <details><summary>3% 문턱은 어느 구간에서 먼저 차감하나요?</summary><p>일반 의료비(15%, 700만원 한도)에서 먼저 차감하고, 그것이 3%에 미달하면 그 미달액을 본인·6세 이하·65세 이상·장애인 의료비(15%)에서, 다시 미달하면 미숙아·선천성이상아 의료비(20%)에서, 마지막으로 난임시술비(30%)에서 차감합니다. 예를 들어 일반 의료비가 500,000원뿐이고 총급여가 50,000,000원(문턱 1,500,000원)이면 미달액 1,000,000원이 본인 의료비에서 빠집니다.</p></details>
+    <details><summary>예시 13건의 계산 결과는 어떻게 나오나요?</summary><p>예시 13건(가상)의 결제액 합계는 15,295,000원, 실손 수령액은 4,560,000원, 순 본인부담금은 10,735,000원입니다. 총급여 55,000,000원 기준 3% 문턱은 1,650,000원이고, 항목 한도(안경 120,000원, 산후조리원 1,200,000원)를 적용한 공제대상 의료비는 9,415,000원입니다. 일반 3,680,000원 중 2,030,000원×15%=304,500원, 한도 없음 1,585,000원×15%=237,750원, 미숙아·선천성 1,700,000원×20%=340,000원, 난임 2,450,000원×30%=735,000원으로 예상 세액공제는 1,617,250원입니다.</p></details>
+    <details><summary>미청구 알림과 툴바 배지는 어떻게 동작하나요?</summary><p>청구 상태가 '미청구'인 지출의 건수와 결제액 합계를 상단 알림 막대와 리포트의 미청구 KPI에 보여 주고, '미청구만 보기' 버튼으로 목록을 걸러 볼 수 있습니다. 툴바 배지는 미청구 건수(예시 13건에서 3)를 코랄색으로 표시하며, 모두 청구중·수령완료·비급여제외로 바꾸면 배지가 비워집니다.</p></details>
+    <details><summary>CSV·JSON 백업과 100% 로컬 동작은 어떻게 되나요? 가격과 환불은요?</summary><p>요청 권한은 storage 하나뿐이고 host 권한·콘텐츠 스크립트·분석·광고가 없으며 외부 네트워크 요청을 보내지 않습니다. 입력한 지출 내역·총급여·출산 횟수는 이 브라우저의 확장 저장소에만 저장됩니다. CSV는 10개 열(지출일, 가족, 항목, 결제액(원), 청구상태, 실손수령액(원), 본인부담(원), 공제구분, 세액공제 반영액(원), 메모)이고 EUC-KR(한국 엑셀용)·UTF-8 BOM으로 내보내며, JSON 백업·복원과 2단계 전체 지우기, 한국어·영어 전환을 지원합니다. 검로드에서 5달러에 판매하며 설치 후 계정 로그인은 필요 없고, 30일 안에는 영수증에 회신하면 전액 환불됩니다. 참고용 계산기이며 세무·보험·의료 자문이 아닙니다.</p></details>
+    <details><summary>이 확장이 반영하지 않는 것은 무엇인가요?</summary><p>국세청 간소화 자료와 회사 연말정산 처리, 본인부담상한제 사후환급금, 지방소득세 연동, 중증·희귀난치성·결핵 환자(산정특례) 구분은 반영하지 않았습니다. 미용·성형 수술, 건강증진 목적 의약품, 해외 의료기관, 간병비, 정부 바우처 결제분, 선글라스·미용 렌즈 등 세액공제 제외 항목은 자동 판별하지 않으므로 등록하지 않거나 사용자가 조정해야 합니다. 실손보험 약관별 담보 한도·자기부담금·청구 기한과 다른 세액공제(교육비·기부금·연금저축 등)도 계산하지 않습니다. 최종 금액은 국세청 간소화 자료, 보험사 약관, 회사 연말정산 처리로 확인하세요.</p></details>
+  </div>
+
+  <h2>함께 보면 좋은 것</h2>
+  <div class="rel">
+    <a href="/yearend-medical-edu-calculator/"><strong>2026 의료비·교육비 세액공제 계산기 (무료)</strong><span>총급여 3% 문턱·700만원 한도·교육비 한도까지 웹에서 바로 계산하는 무료 도구.</span></a>
+    <a href="/yearend-checklist-extension/"><strong>2026 연말정산 서류·공제 체크리스트 확장 ($5)</strong><span>간소화 서비스에 안 나오는 서류와 공제 40항목을 점검하는 자매 확장프로그램.</span></a>
+    <a href="/expense-sorter-extension/"><strong>영수증·지출 분류 도우미 확장 ($5)</strong><span>병원·약국 영수증을 15개 분류로 정리해 세액공제 준비를 돕는 자매 확장프로그램.</span></a>
+    <a href="/card-csv-cleaner-extension/"><strong>카드 명세서 CSV 정리기 확장 ($5)</strong><span>카드·은행 명세서에서 병원·약국 결제를 뽑아 이 트래커에 옮겨 담을 때.</span></a>
+    <a href="/loan-repayment-tracker-extension/"><strong>대출 원리금 &amp; 중도상환수수료 비교 트래커 확장 ($5)</strong><span>가계 고정비 중 대출 상환액과 의료비 지출을 함께 관리하는 자매 확장프로그램.</span></a>
+    <a href="/quick-calc-extension/"><strong>2026 퀵 재테크 계산기 (무료 확장)</strong><span>3.3% 실수령·부가세·양도세 22%·복리를 툴바에서 바로 계산합니다.</span></a>
+    <a href="https://www.jaenung.net/view/129645" target="_blank" rel="noopener"><strong>2026 자동화 가계부·월말결산 엑셀 템플릿 (재능넷 19,000원)</strong><span>이 사이트 운영자가 직접 판매하는 자체 제작 엑셀 템플릿입니다 — 제휴 링크가 아닙니다.</span></a>
+    <a href="https://www.jaenung.net/view/129646" target="_blank" rel="noopener"><strong>미국주식 포트폴리오·양도소득세 자동계산 엑셀 템플릿 (재능넷 19,000원)</strong><span>이 사이트 운영자가 직접 판매하는 자체 제작 엑셀 템플릿입니다 — 제휴 링크가 아닙니다.</span></a>
+  </div>
+  <p class="small" style="color:var(--muted)">위 재능넷 상품 2종은 이 사이트 운영자가 직접 제작·판매하는 자체 상품이며 제휴 링크가 아닙니다. 가격·구성·환불 조건은 각 판매 페이지의 최신 안내를 확인하세요. 다른 확장프로그램 링크도 이 사이트 운영자가 직접 만든 자체 상품입니다.</p>
+
+  <h2>함께 많이 찾는 책</h2>
+  <div class="books">
+    <a class="book-card" href="https://link.coupang.com/a/jwFhJ48H1O" target="_blank" rel="noopener sponsored">
+      <span class="tag">연말정산·의료비</span>
+      <h3>연말정산·의료비 공제 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>의료비 세액공제와 연말정산 공제 항목을 정리할 때 참고할 책을 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+    <a class="book-card" href="https://link.coupang.com/a/jwNBtv7N12" target="_blank" rel="noopener sponsored">
+      <span class="tag">가계부·보험</span>
+      <h3>가계부·실손보험 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>가족 의료비와 실손보험 청구를 정리하고 가계 지출을 관리할 때 참고할 책을 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+  </div>
+  <p class="affiliate-disclosure">
+    이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    위 링크는 특정 상품이 아닌 쿠팡 검색 결과로 연결되며, 가격·재고·배송 조건은 쿠팡에서 확인하세요.
+  </p>
+
+  <section class="tool-grid" style="margin-top:18px">
+    <div class="tool-card">
+      <span class="tagline">v1.0.0 · 2026-12-21</span>
+      <h3>이 버전에서 확인한 것</h3>
+      <p>실제 크로미움에 확장을 로드해 278개 팝업 항목 + 83개 ZIP 항목 = 361개 자동 검사를 통과했습니다.
+      세액공제·항목 한도·실손 차감 기대값은 이 페이지와 별도로 작성한 파이썬 모델에서 가져와 대조했고, 13건 예시 데이터·경계값(문턱 정확히 일치·문턱 미달·일반 700만원 한도·출산 0/1/2회·안경 1인당 50만원)·EUC-KR/UTF-8 CSV·JSON 복원·툴바 배지를 실제 팝업에서 확인했습니다.</p>
+      <p class="meta">외부 요청 0건, 콘솔 오류 0건, 780px·390px 가로 넘침 0건, 저장 후 새로고침 유지까지 확인했습니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">만든 방식</span>
+      <h3>100% 자체 제작</h3>
+      <p>화면·계산 엔진·구간별 문턱 차감·CSV 변환기·EUC-KR 변환기·차트·아이콘·커버를 모두 직접 만들었습니다. 외부 이미지·아이콘 세트·타사 코드·생성형 AI 이미지가 들어 있지 않고, 폰트는 시스템 폰트만 씁니다.</p>
+      <p class="meta">수록된 13건 예시 지출은 기능을 보여 주기 위한 가상의 샘플이며 실제 진료·보험금이 아닙니다.</p>
+    </div>
+  </section>
+
+  <div class="ad-slot">광고 영역 (하단)</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><strong>희철리서치랩</strong> · 생활·재테크 계산기와 직접 만든 디지털 상품</p>
+    <p><a href="/">홈</a> · <a href="/about.html">소개</a> · <a href="/privacy.html">개인정보처리방침</a> · <a href="https://bunkerfree2.gumroad.com/l/medical-claim-tracker-extension" target="_blank" rel="noopener">Gumroad 상품 페이지</a></p>
+    <p class="small">가족·개인 의료비·실손보험 청구 &amp; 연말정산 세액공제 트래커 v1.0.0 · 2026-12-21 · 참고용 계산기 · 세무·보험·의료 자문 아님</p>
+  </div>
+</footer>
+
+</body>
+</html>
