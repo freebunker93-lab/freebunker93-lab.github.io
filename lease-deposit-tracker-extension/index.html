@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>전월세 보증금·만기·묵시적 갱신 &amp; 전세보증보험 D-day 트래커 — 크롬 확장프로그램 (통지 기한 6~2개월 전·5% 상한·HUG 한도 126%)</title>
+  <meta name="description" content="전월세 계약의 만기일을 넣으면 묵시적 갱신 통지 기한(만기 6개월 전~2개월 전)과 계약갱신요구권 구간, HUG 전세반환보증 신청 기한을 자동 D-day로 계산하는 크롬 확장프로그램입니다. 5% 임대료 인상 상한·전월세전환율(연 5.25%) 점검, HUG 전세반환보증 한도 시뮬레이터(공시가격 × 140% × 90% = 126%, 선순위 60%), 임차인·임대인 복수 계약, 확정일자·전입신고 체크리스트, SVG 타임라인·주거비 차트, 한국어·영어, EUC-KR CSV 14열, JSON 백업, 100% 로컬(권한 storage 하나)." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/lease-deposit-tracker-extension/" />
+  <meta property="og:title" content="전월세 보증금·만기·묵시적 갱신 &amp; 전세보증보험 D-day 트래커 — 크롬 확장프로그램" />
+  <meta property="og:description" content="만기일 하나로 묵시적 갱신 통지 기한(6~2개월 전)·갱신요구권·HUG 신청 기한을 D-day로 계산합니다. 5% 상한·전월세전환율 5.25%·HUG 한도(공시가격 × 126%) 시뮬레이터. 데이터는 브라우저에만 저장됩니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freebunker93-lab.github.io/lease-deposit-tracker-extension/" />
+  <meta property="og:image" content="https://freebunker93-lab.github.io/lease-deposit-tracker-extension/img/cover-1280x720.png" />
+  <meta property="og:site_name" content="희철리서치랩 생활·재테크 계산기" />
+  <link rel="icon" href="/lease-deposit-tracker-extension/img/icon128.png" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6977259248859342" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "전월세 보증금·만기·묵시적 갱신 & 전세보증보험 D-day 트래커 (Lease Deposit & Renewal D-day Tracker)",
+  "url": "https://freebunker93-lab.github.io/lease-deposit-tracker-extension/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Chrome, Edge, Brave, Whale (Chromium)",
+  "softwareVersion": "1.0.0",
+  "inLanguage": [
+    "ko",
+    "en"
+  ],
+  "description": "전월세 계약의 만기일을 넣으면 묵시적 갱신 통지 기한(만기 6개월 전~2개월 전)과 계약갱신요구권 구간, HUG 전세반환보증 신청 기한을 자동 D-day로 계산하는 크롬 확장프로그램입니다. 5% 임대료 인상 상한·전월세전환율(연 5.25%) 점검, HUG 전세반환보증 한도 시뮬레이터(공시가격 × 140% × 90% = 126%, 선순위 60%), 임차인·임대인 복수 계약, 확정일자·전입신고 체크리스트, SVG 타임라인·주거비 차트, 한국어·영어, EUC-KR CSV 14열, JSON 백업, 100% 로컬(권한 storage 하나).",
+  "featureList": "전월세 계약 관리(임차인/임대인, 주택유형 5종, 지역, 시작일·만기일, 보증금·월세·관리비, 입주일·전입신고일·확정일자일, 갱신 계약·갱신요구권 사용, 8항목 체크리스트), 묵시적 갱신 통지 기한(만기 6~2개월 전·제6조) D-day, 계약갱신요구권 행사 구간(제6조의3, 1회·2년), HUG 전세반환보증 신청 기한(계약기간 1/2), 5% 임대료 인상 상한(제7조②)·1년 제한(제7조①)·전월세전환율 5.25% 상한(제7조의2) 점검, HUG 보증한도 시뮬레이터(공시가격×140%×90%=126%·담보인정비율 90%·선순위 60%/80%·수도권 7억/그 외 5억·월세 환산 6.5%/6.7%), SVG 만기 타임라인·월 주거비 스택 막대, 계약별 D-day 요약표, 한국어·영어, EUC-KR·UTF-8 BOM CSV 14열, JSON 백업·복원, 툴바 배지, 예시 계약 5건",
+  "offers": {
+    "@type": "Offer",
+    "price": "5",
+    "priceCurrency": "USD",
+    "url": "https://bunkerfree2.gumroad.com/l/lease-deposit-tracker-extension"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "희철리서치랩"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "묵시적 갱신 통지 기한은 어떻게 계산하나요? — 만기 6개월~2개월 전",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "주택임대차보호법 제6조에 따라 임대인은 만기 6개월 전부터 2개월 전까지 갱신거절 또는 조건변경 통지를 해야 합니다. 이 기간에 통지하지 않고 임차인도 만기 2개월 전까지 통지하지 않으면 만기일에 전 임대차와 같은 조건으로 2년 다시 임대차한 것으로 봅니다(묵시적 갱신). 이 확장은 만기일에서 6개월·2개월을 뺀 날(말일 보정)을 자동 계산해 D-day와 '통지 기간 전 / 통지·갱신 기간 / 묵시적 갱신 구간 / 만기 경과' 구간을 보여 줍니다. 예시의 정관읍 모전 아파트(만기 2027-03-31)는 통지 기간 2026-09-30~2027-01-31, 통지 마감 D-40(2026-12-22 기준)입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "계약갱신요구권은 언제, 몇 번 행사할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "임차인은 만기 6개월 전부터 2개월 전까지 계약갱신을 요구할 수 있고(주택임대차보호법 제6조의3), 1회에 한정되며 갱신되는 계약의 존속기간은 2년입니다. 임대인은 2기 차임 연체, 실제 거주 등 정당한 사유가 없으면 거절하지 못합니다. 묵시적 갱신은 갱신요구권을 사용한 것으로 보지 않으므로 나중에 한 번 더 행사할 수 있습니다. 확장은 '요구 가능 / 사용 완료 / 기간 전 / 기간 지남'을 계약별로 표시합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "묵시적 갱신 뒤에는 어떻게 해지하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "제6조의2에 따라 묵시적 갱신된 경우 임차인은 언제든지 해지 통고를 할 수 있고, 임대인이 통고를 받은 날부터 3개월이 지나면 효력이 생깁니다. 확장의 '묵시적 갱신 구간' 안내와 인사이트가 이 규칙을 함께 보여 줍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "5% 임대료 인상 상한은 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "제7조②에 따라 증액청구는 약정한 차임이나 보증금의 20분의 1(5%)을 넘지 못합니다. 보증금 320,000,000원이면 한도 16,000,000원으로 최대 336,000,000원, 월세 550,000원이면 한도 27,500원으로 최대 577,500원입니다. 또 계약체결·증액 후 1년 이내에는 증액을 청구할 수 없습니다(제7조①). 확장의 계산기는 보증금·월세 각각의 상한과 초과 여부, 최근 증액일로부터 1년 제한을 함께 점검합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "전월세전환율 상한은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "제7조의2와 시행령 제9조는 보증금을 월세로 바꿀 때 전환금액에 min(연 10%, 한국은행 기준금리 + 연 2%)를 곱한 월차임을 넘지 못하게 합니다. 2026-11-26 기준금리 3.25% 기준 상한은 연 5.25%입니다. 예를 들어 보증금 1억원을 월세로 바꾸면 월 437,500원을 넘을 수 없습니다. 확장은 보증금을 줄이고 월세를 늘리는 전환에서 실제 전환율과 법정 월세 상한을 계산해 초과 여부를 알려 줍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "HUG 전세반환보증 한도는 어떻게 계산하나요? — 공시가격 126%",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "HUG 전세반환보증(2026-10-30 신청분부터 '전세반환보증', 사전한도심사·전액보증)은 보증한도 = HUG 인정 주택가격 × 담보인정비율 90% − 선순위채권 등으로 계산합니다. 전세보증금(월세가 있으면 전월세전환율로 환산)과 선순위채권의 합이 주택가액(주택가격 × 90%) 이내여야 하고, 선순위채권은 주택가액의 60%(단독·다가구는 다른 임차인 보증금 포함 80%) 이내여야 합니다. 연립·다세대·단독은 공시가격 × 140%를 주택가격으로 보므로 공시가격 기준 사실상 상한은 공시가격 × 140% × 90% = 126%입니다. 공시가격 2억원 빌라라면 주택가격 2억 8,000만원, 주택가액·보증한도 2억 5,200만원입니다. 보증대상 전세보증금은 수도권 7억원, 그 외 지역 5억원 이하입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "월세가 섞인 반전세는 HUG 한도에 어떻게 반영되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "월세가 있으면 HUG가 정한 전월세전환율로 환산한 전세보증금 = 보증금 + (월세 × 12 ÷ 전월세전환율)으로 상한과 한도를 확인합니다. 2026-12-31까지 신청분은 6.5%, 2027-01-01 신규 신청분부터는 6.7%입니다(HUG 2026-12-18 공지). 예를 들어 보증금 2억원·월세 50만원이면 월세 환산 92,307,692원(6.5%)으로 환산 전세보증금 292,307,692원이 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "D-day 리포트와 차트는 무엇을 보여 주나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "리포트 탭은 계약 중·통지·갱신 기간 진행 중·묵시적 갱신 구간·가장 급한 통지 마감 KPI 4개, 계약별 만기 타임라인(계약기간 막대·통지·갱신 기간·오늘 선·만기 D-day), 월 주거비 스택 막대(보증금 환산월세 5.25% + 월세 + 관리비), 계약별 D-day 요약표, 한눈에 보는 포인트를 보여 줍니다. 예시 5건은 챙길 계약 4건(통지·갱신 기간 2·묵시적 갱신 구간 2), 월 주거비 합계 5,383,750원입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "CSV·JSON 백업과 100% 로컬 동작은 어떻게 되나요? 가격과 환불은요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "요청 권한은 storage 하나뿐이고 host 권한·콘텐츠 스크립트·분석·광고가 없으며 외부 네트워크 요청을 보내지 않습니다. 입력한 계약 정보(계약명·보증금·월세·날짜·체크리스트·메모)는 이 브라우저의 확장 저장소에만 저장됩니다. CSV는 14개 열(계약명, 역할, 주택유형, 지역, 시작일, 만기일, 보증금(원), 월세(원), 관리비(원), 만기 D-day, 통지 마감일, 갱신요구권, 확정일자, 전입신고)이고 EUC-KR(한국 엑셀용)·UTF-8 BOM으로 내보내며, JSON 백업·복원과 2단계 전체 지우기, 한국어·영어 전환을 지원합니다. 검로드에서 5달러에 판매하며 설치 후 계정 로그인은 필요 없고, 30일 안에는 영수증에 회신하면 전액 환불됩니다. 참고용 계산기이며 법률·세무·보증 자문이 아닙니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이 확장이 반영하지 않는 것은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "지자체 조례가 정한 지역별 증액 상한(제7조② 단서), 등록임대주택(민간임대주택법) 특례, 상가건물임대차보호법이 적용되는 계약, 임대차 분쟁조정·소송 결과, HUG의 개별 심사(등기부 권리침해, 건축물대장 위반건축물, 전입세대, 임대인 보증금지 여부, 주택가격 산정 순서)는 계산에 반영하지 않습니다. 아파트·오피스텔은 KB시세·한국부동산원 시세가 우선 적용되므로 공시가격 기준 계산은 참고용입니다. 실제 효력과 가입 여부는 법령 원문, 계약서, 등기부등본, HUG 심사로 확인하세요."
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+    .hero h1 { margin-bottom: 6px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 20px; }
+    .chips span { font-size: 13px; font-weight: 700; color: var(--text); background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 6px 13px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0 8px; }
+    .cta-row .small { font-size: 12.5px; color: var(--muted); }
+    .screens { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 800px) { .screens { grid-template-columns: 1fr; } }
+    .shot { margin: 0; }
+    .shot img { width: 100%; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 8px 24px rgba(16, 26, 60, .10); }
+    .shot.wide { margin: 18px 0 6px; }
+    .shot.wide img { max-width: 780px; }
+    .shot figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
+    .tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 700px) { .tool-grid { grid-template-columns: 1fr; } }
+    .tool-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px 17px; box-shadow: var(--shadow); }
+    .tool-card h3 { margin: 4px 0 8px; font-size: 16px; }
+    .tool-card p { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+    .tool-card .tagline { display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: .02em; color: #0a544d; background: #dff5f1; border-radius: 999px; padding: 3px 9px; }
+    .tool-card .meta { font-size: 12.5px; color: #7d879d; margin: 0; }
+    .steps { counter-reset: s; list-style: none; padding: 0; }
+    .steps li { counter-increment: s; position: relative; padding-left: 44px; margin-bottom: 14px; }
+    .steps li::before { content: counter(s); position: absolute; left: 0; top: -2px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: #e8edff; color: #1b2559; font-weight: 800; font-size: 13px; }
+    code.f { background: #f2f3f7; border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; font-size: 13px; }
+    table.calc { width: 100%; border-collapse: collapse; }
+    table.calc th, table.calc td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; font-size: 14px; vertical-align: top; }
+    table.calc th { color: var(--muted); font-size: 12.5px; }
+    .table-scroll { overflow-x: auto; }
+    .privacy-list { padding-left: 20px; }
+    .privacy-list li { font-size: 14.5px; }
+    .faq details { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 9px; }
+    .faq summary { cursor: pointer; font-weight: 800; font-size: 14.5px; }
+    .faq details p { margin: 9px 0 0; }
+    .rel { display: grid; gap: 10px; }
+    .rel a { display: block; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 13px 15px; }
+    .rel a strong { display: block; font-size: 14.8px; color: var(--primary); }
+    .rel a span { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+    pre.sample { background: #101a30; color: #dfe7ff; border-radius: 12px; padding: 14px 16px; font-size: 13px; overflow-x: auto; line-height: 1.55; }
+    pre.sample b { color: #6fe3c0; font-weight: 700; }
+    pre.sample i { color: #f2b73d; font-style: normal; }
+    main, p, li, td, th { word-break: keep-all; }
+    .ad-slot { margin: 18px 0; }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>희철리서치랩</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/jeonse-wolse-conversion-calculator/">전월세 전환율</a>
+      <a href="/yearend-rent-tax-credit-calculator/">월세액 세액공제</a>
+      <a href="/medical-claim-tracker-extension/">의료비·실손 청구 확장</a>
+      <a href="/lease-deposit-tracker-extension/" aria-current="page">전월세 D-day 확장</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">Chrome 확장프로그램 · v1.0.0 · Manifest V3 · $5</span>
+    <h1>전월세 만기·묵시적 갱신, 통지 기한을 D-day로</h1>
+    <p class="lead">
+      만기일 하나만 넣으면 <strong>임대인 갱신거절 통지 기한(만기 6개월 전~2개월 전)</strong>, <strong>임차인 통지 마감(2개월 전)</strong>,
+      <strong>계약갱신요구권 행사 구간</strong>, <strong>HUG 전세반환보증 신청 기한</strong>을 자동 D-day로 계산하는
+      <strong>전월세 보증금·만기·묵시적 갱신 &amp; 전세보증보험 D-day 트래커</strong>입니다.
+      <strong>5% 임대료 인상 상한·전월세전환율(연 5.25%) 점검</strong>, <strong>HUG 보증한도 시뮬레이터</strong>(공시가격 × 140% × 90% = <strong>126%</strong>, 담보인정비율 90%, 선순위 60%),
+      <strong>임차인·임대인 복수 계약</strong>, <strong>확정일자·전입신고 체크리스트</strong>, <strong>SVG 타임라인·주거비 차트</strong>,
+      <strong>한국어·영어 전환</strong>, <strong>EUC-KR CSV 14열</strong>, <strong>JSON 백업</strong>까지 지원합니다.
+      요청 권한은 <strong>storage 하나</strong>, 네트워크 요청은 <strong>0건</strong>입니다.
+    </p>
+    <div class="chips">
+      <span>만기 6~2개월 전 통지 기한 D-day</span>
+      <span>계약갱신요구권 1회·2년 구간</span>
+      <span>5% 인상 상한 · 1년 제한</span>
+      <span>전월세전환율 5.25% 상한</span>
+      <span>HUG 한도 · 공시가격 126%</span>
+      <span>임차인·임대인 복수 계약 · 체크리스트 8항목</span>
+      <span>SVG 타임라인 · 주거비 차트</span>
+      <span>한국어·영어 · EUC-KR CSV · JSON 백업</span>
+      <span>권한 storage 하나 · 100% 로컬</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn" href="https://bunkerfree2.gumroad.com/l/lease-deposit-tracker-extension" target="_blank" rel="noopener">Gumroad에서 내려받기 ($5)</a>
+      <a class="btn secondary" href="#install">설치 방법 보기</a>
+      <span class="small">ZIP 70.8KB · 한국어/영어 UI · 설치 후 계정 로그인 없음</span>
+    </div>
+  </section>
+
+  <div class="note" role="note">
+    <strong>참고용 계산기이며 법률·세무·보증 자문이 아닙니다.</strong>
+    주택임대차보호법 제6조·제6조의2·제6조의3·제7조·제7조의2와 HUG 전세반환보증 기준의 일반 구조로 계산합니다. 실제 갱신·통지의 효력, 갱신거절의 정당한 사유, 차임 증액의 적법성,
+    보증 가입 가능 여부·보증료는 계약서·등기부등본·건축물대장·임대인 정보와 HUG 심사에 따라 달라질 수 있고, 지자체 조례·등록임대주택 특례·상가건물임대차보호법이 적용되는 계약은 다를 수 있습니다.
+    확인일은 2026-12-22입니다.
+  </div>
+
+  <div class="ad-slot">광고 영역 (상단)</div>
+
+  <h2>화면 미리보기</h2>
+  <figure class="shot wide">
+    <img src="/lease-deposit-tracker-extension/img/cover-1280x720.png" width="1280" height="720" alt="전월세 보증금·만기·묵시적 갱신 &amp; 전세보증보험 D-day 트래커 표지 — 통지 기한 6~2개월 전·갱신요구권·HUG 신청 기한·5% 상한·전세전환율 5.25%·HUG 한도 공시가격 126%" />
+    <figcaption><strong>표지</strong> — 만기일 하나로 통지 기한(6~2개월 전)·갱신요구권·HUG 신청 기한을 D-day로. 5% 상한·전월세전환율 5.25%·HUG 보증한도(공시가격 × 126%)까지.</figcaption>
+  </figure>
+  <section class="screens">
+    <figure class="shot">
+      <img src="/lease-deposit-tracker-extension/img/popup-list-top.png" width="780" height="600" loading="lazy" alt="① 계약 관리 — 챙길 계약 4건 알림 막대, 계약 중 5건·통지·갱신 기간 2건·묵시적 갱신 구간 2건·월 주거비 5,383,750원 요약, 계약 추가 폼" />
+      <figcaption><strong>① 계약 관리</strong> — 상단 알림 막대(지금 챙길 계약 4건)와 계약 중·통지·갱신 기간·묵시적 갱신 구간·월 주거비 요약 카드, 계약 추가 폼.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="/lease-deposit-tracker-extension/img/popup-report.png" width="780" height="600" loading="lazy" alt="② D-day 리포트 — KPI 4개(계약 중 5건·통지·갱신 기간 2건·묵시적 갱신 구간 2건·가장 급한 통지 마감 D-40), 계약별 만기 타임라인 SVG" />
+      <figcaption><strong>② D-day 리포트</strong> — KPI 4개와 계약별 만기 타임라인 — 계약기간 막대, 통지·갱신 기간(만기 6~2개월 전), 오늘 선, 만기 D-day.</figcaption>
+    </figure>
+  </section>
+  <figure class="shot wide">
+    <img src="/lease-deposit-tracker-extension/img/popup-cost.png" width="780" height="600" loading="lazy" alt="③ 월 주거비 스택 막대 — 보증금 환산월세(5.25%) + 월세 + 관리비, 계약별 D-day 요약표" />
+    <figcaption><strong>③ 월 주거비와 D-day 요약</strong> — 계약별 월 주거비 스택 막대(보증금 환산월세 5.25% + 월세 + 관리비)와 계약별 D-day 요약표.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/lease-deposit-tracker-extension/img/popup-insights.png" width="780" height="600" loading="lazy" alt="④ 한눈에 보는 포인트 — 가장 가까운 통지 마감 D-40, 묵시적 갱신 구간 안내, HUG 신청 마감 D-70, 5% 상한 예시" />
+    <figcaption><strong>④ 한눈에 보는 포인트</strong> — 가장 가까운 통지 마감·묵시적 갱신 구간·갱신요구권·HUG 신청 마감·체크리스트·5% 상한 예시를 문장으로 정리합니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/lease-deposit-tracker-extension/img/popup-form.png" width="780" height="600" loading="lazy" alt="⑤ 계약 추가 폼 — 계약명·역할·주택유형·지역·시작일·만기일·보증금·월세·관리비·입주일·전입신고일·확정일자일·8항목 체크리스트" />
+    <figcaption><strong>⑤ 계약 추가 폼</strong> — 주택유형·지역·날짜·보증금·월세·관리비와 확정일자·전입신고 체크리스트 8항목을 한 화면에서 입력합니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/lease-deposit-tracker-extension/img/popup-list.png" width="780" height="600" loading="lazy" alt="⑥ 등록한 계약 목록 — 역할 배지, 만기 D-day, 통지 마감·구간, 갱신요구권, 보증금·월세, 확정일자·전입, 수정·삭제" />
+    <figcaption><strong>⑥ 등록한 계약</strong> — 계약별 만기·통지 마감·갱신요구권·보증금·확정일자·전입 상태를 한 행에 보여 주고 수정·삭제할 수 있습니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/lease-deposit-tracker-extension/img/popup-cap.png" width="780" height="600" loading="lazy" alt="⑦ 5% 임대료 인상 상한 점검 — 345,000,000원 입력 시 상한 초과, 최대 336,000,000원(+16,000,000원)" />
+    <figcaption><strong>⑦ 5% 상한 · 전월세전환율</strong> — 보증금·월세 각각 20분의 1 상한, 환산보증금 증감률, 전환 시 법정 월세 상한(연 5.25%)을 점검합니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/lease-deposit-tracker-extension/img/popup-hug.png" width="780" height="600" loading="lazy" alt="⑧ HUG 전세반환보증 한도 시뮬레이터 — 공시가격 2억 빌라 → 주택가격 2.8억·주택가액 2.52억·공시가격 126% 상한" />
+    <figcaption><strong>⑧ HUG 보증한도 시뮬레이터</strong> — 공시가격 × 140% × 90% = 126%, 선순위 한도 60%, 수도권 7억·그 외 5억, 월세 환산 6.5%/6.7%를 계산합니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/lease-deposit-tracker-extension/img/popup-export.png" width="780" height="600" loading="lazy" alt="⑨ 내보내기 · 설정 — CSV 다운로드(EUC-KR·엑셀용), CSV 다운로드(UTF-8 BOM), JSON 백업 다운로드, JSON 백업 복원, 전체 지우기" />
+    <figcaption><strong>⑨ 내보내기 · 설정</strong> — EUC-KR CSV(한국 엑셀용), UTF-8 BOM CSV, JSON 백업과 복원, 2단계 전체 지우기.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/lease-deposit-tracker-extension/img/popup-en.png" width="780" height="600" loading="lazy" alt="⑩ 한국어 · 영어 전환 — 버튼 하나로 화면·표·차트·CSV 헤더까지 영어로 바뀌고 선택 언어 저장" />
+    <figcaption><strong>⑩ 한국어 · 영어 전환</strong> — 버튼 하나로 화면·표·차트·CSV 헤더까지 영어로 바뀌고, 선택한 언어는 다음에 열 때도 유지됩니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/lease-deposit-tracker-extension/img/inside-1280x720.png" width="1280" height="720" loading="lazy" alt="차별점 한눈에 — 5건 예시로 4건 알림·통지 마감 D-40·5% 상한 336,000,000원·HUG 252,000,000원·월 주거비 5,383,750원을 미리 확인" />
+    <figcaption><strong>한눈에 보기</strong> — 예시 5건으로 챙길 계약 4건·통지 마감 D-40·5% 상한 336,000,000원·HUG 한도 252,000,000원·월 주거비 5,383,750원을 먼저 확인합니다.</figcaption>
+  </figure>
+
+  <h2>왜 만들었나 — 만기일은 아는데, 통지 기한은 놓칩니다</h2>
+  <pre class="sample">예시 5건 · 가상의 샘플 (기준일 2026-12-22)
+챙길 계약 <b>4건</b> · 통지·갱신 기간 <b>2건</b> · 묵시적 갱신 구간 <b>2건</b> · 계약 중 <b>5건</b> · 툴바 배지 <b>4</b>
+정관읍 모전 아파트 101동 502호 · 보증금 320,000,000원 · 만기 2027-03-31 (<b>D-99</b>)
+   통지 기간 2026-09-30 ~ 2027-01-31 · 통지 마감 <b>D-40</b> · 갱신요구권 <i>요구 가능</i> · 5% 상한 <b>336,000,000원</b>
+정관읍 빌라 3층 · 만기 2027-01-14 (<b>D-23</b>) · 통지 기한 2026-11-14 경과 → <i>묵시적 갱신 구간</i>
+수영구 오피스텔 1203호 · 만기 2028-02-29 (D-434) · HUG 신청 기한 2027-03-02 (<b>D-70</b>)
+정관읍 상가주택 2층 (임대인) · 만기 2027-01-31 (D-40) · 통지 마감 2026-11-30 경과 → <i>묵시적 갱신 구간</i>
+양산 물금 단독·다가구 1층 · 만기 2027-05-31 (D-160) · 통지 마감 2027-03-31 (<b>D-99</b>) · 갱신요구권 요구 가능
+월 주거비(보증금 5.25% 환산 포함) 합계 <b>5,383,750원</b> = 직접 월세+관리비 1,140,000원 + 보증금 환산월세 4,243,750원 · 보증금 합계 <b>970,000,000원</b>
+HUG 공시가격 200,000,000원 빌라 → 주택가격 280,000,000원 · 주택가액 <b>252,000,000원</b> · 공시가격 × 126% 상한 252,000,000원 · 예상 연 보증료 참고 242,500~527,500원</pre>
+  <p class="small" style="color:var(--muted)">만기일은 알아도 "언제까지 통지해야 하는지"를 놓치면, 주택임대차보호법 제6조에 따라 같은 조건으로 2년이 자동 갱신(묵시적 갱신)됩니다.  임차인은 만기 6~2개월 전에 계약갱신요구권을 1회 행사할 수 있고(제6조의3), 임대인은 그 기간에 통지해야 합니다.
+  이 확장은 만기일·보증금·월세만 넣으면 <strong>통지 기한·갱신요구권 구간·HUG 신청 기한·5% 상한·HUG 보증한도</strong>를 저절로 계산합니다.
+  위 숫자는 확장 안에 들어 있는 5건 예시 계약(가상의 샘플)이며 실제 계약이 아닙니다.</p>
+
+  <div class="ad-slot">광고 영역 (중단)</div>
+
+  <h2>이럴 때 씁니다</h2>
+  <div class="tool-grid">
+    <div class="tool-card">
+      <span class="tagline">통지 기한 D-day · 툴바 배지</span>
+      <h3>만기 6~2개월 전 통지 기간을 놓치지 않게</h3>
+      <p>만기일에서 6개월·2개월을 뺀 날을 자동 계산해 '통지 기간 전 / 통지·갱신 기간 / 묵시적 갱신 구간 / 만기 경과'로 구간을 나누고, 통지 마감까지 남은 일수를 D-day로 보여 줍니다. 예시의 모전 아파트는 통지 마감 D-40입니다.</p>
+      <p class="meta">툴바 배지는 통지·갱신 기간 진행 중·묵시적 갱신 구간·30일 내 시작 계약 수(예시 4)를 코랄·앰버로 표시합니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">계약갱신요구권</span>
+      <h3>1회 한정 · 갱신기간 2년 · 임차인 구간</h3>
+      <p>임차인은 만기 6개월 전부터 2개월 전까지 계약갱신을 1회 요구할 수 있고, 임대인은 정당한 사유 없이 거절하지 못합니다. 묵시적 갱신은 갱신요구권을 사용한 것으로 보지 않습니다. 확장은 계약별로 '요구 가능 / 사용 완료 / 기간 전 / 기간 지남'을 표시합니다.</p>
+      <p class="meta">묵시적 갱신 뒤에도 임차인은 언제든 해지 통고가 가능하고, 임대인 수령일부터 3개월 후 효력이 생깁니다(제6조의2).</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">5% 인상 상한 · 1년 제한</span>
+      <h3>보증금·월세 각각 20분의 1까지</h3>
+      <p>제7조②는 약정한 차임·보증금 각각의 20분의 1(5%)을 넘는 증액청구를 금지합니다. 예시 보증금 320,000,000원은 최대 336,000,000원, 월세 550,000원은 최대 577,500원입니다. 최근 증액일로부터 1년이 지나야 다시 증액을 청구할 수 있습니다(제7조①).</p>
+      <p class="meta">제안 금액을 넣으면 상한 초과 여부와 초과액을 표시하고, 1년 제한 기간과 다음 가능일을 알려 줍니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">전월세전환율 5.25%</span>
+      <h3>보증금을 월세로 바꿀 때의 법정 상한</h3>
+      <p>제7조의2와 시행령 제9조에 따라 전환금액 × min(연 10%, 한국은행 기준금리 + 연 2%)의 월차임을 넘을 수 없습니다. 기준금리 3.25%(2026-11-26) 기준 상한은 연 5.25%입니다. 예시처럼 보증금 300,000,000원을 200,000,000원으로 줄이고 월세 500,000원을 받는 전환은 실제 전환율 6.00%로 상한 초과(법정 월세 상한 437,500원)입니다.</p>
+      <p class="meta">등록임대주택(민간임대주택법 제44조)의 환산보증금 5% 기준도 참고로 함께 표시합니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">HUG 전세반환보증 · 126%</span>
+      <h3>보증한도와 사실상 상한을 계산</h3>
+      <p>보증한도 = HUG 인정 주택가격 × 90% − 선순위채권. 공시가격 기준 빌라는 공시가격 × 140%를 주택가격으로 보므로 공시가격 × 126%가 사실상 상한입니다. 공시가격 2억원 빌라 → 주택가격 2억 8,000만원, 주택가액·보증한도 2억 5,200만원입니다. 선순위채권은 주택가액의 60%(단독·다가구는 다른 임차인 보증금 포함 80%) 이내여야 합니다.</p>
+      <p class="meta">수도권 7억원 / 그 외 5억원 상한, 2026-10-30 신청분부터 전액보증·사전한도심사, 월세 환산 6.5%(2027-01-01 신규 신청분 6.7%), 예상 연 보증료 참고 242,500~527,500원(보증금 250,000,000원 기준)을 반영합니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">SVG 차트 2종 · CSV 14열 · JSON</span>
+      <h3>타임라인과 주거비를 한 화면에</h3>
+      <p>계약별 만기 타임라인(계약기간 막대·통지·갱신 기간·오늘 선·만기 D-day)과 월 주거비 스택 막대(보증금 환산월세 5.25% + 월세 + 관리비)를 로컬 SVG로 그립니다. EUC-KR(한국 엑셀용)·UTF-8 BOM CSV 14열, JSON 백업·복원, 2단계 전체 지우기, 한국어·영어 전환을 지원합니다.</p>
+      <p class="meta">차트·표·계산은 브라우저 안에서만 그려지고 아무것도 전송하지 않습니다.</p>
+    </div>
+  </div>
+
+  <h2>숫자를 읽는 법</h2>
+  <div class="table-scroll">
+    <table class="calc">
+      <thead>
+        <tr><th>항목</th><th>계산식 · 기준</th><th>비고</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>임대인 통지 기한</td><td>만기일 − 6개월 ~ 만기일 − 2개월</td><td>제6조① — 이 기간에 갱신거절·조건변경 통지를 하지 않으면 묵시적 갱신</td></tr>
+        <tr><td>임차인 통지 마감</td><td>만기일 − 2개월</td><td>제6조① 후단 — 이때까지 통지하지 않으면 묵시적 갱신</td></tr>
+        <tr><td>묵시적 갱신</td><td>만기에 전 임대차와 동일한 조건으로 2년</td><td>제6조② — 예시 빌라 만기 2027-01-14, 통지 마감 2026-11-14 경과</td></tr>
+        <tr><td>묵시적 갱신 해지</td><td>임차인 해지 통고 → 임대인 수령일부터 3개월 후 효력</td><td>제6조의2</td></tr>
+        <tr><td>계약갱신요구권</td><td>만기 6개월 전 ~ 2개월 전, 1회 한정, 갱신기간 2년</td><td>제6조의3 — 묵시적 갱신은 사용으로 보지 않음</td></tr>
+        <tr><td>임대인 거절 사유</td><td>2기 차임 연체, 실제 거주 등 9가지</td><td>제6조의3① 단서 — 정당한 사유 없으면 거절 불가</td></tr>
+        <tr><td>5% 인상 상한</td><td>보증금·월세 각각 ⌊약정액 ÷ 20⌋</td><td>제7조② — 예시 320,000,000원 → 최대 336,000,000원</td></tr>
+        <tr><td>1년 증액 제한</td><td>계약체결·증액 후 1년 이내 증액청구 불가</td><td>제7조①</td></tr>
+        <tr><td>전월세전환율 상한</td><td>min(연 10%, 기준금리 3.25% + 연 2%) = 연 5.25%</td><td>제7조의2·시행령 제9조 — 기준금리 2026-11-26</td></tr>
+        <tr><td>전환 월세 상한</td><td>⌊전환금액 × 5.25% ÷ 12⌋</td><td>예시 1억원 전환 → 월 437,500원</td></tr>
+        <tr><td>HUG 신청 기한</td><td>max(잔금일, 전입신고일) + ⌊계약기간 ÷ 2⌋</td><td>갱신 계약은 갱신 계약기간의 1/2이 지나기 전 — 예시 오피스텔 2027-03-02(D-70)</td></tr>
+        <tr><td>HUG 주택가격</td><td>공시가격 × 140% (빌라·단독) · 아파트·오피스텔은 KB시세 우선</td><td>공시가격 기준이면 공시가격 × 140% × 90% = <strong>126%</strong></td></tr>
+        <tr><td>HUG 보증한도</td><td>주택가격 × 90% − 선순위채권 등</td><td>담보인정비율 90% · 전세보증금 + 선순위 ≤ 주택가액</td></tr>
+        <tr><td>HUG 선순위 한도</td><td>선순위채권 ≤ 주택가액 × 60%</td><td>단독·다중·다가구는 다른 임차인 보증금 포함 80% 이내(선순위채권 자체는 60%)</td></tr>
+        <tr><td>HUG 보증금 상한</td><td>수도권 7억원 / 그 외 5억원 이하</td><td>월세가 있으면 전월세전환율 6.5%(2027-01-01 신규 신청분 6.7%)로 환산</td></tr>
+        <tr><td>HUG 전액보증</td><td>보증한도 안에서 전세보증금 전액</td><td>2026-10-30 신청분부터 일부보증 불가 · 사전한도심사</td></tr>
+        <tr><td>대항력</td><td>인도 + 전입신고 → 그 다음 날부터</td><td>제3조 — 확정일자와 함께면 우선변제권(제3조의2·제3조의6)</td></tr>
+        <tr><td>월 주거비 환산</td><td>보증금 × 5.25% ÷ 12 + 월세 + 관리비</td><td>예시 5건 합계 5,383,750원 · 보증금 환산월세 4,243,750원</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>예시 5건 내역과 계산 결과 (가상의 샘플 · 기준일 2026-12-22)</h2>
+  <div class="table-scroll">
+    <table class="calc">
+      <thead>
+        <tr><th>계약 (역할)</th><th>기간</th><th>보증금 / 월세 / 관리비</th><th>만기 D-day</th><th>통지 기간 (6~2개월 전)</th><th>갱신요구권</th><th>HUG 신청 기한</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>정관읍 모전 아파트 101동 502호 (임차인)</td><td>2025-04-01 ~ 2027-03-31</td><td>320,000,000 / 0 / 120,000</td><td><strong>D-99</strong></td><td>2026-09-30 ~ 2027-01-31 (마감 <strong>D-40</strong>)</td><td>요구 가능</td><td>2026-03-31 (지남 D+266)</td></tr>
+        <tr><td>정관읍 빌라 3층 (연립·다세대) (임차인)</td><td>2025-01-15 ~ 2027-01-14</td><td>180,000,000 / 0 / 50,000</td><td><strong>D-23</strong></td><td>2026-07-14 ~ 2026-11-14 (지남 D+38)</td><td>기간 지남</td><td>2026-01-14 (지남 D+342)</td></tr>
+        <tr><td>수영구 오피스텔 1203호 (임차인)</td><td>2026-03-01 ~ 2028-02-29</td><td>100,000,000 / 550,000 / 80,000</td><td>D-434</td><td>2027-08-29 ~ 2027-12-29 (D-372)</td><td>기간 전</td><td><strong>2027-03-02 (D-70)</strong></td></tr>
+        <tr><td>정관읍 상가주택 2층 (임대인)</td><td>2026-02-01 ~ 2027-01-31</td><td>250,000,000 / 0 / 0</td><td>D-40</td><td>2026-07-31 ~ 2026-11-30 (지남 D+22)</td><td>해당 없음</td><td>—</td></tr>
+        <tr><td>양산 물금 단독·다가구 1층 (임차인)</td><td>2026-06-01 ~ 2027-05-31</td><td>120,000,000 / 300,000 / 40,000</td><td>D-160</td><td>2026-11-30 ~ 2027-03-31 (마감 D-99)</td><td>요구 가능</td><td>2026-11-30 (지남 D+22)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small" style="color:var(--muted)">월 주거비 환산(보증금 × 5.25% ÷ 12 + 월세 + 관리비): 모전 아파트 1,520,000원 · 빌라 837,500원 · 오피스텔 1,067,500원 · 상가주택 1,093,750원 · 물금 865,000원 = 합계 <strong>5,383,750원</strong>.</p>
+
+  <h2>주요 기준 한눈에 보기 (2026-12-22 확인)</h2>
+  <div class="table-scroll">
+    <table class="calc">
+      <thead>
+        <tr><th>구분</th><th>기준</th><th>근거 · 출처</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>통지 기간</td><td>만기 6개월 전 ~ 2개월 전 (임대인·임차인 공통)</td><td>주택임대차보호법 [시행 2026.1.2., 법률 제21065호] 제6조①</td></tr>
+        <tr><td>묵시적 갱신 기간</td><td>2년 · 동일 조건 · 임차인 해지 통고 3개월 후 효력</td><td>제6조②·제6조의2</td></tr>
+        <tr><td>계약갱신요구권</td><td>6~2개월 전 · 1회 한정 · 갱신기간 2년 · 정당한 사유 없이 거절 불가</td><td>제6조의3</td></tr>
+        <tr><td>5% 상한 · 1년 제한</td><td>약정한 차임·보증금의 20분의 1 · 증액 후 1년 이내 청구 불가</td><td>제7조</td></tr>
+        <tr><td>전월세전환율</td><td>min(연 10%, 기준금리 3.25% + 연 2%) = 연 5.25%</td><td>제7조의2 · 시행령 제9조(대통령령 제36423호) · 한국은행 2026-11-26</td></tr>
+        <tr><td>HUG 보증한도</td><td>주택가격 × 90% − 선순위채권 · 선순위 60%(단독·다가구 80%)</td><td>HUG 전세반환보증 상품안내 · 2026-09-09 제도개선(2026-10-30 신청분부터)</td></tr>
+        <tr><td>HUG 상한 · 환산</td><td>공시가격 × 140% × 90% = 126% · 수도권 7억/그 외 5억 · 월세 환산 6.5% → 6.7%(2027-01-01~)</td><td>HUG 공지 2026-06-24 · 2026-12-18</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>CSV 형식과 EUC-KR 내보내기</h2>
+  <p class="small" style="color:var(--muted)">CSV 14열을 EUC-KR(CP949, 한국 엑셀에서 한글 깨짐 없음) 또는 UTF-8 BOM(구글시트·메모장)으로 내려받습니다. JSON 백업에는 계약 5건 전체와 언어가 들어가고, 형식이 맞지 않는 항목은 건너뛰고 개수를 알려 줍니다.</p>
+  <pre class="sample">계약명,역할,주택유형,지역,시작일,만기일,보증금(원),월세(원),관리비(원),만기 D-day,통지 마감일,갱신요구권,확정일자,전입신고
+정관읍 모전 아파트 101동 502호,임차인,아파트,그 외 지역,2025-04-01,2027-03-31,320000000,0,120000,99,2027-01-31,요구 가능,2025-04-02,2025-04-01
+정관읍 빌라 3층 (연립·다세대),임차인,연립·다세대,그 외 지역,2025-01-15,2027-01-14,180000000,0,50000,23,2026-11-14,기간 지남,2025-01-16,2025-01-15
+수영구 오피스텔 1203호,임차인,주거용 오피스텔,그 외 지역,2026-03-01,2028-02-29,100000000,550000,80000,434,2027-12-29,기간 전,2026-03-02,2026-03-02</pre>
+
+  <h2 id="install">설치 방법 (2분)</h2>
+  <ol class="steps">
+    <li>Gumroad에서 ZIP을 내려받아 압축을 풀면 <code class="f">lease-deposit-tracker</code> 폴더가 나옵니다.</li>
+    <li>크롬(엣지·브레이브·웨일 포함) 주소창에 <code class="f">chrome://extensions</code>를 입력합니다.</li>
+    <li>오른쪽 위 <strong>개발자 모드</strong>를 켭니다.</li>
+    <li><strong>압축해제된 확장 프로그램을 로드</strong>(Load unpacked)를 누르고 <code class="f">manifest.json</code>이 들어 있는 <code class="f">lease-deposit-tracker</code> 폴더를 고릅니다.</li>
+    <li>툴바 퍼즐 아이콘에서 압정을 눌러 고정한 뒤 아이콘을 클릭합니다. 처음에는 빈 목록이며, <strong>계약 관리</strong> 탭의 <strong>예시 데이터</strong>로 가상 예시 5건을 불러와 볼 수 있습니다.</li>
+  </ol>
+
+  <h2>프라이버시</h2>
+  <ul class="privacy-list">
+    <li><strong>권한</strong> — <code class="f">storage</code> 하나. host 권한·tabs·콘텐츠 스크립트를 요청하지 않습니다.</li>
+    <li><strong>네트워크</strong> — 없음. 팝업·스크립트·아이콘이 프로그램의 전부이며, 어떤 요청도 보내지 않습니다. 법령·HUG·공시가격 자료를 자동으로 가져오지 않습니다.</li>
+    <li><strong>계정</strong> — 없음. 부동산·은행·HUG·정부24 로그인·가입·동기화·분석·광고가 없습니다.</li>
+    <li><strong>계약 정보</strong> — 계약명·보증금·월세·날짜·체크리스트·메모는 이 브라우저의 확장 저장소에만 저장되고 어디에도 업로드·동기화되지 않습니다.</li>
+    <li><strong>툴바 배지</strong> — 백그라운드 서비스 워커가 같은 로컬 저장소만 읽어 지금 챙겨야 할 계약 수를 아이콘에 표시합니다.</li>
+    <li><strong>삭제</strong> — 내보내기·설정 탭의 <strong>전체 지우기</strong>(두 번 누르면 적용) 또는 확장 삭제. 삭제하면 저장된 계약이 함께 사라집니다.</li>
+  </ul>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="faq">
+    <details><summary>묵시적 갱신 통지 기한은 어떻게 계산하나요? — 만기 6개월~2개월 전</summary><p>주택임대차보호법 제6조에 따라 임대인은 만기 6개월 전부터 2개월 전까지 갱신거절 또는 조건변경 통지를 해야 합니다. 이 기간에 통지하지 않고 임차인도 만기 2개월 전까지 통지하지 않으면 만기일에 전 임대차와 같은 조건으로 2년 다시 임대차한 것으로 봅니다(묵시적 갱신). 이 확장은 만기일에서 6개월·2개월을 뺀 날(말일 보정)을 자동 계산해 D-day와 '통지 기간 전 / 통지·갱신 기간 / 묵시적 갱신 구간 / 만기 경과' 구간을 보여 줍니다. 예시의 정관읍 모전 아파트(만기 2027-03-31)는 통지 기간 2026-09-30~2027-01-31, 통지 마감 D-40(2026-12-22 기준)입니다.</p></details>
+    <details><summary>계약갱신요구권은 언제, 몇 번 행사할 수 있나요?</summary><p>임차인은 만기 6개월 전부터 2개월 전까지 계약갱신을 요구할 수 있고(주택임대차보호법 제6조의3), 1회에 한정되며 갱신되는 계약의 존속기간은 2년입니다. 임대인은 2기 차임 연체, 실제 거주 등 정당한 사유가 없으면 거절하지 못합니다. 묵시적 갱신은 갱신요구권을 사용한 것으로 보지 않으므로 나중에 한 번 더 행사할 수 있습니다. 확장은 '요구 가능 / 사용 완료 / 기간 전 / 기간 지남'을 계약별로 표시합니다.</p></details>
+    <details><summary>묵시적 갱신 뒤에는 어떻게 해지하나요?</summary><p>제6조의2에 따라 묵시적 갱신된 경우 임차인은 언제든지 해지 통고를 할 수 있고, 임대인이 통고를 받은 날부터 3개월이 지나면 효력이 생깁니다. 확장의 '묵시적 갱신 구간' 안내와 인사이트가 이 규칙을 함께 보여 줍니다.</p></details>
+    <details><summary>5% 임대료 인상 상한은 어떻게 계산하나요?</summary><p>제7조②에 따라 증액청구는 약정한 차임이나 보증금의 20분의 1(5%)을 넘지 못합니다. 보증금 320,000,000원이면 한도 16,000,000원으로 최대 336,000,000원, 월세 550,000원이면 한도 27,500원으로 최대 577,500원입니다. 또 계약체결·증액 후 1년 이내에는 증액을 청구할 수 없습니다(제7조①). 확장의 계산기는 보증금·월세 각각의 상한과 초과 여부, 최근 증액일로부터 1년 제한을 함께 점검합니다.</p></details>
+    <details><summary>전월세전환율 상한은 얼마인가요?</summary><p>제7조의2와 시행령 제9조는 보증금을 월세로 바꿀 때 전환금액에 min(연 10%, 한국은행 기준금리 + 연 2%)를 곱한 월차임을 넘지 못하게 합니다. 2026-11-26 기준금리 3.25% 기준 상한은 연 5.25%입니다. 예를 들어 보증금 1억원을 월세로 바꾸면 월 437,500원을 넘을 수 없습니다. 확장은 보증금을 줄이고 월세를 늘리는 전환에서 실제 전환율과 법정 월세 상한을 계산해 초과 여부를 알려 줍니다.</p></details>
+    <details><summary>HUG 전세반환보증 한도는 어떻게 계산하나요? — 공시가격 126%</summary><p>HUG 전세반환보증(2026-10-30 신청분부터 '전세반환보증', 사전한도심사·전액보증)은 보증한도 = HUG 인정 주택가격 × 담보인정비율 90% − 선순위채권 등으로 계산합니다. 전세보증금(월세가 있으면 전월세전환율로 환산)과 선순위채권의 합이 주택가액(주택가격 × 90%) 이내여야 하고, 선순위채권은 주택가액의 60%(단독·다가구는 다른 임차인 보증금 포함 80%) 이내여야 합니다. 연립·다세대·단독은 공시가격 × 140%를 주택가격으로 보므로 공시가격 기준 사실상 상한은 공시가격 × 140% × 90% = 126%입니다. 공시가격 2억원 빌라라면 주택가격 2억 8,000만원, 주택가액·보증한도 2억 5,200만원입니다. 보증대상 전세보증금은 수도권 7억원, 그 외 지역 5억원 이하입니다.</p></details>
+    <details><summary>월세가 섞인 반전세는 HUG 한도에 어떻게 반영되나요?</summary><p>월세가 있으면 HUG가 정한 전월세전환율로 환산한 전세보증금 = 보증금 + (월세 × 12 ÷ 전월세전환율)으로 상한과 한도를 확인합니다. 2026-12-31까지 신청분은 6.5%, 2027-01-01 신규 신청분부터는 6.7%입니다(HUG 2026-12-18 공지). 예를 들어 보증금 2억원·월세 50만원이면 월세 환산 92,307,692원(6.5%)으로 환산 전세보증금 292,307,692원이 됩니다.</p></details>
+    <details><summary>D-day 리포트와 차트는 무엇을 보여 주나요?</summary><p>리포트 탭은 계약 중·통지·갱신 기간 진행 중·묵시적 갱신 구간·가장 급한 통지 마감 KPI 4개, 계약별 만기 타임라인(계약기간 막대·통지·갱신 기간·오늘 선·만기 D-day), 월 주거비 스택 막대(보증금 환산월세 5.25% + 월세 + 관리비), 계약별 D-day 요약표, 한눈에 보는 포인트를 보여 줍니다. 예시 5건은 챙길 계약 4건(통지·갱신 기간 2·묵시적 갱신 구간 2), 월 주거비 합계 5,383,750원입니다.</p></details>
+    <details><summary>CSV·JSON 백업과 100% 로컬 동작은 어떻게 되나요? 가격과 환불은요?</summary><p>요청 권한은 storage 하나뿐이고 host 권한·콘텐츠 스크립트·분석·광고가 없으며 외부 네트워크 요청을 보내지 않습니다. 입력한 계약 정보(계약명·보증금·월세·날짜·체크리스트·메모)는 이 브라우저의 확장 저장소에만 저장됩니다. CSV는 14개 열(계약명, 역할, 주택유형, 지역, 시작일, 만기일, 보증금(원), 월세(원), 관리비(원), 만기 D-day, 통지 마감일, 갱신요구권, 확정일자, 전입신고)이고 EUC-KR(한국 엑셀용)·UTF-8 BOM으로 내보내며, JSON 백업·복원과 2단계 전체 지우기, 한국어·영어 전환을 지원합니다. 검로드에서 5달러에 판매하며 설치 후 계정 로그인은 필요 없고, 30일 안에는 영수증에 회신하면 전액 환불됩니다. 참고용 계산기이며 법률·세무·보증 자문이 아닙니다.</p></details>
+    <details><summary>이 확장이 반영하지 않는 것은 무엇인가요?</summary><p>지자체 조례가 정한 지역별 증액 상한(제7조② 단서), 등록임대주택(민간임대주택법) 특례, 상가건물임대차보호법이 적용되는 계약, 임대차 분쟁조정·소송 결과, HUG의 개별 심사(등기부 권리침해, 건축물대장 위반건축물, 전입세대, 임대인 보증금지 여부, 주택가격 산정 순서)는 계산에 반영하지 않습니다. 아파트·오피스텔은 KB시세·한국부동산원 시세가 우선 적용되므로 공시가격 기준 계산은 참고용입니다. 실제 효력과 가입 여부는 법령 원문, 계약서, 등기부등본, HUG 심사로 확인하세요.</p></details>
+  </div>
+
+  <h2>함께 보면 좋은 것</h2>
+  <div class="rel">
+    <a href="/jeonse-wolse-conversion-calculator/"><strong>2026 전월세 전환율 계산기 (무료)</strong><span>법정 전환율 상한 5.25%와 전세↔월세 전환을 웹에서 바로 계산하는 무료 도구.</span></a>
+    <a href="/yearend-rent-tax-credit-calculator/"><strong>2026 월세액 세액공제 계산기 (무료)</strong><span>총급여 8,000만원 이하·17%/15%·연 1,000만원 한도로 월세 세액공제를 계산하는 무료 도구.</span></a>
+    <a href="/yearend-checklist-extension/"><strong>2026 연말정산 서류·공제 체크리스트 확장 ($5)</strong><span>월세·주거 공제 서류를 포함해 연말정산 40항목을 점검하는 자매 확장프로그램.</span></a>
+    <a href="/loan-repayment-tracker-extension/"><strong>대출 원리금 &amp; 중도상환수수료 비교 트래커 확장 ($5)</strong><span>전세대출·주담대 상환액과 중도상환수수료를 비교하는 자매 확장프로그램.</span></a>
+    <a href="/housing-score-extension/"><strong>청약 가점 계산기 확장 ($5)</strong><span>무주택기간·부양가족·청약통장 가점을 계산하는 자매 확장프로그램.</span></a>
+    <a href="/quick-calc-extension/"><strong>2026 퀵 재테크 계산기 (무료 확장)</strong><span>3.3% 실수령·부가세·양도세 22%·복리를 툴바에서 바로 계산합니다.</span></a>
+    <a href="https://www.jaenung.net/view/129645" target="_blank" rel="noopener"><strong>2026 자동화 가계부·월말결산 엑셀 템플릿 (재능넷 19,000원)</strong><span>이 사이트 운영자가 직접 판매하는 자체 제작 엑셀 템플릿입니다 — 제휴 링크가 아닙니다.</span></a>
+    <a href="https://www.jaenung.net/view/129646" target="_blank" rel="noopener"><strong>미국주식 포트폴리오·양도소득세 자동계산 엑셀 템플릿 (재능넷 19,000원)</strong><span>이 사이트 운영자가 직접 판매하는 자체 제작 엑셀 템플릿입니다 — 제휴 링크가 아닙니다.</span></a>
+  </div>
+  <p class="small" style="color:var(--muted)">위 재능넷 상품 2종은 이 사이트 운영자가 직접 제작·판매하는 자체 상품이며 제휴 링크가 아닙니다. 가격·구성·환불 조건은 각 판매 페이지의 최신 안내를 확인하세요. 다른 확장프로그램 링크도 이 사이트 운영자가 직접 만든 자체 상품입니다.</p>
+
+  <h2>함께 많이 찾는 책</h2>
+  <div class="books">
+    <a class="book-card" href="https://link.coupang.com/a/jufUU7WYOy" target="_blank" rel="noopener sponsored">
+      <span class="tag">전월세 계약서</span>
+      <h3>전월세 계약·계약서 관련 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>표준 계약서와 특약 사항, 보증금 반환 조건을 사례 중심으로 정리한 책을 찾을 때 유용합니다.</p>
+      <span class="more">쿠팡에서 검색하기 →</span>
+    </a>
+    <a class="book-card" href="https://link.coupang.com/a/jtN88TNnMa" target="_blank" rel="noopener sponsored">
+      <span class="tag">퇴직·실업급여</span>
+      <h3>퇴직금·실업급여 관련 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>이사·계약 만료로 직장을 옮길 때 확인할 퇴직금과 구직급여 절차를 정리한 책입니다.</p>
+      <span class="more">쿠팡에서 검색하기 →</span>
+    </a>
+  </div>
+  <p class="affiliate-disclosure">
+    이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    위 링크는 특정 상품이 아닌 쿠팡 검색 결과로 연결되며, 가격·재고·배송 조건은 쿠팡에서 확인하세요.
+  </p>
+
+  <section class="tool-grid" style="margin-top:18px">
+    <div class="tool-card">
+      <span class="tagline">v1.0.0 · 2026-12-22</span>
+      <h3>이 버전에서 확인한 것</h3>
+      <p>실제 크로미움에 확장을 로드해 246개 팝업 항목 + 79개 ZIP 항목 = 325개 자동 검사를 통과했습니다.
+      D-day·5% 상한·전월세전환율·HUG 한도 기대값은 이 페이지와 별도로 작성한 파이썬 모델에서 가져와 대조했고,
+      예시 5건·경계값(통지 기간 시작·마감 당일·묵시적 갱신 구간 첫날·만기 당일·말일 보정)·EUC-KR/UTF-8 CSV·JSON 복원·툴바 배지를 실제 팝업에서 확인했습니다.</p>
+      <p class="meta">외부 요청 0건, 콘솔 오류 0건, 780px·390px 가로 넘침 0건, 저장 후 새로고침 유지까지 확인했습니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">만든 방식</span>
+      <h3>100% 자체 제작</h3>
+      <p>화면·계산 엔진·날짜(말일 보정)·전월세전환율·HUG 한도·CSV 변환기·EUC-KR 변환기·차트·아이콘·커버를 모두 직접 만들었습니다. 외부 이미지·아이콘 세트·타사 코드·생성형 AI 이미지가 들어 있지 않고, 폰트는 시스템 폰트만 씁니다.</p>
+      <p class="meta">수록된 5건 예시 계약은 기능을 보여 주기 위한 가상의 샘플이며 실제 계약이 아닙니다.</p>
+    </div>
+  </section>
+
+  <div class="ad-slot">광고 영역 (하단)</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><strong>희철리서치랩</strong> · 생활·재테크 계산기와 직접 만든 디지털 상품</p>
+    <p><a href="/">홈</a> · <a href="/about.html">소개</a> · <a href="/privacy.html">개인정보처리방침</a> · <a href="https://bunkerfree2.gumroad.com/l/lease-deposit-tracker-extension" target="_blank" rel="noopener">Gumroad 상품 페이지</a></p>
+    <p class="small">전월세 보증금·만기·묵시적 갱신 &amp; 전세보증보험 D-day 트래커 v1.0.0 · 2026-12-22 · 참고용 계산기 · 법률·세무·보증 자문 아님</p>
+  </div>
+</footer>
+
+</body>
+</html>
