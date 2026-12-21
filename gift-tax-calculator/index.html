@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 증여세 면제한도 &amp; 혼인·출산 증여재산 공제 계산기 — 직계존속 5,000만원·혼인 1억원·세대생략 할증 30%</title>
+  <meta name="description" content="2026년 기준 상속세 및 증여세법 제53조·제53조의2·제26조·제56조·제57조·제58조·제69조를 반영해 증여재산 공제 한도(배우자 6억원·직계존속 5,000만원/미성년 2,000만원·직계비속 5,000만원·기타친족 1,000만원)와 혼인·출산 증여재산 공제 1억원(생애 통합, 기본 공제와 별개)을 계산합니다. 증여재산가액·채무인수액(부담부증여)·10년 내 기증여·기납부세액·세대생략 여부·기한 내 신고 여부를 입력하면 과세가액·공제·과세표준·세율(10~50%)·산출세액·할증(30%/40%)·신고세액공제 3%·납부예상액·실효세율과 10년 주기 분할 증여 비교를 보여 줍니다." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/gift-tax-calculator/" />
+  <meta property="og:title" content="2026 증여세 면제한도 &amp; 혼인·출산 증여재산 공제 계산기" />
+  <meta property="og:description" content="직계존속 5,000만원(미성년 2,000만원)·배우자 6억원·혼인·출산 1억원 공제, 10년 합산, 세대생략 할증 30%/40%, 신고세액공제 3%까지 계산합니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freebunker93-lab.github.io/gift-tax-calculator/" />
+  <meta property="og:site_name" content="희철리서치랩 생활·재테크 계산기" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Cpath d='M9 17l7-7 7 7v8h-5v-5h-4v5H9z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6977259248859342" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2026 증여세 면제한도 & 혼인·출산 증여재산 공제 계산기",
+    "url": "https://freebunker93-lab.github.io/gift-tax-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko",
+    "description": "2026년 기준 상속세 및 증여세법 제53조(배우자 6억원·직계존속 5천만원/미성년 2천만원·직계비속 5천만원·기타친족 1천만원), 제53조의2(혼인·출산 증여재산 공제 1억원), 제26조·제56조 세율(10~50%), 제57조 세대생략 할증(30%/40%), 제58조 기납부세액 공제, 제69조 신고세액공제 3%를 반영해 증여세와 10년 분할 증여를 계산하는 무료 계산기.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "publisher": { "@type": "Organization", "name": "희철리서치랩" }
+  }
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "2026년 증여재산 공제 한도는 관계별로 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "상속세 및 증여세법 제53조에 따라 배우자로부터 증여받으면 10년간 6억원, 직계존속으로부터 증여받으면 성년은 5천만원·미성년자는 2천만원, 직계비속으로부터 증여받으면 5천만원, 그 외 4촌 이내 혈족·3촌 이내 인척으로부터 증여받으면 1천만원을 증여세 과세가액에서 공제합니다. 이 금액은 수증자가 그 증여를 받기 전 10년 이내에 공제받은 금액과 합산해 적용하며, 증여자가 직계존속이면 그 배우자(수증자에게는 부모·계부모 등)도 같은 그룹으로 합산합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "혼인·출산 증여재산 공제 1억원은 어떤 경우에 받을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "거주자가 직계존속으로부터 혼인일(혼인관계증명서상 신고일) 전후 2년 이내 또는 자녀의 출생일·입양일부터 2년 이내에 증여를 받으면 제53조의 기본 공제와 별개로 1억원을 증여세 과세가액에서 추가로 공제합니다(상속세 및 증여세법 제53조의2). 2024년 1월 1일 이후 증여받은 분부터 적용되고, 혼인 공제와 출산 공제를 합한 생애 통합 한도는 1억원입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "결혼하는 성인 자녀에게 부모가 세금 없이 얼마까지 증여할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "혼인신고일 전후 2년 이내에 성인 자녀가 부모로부터 증여받으면 직계존속 증여재산 공제 5천만원과 혼인·출산 증여재산 공제 1억원을 합쳐 1억 5천만원까지 증여세가 0원입니다(과세최저한 499,999원을 더하면 1억 5,049만 9,999원까지). 신랑·신부가 각자 자기 부모로부터 받으면 부부 합계 3억원까지 공제됩니다. 다만 각자 10년 이내에 부모로부터 증여받아 공제를 쓴 적이 없어야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "혼인 공제를 받은 뒤 출산하면 1억원을 더 받을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 혼인·출산 증여재산 공제는 혼인 공제와 출산·입양 공제를 합하여 생애 1억원이 한도입니다(제53조의2 제3항). 예를 들어 혼인 때 7천만원을 공제받았다면 출산 때는 남은 3천만원만 공제받을 수 있고, 둘째·셋째 출산도 출생 순서와 관계없이 한도가 남아 있으면 적용됩니다. 출산 공제는 출생일·입양신고일 이전의 증여에는 적용되지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "10년 안에 다시 증여하면 증여세는 어떻게 계산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "증여일 전 10년 이내에 동일인(증여자가 직계존속이면 그 배우자 포함)으로부터 받은 증여재산가액의 합계가 1천만원 이상이면 이번 증여재산가액에 합산해 과세가액을 계산합니다(제47조 제2항). 증여재산 공제도 10년 이내에 공제받은 금액과 합산해 한도를 적용하고, 이전에 납부하였거나 납부할 증여세액(증여 당시 증여세산출세액)은 산출세액에서 공제합니다(제58조)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "증여세 세율과 누진공제는 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "증여세는 과세표준 1억원 이하 10%, 1억원 초과 5억원 이하 20%(누진공제 1천만원), 5억원 초과 10억원 이하 30%(6천만원), 10억원 초과 30억원 이하 40%(1억 6천만원), 30억원 초과 50%(4억 6천만원)의 5단계 초과누진세율을 적용합니다(제56조, 제26조). 과세표준이 50만원 미만이면 증여세를 부과하지 않습니다(제55조 제2항)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "세대생략 증여 할증은 얼마나 붙나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "수증자가 증여자의 자녀가 아닌 직계비속(손자녀 등)이면 증여세산출세액의 30%를 가산합니다. 수증자가 그런 직계비속이면서 미성년자이고 증여재산가액이 20억원을 초과하면 40%를 가산합니다(제57조). 다만 증여자의 최근친인 직계비속이 사망해 그 사망자의 최근친인 직계비속이 증여받는 대습 증여는 할증하지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "신고세액공제 3%는 어떤 경우에 받을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "증여세 과세표준을 증여받은 날이 속하는 달의 말일부터 3개월 이내의 신고기한까지 신고하면 증여세산출세액(세대생략 할증 포함)에서 산출세액에서 공제·감면되는 금액을 뺀 금액의 3%를 신고세액공제로 받습니다(제68조, 제69조 제2항). 기한을 넘기면 3% 공제를 받지 못하고 무신고가산세 20%·과소신고가산세 10%와 납부지연 가산세가 붙을 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "증여세 과세최저한 50만원은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "증여세 과세표준이 50만원 미만이면 증여세를 부과하지 않습니다(제55조 제2항). 예를 들어 직계존속 공제 5천만원을 받는 성인 자녀가 부모로부터 5,049만 9,999원까지 받으면 과세표준이 49만 9,999원이라 세금이 0원이지만, 5,050만원을 받으면 과세표준 50만원에 세율 10%를 적용한 5만원의 증여세가 나옵니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "부담부증여로 채무를 인수하면 증여세가 줄어드나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "증여재산에 담보된 채무를 수증자가 인수하면 그 채무액을 증여재산가액에서 빼고 증여세 과세가액을 계산합니다(제47조 제1항). 다만 배우자 간 또는 직계존비속 간 부담부증여는 채무를 인수하지 않은 것으로 추정하며(제47조 제3항), 국가·지방자치단체 채무 등 대통령령으로 정하는 객관적으로 인정되는 채무는 예외입니다. 채무 인수분은 증여자가 양도한 것으로 보아 양도소득세가 과세될 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "미성년 자녀에게 증여하면 공제 한도가 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "미성년자가 직계존속으로부터 증여받으면 증여재산 공제는 10년간 2천만원으로 성년(5천만원)보다 작습니다(제53조 제2호 단서). 다만 증여자가 부모라면 미성년자라는 이유만으로 할증되지 않으며, 조부모가 미성년 손자녀에게 증여하는 세대생략 증여는 산출세액의 30%, 증여재산가액이 20억원을 초과하면 40%를 가산합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이 계산기 결과대로 실제 증여세가 나오나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이 계산기는 2026년 12월 21일 기준 상속세 및 증여세법 제26조·제47조·제53조·제53조의2·제55조·제56조·제57조·제58조·제68조·제69조와 같은 법 시행령 제46조의3을 바탕으로 한 참고용 모의 계산입니다. 실제 세액은 증여재산의 평가액·평가방법, 채무 인수 인정 여부, 10년 내 증여 이력, 세대생략 해당 여부 등에 따라 달라지므로 국세청 홈택스 증여세 모의계산이나 관할 세무서에서 최종 확인하세요."
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+    .tool, .card { word-break: keep-all; }
+    h1, h2, h3, .hero .lead, .faq p, .card li, .card p { word-break: keep-all; overflow-wrap: break-word; }
+    [hidden] { display: none !important; }
+    .tool { background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow); margin-bottom:18px; }
+    .tool h2 { margin-top:0; }
+    .field { margin-bottom:16px; }
+    .field label.lbl { display:block; font-size:13px; font-weight:700; color:#374151; margin-bottom:6px; }
+    .hint { font-size:12px; color:var(--muted); margin-top:5px; line-height:1.55; }
+    .money { position:relative; }
+    .money input { width:100%; padding:12px 44px 12px 13px; border:1px solid #d1d5db; border-radius:11px; font-size:17px; font-weight:700; letter-spacing:-0.01em; }
+    .money .unit { position:absolute; right:13px; top:50%; transform:translateY(-50%); font-size:14px; color:var(--muted); font-weight:600; }
+    input[type="text"], input[type="number"], input[type="date"], select { width:100%; padding:11px 12px; border:1px solid #d1d5db; border-radius:11px; font-size:15px; background:#fff; color:var(--text); }
+    input:focus, select:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(29,78,216,.12); }
+    .chips { display:flex; gap:8px; flex-wrap:wrap; margin-top:9px; }
+    .hero .chips { margin-top:14px; }
+    .hero .chips span { background:#fff; border:1px solid #c7d5ee; color:#1d4ed8; font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:999px; }
+    .chip { border:1px solid #c7d5ee; background:#fff; color:var(--primary); font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:999px; cursor:pointer; }
+    .chip:hover { background:var(--primary-soft); }
+    .grid2 { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; }
+    .grid3 { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; }
+    @media (max-width:720px){ .grid2, .grid3 { grid-template-columns:1fr; } }
+    .subhead { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:800; color:var(--primary-dark); margin:22px 0 12px; padding-top:16px; border-top:1px dashed var(--border); }
+    .subhead:first-of-type { margin-top:4px; padding-top:0; border-top:0; }
+    .subhead .no { width:22px; height:22px; border-radius:50%; background:var(--primary); color:#fff; font-size:12px; display:inline-flex; align-items:center; justify-content:center; flex:none; }
+    .result-hero { background:linear-gradient(135deg,#1e3a8a,#2563eb); color:#fff; border-radius:16px; padding:24px; margin-bottom:16px; }
+    .result-hero .cap { font-size:13px; opacity:.85; }
+    .result-hero .big { font-size:28px; font-weight:800; letter-spacing:-0.035em; line-height:1.25; margin:2px 0 6px; word-break:keep-all; }
+    .result-hero .big.win { color:#fde68a; }
+    .result-hero.win-region { background:linear-gradient(135deg,#065f46,#059669); }
+    .result-hero.win-region .big { color:#fef08a; }
+    .result-hero .sub { font-size:13.5px; opacity:.92; line-height:1.6; }
+    .result-hero .mini { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-top:18px; }
+    .result-hero .mini div { background:rgba(255,255,255,.13); border-radius:11px; padding:10px 12px; }
+    .result-hero .mini .k { font-size:11.5px; opacity:.85; }
+    .result-hero .mini .v { font-size:16px; font-weight:800; margin-top:2px; }
+    @media (max-width:620px){ .result-hero .big { font-size:21px; } .result-hero .mini { grid-template-columns:1fr 1fr; } .result-hero .mini .v { font-size:13.5px; letter-spacing:-0.03em; } }
+    table.detail th:first-child, table.detail td:first-child { width:auto; }
+    table.detail td.num { text-align:right; font-weight:700; white-space:nowrap; }
+    table.detail { min-width:640px; }
+    table.detail2 { min-width:700px; }
+    table.detail2 th, table.detail2 td { font-size:12.5px; padding:9px 7px; }
+    table.detail2 td.num, table.detail2 th { white-space:nowrap; }
+    table.detail2 td.num { text-align:right; font-weight:700; }
+    .table-scroll { overflow-x:auto; }
+    @media (max-width:620px){
+      table th, table td { padding:9px 6px; font-size:12.5px; }
+      table.detail td.num { font-size:12px; }
+      .scroll-hint { display:block; }
+    }
+    .scroll-hint { display:none; font-size:12px; color:var(--muted); margin:-6px 0 10px; }
+    tr.total-row th, tr.total-row td { background:#f3f6fb; font-weight:800; }
+    .note-mini { font-size:12.5px; color:var(--muted); margin-top:12px; word-break:keep-all; }
+    .faq h3 { font-size:15.5px; margin:18px 0 5px; }
+    .faq p { font-size:14px; color:#4b5563; margin:0; }
+    .rel { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    @media (max-width:620px){ .rel { grid-template-columns:1fr; } }
+    .rel a { display:block; background:#fff; border:1px solid var(--border); border-radius:14px; padding:16px; }
+    .rel a:hover { border-color:#c7d5ee; text-decoration:none; }
+    .rel strong { display:block; font-size:15px; margin-bottom:3px; }
+    .rel span { font-size:13px; color:var(--muted); }
+    .disclaimer-box {
+      word-break: keep-all;
+      border:1px solid #f3d9a4; border-left:5px solid var(--warn); background:var(--warn-soft);
+      border-radius:0 12px 12px 0; padding:14px 16px; margin:0 0 18px; font-size:13.5px; color:#5b4a20;
+    }
+    .disclaimer-box strong { display:block; color:#8a5a06; font-size:14px; margin-bottom:3px; }
+    .disclaimer-box span { display:block; margin-top:6px; font-size:12.5px; color:#7a6a45; }
+    .badge { display:inline-block; font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:999px; background:#eef2ff; color:#3730a3; margin-left:6px; vertical-align:middle; }
+    .stat-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:16px; }
+    @media (max-width:620px){ .stat-row { grid-template-columns:1fr 1fr; } }
+    .stat { background:#fff; border:1px solid var(--border); border-radius:12px; padding:12px 14px; }
+    .stat .k { font-size:11.5px; color:var(--muted); font-weight:700; }
+    .stat .v { font-size:16.5px; font-weight:800; margin-top:3px; letter-spacing:-0.02em; }
+    .btn-reset { margin-top:6px; border:1px solid #c7d5ee; background:#fff; color:var(--primary); font-size:12.5px; font-weight:700; padding:7px 13px; border-radius:999px; cursor:pointer; }
+    .btn-reset:hover { background:var(--primary-soft); }
+    .btn-preset { margin-top:6px; border:1px solid #c7d5ee; background:#fff; color:#1e3a8a; font-size:12.5px; font-weight:700; padding:7px 13px; border-radius:999px; cursor:pointer; }
+    .btn-preset:hover { background:var(--primary-soft); }
+    a, .formula { overflow-wrap:break-word; }
+    .src-list li { margin-bottom:8px; }
+    .formula { background:#f8fafc; border:1px solid var(--border); border-radius:11px; padding:12px 14px; font-size:13px; line-height:1.8; margin:0 0 14px; }
+    .ex-box { border:1px dashed #c7d5ee; border-radius:12px; padding:14px 16px; background:#fbfcff; margin:0 0 14px; }
+    .ex-box h3 { margin:0 0 6px; font-size:15px; }
+    .ex-box ul { margin:0; padding-left:18px; font-size:13.5px; line-height:1.75; }
+    .warn { border:1px solid #c7d5ee; background:#f8fafc; border-radius:12px; padding:14px 16px; font-size:13.5px; line-height:1.65; color:#374151; word-break:keep-all; }
+    .warn.elig-ok { border-color:#a7e3c4; background:#ecfdf5; color:#065f46; }
+    .warn strong { font-size:14px; }
+    .preset-row { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:12px; }
+    .preset-row .lbl2 { font-size:12.5px; font-weight:700; color:var(--muted); }
+    .check-row { display:flex; align-items:flex-start; gap:8px; font-size:13.5px; line-height:1.6; }
+    .check-row input { width:16px; height:16px; margin-top:3px; flex:none; }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>희철리서치랩</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/gift-tax-calculator/" aria-current="page">증여세 면제한도</a>
+      <a href="/yearend-tax-calculator/">연말정산 환급액</a>
+      <a href="/retirement-tax-calculator/">퇴직소득세</a>
+      <a href="/salary-calculator/">연봉 실수령액</a>
+      <a href="/health-insurance-calculator/">건강보험료·피부양자</a>
+      <a href="/unemployment-benefit-calculator/">실업급여 계산기</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">2026년 기준 · 상속세 및 증여세법 제26조·제47조·제53조·제53조의2·제55조·제56조·제57조·제58조·제68조·제69조 · 시행령 제46조의3 · 기준일 2026-12-21 · 무료</span>
+    <h1>2026 증여세 면제한도 &amp; 혼인·출산 증여재산 공제 계산기 — 직계존속 5,000만원 · 혼인·출산 1억원 · 세대생략 할증 30%</h1>
+    <p class="lead">
+      부모·조부모·배우자 등 누구에게서 얼마를 받으면 증여세가 <strong>0원</strong>인지,
+      <strong>증여재산 공제</strong>(배우자 6억원 · 직계존속 5,000만원/미성년 2,000만원 · 직계비속 5,000만원 · 기타친족 1,000만원)와
+      <strong>혼인·출산 증여재산 공제 1억원</strong>(제53조의2)을 반영해
+      <strong>증여세 과세가액 · 공제 · 과세표준 · 세율(10~50%) · 세대생략 할증 · 신고세액공제 3% · 최종 납부예상액</strong>을 계산합니다.
+      <strong>10년 내 기증여·기납부세액 합산</strong>과 <strong>10년 주기 분할 증여 비교</strong>도 시뮬레이션합니다.
+    </p>
+    <div class="chips">
+      <span>직계존속→성인 자녀 5,000만원 (10년 합산)</span>
+      <span>직계존속→미성년 자녀 2,000만원</span>
+      <span>배우자 6억원 · 직계비속 5,000만원 · 기타친족 1,000만원</span>
+      <span>혼인·출산 증여재산 공제 1억원 (생애 통합, 기본 공제와 별개)</span>
+      <span>과세표준 50만원 미만은 부과 안 함</span>
+      <span>세대생략 할증 30% / 미성년 20억원 초과 40%</span>
+      <span>기한 내 신고 신고세액공제 3%</span>
+    </div>
+  </section>
+
+  <div class="disclaimer-box" role="note">
+    <strong>⚠ 참고용 모의 계산입니다 · 세무 자문이 아닙니다</strong>
+    이 계산기는 <strong style="display:inline">2026년 12월 21일 기준</strong> 상속세 및 증여세법 제26조·제47조·제53조·제53조의2·제55조·제56조·제57조·제58조·제68조·제69조, 같은 법 시행령 제46조의3과 국세청 상담사례·상속·증여 세금상식으로 만든 추정치이며
+    <strong style="display:inline">국세청·세무서의 공식 안내나 세무사 자문이 아닙니다.</strong>
+    실제 세액은 증여재산의 평가액·평가방법, 채무 인수 인정 여부, 10년 내 증여 이력, 세대생략·대습 해당 여부에 따라 달라질 수 있습니다.
+    <span>최종 확인은 국세청 홈택스(hometax.go.kr)의 증여세 모의계산·신고 안내, 관할 세무서, 국세상담센터(126)에서 하세요.</span>
+  </div>
+
+  <div class="ad-slot">광고 영역 (상단)</div>
+
+  <div class="stat-row">
+    <div class="stat"><div class="k">직계존속 → 성인 자녀 (10년)</div><div class="v">5,000만원</div></div>
+    <div class="stat"><div class="k">직계존속 → 미성년 자녀 (10년)</div><div class="v">2,000만원</div></div>
+    <div class="stat"><div class="k">혼인·출산 증여재산 공제</div><div class="v">1억원 (생애)</div></div>
+    <div class="stat"><div class="k">배우자 증여재산 공제 (10년)</div><div class="v">6억원</div></div>
+  </div>
+
+  <!-- ① 증여세 계산 -->
+  <section class="tool" id="tool-gift">
+    <h2 style="margin-top:0"><span class="badge">①</span> 증여세 계산 — 과세가액 · 증여재산 공제 · 과세표준 · 산출세액 · 할증 · 신고세액공제</h2>
+    <p class="hint" style="margin-top:0;margin-bottom:14px">근거: 상속세 및 증여세법 제47조(증여세 과세가액)·제53조(증여재산 공제)·제53조의2(혼인·출산 증여재산 공제)·제55조(과세표준·과세최저한)·제56조·제26조(세율)·제57조(직계비속에 대한 증여의 할증과세)·제58조(납부세액공제)·제68조(신고기한)·제69조 제2항(신고세액공제 3%), 같은 법 시행령 제46조의3(할증과세액 계산)</p>
+
+    <div class="preset-row">
+      <span class="lbl2">예시 불러오기:</span>
+      <button type="button" class="btn-preset" data-preset="p-wedding">부모→성인 자녀 1.5억 · 혼인 공제 (0원)</button>
+      <button type="button" class="btn-preset" data-preset="p-adult">부모→성인 자녀 3억 (혼인 공제 없음)</button>
+      <button type="button" class="btn-preset" data-preset="p-genskip">조부모→성년 손자녀 1억 (세대생략 30%)</button>
+      <button type="button" class="btn-preset" data-preset="p-spouse">배우자→배우자 8억 (공제 6억)</button>
+      <button type="button" class="btn-preset" data-preset="p-prior">부모→자녀 1억 + 10년 내 기증여 1억·기납부 500만</button>
+      <button type="button" class="btn-preset" data-preset="p-debt">부모→자녀 5억 · 채무인수 2억 (부담부증여)</button>
+    </div>
+
+    <div class="subhead"><span class="no">1</span> 증여자·수증자·증여재산</div>
+    <div class="grid3">
+      <div class="field">
+        <label class="lbl" for="rel">증여자와의 관계 (수증자 기준)</label>
+        <select id="rel">
+          <option value="elder" selected>직계존속 — 부모·조부모·계부모 (5,000만원 · 미성년 2,000만원)</option>
+          <option value="spouse">배우자 (6억원)</option>
+          <option value="descendant">직계비속 — 자녀·손자녀 (5,000만원)</option>
+          <option value="kin">기타친족 — 4촌 이내 혈족·3촌 이내 인척 (1,000만원)</option>
+        </select>
+        <div class="hint">제53조: 증여자가 직계존속이면 그 배우자(수증자에게는 계부모 등)도 같은 그룹으로 10년간 합산합니다. 기타친족 범위는 2025. 3. 14.부터 4촌 이내 혈족·3촌 이내 인척입니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="minor">수증자 연령</label>
+        <select id="minor">
+          <option value="no" selected>성년 (만 19세 이상)</option>
+          <option value="yes">미성년 (만 19세 미만)</option>
+        </select>
+        <div class="hint">미성년자가 직계존속으로부터 증여받으면 증여재산 공제가 5,000만원이 아니라 2,000만원입니다(제53조 제2호 단서).</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="giftAmount">증여재산가액 (이번 증여)</label>
+        <div class="money"><input id="giftAmount" class="money-input" type="text" inputmode="numeric" value="150,000,000" /><span class="unit">원</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-fill="giftAmount" data-value="50000000">5천만</button>
+          <button type="button" class="chip" data-fill="giftAmount" data-value="100000000">1억</button>
+          <button type="button" class="chip" data-fill="giftAmount" data-value="150000000">1.5억</button>
+          <button type="button" class="chip" data-fill="giftAmount" data-value="300000000">3억</button>
+          <button type="button" class="chip" data-fill="giftAmount" data-value="500000000">5억</button>
+        </div>
+        <div class="hint">현금이면 받은 금액, 부동산·주식이면 증여일 현재 시가(또는 보충적 평가액)로 평가한 금액입니다(제60조~제66조).</div>
+      </div>
+    </div>
+    <div class="grid3">
+      <div class="field">
+        <label class="lbl" for="debtAssumed">수증자가 인수한 채무 (부담부증여, 선택)</label>
+        <div class="money"><input id="debtAssumed" class="money-input" type="text" inputmode="numeric" value="0" /><span class="unit">원</span></div>
+        <div class="hint">증여재산에 담보된 채무로서 수증자가 인수한 금액을 뺍니다(제47조 ①). 다만 배우자 간·직계존비속 간 부담부증여는 채무 인수를 하지 않은 것으로 추정합니다(제47조 ③).</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="priorGift">10년 내 동일인 그룹 기증여재산가액</label>
+        <div class="money"><input id="priorGift" class="money-input" type="text" inputmode="numeric" value="0" /><span class="unit">원</span></div>
+        <div class="hint">증여일 전 10년 이내에 동일인(직계존속이면 그 배우자 포함)으로부터 받은 증여재산가액의 합계. 1,000만원 이상이면 합산합니다(제47조 ②).</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="priorTaxPaid">그 기증여에 대해 납부한 증여세액 (산출세액)</label>
+        <div class="money"><input id="priorTaxPaid" class="money-input" type="text" inputmode="numeric" value="0" /><span class="unit">원</span></div>
+        <div class="hint">이전 증여 당시 해당 증여재산에 대한 증여세산출세액. 증여세산출세액에서 공제합니다(제58조, 한도 = 산출세액 × 가산 증여재산 비중).</div>
+      </div>
+    </div>
+
+    <div class="subhead"><span class="no">2</span> 혼인·출산 공제 · 세대생략 · 신고 여부</div>
+    <div class="grid2">
+      <div class="field">
+        <label class="lbl" for="marriageType">혼인·출산 증여재산 공제 적용</label>
+        <select id="marriageType">
+          <option value="marriage" selected>혼인 — 혼인신고일 전후 2년 이내에 받은 증여</option>
+          <option value="birth">출산·입양 — 자녀 출생일·입양일부터 2년 이내에 받은 증여</option>
+          <option value="none">적용 안 함</option>
+        </select>
+        <div class="hint">직계존속으로부터의 증여에만 적용됩니다(제53조의2). 기본 증여재산 공제와 별개로 1억원까지 추가 공제하며, 2024년 1월 1일 이후 증여분부터 적용됩니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="marriageUsed">그동안 혼인·출산 공제로 이미 공제받은 금액</label>
+        <div class="money"><input id="marriageUsed" class="money-input" type="text" inputmode="numeric" value="0" /><span class="unit">원</span></div>
+        <div class="hint">혼인 공제와 출산·입양 공제를 합한 생애 통합 한도가 1억원입니다(제53조의2 ③). 이미 받은 금액이 있으면 남은 한도만 적용합니다.</div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="field">
+        <div class="check-row">
+          <input type="checkbox" id="genSkip" />
+          <label for="genSkip">세대생략 증여 — 증여자가 수증자의 부모가 아닌 직계존속(조부모→손자녀 등)</label>
+        </div>
+        <div class="hint">산출세액의 30%를 가산하고, 미성년 수증자이면서 증여재산가액(합산 포함)이 20억원을 초과하면 40%를 가산합니다(제57조). 부모가 먼저 사망한 대습 증여는 가산하지 않습니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="timelyFile">증여세 신고기한 내 신고 여부</label>
+        <select id="timelyFile">
+          <option value="yes" selected>예 — 증여받은 달의 말일부터 3개월 이내 신고 (3% 공제)</option>
+          <option value="no">아니오 — 기한 후 신고·무신고 (3% 공제 없음)</option>
+        </select>
+        <div class="hint">기한 내 신고하면 산출세액(할증 포함)에서 공제·감면액을 뺀 금액의 3%를 신고세액공제로 받습니다(제69조 ②). 기한을 넘기면 무신고가산세 20%·과소신고가산세 10%·납부지연 가산세가 붙을 수 있습니다.</div>
+      </div>
+    </div>
+    <button type="button" class="btn-reset" id="resetBtn">초기 예시로 되돌리기</button>
+
+    <div class="subhead"><span class="no">3</span> 계산 결과 · 납부예상액</div>
+    <div class="result-hero" id="resHero">
+      <div class="cap" id="resCap">예상 납부세액</div>
+      <div class="big" id="resBig">—</div>
+      <div class="sub" id="resSub"></div>
+      <div class="mini">
+        <div><div class="k">증여세 과세가액</div><div class="v" id="miniTaxable">—</div></div>
+        <div><div class="k">증여재산 공제 합계</div><div class="v" id="miniDeduction">—</div></div>
+        <div><div class="k">과세표준</div><div class="v" id="miniBase">—</div></div>
+        <div><div class="k">실효세율 (이번 증여 기준)</div><div class="v" id="miniRate">—</div></div>
+      </div>
+    </div>
+
+    <div class="warn" id="resMsg" style="margin-top:16px"></div>
+
+    <h3>증여세 계산 내역</h3>
+    <span class="scroll-hint">← 표를 좌우로 밀면 전체 열이 보입니다.</span>
+    <div class="table-scroll">
+      <table class="detail">
+        <tbody id="detailBody"></tbody>
+      </table>
+    </div>
+    <p class="note-mini">
+      ※ 원 미만은 버립니다. 증여세 과세가액 = (이번 증여재산가액 − 수증자가 인수한 채무) + 10년 내 동일인 증여재산가액(1천만원 이상, 제47조 ②).
+      증여재산 공제는 수증자가 그 증여를 받기 전 10년 이내에 공제받은 금액(제53조의2 공제액 제외)과 합산해 한도를 적용합니다(제53조).
+      과세표준이 50만원 미만이면 증여세를 부과하지 않습니다(제55조 ②).
+      기납부세액 공제 한도(제58조 ②)는 가산한 증여재산이 합산 과세표준에서 차지하는 비율로 계산해야 하나, 이 계산기는 가산 증여재산가액이 합산 증여재산가액에서 차지하는 비중으로 근사했습니다.
+    </p>
+  </section>
+
+  <div class="ad-slot">광고 영역 (중단)</div>
+
+  <!-- ② 10년 주기 분할 증여 비교 -->
+  <section class="tool" id="tool-split">
+    <h2 style="margin-top:0"><span class="badge">②</span> 10년 주기 분할 증여 비교 시뮬레이터 — 한 번에 vs 10년 간격 N회</h2>
+    <p class="hint" style="margin-top:0;margin-bottom:14px">위 ①에서 고른 <strong>증여자와의 관계·수증자 연령·혼인·출산 공제·세대생략·기한 내 신고</strong> 설정을 그대로 사용합니다. 증여세는 증여일 전 10년 이내 동일인 그룹의 증여재산가액을 합산하므로(제47조 ②), 10년 이내 분할은 합산되어 효과가 없고 10년이 지나야 이전 증여가 합산 대상에서 빠집니다.</p>
+
+    <div class="grid2">
+      <div class="field">
+        <label class="lbl" for="splitTotal">총 증여 예정 금액</label>
+        <div class="money"><input id="splitTotal" class="money-input" type="text" inputmode="numeric" value="300,000,000" /><span class="unit">원</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-fill="splitTotal" data-value="100000000">1억</button>
+          <button type="button" class="chip" data-fill="splitTotal" data-value="200000000">2억</button>
+          <button type="button" class="chip" data-fill="splitTotal" data-value="300000000">3억</button>
+          <button type="button" class="chip" data-fill="splitTotal" data-value="500000000">5억</button>
+          <button type="button" class="chip" data-fill="splitTotal" data-value="1000000000">10억</button>
+        </div>
+        <div class="hint">앞으로 증여하려는 총 금액. 회차별 금액은 균등 분할하며 나누어떨어지지 않는 나머지는 마지막 회차에 더합니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="splitCount">분할 횟수 (10년 간격)</label>
+        <select id="splitCount">
+          <option value="1">1회 — 한 번에 증여</option>
+          <option value="2">2회 — 10년 간격</option>
+          <option value="3" selected>3회 — 10년 간격 (30년)</option>
+          <option value="4">4회 — 10년 간격 (40년)</option>
+        </select>
+        <div class="hint">회차 간 10년이 지나면 이전 증여는 합산 대상에서 빠져 증여재산 공제(직계존속 5,000만원 등)를 다시 적용받습니다. 혼인·출산 공제 1억원은 생애 한도라 첫 회차부터 차례로 잔여 한도만 적용합니다.</div>
+      </div>
+    </div>
+    <button type="button" class="btn-reset" id="resetSplitBtn">분할 예시로 되돌리기 (3억 · 3회)</button>
+
+    <div class="result-hero" id="splitHero" style="margin-top:16px">
+      <div class="cap" id="splitCap">10년 주기 분할 증여 시 총 예상 납부세액</div>
+      <div class="big" id="splitBig">—</div>
+      <div class="sub" id="splitSub"></div>
+      <div class="mini" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+        <div><div class="k">한 번에 증여할 때 총 세액</div><div class="v" id="splitOneTime">—</div></div>
+        <div><div class="k">10년 주기 분할 총 세액</div><div class="v" id="splitTotalTax">—</div></div>
+        <div><div class="k">절감액</div><div class="v" id="splitSaving">—</div></div>
+      </div>
+    </div>
+
+    <span class="scroll-hint">← 표를 좌우로 밀면 전체 열이 보입니다.</span>
+    <div class="table-scroll">
+      <table class="detail detail2">
+        <thead>
+          <tr><th>회차</th><th>증여재산가액</th><th>공제 합계</th><th>과세표준</th><th>산출세액</th><th>세대생략 할증</th><th>신고세액공제</th><th>납부세액</th></tr>
+        </thead>
+        <tbody id="splitBody"></tbody>
+      </table>
+    </div>
+    <p class="note-mini" id="splitNote"></p>
+  </section>
+
+  <h2>2026년 증여세 기준값 한눈에 보기</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>항목</th><th>2026년 기준 (확인일 2026-12-21)</th><th>근거</th></tr></thead>
+        <tbody>
+          <tr><td>배우자 증여재산 공제</td><td><strong>6억원</strong> (10년 합산)</td><td>상속세 및 증여세법 제53조 제1호</td></tr>
+          <tr><td>직계존속 → 수증자</td><td><strong>5,000만원</strong> · 미성년자는 <strong>2,000만원</strong> (10년 합산, 수증자 직계존속과 혼인 중인 배우자 포함)</td><td>제53조 제2호</td></tr>
+          <tr><td>직계비속 → 수증자</td><td><strong>5,000만원</strong> (10년 합산)</td><td>제53조 제3호</td></tr>
+          <tr><td>기타친족 → 수증자</td><td><strong>1,000만원</strong> — 4촌 이내 혈족, 3촌 이내 인척 (2025. 3. 14. 개정으로 종전 6촌 혈족·4촌 인척에서 축소)</td><td>제53조 제4호 · 법률 제20777호</td></tr>
+          <tr><td>혼인·출산 증여재산 공제</td><td><strong>1억원</strong> (생애 통합 한도, 기본 공제와 별개) — 혼인신고일 전후 2년 또는 자녀 출생일·입양일부터 2년 이내, 직계존속으로부터 증여, 2024. 1. 1. 이후 증여분</td><td>제53조의2 (2023. 12. 31. 신설)</td></tr>
+          <tr><td>10년 합산</td><td>증여일 전 10년 이내 동일인(직계존속이면 그 배우자 포함) 증여재산가액 합계가 <strong>1,000만원 이상</strong>이면 가산</td><td>제47조 제2항</td></tr>
+          <tr><td>증여세율</td><td>1억원 이하 10% · 1억 초과 5억 이하 20%(누진공제 1천만원) · 5억 초과 10억 이하 30%(6천만원) · 10억 초과 30억 이하 40%(1억 6천만원) · 30억 초과 50%(4억 6천만원)</td><td>제56조 · 제26조</td></tr>
+          <tr><td>과세최저한</td><td>과세표준 <strong>50만원 미만</strong>이면 증여세를 부과하지 않음</td><td>제55조 제2항</td></tr>
+          <tr><td>세대생략 할증</td><td>증여자의 자녀가 아닌 직계비속(손자녀 등): 산출세액의 <strong>30%</strong> · 그런 직계비속이면서 미성년자이고 증여재산가액(합산 포함)이 <strong>20억원 초과</strong>이면 <strong>40%</strong> · 대습 증여는 제외</td><td>제57조 · 시행령 제46조의3</td></tr>
+          <tr><td>기납부세액 공제</td><td>가산한 증여재산에 대하여 납부하였거나 납부할 증여세액(증여 당시 증여세산출세액)을 산출세액에서 공제 · 한도 = 산출세액 × 가산 증여재산의 과세표준 ÷ 합산 과세표준</td><td>제58조</td></tr>
+          <tr><td>신고기한</td><td>증여받은 날이 속하는 달의 말일부터 <strong>3개월 이내</strong></td><td>제68조 · 국세청 증여세 신고 안내</td></tr>
+          <tr><td>신고세액공제</td><td>기한 내 신고 시 (증여세산출세액 + 제57조 할증 − 산출세액에서 공제·감면되는 금액)의 <strong>3%</strong></td><td>제69조 제2항</td></tr>
+          <tr><td>채무 인수 (부담부증여)</td><td>증여재산에 담보된 채무로서 수증자가 인수한 금액을 과세가액에서 차감 · 배우자 간·직계존비속 간은 채무 인수를 하지 않은 것으로 추정(객관적으로 인정되는 채무는 예외)</td><td>제47조 제1항·제3항</td></tr>
+          <tr><td>미성년자 공제·할증</td><td>직계존속 공제 2,000만원 · 부모가 아닌 직계존속(조부모)이 미성년자에게 20억원 초과 증여 시 할증 40%</td><td>제53조 제2호 단서 · 제57조</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2>증여세 계산식 · 예시</h2>
+  <div class="card">
+    <div class="formula">
+      증여세 과세가액 = <strong>(이번 증여재산가액 − 수증자가 인수한 채무) + 10년 내 동일인 증여재산가액(1,000만원 이상)</strong><br />
+      과세표준 = 증여세 과세가액 − <strong>증여재산 공제(제53조)</strong> − <strong>혼인·출산 증여재산 공제(제53조의2, 생애 1억원)</strong><br />
+      증여세 산출세액 = 과세표준 × 세율(10~50%) − 누진공제 (과세표준 50만원 미만이면 부과 안 함)<br />
+      세대생략 할증 = 산출세액 × 30% (미성년자이고 합산 증여재산가액 20억원 초과 시 40%)<br />
+      기납부세액 공제 = min(이전 증여의 증여세산출세액, 산출세액 × 가산 증여재산 비중)<br />
+      신고세액공제 = (산출세액 + 세대생략 할증 − 기납부세액 공제) × <strong>3%</strong> (기한 내 신고 시)<br />
+      납부할 세액 = 산출세액 + 세대생략 할증 − 기납부세액 공제 − 신고세액공제
+    </div>
+    <div class="ex-box">
+      <h3>예시 1 — 부모 → 성인 자녀 1억 5,000만원 · 혼인신고일 전후 2년 이내 (혼인 공제) → 0원</h3>
+      <ul>
+        <li>증여재산가액 150,000,000원 → 증여재산 공제 <strong>50,000,000원</strong>(직계존속) + 혼인·출산 공제 <strong>100,000,000원</strong>(제53조의2) = 공제 150,000,000원</li>
+        <li>과세표준 0원 → <strong>증여세 0원</strong> · 실효세율 0.00%</li>
+        <li>과세최저한(과세표준 50만원 미만)을 감안하면 <strong>150,499,999원</strong>까지 세금 없이 증여할 수 있습니다</li>
+        <li>신랑·신부가 각자 자기 부모로부터 받으면 부부 합계 3억원까지 증여세 0원 (각자 10년 내 공제 이력이 없을 때)</li>
+      </ul>
+    </div>
+    <div class="ex-box">
+      <h3>예시 2 — 부모 → 성인 자녀 3억원 · 혼인·출산 공제 없음 · 기한 내 신고</h3>
+      <ul>
+        <li>과세가액 300,000,000원 − 증여재산 공제 50,000,000원 = 과세표준 <strong>250,000,000원</strong></li>
+        <li>세율 20% · 누진공제 10,000,000원 → 산출세액 250,000,000 × 20% − 10,000,000 = <strong>40,000,000원</strong></li>
+        <li>신고세액공제 40,000,000 × 3% = 1,200,000원 → <strong>납부할 세액 38,800,000원</strong> (실효세율 12.93%)</li>
+      </ul>
+    </div>
+    <div class="ex-box">
+      <h3>예시 3 — 조부모 → 성년 손자녀 1억원 (부모 생존 · 세대생략 증여)</h3>
+      <ul>
+        <li>과세가액 100,000,000원 − 공제 50,000,000원 = 과세표준 <strong>50,000,000원</strong> → 산출세액 <strong>5,000,000원</strong></li>
+        <li>세대생략 할증 5,000,000 × 30% = <strong>1,500,000원</strong> → 6,500,000원</li>
+        <li>신고세액공제 6,500,000 × 3% = 195,000원 → <strong>납부할 세액 6,305,000원</strong> (실효세율 6.31%)</li>
+        <li>수증자가 미성년자이고 합산 증여재산가액이 20억원을 초과하면 할증률은 40%가 됩니다(제57조)</li>
+      </ul>
+    </div>
+    <div class="ex-box">
+      <h3>예시 4 — 10년 내 기증여 합산: 부모 → 성인 자녀 이번 1억원 + 10년 내 기증여 1억원 · 기납부세액 5,000,000원</h3>
+      <ul>
+        <li>과세가액 100,000,000 + 100,000,000 = 200,000,000원 → 공제 50,000,000원(한 번만) → 과세표준 <strong>150,000,000원</strong></li>
+        <li>산출세액 150,000,000 × 20% − 10,000,000 = <strong>20,000,000원</strong> (과거 1억 증여의 산출세액은 5,000,000원)</li>
+        <li>기납부세액 공제 5,000,000원(한도 20,000,000 × 1억 ÷ 2억 = 10,000,000원) → 신고세액공제 (20,000,000 − 5,000,000) × 3% = 450,000원</li>
+        <li><strong>납부할 세액 14,550,000원</strong> — 10년 이내 합산은 총액을 한 번에 증여한 경우와 같은 세부담이 됩니다</li>
+      </ul>
+    </div>
+    <div class="ex-box">
+      <h3>예시 5 — 부담부증여: 부모 → 성인 자녀 5억원 · 수증자가 인수한 채무 2억원</h3>
+      <ul>
+        <li>과세가액 500,000,000 − 200,000,000 = 300,000,000원 → 공제 50,000,000원 → 과세표준 <strong>250,000,000원</strong></li>
+        <li>산출세액 40,000,000원 → 신고세액공제 1,200,000원 → <strong>납부할 세액 38,800,000원</strong></li>
+        <li>단, 배우자 간·직계존비속 간 부담부증여는 채무 인수를 하지 않은 것으로 추정합니다(제47조 ③). 채무 인수분은 증여자의 양도로 보아 양도소득세가 과세될 수 있습니다</li>
+      </ul>
+    </div>
+    <div class="ex-box">
+      <h3>예시 6 — 10년 주기 분할: 부모 → 성인 자녀 3억원을 10년 간격 3회(1억원씩)로 나누면</h3>
+      <ul>
+        <li>한 번에 증여: 과세표준 250,000,000원 → 산출세액 40,000,000원 → 신고세액공제 1,200,000원 → <strong>38,800,000원</strong></li>
+        <li>10년 간격 3회: 회차마다 1억원 − 5,000만원 = 과세표준 50,000,000원 → 산출세액 5,000,000원 → 신고세액공제 150,000원 → 회차당 4,850,000원 × 3 = <strong>14,550,000원</strong></li>
+        <li>차이 <strong>24,250,000원</strong> — 10년이 지나면 이전 증여가 합산 대상에서 빠져 공제를 다시 받기 때문입니다</li>
+        <li>단, 10년 이내에 나누면 합산 과세되어(제47조 ②) 절세 효과가 없습니다</li>
+      </ul>
+    </div>
+    <p class="note-mini">※ 모든 예시는 이번 증여 외 다른 증여·공제 이력이 없고, 부동산·주식 등 재산 평가가액이 입력값과 같다고 가정한 참고용 계산입니다. 실제 세액은 국세청 홈택스 증여세 모의계산이나 관할 세무서에서 확인하세요.</p>
+  </div>
+
+  <h2>증여재산 공제 한도 표 (제53조·제53조의2)</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>증여자 (수증자 기준)</th><th>공제 한도</th><th>합산 기간</th><th>비고</th></tr></thead>
+        <tbody>
+          <tr><td><strong>배우자</strong></td><td class="num">6억원</td><td>10년</td><td>남편→아내, 아내→남편 각각 수증자 기준 6억원</td></tr>
+          <tr><td><strong>직계존속</strong> (부모·조부모, 수증자 직계존속과 혼인 중인 배우자 포함)</td><td class="num">5,000만원<br />(미성년 2,000만원)</td><td>10년</td><td>아버지·어머니는 같은 직계존속 그룹으로 합산</td></tr>
+          <tr><td><strong>직계비속</strong> (자녀·손자녀 등)</td><td class="num">5,000만원</td><td>10년</td><td>수증자와 혼인 중인 배우자의 직계비속 포함</td></tr>
+          <tr><td><strong>기타친족</strong> (4촌 이내 혈족, 3촌 이내 인척)</td><td class="num">1,000만원</td><td>10년</td><td>2025. 3. 14. 개정 · 그 밖의 관계는 공제 없음</td></tr>
+          <tr><td><strong>혼인·출산 증여재산 공제</strong> (직계존속으로부터)</td><td class="num">1억원</td><td>생애 통합</td><td>혼인신고일 전후 2년 / 자녀 출생일·입양일부터 2년 이내 · 2024. 1. 1. 이후 증여분 · 기본 공제와 별개</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">※ 공제액은 증여세 과세가액에서 공제하며, 수증자가 그 증여를 받기 전 10년 이내에 공제받은 금액(제53조의2 공제액 제외)과 합산해 한도를 적용합니다(제53조). 혼인·출산 공제는 혼인 공제와 출산 공제를 합해 생애 1억원이 한도이고, 조부모에게서 받은 경우에도 부모와 합해 1억원까지만 적용됩니다(제53조의2 ③).</p>
+  </div>
+
+  <h2>증여세 세율표 (제56조·제26조)</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>과세표준</th><th>세율</th><th>누진공제</th><th>조문 계산식</th></tr></thead>
+        <tbody>
+          <tr><td>1억원 이하</td><td class="num">10%</td><td class="num">0원</td><td>과세표준 × 10%</td></tr>
+          <tr><td>1억원 초과 5억원 이하</td><td class="num">20%</td><td class="num">1,000만원</td><td>1,000만원 + (1억원 초과분 × 20%)</td></tr>
+          <tr><td>5억원 초과 10억원 이하</td><td class="num">30%</td><td class="num">6,000만원</td><td>9,000만원 + (5억원 초과분 × 30%)</td></tr>
+          <tr><td>10억원 초과 30억원 이하</td><td class="num">40%</td><td class="num">1억 6,000만원</td><td>2억 4,000만원 + (10억원 초과분 × 40%)</td></tr>
+          <tr><td>30억원 초과</td><td class="num">50%</td><td class="num">4억 6,000만원</td><td>10억 4,000만원 + (30억원 초과분 × 50%)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">※ 증여세 산출세액 = 과세표준 × 세율 − 누진공제(제56조가 제26조의 세율표를 그대로 적용). 여기에 세대생략 할증(30%·40%)을 더하고 기납부세액 공제·신고세액공제 3%를 뺀 금액이 납부할 세액입니다. 과세표준이 50만원 미만이면 부과하지 않습니다(제55조 ②).</p>
+  </div>
+
+  <h2>2026년에 꼭 알아둘 점과 놓치기 쉬운 주의</h2>
+  <div class="card">
+    <ul>
+      <li><strong>혼인·출산 증여재산 공제 1억원은 기본 공제와 별개</strong> — 성인 자녀가 부모로부터 혼인신고일 전후 2년 이내 받으면 직계존속 공제 5,000만원에 혼인·출산 공제 1억원이 더해져 <strong>1억 5,000만원</strong>까지 증여세가 0원입니다(과세최저한 499,999원 포함 1억 5,049만 9,999원). 2024년 1월 1일 이후 증여분부터 적용됩니다(제53조의2).</li>
+      <li><strong>혼인·출산 공제는 생애 통합 1억원</strong> — 혼인 공제와 출산·입양 공제를 합한 한도가 1억원입니다. 혼인 때 7,000만원을 공제받았다면 출산 때는 남은 3,000만원만 받을 수 있습니다. 출산 공제는 출생일·입양신고일 이전의 증여에는 적용되지 않습니다.</li>
+      <li><strong>부부가 각자 자기 부모에게 받으면 합계 3억원</strong> — 수증자별로 공제하므로 신랑·신부가 각자 자기 부모로부터 1억 5,000만원씩 받으면 부부 합계 3억원까지 증여세 0원입니다. 단, 각자 10년 이내에 부모로부터 받아 공제를 쓴 이력이 없어야 합니다.</li>
+      <li><strong>10년 합산은 '동일인 그룹'</strong> — 아버지와 어머니는 직계존속 한 그룹으로 합산합니다(제47조 ②). 10년 이내 동일인 증여재산가액 합계가 1,000만원 이상이면 이번 증여재산가액에 합산하며, 공제 한도도 이미 공제받은 금액만큼 줄어듭니다.</li>
+      <li><strong>증여세도 기한 내 신고하면 3% 공제</strong> — 증여받은 날이 속하는 달의 말일부터 3개월 이내에 신고하면 산출세액(할증 포함)에서 공제·감면액을 뺀 금액의 3%를 신고세액공제로 받습니다(제69조 ②). 기한을 넘기면 무신고 20%·과소신고 10%·납부지연 가산세가 붙습니다.</li>
+      <li><strong>세대생략 할증은 산출세액의 30%·40%</strong> — 손자녀 등 증여자의 자녀가 아닌 직계비속이 받으면 산출세액의 30%를 가산하고, 미성년자이면서 증여재산가액(10년 합산 포함)이 20억원을 초과하면 40%를 가산합니다(제57조). 금액 기준은 과세표준이 아니라 증여재산가액입니다.</li>
+      <li><strong>종전에 낸 증여세는 산출세액에서 공제</strong> — 10년 내 합산된 증여재산에 대해 납부하였거나 납부할 증여세액(증여 당시의 증여세산출세액)은 증여세산출세액에서 공제합니다(제58조). 한도는 산출세액 × 가산한 증여재산의 과세표준 ÷ 합산 과세표준입니다.</li>
+      <li><strong>부담부증여 채무 인수는 엄격하게</strong> — 채무 인수액은 과세가액에서 빠지지만(제47조 ①), 배우자 간·직계존비속 간 부담부증여는 채무를 인수하지 않은 것으로 추정합니다(제47조 ③). 채무 인수분은 증여자의 양도로 보아 양도소득세가 과세될 수 있습니다.</li>
+      <li><strong>기타친족 범위가 좁아졌습니다</strong> — 2025. 3. 14.부터 4촌 이내 혈족, 3촌 이내 인척만 1,000만원 공제 대상입니다(제53조 제4호). 6촌 혈족·4촌 인척은 2025. 3. 13. 이전 증여분에만 종전 규정이 적용됩니다.</li>
+      <li><strong>증여재산 공제는 세금을 내지 않아도 신고하는 것이 안전</strong> — 공제 한도 내라 세금이 0원이어도 증여받은 달의 말일부터 3개월 이내에 신고하면 나중에 10년 합산 때 공제 이력이 확인됩니다.</li>
+    </ul>
+  </div>
+
+  <h2>자주 틀리는 계산 8가지</h2>
+  <div class="card">
+    <ul>
+      <li><strong>혼인·출산 공제를 직계존속 공제에 포함된 1억원으로 착각</strong> — 직계존속 공제 5,000만원과 별개로 최대 1억원이 추가됩니다. 성인 자녀는 혼인 시 1억 5,000만원까지 0원입니다.</li>
+      <li><strong>혼인 공제와 출산 공제를 합해 2억원으로 계산</strong> — 생애 통합 한도는 1억원입니다(제53조의2 ③).</li>
+      <li><strong>미성년 자녀에게도 5,000만원 공제 적용</strong> — 직계존속으로부터 받은 미성년자 공제는 2,000만원입니다(제53조 제2호 단서).</li>
+      <li><strong>배우자 증여도 5,000만원만 공제</strong> — 배우자는 10년간 6억원입니다(제53조 제1호).</li>
+      <li><strong>'아버지·어머니'를 따로 계산</strong> — 직계존속 그룹으로 10년간 합산해 공제 5,000만원을 한 번만 적용합니다.</li>
+      <li><strong>10년 안에 나누어 증여하면 세금이 줄어든다고 생각</strong> — 10년 이내 동일인 증여는 합산 과세됩니다. 합산되지 않으려면 10년이 지나야 합니다.</li>
+      <li><strong>세대생략 할증을 증여재산가액에 곱함</strong> — 할증은 증여재산가액이 아니라 증여세산출세액에 30%(미성년 20억 초과 40%)를 곱합니다.</li>
+      <li><strong>50만원 미만 과세최저한을 빠뜨림</strong> — 과세표준이 50만원 미만이면 증여세를 부과하지 않습니다. 성인 자녀는 5,049만 9,999원까지 0원입니다.</li>
+    </ul>
+  </div>
+
+  <h2>근거 자료 (1차 출처)</h2>
+  <div class="card">
+    <ul class="src-list">
+      <li><a href="https://www.law.go.kr/lsInfoP.do?efYd=20260101&amp;lsiSeq=280353" target="_blank" rel="noopener">국가법령정보센터 「상속세 및 증여세법」[시행 2026. 1. 1.] [법률 제21219호, 2025. 12. 23., 일부개정]</a> — 증여세 과세가액·증여재산 공제·혼인·출산 공제·세율·할증·신고세액공제 조문 전체. (확인 2026-12-21)</li>
+      <li><a href="https://www.law.go.kr/lsLinkProc.do?chrClsCd=010202&amp;joNo=002600000&amp;lsId=001561&amp;mode=2" target="_blank" rel="noopener">국가법령정보센터 「상속세 및 증여세법 제26조(상속세 세율)」</a> — 1억원 이하 10%, 1억원 초과 5억원 이하 20%, 5억원 초과 10억원 이하 30%, 10억원 초과 30억원 이하 40%, 30억원 초과 50%. (확인 2026-12-21)</li>
+      <li><a href="https://www.law.go.kr/lsLinkProc.do?chrClsCd=010202&amp;joNo=004700000&amp;lsId=001561&amp;mode=2" target="_blank" rel="noopener">국가법령정보센터 「상속세 및 증여세법 제47조(증여세 과세가액)」</a> — ① 증여재산가액 합계에서 수증자가 인수한 채무를 뺌 · ② 증여일 전 10년 이내 동일인(직계존속이면 그 배우자 포함) 증여재산가액 합계 1천만원 이상이면 가산 · ③ 배우자 간·직계존비속 간 부담부증여는 채무 인수를 하지 않은 것으로 추정. (확인 2026-12-21)</li>
+      <li><a href="https://www.law.go.kr/lsLinkProc.do?chrClsCd=010202&amp;joNo=005300000&amp;lsId=001561&amp;mode=2" target="_blank" rel="noopener">국가법령정보센터 「상속세 및 증여세법 제53조(증여재산 공제)」</a> — 배우자 6억원, 직계존속 5천만원(미성년자 2천만원), 직계비속 5천만원, 4촌 이내 혈족·3촌 이내 인척 1천만원, 10년 이내 공제액 합산(제53조의2 공제액 제외). (확인 2026-12-21)</li>
+      <li><a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1025381033" target="_blank" rel="noopener">국가법령정보센터 「상속세 및 증여세법 제53조의2(혼인·출산 증여재산 공제)」</a> — 혼인일(혼인관계증명서상 신고일) 전후 2년 이내 또는 자녀 출생일·입양일부터 2년 이내에 직계존속으로부터 증여받으면 제53조제2호 공제와 별개로 1억원 공제, 통합 한도 1억원, 2023. 12. 31. 신설. (확인 2026-12-21)</li>
+      <li><a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1024572777" target="_blank" rel="noopener">국가법령정보센터 「상속세 및 증여세법 제55조(증여세의 과세표준 및 과세최저한)」</a> — 과세표준 = 제47조 제1항 과세가액 − 제53조·제53조의2·제54조 공제액, 과세표준 50만원 미만이면 부과하지 않음. (확인 2026-12-21)</li>
+      <li><a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1026647923" target="_blank" rel="noopener">국가법령정보센터 「상속세 및 증여세법 제56조(증여세 세율)·제57조(직계비속에 대한 증여의 할증과세)」</a> — 제55조 과세표준에 제26조 세율 적용 · 자녀가 아닌 직계비속이면 산출세액의 30%, 그런 직계비속이면서 미성년자이고 증여재산가액이 20억원 초과하면 40%, 사망한 최근친 직계비속의 자녀(대습)는 제외. (확인 2026-12-21)</li>
+      <li><a href="https://www.law.go.kr/lsLinkProc.do?chrClsCd=010202&amp;joNo=005500000%5E005800000&amp;lsId=001561&amp;mode=2" target="_blank" rel="noopener">국가법령정보센터 「상속세 및 증여세법 제58조(납부세액공제)」</a> — 제47조 제2항으로 가산한 증여재산에 대하여 납부하였거나 납부할 증여세액(증여 당시 증여세산출세액)을 산출세액에서 공제, 한도는 산출세액 × 가산한 증여재산의 과세표준 ÷ 합산 과세표준. (확인 2026-12-21)</li>
+      <li><a href="https://www.law.go.kr/lsLinkProc.do?chrClsCd=010202&amp;joNo=006900000%5E007000000&amp;lsId=001561&amp;mode=2" target="_blank" rel="noopener">국가법령정보센터 「상속세 및 증여세법 제69조(신고세액 공제)·제70조(자진납부)」</a> — 제68조에 따라 증여세 과세표준을 신고한 경우 증여세산출세액(제57조 가산액 포함)에서 징수유예·공제·감면액을 뺀 금액의 3% 공제. (확인 2026-12-21)</li>
+      <li><a href="https://law.go.kr/lsLinkCommonInfo.do?lspttninfSeq=75910" target="_blank" rel="noopener">국가법령정보센터 「상속세 및 증여세법 시행령 제46조의3(직계비속에 대한 증여의 할증과세액 계산방법)」</a> — 20억원 기준에 제47조 제2항 가산 증여재산 포함 · 할증과세액 = 산출세액 × (수증자의 부모를 제외한 직계존속에게서 받은 재산가액 ÷ 총증여재산가액) × 30%(미성년 20억 초과 40%) − 종전에 납부한 할증과세액. (확인 2026-12-21)</li>
+      <li><a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%83%81%EC%86%8D%EC%84%B8+%EB%B0%8F+%EC%A6%9D%EC%97%AC%EC%84%B8%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9" target="_blank" rel="noopener">국가법령정보센터 「상속세 및 증여세법 시행령」[시행 2026. 10. 1.] [대통령령 제36741호]</a> — 할증과세액 계산 등 시행령 규정. (확인 2026-12-21)</li>
+      <li><a href="https://www.law.go.kr/LSW/lsRvsDocListP.do?chrClsCd=010102&amp;lsId=001561" target="_blank" rel="noopener">국가법령정보센터 「상속세 및 증여세법 일부개정법률(법률 제20777호, 2025. 3. 14.)」</a> — 제53조 제4호 기타친족 범위를 6촌 이내 혈족·4촌 이내 인척에서 4촌 이내 혈족·3촌 이내 인척으로 축소, 시행 전 증여분은 종전 규정 적용(부칙 제4조). (확인 2026-12-21)</li>
+      <li><a href="https://call.nts.go.kr/call/qna/selectQnaInfo.do?ctgId=CTG12222&amp;mi=2787" target="_blank" rel="noopener">국세청 상담사례 「혼인·출산 증여재산공제」</a> — 요건·공제액 1억원, 증여일 2024.1.1. 이후, 혼인·출산 통합 1억원, 조부모 증여도 직계존속 모두 합해 1억원, 비거주자·손자녀(자녀의 자녀) 수증자는 적용 불가. (확인 2026-12-21)</li>
+      <li><a href="https://call.nts.go.kr/call/qna/selectQnaInfo.do?ctgId=CTG11685&amp;mi=2787" target="_blank" rel="noopener">국세청 상담사례 「신고세액공제」</a> — 세대생략 할증 세액을 포함한 증여세산출세액에서 징수유예·공제·감면액을 공제한 금액의 3%, 재차증여 합산 시 (합산 증여세 산출세액 − 합산대상 증여재산의 종전 증여세 산출세액) × 3%. (확인 2026-12-21)</li>
+      <li><a href="https://call.nts.go.kr/call/qna/selectQnaInfo.do?ctgId=CTG11689&amp;mi=2787" target="_blank" rel="noopener">국세청 상담사례 「직계비속 할증과세」</a> — 부모 생존 시 할아버지가 손자에게 증여하면 산출세액의 30%(미성년이고 증여재산가액 20억원 초과 시 40%) 가산, 부모 사망 후에는 할증하지 않음. (확인 2026-12-21)</li>
+      <li><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7730" target="_blank" rel="noopener">국세청 「증여세 신고 안내 — 신고기한·신고세액공제·가산세」</a> — 신고기한은 증여일이 속하는 달의 말일부터 3개월, 기한 내 신고 시 3% 신고세액공제, 무신고 20%·과소신고 10%·납부지연 가산세, 홈택스 증여세 모의계산 경로. (확인 2026-12-21)</li>
+      <li><a href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1346298" target="_blank" rel="noopener">국세청 「현금 증여 간편신고」</a> — 10년 이내 동일인 증여세 과세가액 합계 1천만원 이상이면 합산, 기납부세액 한도 = 합산과세 시 산출세액 × 가산한 증여재산의 과세표준 ÷ 합산과세 시 과세표준, 혼인·출산 공제 통산 평생 1억원, '25.3.14. 이후 기타친족은 3촌 이내 인척·4촌 이내 혈족. (확인 2026-12-21)</li>
+      <li><a href="https://files-scs.pstatic.net/2024/06/14/d1MYXUqKXu/%EA%B5%AD%EC%84%B8%EC%B2%AD%20%EC%83%81%EC%86%8D%C2%B7%EC%A6%9D%EC%97%AC%20%EC%84%B8%EA%B8%88%EC%83%81%EC%8B%9D%E2%85%A1.pdf" target="_blank" rel="noopener">국세청 「상속·증여 세금상식 Ⅱ」 (2024. 6.)</a> — 증여재산공제 10년 한도·증여자 그룹, 혼인·출산 증여재산공제 평생 1억원 한도, 출산 공제는 출생일 이후 증여만 적용, 증여세 신고 안내. (확인 2026-12-21)</li>
+      <li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148924238" target="_blank" rel="noopener">기획재정부 「2024년 새해 이렇게 달라집니다」(정책브리핑, 2024. 1. 1.)</a> — 혼인신고일 전후 각 2년 또는 자녀 출생일부터 2년 이내 직계존속 증여 최대 1억원 공제, 기본공제 5,000만원과 별도, 혼인·출산 공제 통합 한도 1억원. (확인 2026-12-21)</li>
+      <li><a href="https://www.taxnet.co.kr/contents/practicecommentary/practicecommentary-detail?id=6450&amp;practiceCode=PG0020" target="_blank" rel="noopener">택스넷 실무해설 「2024년부터 새로 적용되는 혼인·출산 증여재산 공제」(2024. 2. 1.)</a> — 부모로부터 1억 5천만원까지 증여세 없이 증여 가능, 혼인·출산 통합 한도 1억원, 적용 시기 2024. 1. 1. 이후 증여분. (확인 2026-12-21)</li>
+      <li><a href="https://www.gov.kr/portal/service/serviceInfo/PTR000050479" target="_blank" rel="noopener">정부24 「(모의계산) 증여세 자동계산」</a> — 홈택스 증여세 간편계산·자동계산 안내(부동산·상장주식·기타재산), 홈택스 로그인 후 이용. (확인 2026-12-21)</li>
+      <li><a href="https://www.hometax.go.kr" target="_blank" rel="noopener">국세청 홈택스</a> — 증여세 모의계산·신고(세금신고 → 증여세 신고 → 재산평가하기·모의계산 → 증여세 자동계산). (확인 2026-12-21)</li>
+      <li><a href="https://www.nts.go.kr" target="_blank" rel="noopener">국세청</a> — 증여세 신고 안내·상담(국세상담센터 126). (확인 2026-12-21)</li>
+    </ul>
+    <p style="margin-bottom:0;font-size:13px;color:var(--muted)">
+      ※ 법령·기준은 개정될 수 있습니다. 증여·신고 직전에 국가법령정보센터와 국세청 홈택스에서 시행 중인 기준을 다시 확인하세요.
+    </p>
+  </div>
+
+  <h2>함께 보면 좋은 계산기</h2>
+  <div class="rel">
+    <a href="/yearend-tax-calculator/"><strong>2026 연말정산 환급액 계산기</strong><span>소득공제·세액공제를 반영한 예상 환급액·추가납부액</span></a>
+    <a href="/yearend-donation-insurance-calculator/"><strong>2026 연말정산 기부금·보장성보험 세액공제 계산기</strong><span>기부금 15%·30%와 보장성보험 100만원 한도</span></a>
+    <a href="/retirement-tax-calculator/"><strong>2026 퇴직소득세·세후 퇴직금 계산기</strong><span>근속연수공제·환산급여·연분연승과 IRP 이전 비교</span></a>
+    <a href="/salary-calculator/"><strong>연봉 실수령액 계산기</strong><span>2026년 4대보험료율과 소득세를 반영한 월 실수령액</span></a>
+    <a href="/car-acquisition-tax-calculator/"><strong>2026 자동차 취득세·등록비용 계산기</strong><span>취득세 7%·경차·전기차 감면과 등록비용</span></a>
+    <a href="/loan-calculator/"><strong>대출 이자 계산기</strong><span>원리금균등·원금균등 상환과 총 이자 비교</span></a>
+    <a href="/jeonse-wolse-conversion-calculator/"><strong>2026 전월세 전환율 계산기</strong><span>전세보증금·월세 전환과 법정 전환율</span></a>
+    <a href="/health-insurance-calculator/"><strong>2026 건강보험료 계산기 — 지역가입자·피부양자 판정</strong><span>소득·재산으로 보는 보험료와 피부양자 요건</span></a>
+  </div>
+
+  <h2>함께 보면 좋은 것 — 직접 만든 디지털 상품</h2>
+  <div class="rel">
+    <a href="https://bunkerfree2.gumroad.com/l/us-stock-tax-tracker-extension" target="_blank" rel="noopener"><strong>해외주식 양도세 &amp; 손익통산 250만원 트래커 (크롬 확장 · $5)</strong><span>증여받은 해외주식을 팔 때 양도세·손익통산을 기록 — 이 사이트 운영자 직접 제작(검로드).</span></a>
+    <a href="https://bunkerfree2.gumroad.com/l/2026-yearend-tax-planner-kr" target="_blank" rel="noopener"><strong>2026 연말정산 절세 플래너 — 체크리스트 + 자동 계산 엑셀 ($7)</strong><span>연말정산 공제 항목 점검 — 이 사이트 운영자 직접 제작(검로드).</span></a>
+    <a href="https://bunkerfree2.gumroad.com/l/dividend-tax-tracker-extension" target="_blank" rel="noopener"><strong>배당금 &amp; 금융소득 2,000만원 종합과세 트래커 (크롬 확장 · $5)</strong><span>증여·배당으로 늘어난 금융소득 관리 — 이 사이트 운영자 직접 제작(검로드).</span></a>
+    <a href="https://www.jaenung.net/view/129646" target="_blank" rel="noopener"><strong>미국주식 포트폴리오·양도소득세 자동계산 엑셀 템플릿 (재능넷 19,000원)</strong><span>증여받은 주식의 양도세 정리 — 이 사이트 운영자 직접 판매.</span></a>
+    <a href="https://www.jaenung.net/view/129645" target="_blank" rel="noopener"><strong>2026 자동화 가계부·월말결산 엑셀 템플릿 (재능넷 19,000원)</strong><span>증여 자금을 받은 뒤 가계 정리 — 이 사이트 운영자 직접 판매.</span></a>
+    <a href="/"><strong>희철리서치랩 생활·재테크 계산기 허브</strong><span>연봉 실수령액·연말정산·퇴직·정부지원금 등 계산기 31종을 한곳에서.</span></a>
+  </div>
+  <p class="affiliate-disclosure" style="margin-top:10px">
+    위 검로드·재능넷 상품은 이 사이트 운영자가 직접 제작·판매하는 상품이며 제휴 링크가 아닙니다. 가격·구성·환불 조건은 각 판매 페이지의 최신 안내를 확인하세요.
+  </p>
+
+  <h2>함께 많이 찾는 책</h2>
+  <div class="books">
+    <a class="book-card" href="https://link.coupang.com/a/jwFhJ48H1O" target="_blank" rel="noopener sponsored">
+      <span class="tag">세금·절세</span>
+      <h3>증여세·상속세 절세 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>증여재산 공제 한도와 혼인·출산 공제, 10년 합산 과세를 사례 중심으로 이해할 때 참고할 책을 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+    <a class="book-card" href="https://link.coupang.com/a/jwNBtv7N12" target="_blank" rel="noopener sponsored">
+      <span class="tag">재산 관리·노후</span>
+      <h3>가족 재산·노후 설계 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>자녀에게 재산을 넘겨주는 시기와 방법, 노후 자금과 연금을 함께 설계할 때 볼 책을 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+  </div>
+  <p class="affiliate-disclosure">
+    이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    위 링크는 특정 상품이 아닌 쿠팡 검색 결과로 연결되며, 가격·재고·배송 조건은 쿠팡에서 확인하세요.
+  </p>
+
+  <div class="ad-slot">광고 영역 (하단)</div>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="card faq" id="faq">
+    <h3>2026년 증여재산 공제 한도는 관계별로 얼마인가요?</h3>
+    <p>상속세 및 증여세법 제53조에 따라 배우자로부터 증여받으면 10년간 6억원, 직계존속으로부터 증여받으면 성년은 5천만원·미성년자는 2천만원, 직계비속으로부터 증여받으면 5천만원, 그 외 4촌 이내 혈족·3촌 이내 인척으로부터 증여받으면 1천만원을 증여세 과세가액에서 공제합니다. 이 금액은 수증자가 그 증여를 받기 전 10년 이내에 공제받은 금액과 합산해 적용하며, 증여자가 직계존속이면 그 배우자(수증자에게는 부모·계부모 등)도 같은 그룹으로 합산합니다.</p>
+    <h3>혼인·출산 증여재산 공제 1억원은 어떤 경우에 받을 수 있나요?</h3>
+    <p>거주자가 직계존속으로부터 혼인일(혼인관계증명서상 신고일) 전후 2년 이내 또는 자녀의 출생일·입양일부터 2년 이내에 증여를 받으면 제53조의 기본 공제와 별개로 1억원을 증여세 과세가액에서 추가로 공제합니다(상속세 및 증여세법 제53조의2). 2024년 1월 1일 이후 증여받은 분부터 적용되고, 혼인 공제와 출산 공제를 합한 생애 통합 한도는 1억원입니다.</p>
+    <h3>결혼하는 성인 자녀에게 부모가 세금 없이 얼마까지 증여할 수 있나요?</h3>
+    <p>혼인신고일 전후 2년 이내에 성인 자녀가 부모로부터 증여받으면 직계존속 증여재산 공제 5천만원과 혼인·출산 증여재산 공제 1억원을 합쳐 1억 5천만원까지 증여세가 0원입니다(과세최저한 499,999원을 더하면 1억 5,049만 9,999원까지). 신랑·신부가 각자 자기 부모로부터 받으면 부부 합계 3억원까지 공제됩니다. 다만 각자 10년 이내에 부모로부터 증여받아 공제를 쓴 적이 없어야 합니다.</p>
+    <h3>혼인 공제를 받은 뒤 출산하면 1억원을 더 받을 수 있나요?</h3>
+    <p>아니요. 혼인·출산 증여재산 공제는 혼인 공제와 출산·입양 공제를 합하여 생애 1억원이 한도입니다(제53조의2 제3항). 예를 들어 혼인 때 7천만원을 공제받았다면 출산 때는 남은 3천만원만 공제받을 수 있고, 둘째·셋째 출산도 출생 순서와 관계없이 한도가 남아 있으면 적용됩니다. 출산 공제는 출생일·입양신고일 이전의 증여에는 적용되지 않습니다.</p>
+    <h3>10년 안에 다시 증여하면 증여세는 어떻게 계산되나요?</h3>
+    <p>증여일 전 10년 이내에 동일인(증여자가 직계존속이면 그 배우자 포함)으로부터 받은 증여재산가액의 합계가 1천만원 이상이면 이번 증여재산가액에 합산해 과세가액을 계산합니다(제47조 제2항). 증여재산 공제도 10년 이내에 공제받은 금액과 합산해 한도를 적용하고, 이전에 납부하였거나 납부할 증여세액(증여 당시 증여세산출세액)은 산출세액에서 공제합니다(제58조).</p>
+    <h3>증여세 세율과 누진공제는 얼마인가요?</h3>
+    <p>증여세는 과세표준 1억원 이하 10%, 1억원 초과 5억원 이하 20%(누진공제 1천만원), 5억원 초과 10억원 이하 30%(6천만원), 10억원 초과 30억원 이하 40%(1억 6천만원), 30억원 초과 50%(4억 6천만원)의 5단계 초과누진세율을 적용합니다(제56조, 제26조). 과세표준이 50만원 미만이면 증여세를 부과하지 않습니다(제55조 제2항).</p>
+    <h3>세대생략 증여 할증은 얼마나 붙나요?</h3>
+    <p>수증자가 증여자의 자녀가 아닌 직계비속(손자녀 등)이면 증여세산출세액의 30%를 가산합니다. 수증자가 그런 직계비속이면서 미성년자이고 증여재산가액이 20억원을 초과하면 40%를 가산합니다(제57조). 다만 증여자의 최근친인 직계비속이 사망해 그 사망자의 최근친인 직계비속이 증여받는 대습 증여는 할증하지 않습니다.</p>
+    <h3>신고세액공제 3%는 어떤 경우에 받을 수 있나요?</h3>
+    <p>증여세 과세표준을 증여받은 날이 속하는 달의 말일부터 3개월 이내의 신고기한까지 신고하면 증여세산출세액(세대생략 할증 포함)에서 산출세액에서 공제·감면되는 금액을 뺀 금액의 3%를 신고세액공제로 받습니다(제68조, 제69조 제2항). 기한을 넘기면 3% 공제를 받지 못하고 무신고가산세 20%·과소신고가산세 10%와 납부지연 가산세가 붙을 수 있습니다.</p>
+    <h3>증여세 과세최저한 50만원은 무엇인가요?</h3>
+    <p>증여세 과세표준이 50만원 미만이면 증여세를 부과하지 않습니다(제55조 제2항). 예를 들어 직계존속 공제 5천만원을 받는 성인 자녀가 부모로부터 5,049만 9,999원까지 받으면 과세표준이 49만 9,999원이라 세금이 0원이지만, 5,050만원을 받으면 과세표준 50만원에 세율 10%를 적용한 5만원의 증여세가 나옵니다.</p>
+    <h3>부담부증여로 채무를 인수하면 증여세가 줄어드나요?</h3>
+    <p>증여재산에 담보된 채무를 수증자가 인수하면 그 채무액을 증여재산가액에서 빼고 증여세 과세가액을 계산합니다(제47조 제1항). 다만 배우자 간 또는 직계존비속 간 부담부증여는 채무를 인수하지 않은 것으로 추정하며(제47조 제3항), 국가·지방자치단체 채무 등 대통령령으로 정하는 객관적으로 인정되는 채무는 예외입니다. 채무 인수분은 증여자가 양도한 것으로 보아 양도소득세가 과세될 수 있습니다.</p>
+    <h3>미성년 자녀에게 증여하면 공제 한도가 얼마인가요?</h3>
+    <p>미성년자가 직계존속으로부터 증여받으면 증여재산 공제는 10년간 2천만원으로 성년(5천만원)보다 작습니다(제53조 제2호 단서). 다만 증여자가 부모라면 미성년자라는 이유만으로 할증되지 않으며, 조부모가 미성년 손자녀에게 증여하는 세대생략 증여는 산출세액의 30%, 증여재산가액이 20억원을 초과하면 40%를 가산합니다.</p>
+    <h3>이 계산기 결과대로 실제 증여세가 나오나요?</h3>
+    <p>이 계산기는 2026년 12월 21일 기준 상속세 및 증여세법 제26조·제47조·제53조·제53조의2·제55조·제56조·제57조·제58조·제68조·제69조와 같은 법 시행령 제46조의3을 바탕으로 한 참고용 모의 계산입니다. 실제 세액은 증여재산의 평가액·평가방법, 채무 인수 인정 여부, 10년 내 증여 이력, 세대생략 해당 여부 등에 따라 달라지므로 국세청 홈택스 증여세 모의계산이나 관할 세무서에서 최종 확인하세요.</p>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="푸터 메뉴">
+      <a href="/">홈</a>
+      <a href="/gift-tax-calculator/">증여세 면제한도·혼인·출산 공제 계산기</a>
+      <a href="/yearend-tax-calculator/">연말정산 환급액 계산기</a>
+      <a href="/yearend-donation-insurance-calculator/">기부금·보장성보험 세액공제</a>
+      <a href="/retirement-tax-calculator/">퇴직소득세 계산기</a>
+      <a href="/salary-calculator/">연봉 실수령액</a>
+      <a href="/car-acquisition-tax-calculator/">자동차 취득세 계산기</a>
+      <a href="/loan-calculator/">대출 이자 계산기</a>
+      <a href="/jeonse-wolse-conversion-calculator/">전월세 전환율 계산기</a>
+      <a href="/health-insurance-calculator/">건강보험료·피부양자 판정 계산기</a>
+      <a href="/about.html">사이트 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </nav>
+    <p>© 2026 희철리서치랩 · 생활·재테크 계산기 허브</p>
+    <p class="disclaimer">
+      이 페이지의 계산 결과는 일반적인 정보 제공을 위한 참고용 모의 계산이며, 국세청·세무서의 공식 안내나 세무·법률 자문이 아닙니다.
+      실제 세액은 증여재산의 평가액·평가방법, 채무 인수 인정 여부, 10년 내 증여 이력, 세대생략·대습 해당 여부에 따라 달라질 수 있습니다.
+      최종 확인은 국세청 홈택스(hometax.go.kr)·관할 세무서·국세상담센터(126)에서 하세요.
+    </p>
+    <p class="disclaimer">
+      이 사이트의 글·계산기·화면은 100% 직접 작성·제작한 것이며, 다른 사이트의 코드나 문구를 복제하지 않았습니다.
+      입력값은 브라우저 안에서만 계산되며 서버로 전송·저장되지 않습니다.
+    </p>
+    <p class="disclaimer">기준일 2026-12-21 · 배우자 6억원 · 직계존속 5,000만원(미성년 2,000만원) · 직계비속 5,000만원 · 기타친족 1,000만원 · 혼인·출산 1억원 · 세대생략 할증 30%/40% · 신고세액공제 3%</p>
+  </div>
+</footer>
+
+<script src="/gift-tax-calculator/calc.js"></script>
+</body>
+</html>
