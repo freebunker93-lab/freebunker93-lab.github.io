@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 종합부동산세(종부세) &amp; 1세대 1주택·고령자·장기보유 세액공제 계산기 | 기본공제 12억/9억·공정시장가액비율 60%·재산세 중복분 공제·세부담 상한 150%·농어촌특별세 20%</title>
+  <meta name="description" content="2026년 귀속 종합부동산세(종부세)를 현행 종합부동산세법(법률 제21224호) 제8조·제9조·제10조와 시행령 제2조의4·제4조의3·제5조, 지방세법 제111조로 계산하는 무료 계산기. 기본공제 1세대 1주택 12억원·일반 9억원, 공정시장가액비율 60%, 2주택 이하 0.5~2.7%·3주택 이상 0.5~5.0% 누진세율, 재산세 중복분 공제, 고령자 세액공제(20/30/40%)+장기보유 세액공제(20/40/50%, 합산 80% 한도), 세부담 상한(전년 대비 150%), 농어촌특별세 20%, 분납(250만원 초과), 부부 공동명의 vs 단독명의 비교, 2027년 개정법(법률 제22153호) 미리보기까지." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/comprehensive-real-estate-tax-calculator/" />
+  <meta property="og:title" content="2026 종합부동산세(종부세) &amp; 1세대 1주택·고령자·장기보유 세액공제 계산기" />
+  <meta property="og:description" content="기본공제 12억/9억 · 공정시장가액비율 60% · 2주택 이하 0.5~2.7%·3주택 이상 0.5~5.0% · 재산세 중복분 공제 · 고령자·장기보유 세액공제 합산 80% 한도 · 세부담 상한 150% · 농어촌특별세 20% · 공동명의 비교 · 2027 개정법 미리보기." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freebunker93-lab.github.io/comprehensive-real-estate-tax-calculator/" />
+  <meta property="og:site_name" content="희철리서치랩 생활·재테크 계산기" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Cpath d='M7 16l9-8 9 8v9h-6v-6h-6v6H7z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6977259248859342" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2026 종합부동산세(종부세) & 1세대 1주택·고령자·장기보유 세액공제 계산기",
+    "url": "https://freebunker93-lab.github.io/comprehensive-real-estate-tax-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko",
+    "description": "종합부동산세법(법률 제21224호, 2026.1.1. 시행) 제8조·제9조·제10조와 시행령 제2조의4·제4조의3·제5조, 지방세법 제110조·제111조·제111조의2, 농어촌특별세법 제5조를 반영해 2026년 귀속 주택분 종합부동산세(기본공제 1세대 1주택 12억원·일반 9억원, 공정시장가액비율 60%, 2주택 이하 0.5~2.7%·3주택 이상 0.5~5.0% 누진세율, 재산세 중복분 공제, 고령자 20/30/40%·장기보유 20/40/50% 세액공제 합산 80% 한도, 세부담 상한 150%, 농어촌특별세 20%, 분납)과 부부 공동명의 비교, 2027년 개정법(법률 제22153호) 미리보기를 계산하는 무료 계산기.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "publisher": { "@type": "Organization", "name": "희철리서치랩" }
+  }
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "2026년 종합부동산세 과세 대상은 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "과세기준일(매년 6월 1일) 현재 주택분 재산세의 납세의무자로서 국내 주택의 공시가격을 합산한 금액이 1세대 1주택자는 12억원, 그 밖의 개인은 9억원을 초과하면 주택분 종합부동산세 납세의무자가 됩니다(종합부동산세법 제8조 제1항). 법인 또는 법인으로 보는 단체는 기본공제 0원(일반 법인)이고, 공공주택사업자·공익법인 등은 개인과 같은 기본공제를 받습니다. 기본공제를 뺀 금액에 공정시장가액비율 60%를 곱한 금액이 과세표준입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "1세대 1주택자는 어떤 경우인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "거주자로서 세대원 중 1명만이 주택분 재산세 과세대상인 1주택만을 단독으로 소유한 경우 그 주택을 소유한 자를 1세대 1주택자로 봅니다(종합부동산세법 시행령 제2조의3). 부부가 공동으로 1주택만 소유한 경우에는 9월 16일부터 9월 30일까지 관할 세무서장에게 신청하면 공동명의 1주택자를 1세대 1주택자로 보아 계산할 수 있습니다(법 제10조의2). 부부가 각각 1채씩 소유하면 세대 전체로는 2주택이어서 1세대 1주택자가 아닙니다. 1주택과 일시적 2주택·상속주택·지방 저가주택을 함께 가진 경우 등 특례는 신청 요건을 확인해야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "기본공제는 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1세대 1주택자는 12억원, 제9조 제2항 제3호 세율이 적용되는 법인 외의 자(2주택 이상 다주택자 등)는 9억원, 제9조 제2항 제3호 세율이 적용되는 법인은 0원입니다(종합부동산세법 제8조 제1항). 2026년 12월 22일 공포된 개정법(법률 제22153호, 2027년 1월 1일 시행)부터는 1세대 1주택자의 경우 소유 주택에 거주하면 14억원, 거주하지 않으면 12억원으로 바뀝니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "공정시장가액비율은 몇 %인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026년 귀속 주택분 종합부동산세의 공정시장가액비율은 60%입니다(종합부동산세법 시행령 제2조의4 제1항, 2022년 이후 60%). 과세표준 = (주택 공시가격 합계 − 기본공제) × 60%로 계산합니다. 예를 들어 1세대 1주택자 공시가격 20억원이면 (20억원 − 12억원) × 60% = 과세표준 4억 8,000만원입니다. 2027년 1월 1일 시행 개정법은 공정시장가액비율의 법률상 하한을 60%에서 70%로 올렸습니다(시행령에서 실제 비율을 정합니다)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "종합부동산세 세율 구간을 알려주세요.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026년 현행 주택분 세율은 보유 주택 수에 따라 나뉩니다(종합부동산세법 제9조 제1항). 2주택 이하는 과세표준 3억원 이하 0.5%, 6억원 이하 0.7%, 12억원 이하 1.0%, 25억원 이하 1.3%, 50억원 이하 1.5%, 94억원 이하 2.0%, 94억원 초과 2.7%의 누진세율이고, 3주택 이상은 12억원 초과 구간부터 2.0%, 3.0%, 4.0%, 5.0%로 중과합니다. 12억원 이하 구간은 3주택 이상도 0.5%·0.7%·1.0%로 같습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "재산세 중복분 공제는 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "같은 주택에 재산세와 종합부동산세가 겹치므로 종부세 산출세액에서 주택분 재산세 중 종부세 과세표준에 대응하는 금액을 뺍니다(법 제9조 제3항, 시행령 제4조의3 제1항). 과세관청 계산 기준으로 공제할 재산세액 = 재산세로 부과된 세액(도시지역분·지방교육세 제외) × (종부세 과세표준 × 재산세 공정시장가액비율 × 0.4%) ÷ 주택을 합산하여 재산세 표준세율로 계산한 재산세 상당액입니다. 1세대 1주택 공시가격 20억원이면 재산세 297만원 기준으로 공제 86만 4,000원이 빠집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "고령자 세액공제와 장기보유 세액공제는 얼마나 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1세대 1주택자만 받습니다(종합부동산세법 제9조 제6항·제8항). 과세기준일 현재 만 60세 이상 65세 미만 20%, 65세 이상 70세 미만 30%, 70세 이상 40%의 고령자 공제율과, 해당 주택을 5년 이상 10년 미만 보유 20%, 10년 이상 15년 미만 40%, 15년 이상 50%의 장기보유 공제율을 더해 산출세액(재산세 중복분 공제 후)에 곱합니다. 두 공제는 공제율 합계 80%까지 중복 적용합니다(예: 65세 이상 30% + 10년 이상 40% = 70%)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "종부세 계산 순서는 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "① 공시가격 합계 − 기본공제 → × 공정시장가액비율 60% = 과세표준 ② 과세표준 × 세율 − 누진공제 = 산출세액 ③ 산출세액 − 재산세 중복분 공제 ④ 1세대 1주택자는 고령자·장기보유 세액공제(공제율 합계 80% 한도) ⑤ 세부담 상한(직전 연도 총세액의 150%) ⑥ 종합부동산세 결정세액 × 20% = 농어촌특별세. 납부할 세액은 종부세 + 농어촌특별세입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "세부담 상한은 어떻게 적용되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "해당 연도에 납부할 주택분 재산세액상당액과 주택분 종합부동산세액상당액의 합계가 직전 연도 그 주택에 부과된 총세액상당액의 150%를 초과하면 그 초과하는 세액은 없는 것으로 봅니다(종합부동산세법 제10조, 시행령 제5조). 직전 연도 세액은 올해 보유한 주택을 작년 6월 1일에도 보유한 것으로 보고 작년 법령(1세대 1주택자는 작년 과세기준일의 연령·보유기간)으로 다시 계산한 금액입니다. 법인(제9조 제2항 제3호 세율)에는 세부담 상한이 없습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "농어촌특별세는 얼마나 붙나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "종합부동산세를 납부할 의무가 있는 자는 종합부동산세액의 20%에 해당하는 농어촌특별세를 함께 납부합니다(농어촌특별세법 제5조). 2026년 기준 예를 들어 종부세가 56만 8,800원이면 농어촌특별세는 11만 3,760원이고, 납부할 세액 합계는 68만 2,560원입니다. 농어촌특별세는 세액공제 대상이 아니며, 분납할 때에도 종부세와 같은 비율로 분납할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "납부기한과 분납은 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "종합부동산세 납부기간은 매년 12월 1일부터 12월 15일까지입니다(종합부동산세법 제16조 제1항). 납부할 세액(농어촌특별세 제외)이 250만원을 초과하면 분납할 수 있는데, 250만원 초과 500만원 이하이면 250만원을 초과하는 금액, 500만원을 초과하면 세액의 50% 이하를 납부기한 경과일로부터 6개월 이내(다음 해 6월 15일)에 나눠 낼 수 있습니다(시행령 제16조). 분납하려면 납부기한까지 신청해야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "부부 공동명의와 단독명의 중 어느 쪽이 유리한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026년 현행 종합부동산세는 공동명의라도 신청하지 않으면 지분별로 각자 납세의무자로서 각자 9억원을 공제받고 2주택 이하 세율을 적용합니다(세액공제 없음). 반대로 공동명의 1주택 특례(법 제10조의2)를 신청하면 1세대 1주택자로 보아 12억원 공제와 고령자·장기보유 세액공제를 받습니다. 공시가격 18억원이라면 공동명의 각자 9억원 공제로 과세표준이 0원이 되어 종부세가 0원이지만, 단독명의는 12억원 공제 후 과세표준 3억 6,000만원이 발생합니다. 공시가격이 더 크면 고령·장기보유 공제를 받는 단독명의가 유리해질 수 있으니 위 명의 비교 계산기로 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2027년부터 종합부동산세가 어떻게 바뀌나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026년 12월 2일 국회를 통과해 12월 22일 공포된 종합부동산세법 개정법률(법률 제22153호)이 2027년 1월 1일 시행됩니다(토지분 제14조만 2028년 1월 1일 시행). ① 납세의무 기준: 1세대 1주택자 공시가격 합계 14억원, 그 외 9억원, 일반 법인 0원 ② 기본공제: 1세대 1주택 거주 14억원·비거주 12억원, 공동명의 1주택 거주 9억원·비거주 6억원, 그 외 개인 4억원 + 5억원 × (거주주택 가액 ÷ 주택가액 합계액) ③ 공정시장가액비율 법률 하한 60% → 70% ④ 2027년 귀속 2주택 이하 경과 세율표(6억 초과 12억 이하 1.3%, 12억 초과 25억 이하 1.5%, 25억 초과 50억 이하 2.0%, 50억 초과 94억 이하 2.7%, 94억 초과 3.5%) ⑤ 2028년 귀속부터 주택 수 구분을 없앤 단일 세율표(12억 초과 2.0% ~ 94억 초과 5.0%) ⑥ 1세대 1주택 세액공제는 보유기간 대신 거주기간 기준(2027년만 거주·보유 경과 공제 중 큰 값)이고 공제금액 한도 600만원(2027년 800만원)이 새로 생깁니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2027년 개정법의 장기 세액공제 경과규정은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2027년에 납세의무가 성립하는 분은 거주기간별 공제율(5년 20%, 10년 40%, 15년 50%)과 보유기간별 경과 공제율(5년 이상 10년 미만 10%, 10년 이상 15년 미만 20%, 15년 이상 25%) 중 큰 금액을 공제합니다(법률 제22153호 제9조 제8항·제9항). 2028년 이후에는 거주기간별 공제율만 적용되므로, 거주하지 않은 1세대 1주택자는 장기 세액공제를 받지 못합니다. 고령자 공제율(20·30·40%)은 그대로이고, 공제금액은 600만원(2027년 800만원) 한도입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2026년 귀속 종부세 납부기한이 이미 지났는데요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026년 귀속 종합부동산세 납부기간은 2026년 12월 1일부터 12월 15일까지였습니다(종합부동산세법 제16조 제1항). 기한을 넘기면 납부불성실 가산세가 미납세액의 1일당 0.022% 붙습니다(국세기본법 제47조의4). 아직 내지 않았다면 홈택스에서 종합부동산세를 조회해 가산세를 포함한 금액을 신고·납부하세요. 이 계산기의 금액은 고지서·홈택스의 확정 세액과 다를 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "일시적 2주택·상속주택·지방 저가주택 특례도 반영되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이 계산기는 반영하지 않았습니다. 1세대 1주택자가 1주택을 양도하기 전에 다른 주택을 대체취득해 일시적 2주택이 된 경우, 1주택과 상속주택을 함께 가진 경우, 1주택과 지방 저가주택을 함께 가진 경우 등은 9월 16일부터 9월 30일까지 신청하면 1세대 1주택자로 볼 수 있습니다(법 제8조 제4항·제5항). 합산배제 임대주택·사원용 주택·미분양주택도 주택 수와 공시가격 합산에서 빠지므로(법 제8조 제2항, 시행령 제3조·제4조) 해당되면 세무서 확인이 필요합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "재산세는 어떻게 추정하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이 계산기의 재산세 추정은 공시가격 × 재산세 공정시장가액비율(일반 60%, 2026년 1세대 1주택은 3억원 이하 43%·6억원 이하 44%·6억원 초과 45%) × 주택 재산세 표준세율(6천만원 이하 0.1%, 1억 5천만원 이하 0.15%, 3억원 이하 0.25%, 3억원 초과 0.4%)로 본세를 구하고, 참고로 도시지역분 0.14%와 지방교육세(재산세의 20%)를 따로 표시합니다(지방세법 제110조·제111조·제112조·제151조, 시행령 제109조). 시가표준액 9억원 이하 1세대 1주택은 특례세율(제111조의2)을 적용합니다. 과세표준상한(전년 대비 5%)·세부담 상한·조례에 따른 세율 가감·감면은 반영하지 않았으므로 실제 재산세 고지서의 본세를 직접 넣으면 더 정확합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "종합부동산세 납부유예 제도가 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1세대 1주택자(공동명의 1주택자 포함)로서 해당 연도 주택분 종합부동산세액이 100만원을 초과하고, 과세기준일 현재 만 60세 이상이거나 해당 주택을 5년 이상 보유한 자 중 직전 과세기간 총급여액 7천만원 이하(근로소득만 있거나 근로소득과 합산되지 않는 종합소득) 또는 종합소득금액 6천만원 이하인 자가 납부기한 만료 3일 전까지 담보를 제공하고 신청하면 납부를 미룰 수 있습니다(종합부동산세법 제20조의2). 2027년 개정법부터는 소득 기준이 총급여 8천만원·종합소득금액 7천만원으로 완화되고, 만 65세 이상·10년 이상 거주·세 부담이 소득의 10% 이상인 경우도 추가됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이 계산기가 반영하지 않는 것은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "법인·공익법인·공공주택사업자의 세율과 세부담 상한 배제, 합산배제 임대주택, 1세대 1주택 특례(일시적 2주택·상속주택·지방 저가주택·동거봉양 등), 공동명의 1주택 특례 신청 결과(별도 명의 비교 계산기로 확인), 토지분 종합합산·별도합산 종부세, 재산세 과세표준상한·세부담 상한·조례 세율 가감·감면, 납부유예·분납 신청 자격 판정, 가산세는 반영하지 않았습니다. 실제 세액은 홈택스(hometax.go.kr) 종합부동산세 조회·모의계산과 관할 세무서에서 확인하세요."
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+    .tool, .card { word-break: keep-all; }
+    h1, h2, h3, .hero .lead, .faq p, .card li, .card p { word-break: keep-all; overflow-wrap: break-word; }
+    [hidden] { display: none !important; }
+    .tool { background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow); margin-bottom:18px; }
+    .tool h2 { margin-top:0; }
+    .field { margin-bottom:16px; }
+    .field label.lbl { display:block; font-size:13px; font-weight:700; color:#374151; margin-bottom:6px; }
+    .hint { font-size:12px; color:var(--muted); margin-top:5px; line-height:1.55; }
+    .money { position:relative; }
+    .money input { width:100%; padding:12px 44px 12px 13px; border:1px solid #d1d5db; border-radius:11px; font-size:17px; font-weight:700; letter-spacing:-0.01em; }
+    .money .unit { position:absolute; right:13px; top:50%; transform:translateY(-50%); font-size:14px; color:var(--muted); font-weight:600; }
+    input[type="text"], input[type="number"], input[type="date"], select { width:100%; padding:11px 12px; border:1px solid #d1d5db; border-radius:11px; font-size:15px; background:#fff; color:var(--text); }
+    input:disabled, select:disabled { background:#f3f4f6; color:#6b7280; }
+    input:focus, select:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(29,78,216,.12); }
+    .chips { display:flex; gap:8px; flex-wrap:wrap; margin-top:9px; }
+    .hero .chips { margin-top:14px; }
+    .hero .chips span { background:#fff; border:1px solid #c7d5ee; color:#1d4ed8; font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:999px; }
+    .grid2 { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; }
+    .grid3 { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; }
+    @media (max-width:720px){ .grid2, .grid3 { grid-template-columns:1fr; } }
+    .subhead { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:800; color:var(--primary-dark); margin:22px 0 12px; padding-top:16px; border-top:1px dashed var(--border); }
+    .subhead:first-of-type { margin-top:4px; padding-top:0; border-top:0; }
+    .subhead .no { width:22px; height:22px; border-radius:50%; background:var(--primary); color:#fff; font-size:12px; display:inline-flex; align-items:center; justify-content:center; flex:none; }
+    .result-hero { background:linear-gradient(135deg,#1e3a8a,#2563eb); color:#fff; border-radius:16px; padding:24px; margin-bottom:16px; }
+    .result-hero.y27 { background:linear-gradient(135deg,#5b21b6,#7c3aed); }
+    .result-hero .cap { font-size:13px; opacity:.85; }
+    .result-hero .big { font-size:28px; font-weight:800; letter-spacing:-0.035em; line-height:1.25; margin:2px 0 6px; word-break:keep-all; }
+    .result-hero .sub { font-size:13.5px; opacity:.92; line-height:1.6; }
+    .result-hero .mini { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-top:18px; }
+    .result-hero .mini div { background:rgba(255,255,255,.13); border-radius:11px; padding:10px 12px; }
+    .result-hero .mini .k { font-size:11.5px; opacity:.85; }
+    .result-hero .mini .v { font-size:16px; font-weight:800; margin-top:2px; }
+    @media (max-width:620px){ .result-hero .big { font-size:21px; } .result-hero .mini { grid-template-columns:1fr 1fr; } .result-hero .mini .v { font-size:13.5px; letter-spacing:-0.03em; } }
+    table.detail th:first-child, table.detail td:first-child { width:auto; }
+    table.detail td.num { text-align:right; font-weight:700; white-space:nowrap; }
+    table.detail { min-width:640px; }
+    .table-scroll { overflow-x:auto; }
+    @media (max-width:620px){
+      table th, table td { padding:9px 6px; font-size:12.5px; }
+      table.detail td.num { font-size:12px; }
+      .scroll-hint { display:block; }
+    }
+    .scroll-hint { display:none; font-size:12px; color:var(--muted); margin:-6px 0 10px; }
+    tr.total-row th, tr.total-row td { background:#f3f6fb; font-weight:800; }
+    .note-mini { font-size:12.5px; color:var(--muted); margin-top:12px; word-break:keep-all; }
+    .faq h3 { font-size:15.5px; margin:18px 0 5px; }
+    .faq p { font-size:14px; color:#4b5563; margin:0; }
+    .rel { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    @media (max-width:620px){ .rel { grid-template-columns:1fr; } }
+    .rel a { display:block; background:#fff; border:1px solid var(--border); border-radius:14px; padding:16px; }
+    .rel a:hover { border-color:#c7d5ee; text-decoration:none; }
+    .rel strong { display:block; font-size:15px; margin-bottom:3px; }
+    .rel span { font-size:13px; color:var(--muted); }
+    .disclaimer-box {
+      word-break: keep-all;
+      border:1px solid #f3d9a4; border-left:5px solid var(--warn); background:var(--warn-soft);
+      border-radius:0 12px 12px 0; padding:14px 16px; margin:0 0 18px; font-size:13.5px; color:#5b4a20;
+    }
+    .disclaimer-box strong { display:block; color:#8a5a06; font-size:14px; margin-bottom:3px; }
+    .disclaimer-box span { display:block; margin-top:6px; font-size:12.5px; color:#7a6a45; }
+    .badge { display:inline-block; font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:999px; background:#eef2ff; color:#3730a3; margin-left:6px; vertical-align:middle; }
+    .stat-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:16px; }
+    @media (max-width:620px){ .stat-row { grid-template-columns:1fr 1fr; } }
+    .stat { background:#fff; border:1px solid var(--border); border-radius:12px; padding:12px 14px; }
+    .stat .k { font-size:11.5px; color:var(--muted); font-weight:700; }
+    .stat .v { font-size:16.5px; font-weight:800; margin-top:3px; letter-spacing:-0.02em; }
+    .btn-reset { margin-top:6px; border:1px solid #c7d5ee; background:#fff; color:var(--primary); font-size:12.5px; font-weight:700; padding:7px 13px; border-radius:999px; cursor:pointer; }
+    .btn-reset:hover { background:var(--primary-soft); }
+    .btn-preset { margin-top:6px; border:1px solid #c7d5ee; background:#fff; color:#1e3a8a; font-size:12.5px; font-weight:700; padding:7px 13px; border-radius:999px; cursor:pointer; }
+    .btn-preset:hover { background:var(--primary-soft); }
+    .btn-act { margin:12px 8px 0 0; border:1px solid var(--primary); background:var(--primary); color:#fff; font-size:13px; font-weight:700; padding:9px 15px; border-radius:10px; cursor:pointer; }
+    .btn-act.secondary { background:#fff; color:var(--primary); }
+    .btn-act:hover { opacity:.92; }
+    a, .formula { overflow-wrap:break-word; }
+    .src-list li { margin-bottom:8px; }
+    .formula { background:#f8fafc; border:1px solid var(--border); border-radius:11px; padding:12px 14px; font-size:13px; line-height:1.8; margin:0 0 14px; }
+    .ex-box { border:1px dashed #c7d5ee; border-radius:12px; padding:14px 16px; background:#fbfcff; margin:0 0 14px; }
+    .ex-box h3 { margin:0 0 6px; font-size:15px; }
+    .ex-box ul { margin:0; padding-left:18px; font-size:13.5px; line-height:1.75; }
+    .warn { border:1px solid #c7d5ee; background:#f8fafc; border-radius:12px; padding:14px 16px; font-size:13.5px; line-height:1.65; color:#374151; word-break:keep-all; }
+    .warn.elig-ok { border-color:#a7e3c4; background:#ecfdf5; color:#065f46; }
+    .warn strong { font-size:14px; }
+    .preset-row { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:12px; }
+    .preset-row .lbl2 { font-size:12.5px; font-weight:700; color:var(--muted); }
+    #chartBox { background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding:14px 16px; margin-bottom:14px; }
+    #chartBox .lg { display:flex; flex-wrap:wrap; gap:14px; margin-top:9px; font-size:12.5px; color:#374151; }
+    #chartBox .lg-item { display:inline-flex; align-items:center; gap:6px; }
+    #chartBox .lg-item i { display:inline-block; width:11px; height:11px; border-radius:3px; }
+    .sc-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-bottom:14px; }
+    @media (max-width:720px){ .sc-grid { grid-template-columns:1fr; } }
+    .sc-card { border:1px solid var(--border); border-radius:14px; padding:14px 16px; background:#fff; }
+    .sc-card h3 { margin:0 0 4px; font-size:14.5px; }
+    .sc-card .v { font-size:20px; font-weight:800; letter-spacing:-0.02em; }
+    .sc-card .s { font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.55; }
+    .sc-card.win { border-color:#059669; background:#ecfdf5; }
+    @media print {
+      .site-header, .site-footer, .ad-slot, .rel, .books, .affiliate-disclosure, .preset-row, #resetBtn, .btn-act { display:none !important; }
+      body { background:#fff; }
+      .wrap { max-width:none; padding:0; }
+      .tool, .card { box-shadow:none; break-inside:avoid; }
+      .result-hero { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>희철리서치랩</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/housing-acquisition-tax-calculator/">주택 취득세 계산기</a>
+      <a href="/property-capital-gains-tax-calculator/">양도세 계산기</a>
+      <a href="/comprehensive-real-estate-tax-calculator/" aria-current="page">종부세 계산기</a>
+      <a href="/inheritance-tax-calculator/">상속세 계산기</a>
+      <a href="/gift-tax-calculator/">증여세 면제한도</a>
+      <a href="/yearend-tax-calculator/">연말정산 환급액</a>
+      <a href="/retirement-tax-calculator/">퇴직소득세</a>
+      <a href="/salary-calculator/">연봉 실수령액</a>
+      <a href="/health-insurance-calculator/">건강보험료·피부양자</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">2026년 귀속 · 종합부동산세법 [법률 제21224호, 2026.1.1. 시행] 제8조·제9조·제10조 · 시행령 제2조의4·제4조의3·제5조 · 지방세법 제111조 · 기준일 2026-12-23 · 무료</span>
+    <h1>2026 종합부동산세(종부세) &amp; 1세대 1주택·고령자·장기보유 세액공제 계산기 — 기본공제 12억/9억 · 공정시장가액비율 60% · 재산세 중복분 공제 · 세부담 상한 150% · 농어촌특별세 20%</h1>
+    <p class="lead">
+      매년 12월에 고지되는 <strong>종합부동산세(종부세)</strong>를 <strong>2026년 현행 종합부동산세법</strong>으로 계산합니다.
+      주택 수와 공시가격, 나이, 보유기간, (선택) 재산세 고지서의 본세와 전년도 총세액을 넣으면
+      <strong>기본공제</strong>(1세대 1주택 12억원 · 일반 9억원), <strong>공정시장가액비율 60%</strong>,
+      <strong>누진세율</strong>(2주택 이하 0.5~2.7% · 3주택 이상 0.5~5.0%),
+      <strong>재산세 중복분 공제</strong>, <strong>고령자 세액공제(20/30/40%) + 장기보유 세액공제(20/40/50%, 합산 80% 한도)</strong>,
+      <strong>세부담 상한(전년 대비 150%)</strong>, <strong>농어촌특별세 20%</strong>, <strong>분납 안내</strong>까지
+      <strong>종부세 · 농어촌특별세 · 합계</strong>를 한눈에 보여 줍니다.
+      <strong>부부 공동명의 vs 단독명의 비교</strong>와 <strong>2027년 개정법(법률 제22153호) 미리보기</strong>도 함께 제공합니다.
+    </p>
+    <div class="chips">
+      <span>기본공제 1세대 1주택 12억원</span>
+      <span>일반 9억원</span>
+      <span>공정시장가액비율 60%</span>
+      <span>2주택 이하 0.5~2.7%</span>
+      <span>3주택 이상 0.5~5.0%</span>
+      <span>재산세 중복분 공제</span>
+      <span>고령자 20/30/40%</span>
+      <span>장기보유 20/40/50% · 합산 80% 한도</span>
+      <span>세부담 상한 150%</span>
+      <span>농어촌특별세 20%</span>
+      <span>분납 250만원 초과</span>
+      <span>납부기한 12.1~12.15</span>
+    </div>
+  </section>
+
+  <div class="disclaimer-box" role="note">
+    <strong>⚠ 참고용 모의 계산입니다 · 세무·법률 자문이 아닙니다</strong>
+    이 계산기는 <strong style="display:inline">2026년 12월 23일 기준</strong> 종합부동산세법(법률 제21224호, 2026. 1. 1. 시행) 제8조·제9조·제10조·제10조의2·제16조·제20조의2, 종합부동산세법 시행령(대통령령 제36878호, 2026. 12. 3. 시행) 제2조의4·제4조의3·제5조·제16조, 지방세법(법률 제21308호, 2026. 7. 1. 시행) 제110조·제111조·제111조의2·제112조·제151조와 시행령 제109조·제109조의2, 농어촌특별세법 제5조, 2026. 12. 22. 공포된 종합부동산세법 일부개정법률(법률 제22153호, 2027. 1. 1. 시행)로 만든 추정치이며
+    <strong style="display:inline">홈택스·세무서의 공식 안내나 세무사 자문이 아닙니다.</strong>
+    합산배제 임대주택, 1세대 1주택 특례(일시적 2주택·상속주택·지방 저가주택 등), 법인 세율, 토지분 종부세, 재산세 과세표준상한·세부담 상한·조례 가감·감면, 납부유예 자격, 가산세는 반영하지 않았습니다.
+    실제 세액은 과세기준일(2026. 6. 1.) 현재 주택 수와 공시가격, 6월 1일 만 나이·보유기간, 재산세 고지서에 따라 달라집니다.
+    <span>최종 확인은 홈택스(hometax.go.kr) 종합부동산세 조회·납부와 관할 세무서에서 하세요.</span>
+  </div>
+
+  <div class="ad-slot">광고 영역 (상단)</div>
+
+  <div class="stat-row">
+    <div class="stat"><div class="k">기본공제 (제8조①)</div><div class="v">1세대 1주택 12억 · 일반 9억</div></div>
+    <div class="stat"><div class="k">공정시장가액비율 (시행령 §2의4)</div><div class="v">60%</div></div>
+    <div class="stat"><div class="k">세율 (제9조①)</div><div class="v">2주택 이하 0.5~2.7%</div></div>
+    <div class="stat"><div class="k">3주택 이상 중과 (제9조①2호)</div><div class="v">0.5 ~ 5.0%</div></div>
+  </div>
+
+  <!-- ① 종합부동산세 계산 -->
+  <section class="tool" id="tool-cet">
+    <h2 style="margin-top:0"><span class="badge">①</span> 2026년 귀속 종합부동산세 계산 — 기본공제 · 누진세율 · 재산세 중복분 공제 · 고령자·장기보유 세액공제 · 세부담 상한 · 농어촌특별세</h2>
+
+    <div class="preset-row">
+      <span class="lbl2">예시 불러오기:</span>
+      <button type="button" class="btn-preset" data-preset="p1">① 1세대 1주택 20억 · 66세·12년 (기본)</button>
+      <button type="button" class="btn-preset" data-preset="p2">② 공제 0% (세액공제 없음)</button>
+      <button type="button" class="btn-preset" data-preset="p3">③ 70세·15년 (80% 한도)</button>
+      <button type="button" class="btn-preset" data-preset="p4">④ 3주택 이상 중과 (25억)</button>
+      <button type="button" class="btn-preset" data-preset="p5">⑤ 세부담 상한 적용</button>
+      <button type="button" class="btn-preset" data-preset="p6">⑥ 재산세 고지서 직접 입력</button>
+      <button type="button" class="btn-reset" id="resetBtn">초기 예시로 되돌리기</button>
+    </div>
+
+    <div class="subhead"><span class="no">1</span> 주택 유형 · 공시가격 (2026. 1. 1. 공시)</div>
+    <div class="grid3">
+      <div class="field">
+        <label class="lbl" for="houseType">납세의무자 유형</label>
+        <select id="houseType">
+          <option value="one" selected>1세대 1주택 (기본공제 12억 · 세액공제 · 재산세 43~45%)</option>
+          <option value="two">2주택 이하 일반 (기본공제 9억 · 0.5~2.7%)</option>
+          <option value="three">3주택 이상 (기본공제 9억 · 0.5~5.0% 중과)</option>
+        </select>
+        <p class="hint">1세대 1주택자: 거주자로서 세대원 중 1명이 재산세 과세대상 1주택만 단독 소유(시행령 제2조의3). 부부가 각각 1채를 소유하면 1세대 1주택자가 아닙니다.</p>
+      </div>
+      <div class="field" id="houseRow1">
+        <label class="lbl" for="price1">주택 1 공시가격</label>
+        <div class="money"><input id="price1" class="money-input" type="text" inputmode="numeric" value="2,000,000,000" /><span class="unit">원</span></div>
+        <p class="hint">공동주택가격·개별주택가격(매매가 아님)</p>
+      </div>
+      <div class="field" id="houseRow2" hidden>
+        <label class="lbl" for="price2">주택 2 공시가격</label>
+        <div class="money"><input id="price2" class="money-input" type="text" inputmode="numeric" value="0" /><span class="unit">원</span></div>
+        <p class="hint">없으면 0원</p>
+      </div>
+      <div class="field" id="houseRow3" hidden>
+        <label class="lbl" for="price3">주택 3 공시가격</label>
+        <div class="money"><input id="price3" class="money-input" type="text" inputmode="numeric" value="0" /><span class="unit">원</span></div>
+        <p class="hint">없으면 0원</p>
+      </div>
+      <div class="field" id="houseRow4" hidden>
+        <label class="lbl" for="price4">주택 4 공시가격</label>
+        <div class="money"><input id="price4" class="money-input" type="text" inputmode="numeric" value="0" /><span class="unit">원</span></div>
+        <p class="hint">없으면 0원</p>
+      </div>
+      <div class="field" id="houseRow5" hidden>
+        <label class="lbl" for="price5">주택 5 공시가격</label>
+        <div class="money"><input id="price5" class="money-input" type="text" inputmode="numeric" value="0" /><span class="unit">원</span></div>
+        <p class="hint">없으면 0원 (5채 초과는 합산해서 입력)</p>
+      </div>
+    </div>
+
+    <div class="subhead"><span class="no">2</span> 1세대 1주택자 고령자 · 장기보유 세액공제 (과세기준일 2026. 6. 1. 기준)</div>
+    <div class="grid2">
+      <div class="field">
+        <label class="lbl" for="age">연령 (만 나이)</label>
+        <select id="age">
+          <option value="0" selected>만 60세 미만 (0%)</option>
+          <option value="20">만 60세 이상 ~ 65세 미만 (20%)</option>
+          <option value="30">만 65세 이상 ~ 70세 미만 (30%)</option>
+          <option value="40">만 70세 이상 (40%)</option>
+        </select>
+        <p class="hint">재산세 납부유예·종부세 납부유예 요건과는 별개입니다.</p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="hold">보유기간</label>
+        <select id="hold">
+          <option value="0" selected>5년 미만 (0%)</option>
+          <option value="20">5년 이상 ~ 10년 미만 (20%)</option>
+          <option value="40">10년 이상 ~ 15년 미만 (40%)</option>
+          <option value="50">15년 이상 (50%)</option>
+        </select>
+        <p class="hint" id="ageHoldNote">과세기준일(6월 1일) 현재 만 나이와 보유기간으로 고릅니다.</p>
+      </div>
+    </div>
+    <p class="note-mini">※ 고령자 공제율 + 장기보유 공제율은 합계 80%까지 중복 적용합니다(제9조 제5항). 상속주택(피상속인의 취득일), 증여주택(등기접수일), 재개발·재건축(멸실주택 취득일) 등 취득시기 계산은 별도 규정을 따릅니다.</p>
+
+    <div class="subhead"><span class="no">3</span> 선택 입력 — 재산세 고지서 본세 · 전년도 총세액</div>
+    <div class="grid2">
+      <div class="field">
+        <label class="lbl" for="propActual">올해 주택분 재산세 (본세 합계, 선택)</label>
+        <div class="money"><input id="propActual" class="money-input" type="text" inputmode="numeric" value="0" /><span class="unit">원</span></div>
+        <p class="hint">고지서의 재산세 본세만 입력하세요(도시지역분·지방교육세 제외). 0원이면 공시가격·표준세율로 자동 추정합니다.</p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="prevTotal">전년도 총세액 (재산세 + 종부세, 선택)</label>
+        <div class="money"><input id="prevTotal" class="money-input" type="text" inputmode="numeric" value="0" /><span class="unit">원</span></div>
+        <p class="hint">넣으면 세부담 상한(전년 총세액 × 150%)을 적용합니다. 0원이면 상한 미적용. 법인의 2.7%·5.0% 세율에는 상한이 없습니다.</p>
+      </div>
+    </div>
+
+    <div class="result-hero" id="resHero">
+      <div class="cap" id="resCap">2026년 귀속 종합부동산세 + 농어촌특별세</div>
+      <div class="big" id="resBig">—</div>
+      <div class="sub" id="resSub"></div>
+      <div class="mini">
+        <div><div class="k">과세표준</div><div class="v" id="miniBase">—</div></div>
+        <div><div class="k">적용 세율 구간</div><div class="v" id="miniType">—</div></div>
+        <div><div class="k">재산세 중복분 공제</div><div class="v" id="miniProp">—</div></div>
+        <div><div class="k">1세대 1주택 세액공제</div><div class="v" id="miniCredit">—</div></div>
+      </div>
+    </div>
+
+    <div class="warn" id="resMsg" style="margin-top:6px"></div>
+
+    <h3>세금 구성비</h3>
+    <div id="chartBox"></div>
+
+    <h3>종합부동산세 계산 내역</h3>
+    <span class="scroll-hint">← 표를 좌우로 밀면 전체 열이 보입니다.</span>
+    <div class="table-scroll">
+      <table class="detail">
+        <tbody id="detailBody"></tbody>
+      </table>
+    </div>
+    <button type="button" class="btn-act" id="printBtn">인쇄 / PDF로 저장</button>
+    <button type="button" class="btn-act secondary" id="csvBtn">CSV 저장</button>
+    <p class="note-mini">
+      ※ 원 미만은 버립니다. 과세표준 = (공시가격 합계 − 기본공제) × 60%. 산출세액 = 과세표준 × 세율 − 누진공제.
+      재산세 중복분 공제 = 부과된 주택분 재산세(도시지역분·지방교육세 제외) × (종부세 과세표준 × 재산세 공정시장가액비율 × 0.4%) ÷ 주택을 합산하여 재산세 표준세율로 계산한 재산세 상당액(시행령 제4조의3 제1항, 과세관청 계산 기준).
+      1세대 1주택 세액공제 = (산출세액 − 재산세 공제) × (고령자 공제율 + 장기보유 공제율, 합계 80% 한도).
+      세부담 상한 = (재산세 + 종부세)이 직전 연도 총세액상당액 × 150%를 넘는 초과액을 공제(법 제10조).
+      농어촌특별세 = 종합부동산세 결정세액 × 20%(농어촌특별세법 제5조). 납부기한은 2026. 12. 1.~12. 15., 종부세 250만원 초과 시 분납 가능(납부기한 후 6개월 이내).
+      이 계산기는 합산배제 임대주택·1세대 1주택 특례·법인·토지분·재산세 과세표준상한을 반영하지 않았습니다.
+    </p>
+  </section>
+
+  <div class="ad-slot">광고 영역 (중단)</div>
+
+  <h2>2026년 종합부동산세 기준값 한눈에 보기</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>항목</th><th>2026년 기준 (확인일 2026-12-23)</th><th>근거</th></tr></thead>
+        <tbody>
+          <tr><td>과세기준일 · 납세의무자</td><td>매년 <strong>6월 1일</strong> 현재 주택분 재산세 납세의무자. 공시가격 합계 <strong>1세대 1주택 12억원 · 그 외 9억원 초과</strong> (일반 법인 0원)</td><td>법 제7조 제1항, 제8조 제1항</td></tr>
+          <tr><td>과세표준</td><td>(주택 공시가격 합계 − 기본공제) × <strong>공정시장가액비율 60%</strong></td><td>제8조 제1항, 시행령 제2조의4 제1항</td></tr>
+          <tr><td>기본공제</td><td><strong>1세대 1주택자 12억원</strong> · 그 외 개인 <strong>9억원</strong> · 일반 법인 0원</td><td>제8조 제1항 제1호·제2호·제3호</td></tr>
+          <tr><td>세율 — 2주택 이하</td><td>3억 이하 0.5% · 6억 이하 0.7% · 12억 이하 1.0% · 25억 이하 1.3% · 50억 이하 1.5% · 94억 이하 2.0% · 94억 초과 <strong>2.7%</strong></td><td>제9조 제1항 제1호</td></tr>
+          <tr><td>세율 — 3주택 이상 (중과)</td><td>12억 이하까지는 0.5%·0.7%·1.0%, 25억 이하 <strong>2.0%</strong> · 50억 이하 <strong>3.0%</strong> · 94억 이하 <strong>4.0%</strong> · 94억 초과 <strong>5.0%</strong></td><td>제9조 제1항 제2호</td></tr>
+          <tr><td>재산세 중복분 공제</td><td>재산세(본세) × (종부세 과세표준 × 재산세 공정시장가액비율 × 0.4%) ÷ 주택을 합산하여 재산세 표준세율로 계산한 재산세 상당액</td><td>제9조 제3항, 시행령 제4조의3 제1항</td></tr>
+          <tr><td>고령자 세액공제 (1세대 1주택)</td><td>만 60세 이상 65세 미만 <strong>20%</strong> · 65세 이상 70세 미만 <strong>30%</strong> · 70세 이상 <strong>40%</strong></td><td>제9조 제6항</td></tr>
+          <tr><td>장기보유 세액공제 (1세대 1주택)</td><td>5년 이상 10년 미만 <strong>20%</strong> · 10년 이상 15년 미만 <strong>40%</strong> · 15년 이상 <strong>50%</strong> · 고령자 공제와 합산 <strong>80% 한도</strong></td><td>제9조 제5항·제8항</td></tr>
+          <tr><td>세부담 상한</td><td>올해 (재산세 + 종부세)이 직전 연도 총세액상당액의 <strong>150%</strong> 초과 시 초과액 없음. 법인(제9조②3호 세율) 제외</td><td>제10조, 시행령 제5조</td></tr>
+          <tr><td>농어촌특별세</td><td>종합부동산세액의 <strong>20%</strong></td><td>농어촌특별세법 제5조</td></tr>
+          <tr><td>납부기간 · 분납</td><td><strong>12월 1일 ~ 12월 15일</strong>. 종부세 250만원 초과 시 분납(250~500만: 250만 초과금액, 500만 초과: 50% 이하, 납부기한 후 6개월 이내)</td><td>제16조 제1항, 제20조, 시행령 제16조</td></tr>
+          <tr><td>2027년 개정법 (법률 제22153호)</td><td>2027. 1. 1. 시행 — 납세의무 기준 1세대 1주택 <strong>14억원</strong> · 기본공제 거주 <strong>14억원</strong>/비거주 12억원 · 공정시장가액비율 하한 <strong>70%</strong> · 2주택 이하 경과 세율표(최고 3.5%) · 2028년부터 단일 세율표(최고 5.0%) · 세액공제 거주기간 기준 + 한도 600만원(2027년 800만원)</td><td>법률 제22153호(2026. 12. 22. 공포), 부칙 제1조·제2조</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2>종합부동산세 세율표 (2026년 현행)</h2>
+  <div class="card">
+    <h3>2주택 이하 — 일반 누진세율 (제9조 제1항 제1호)</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>과세표준</th><th>세율</th><th>산출세액</th><th>누진공제</th></tr></thead>
+        <tbody>
+          <tr><td>3억원 이하</td><td>0.5%</td><td>과세표준 × 0.5%</td><td>0원</td></tr>
+          <tr><td>3억원 초과 ~ 6억원 이하</td><td>0.7%</td><td>150만원 + (3억원 초과분 × 0.7%)</td><td>60만원</td></tr>
+          <tr><td>6억원 초과 ~ 12억원 이하</td><td>1.0%</td><td>360만원 + (6억원 초과분 × 1.0%)</td><td>240만원</td></tr>
+          <tr><td>12억원 초과 ~ 25억원 이하</td><td>1.3%</td><td>960만원 + (12억원 초과분 × 1.3%)</td><td>600만원</td></tr>
+          <tr><td>25억원 초과 ~ 50억원 이하</td><td>1.5%</td><td>2,650만원 + (25억원 초과분 × 1.5%)</td><td>1,100만원</td></tr>
+          <tr><td>50억원 초과 ~ 94억원 이하</td><td>2.0%</td><td>6,400만원 + (50억원 초과분 × 2.0%)</td><td>3,600만원</td></tr>
+          <tr><td>94억원 초과</td><td>2.7%</td><td>1억 5,200만원 + (94억원 초과분 × 2.7%)</td><td>1억 180만원</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:18px">3주택 이상 — 중과 누진세율 (제9조 제1항 제2호)</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>과세표준</th><th>세율</th><th>산출세액</th><th>누진공제</th></tr></thead>
+        <tbody>
+          <tr><td>3억원 이하</td><td>0.5%</td><td>과세표준 × 0.5%</td><td>0원</td></tr>
+          <tr><td>3억원 초과 ~ 6억원 이하</td><td>0.7%</td><td>150만원 + (3억원 초과분 × 0.7%)</td><td>60만원</td></tr>
+          <tr><td>6억원 초과 ~ 12억원 이하</td><td>1.0%</td><td>360만원 + (6억원 초과분 × 1.0%)</td><td>240만원</td></tr>
+          <tr><td>12억원 초과 ~ 25억원 이하</td><td>2.0%</td><td>960만원 + (12억원 초과분 × 2.0%)</td><td>1,440만원</td></tr>
+          <tr><td>25억원 초과 ~ 50억원 이하</td><td>3.0%</td><td>3,560만원 + (25억원 초과분 × 3.0%)</td><td>3,940만원</td></tr>
+          <tr><td>50억원 초과 ~ 94억원 이하</td><td>4.0%</td><td>1억 1,060만원 + (50억원 초과분 × 4.0%)</td><td>8,940만원</td></tr>
+          <tr><td>94억원 초과</td><td>5.0%</td><td>2억 8,660만원 + (94억원 초과분 × 5.0%)</td><td>1억 8,340만원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">※ 주택 수는 납세의무자 본인이 소유한 주택 기준이며(세대원 보유 주택 합산 안 함), 합산배제 임대주택·사원용 주택 등은 주택 수에서 뺍니다(시행령 제4조의3 제3항). 지분 공유 주택은 공유자 각자가 1주택을 소유한 것으로 봅니다.</p>
+
+    <h3 style="margin-top:18px">1세대 1주택자 세액공제율 (제9조 제6항·제8항)</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>연령 (과세기준일 만 나이)</th><th>공제율</th><th>보유기간 (과세기준일)</th><th>공제율</th></tr></thead>
+        <tbody>
+          <tr><td>만 60세 이상 ~ 65세 미만</td><td>20%</td><td>5년 이상 ~ 10년 미만</td><td>20%</td></tr>
+          <tr><td>만 65세 이상 ~ 70세 미만</td><td>30%</td><td>10년 이상 ~ 15년 미만</td><td>40%</td></tr>
+          <tr><td>만 70세 이상</td><td>40%</td><td>15년 이상</td><td>50%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">※ 두 공제는 공제율 합계 100분의 80까지 중복 적용합니다(예: 70세 이상 40% + 15년 이상 50% = 90% → 80%만 공제). 공제 대상은 재산세 중복분을 뺀 산출세액입니다.</p>
+  </div>
+
+  <h2>부동산 3대 세금 체크리스트 — 살 때 · 보유할 때 · 팔 때</h2>
+  <div class="card">
+    <ul>
+      <li><strong>① 살 때 — 취득세</strong>: 유상취득으로 주택을 취득하면 6억원 이하 1%, 6억~9억원 1~3%, 9억원 초과 3%, 다주택·법인 8%·12% 등. 생애최초 감면(200만/300만원)과 농어촌특별세(85㎡ 초과)를 함께 확인. 계산: <a href="/housing-acquisition-tax-calculator/">2026 아파트·주택 취득세 &amp; 생애최초 감면 계산기</a></li>
+      <li><strong>② 보유할 때 — 재산세 (7월·9월)</strong>: 과세기준일 6월 1일 현재 소유자에게 공시가격 × 공정시장가액비율(일반 60%, 2026년 1세대 1주택 43·44·45%) × 표준세율(0.1~0.4%)로 본세, 도시지역분 0.14%, 지방교육세 20%. 주택은 7월 16~31일, 9월 16~30일에 절반씩 부과.</li>
+      <li><strong>③ 보유할 때 — 종합부동산세 (12월)</strong>: 6월 1일 현재 공시가격 합계가 1세대 1주택 12억원·그 외 9억원을 넘으면 (합계 − 공제) × 60% × 누진세율로 산출. 재산세 중복분·고령자·장기보유 공제, 세부담 상한 적용 후 농어촌특별세 20%. 12월 1~15일 납부, 250만원 초과 시 분납.</li>
+      <li><strong>④ 팔 때 — 양도소득세</strong>: 1세대 1주택 비과세(양도가액 12억원 이하)와 초과분 안분, 장기보유특별공제, 다주택 중과(2026.5.9. 유예 종료). 계산: <a href="/property-capital-gains-tax-calculator/">2026 아파트·주택 양도소득세 &amp; 1세대 1주택 비과세·장기보유특별공제 계산기</a></li>
+      <li><strong>⑤ 옮길 때 — 상속세 · 증여세</strong>: 배우자 6억원, 직계존속 5,000만원(10년 합산), 혼인·출산 1억원 공제. 상속·증여받은 주택의 취득가액 판단에도 참고. <a href="/gift-tax-calculator/">증여세 면제한도 계산기</a> · <a href="/inheritance-tax-calculator/">상속세 면제한도 계산기</a></li>
+      <li><strong>⑥ 돈을 빌릴 때 — 대출 · 전월세</strong>: 주택담보대출 원리금균등·원금균등 비교, 전월세 전환율 상한(기준금리+2%, 연 10%). <a href="/loan-calculator/">대출 이자 계산기</a> · <a href="/jeonse-wolse-conversion-calculator/">전월세 전환율 계산기</a></li>
+      <li><strong>⑦ 세금 낼 돈을 미리 준비</strong>: 12월 종부세·7·9월 재산세·양도 후 양도세까지 연간 보유세를 미리 계산해 두면 연말 자금 계획이 쉬워집니다. 공시가격은 매년 1월 1일 기준으로 공시되고 4~5월에 열람·이의신청을 받으므로, 6월 1일 전후로 보유 주택 수와 공시가격을 꼭 확인하세요.</li>
+    </ul>
+  </div>
+
+  <h2>종합부동산세 계산식 · 예시 6가지</h2>
+  <div class="card">
+    <div class="formula">
+      과세표준 = (주택 공시가격 합계 − 기본공제) × 60% &nbsp;(음수면 0)<br>
+      산출세액 = 과세표준 × 세율 − 누진공제<br>
+      재산세 중복분 공제 = 주택분 재산세(본세) × (과세표준 × 재산세 공정시장가액비율 × 0.4%) ÷ 주택을 합산하여 재산세 표준세율로 계산한 재산세 상당액<br>
+      1세대 1주택 세액공제 = (산출세액 − 재산세 공제) × (고령자 공제율 + 장기보유 공제율, 합계 80% 한도)<br>
+      세부담 상한 초과액 = max(0, 재산세 + 세부담상한 전 종부세 − 직전 연도 총세액상당액 × 150%)<br>
+      종부세 결정세액 = 산출세액 − 재산세 공제 − 세액공제 − 세부담 상한 초과액 &nbsp;·&nbsp; 농어촌특별세 = 종부세 × 20% &nbsp;·&nbsp; 합계 = 종부세 + 농어촌특별세
+    </div>
+
+    <div class="ex-box">
+      <h3>예시 1 — 1세대 1주택 · 공시가격 20억원 · 만 66세(30%) · 12년 보유(40%) (기본 예시)</h3>
+      <ul>
+        <li>과세표준 = (20억원 − 12억원) × 60% = <strong>4억 8,000만원</strong> · 2주택 이하 세율(3억 초과 6억 이하) 150만원 + 1억 8,000만원 × 0.7% = 산출세액 <strong>2,760,000원</strong></li>
+        <li>재산세 추정: 20억원 × 45%(2026년 1세대 1주택) = 9억원 → 57만원 + 6억원 × 0.4% = 2,970,000원 → 재산세 중복분 공제 4.8억 × 45% × 0.4% = <strong>864,000원</strong></li>
+        <li>1세대 1주택 세액공제: (2,760,000 − 864,000) × (30% + 40% = 70%) = <strong>1,327,200원</strong> → 종부세 <strong>568,800원</strong></li>
+        <li>농어촌특별세 568,800 × 20% = 113,760원 → <strong>합계 682,560원</strong> (2026. 12. 1.~12. 15. 납부)</li>
+      </ul>
+    </div>
+
+    <div class="ex-box">
+      <h3>예시 2 — 같은 주택, 세액공제 없음 (만 60세 미만 · 보유 5년 미만)</h3>
+      <ul>
+        <li>과세표준 4억 8,000만원 · 산출세액 2,760,000원 · 재산세 공제 864,000원 → 세액공제 0원 → 종부세 <strong>1,896,000원</strong></li>
+        <li>농어촌특별세 379,200원 → <strong>합계 2,275,200원</strong>. 고령자·장기보유 공제만으로 세금이 3분의 1 수준(682,560원)까지 줄어듭니다.</li>
+      </ul>
+    </div>
+
+    <div class="ex-box">
+      <h3>예시 3 — 만 70세 이상(40%) + 15년 이상 보유(50%) → 80% 한도</h3>
+      <ul>
+        <li>공제율 합계 40% + 50% = 90%이지만 한도가 80% → 세액공제 1,896,000 × 80% = <strong>1,516,800원</strong></li>
+        <li>종부세 <strong>379,200원</strong> + 농어촌특별세 75,840원 = <strong>합계 455,040원</strong></li>
+      </ul>
+    </div>
+
+    <div class="ex-box">
+      <h3>예시 4 — 3주택 이상 중과 · 공시가격 10억 + 8억 + 7억 = 25억원</h3>
+      <ul>
+        <li>과세표준 = (25억원 − 9억원) × 60% = <strong>9억 6,000만원</strong> → 3주택 이상 세율(6억 초과 12억 이하) 360만원 + 3억 6,000만원 × 1.0% = 산출세액 <strong>7,200,000원</strong></li>
+        <li>재산세 추정: 10억 → 6억 × 0.4% 구간 1,770,000원 · 8억 → 1,290,000원 · 7억 → 1,050,000원 = 합 4,110,000원 → 재산세 공제 <strong>2,304,000원</strong> (9.6억 × 60% × 0.4%)</li>
+        <li>종부세 <strong>4,896,000원</strong> + 농어촌특별세 979,200원 = <strong>합계 5,875,200원</strong> · 종부세가 500만원을 넘어 <strong>2,396,000원(50%)을 2027. 6. 15.까지 분납</strong> 가능</li>
+      </ul>
+    </div>
+
+    <div class="ex-box">
+      <h3>예시 5 — 세부담 상한 적용 · 예시 1과 같은데 전년도 총세액이 230만원</h3>
+      <ul>
+        <li>세부담 상한액 = 2,300,000 × 150% = 3,450,000원. 올해 재산세 2,970,000원 + 세부담상한 전 종부세 568,800원 = 3,538,800원 → 초과 88,800원</li>
+        <li>종부세 568,800 − 88,800 = <strong>480,000원</strong> + 농어촌특별세 96,000원 = <strong>합계 576,000원</strong> (법 제10조)</li>
+      </ul>
+    </div>
+
+    <div class="ex-box">
+      <h3>예시 6 — 재산세 고지서 본세 250만원을 직접 입력 (공시 20억 · 공제 0%)</h3>
+      <ul>
+        <li>재산세 공제 = 2,500,000 × (4.8억 × 45% × 0.4% = 864,000) ÷ 2,970,000 = <strong>727,272원</strong></li>
+        <li>종부세 2,760,000 − 727,272 = <strong>2,032,728원</strong> + 농어촌특별세 406,545원 = <strong>합계 2,439,273원</strong></li>
+      </ul>
+    </div>
+    <p class="note-mini">※ 모든 예시는 위 계산기 프리셋과 같은 값입니다. 재산세 중복분 공제의 분자는 과세관청 계산 기준(과세표준 × 재산세 공정시장가액비율 × 0.4%)을 따랐습니다. 실제 세액은 관할 세무서·홈택스 확인을 거치세요.</p>
+  </div>
+
+  <h2>2026년에 꼭 알아둘 점과 놓치기 쉬운 주의</h2>
+  <div class="card">
+    <ul>
+      <li><strong>과세기준일은 6월 1일</strong> — 그날 주택을 소유한 자가 납세의무자입니다. 6월 1일 이후에 팔았어도, 6월 1일 전에 사서 그날 소유했다면 종부세 대상입니다. 연령·보유기간도 6월 1일 기준입니다.</li>
+      <li><strong>1세대 1주택 기본공제 12억원은 '납세의무자' 기준</strong> — 세대가 아니라 주택 소유자별로 공시가격을 합산합니다. 부부가 각각 1채씩 소유하면 두 사람 모두 '그 외' 9억원 공제·2주택 이하 세율입니다.</li>
+      <li><strong>공시가격은 매매가가 아님</strong> — 매년 1월 1일 기준 공동주택가격·개별주택가격을 씁니다. 4~5월 열람·이의신청 기간에 공시가격을 확인하세요. 6월 1일 전후로 취득·양도하면 주택 수와 공시가격 합산이 크게 달라집니다.</li>
+      <li><strong>재산세 중복분 공제는 '본세' 기준</strong> — 도시지역분·지방교육세는 공제 대상이 아닙니다. 고지서의 재산세 본세 합계를 입력하면 정확해집니다(시행령 제4조의3 제1항).</li>
+      <li><strong>고령자·장기보유 세액공제는 1세대 1주택자만</strong> — 2주택 이상이나 공동명의 각자 과세에는 적용되지 않습니다. 공동명의 1주택 특례를 신청한 경우에만 1세대 1주택으로 봅니다.</li>
+      <li><strong>세액공제는 재산세 공제 후 금액에 곱함</strong> — 산출세액 전액에 곱하는 것이 아닙니다. 공제율 합계는 80% 한도입니다.</li>
+      <li><strong>세부담 상한은 '재산세 + 종부세' 합계로 비교</strong> — 종부세만 비교하지 않습니다. 직전 연도 세액은 올해 보유 주택을 작년에 보유한 것으로 보고 작년 법령으로 다시 계산합니다(시행령 제5조 제2항).</li>
+      <li><strong>농어촌특별세 20%를 빼먹지 마세요</strong> — 종부세 결정세액의 20%가 농어촌특별세로 함께 부과됩니다(농어촌특별세법 제5조). 분납할 때에도 같은 비율로 나눠 냅니다.</li>
+      <li><strong>분납은 250만원 초과부터</strong> — 농어촌특별세를 제외한 종부세 기준입니다. 250~500만원은 250만원 초과금액, 500만원 초과는 50% 이하를 납부기한 후 6개월 이내(2027. 6. 15.)에 낼 수 있습니다.</li>
+      <li><strong>2026년 귀속 납부기한은 2026. 12. 15.까지였다</strong> — 기한을 넘기면 납부불성실 가산세(1일 0.022%)가 붙습니다. 아직 내지 않았다면 홈택스에서 조회해 가산세 포함 금액을 납부하세요.</li>
+      <li><strong>2027년 1월 1일 개정법 시행</strong> — 법률 제22153호(2026. 12. 22. 공포). 2027년 귀속부터 1세대 1주택자 납세의무 기준·기본공제가 거주 여부에 따라 달라지고(거주 14억원·비거주 12억원), 공정시장가액비율 하한이 70%로 오르며, 2주택 이하 경과 세율표가 새로 적용됩니다. 2028년부터는 주택 수 구분 없이 단일 세율표(최고 5.0%)입니다.</li>
+      <li><strong>이 계산기가 반영하지 않는 것</strong> — 합산배제 임대주택·사원용 주택, 1세대 1주택 특례(일시적 2주택·상속주택·지방 저가주택·동거봉양), 법인 세율, 토지분 종부세, 재산세 과세표준상한(전년 대비 5%)·세부담 상한·조례 가감·감면, 납부유예 자격, 가산세. 해당하면 세무사 상담이 필요합니다.</li>
+    </ul>
+  </div>
+
+  <h2>자주 틀리는 계산 8가지</h2>
+  <div class="card">
+    <ul>
+      <li><strong>1세대 1주택이면 무조건 12억원 공제</strong> — 거주자로서 세대원 중 1명이 1주택만 단독 소유해야 1세대 1주택자입니다(시행령 제2조의3). 부부가 각각 1채를 소유하면 각자 9억원 공제입니다.</li>
+      <li><strong>공시가격이 아니라 매매가로 계산</strong> — 종부세는 6월 1일 기준 공시가격을 씁니다. 매매가(시가)가 아닙니다.</li>
+      <li><strong>세액공제를 산출세액 전액에 곱함</strong> — 재산세 중복분을 뺀 금액에 곱합니다. 공제율 합계는 80% 한도(70세 40% + 15년 50% = 90% → 80%).</li>
+      <li><strong>3주택 이상인데 2주택 이하 세율표를 적용</strong> — 3주택 이상은 12억원 초과 구간부터 2.0%·3.0%·4.0%·5.0%의 중과 세율표입니다(제9조 제1항 제2호).</li>
+      <li><strong>재산세 전액(도시지역분·지방교육세 포함)을 공제</strong> — 공제 대상은 재산세 본세(지방세법 제112조 제1항 제1호)뿐입니다.</li>
+      <li><strong>세부담 상한을 종부세만으로 비교</strong> — 재산세 + 종부세 합계를 직전 연도 총세액의 150%와 비교합니다(법 제10조).</li>
+      <li><strong>농어촌특별세 20% 누락</strong> — 납부할 돈은 종부세 + 농어촌특별세입니다. 분납 기준(250만원)은 농어촌특별세를 제외한 종부세 기준입니다.</li>
+      <li><strong>6월 1일 이후 양도했으니 종부세 없음</strong> — 과세기준일인 6월 1일에 소유했다면 그해 12월 종부세 대상입니다. 6월 1일 전에 잔금·소유권이전을 마쳐야 주택 수·공시가격 합산에서 빠집니다.</li>
+    </ul>
+  </div>
+
+  <h2>근거 자료 (1차 출처)</h2>
+  <div class="card">
+    <ul class="src-list">
+      <li><a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1032159441" target="_blank" rel="noopener">국가법령정보센터 「종합부동산세법 제8조(과세표준)」[시행 2026. 1. 1.] [법률 제21224호]</a> — 기본공제 1세대 1주택 12억원·그 외 9억원, 공정시장가액비율 60~100% 범위</li>
+      <li><a href="https://law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1031057241" target="_blank" rel="noopener">국가법령정보센터 「종합부동산세법 제9조(세율 및 세액)」</a> — 2주택 이하·3주택 이상 세율표, 재산세액 공제, 고령자·장기보유 세액공제(80% 한도)</li>
+      <li><a href="https://www.law.go.kr/LS/lsInfoP.do?ancYnChk=0&amp;chrClsCd=010202&amp;efYd=20260101&amp;lsiSeq=280417&amp;urlMode=lsInfoP" target="_blank" rel="noopener">국가법령정보센터 「종합부동산세법」 [시행 2026. 1. 1.] [법률 제21224호, 2025. 12. 23., 일부개정]</a> — 제10조(세부담 상한 150%), 제10조의2(공동명의 1주택자), 제16조(납부기간 12.1~12.15), 제20조의2(납부유예)</li>
+      <li><a href="https://www.law.go.kr/LSW/lsInfoP.do?ancYnChk=0&amp;chrClsCd=010202&amp;efYd=20261001&amp;lsiSeq=290557&amp;urlMode=lsInfoP" target="_blank" rel="noopener">국가법령정보센터 「종합부동산세법 시행령」 [시행 2026. 12. 3.] [대통령령 제36878호]</a> — 제2조의4(공정시장가액비율 60%), 제4조의3(재산세액 공제 계산), 제5조(세부담 상한), 제16조(분납)</li>
+      <li><a href="https://www.law.go.kr/LSW/lsRvsDocListP.do?chrClsCd=010102&amp;lsId=009873" target="_blank" rel="noopener">국가법령정보센터 「종합부동산세법 일부개정법률」 [법률 제22153호, 2026. 12. 22. 공포, 2027. 1. 1. 시행]</a> — 1세대 1주택 납세의무 기준 14억원, 거주 여부별 기본공제, 공정시장가액비율 하한 70%, 2027년 경과 세율표·2028년 단일 세율표, 세액공제 거주기간 기준·한도 600만원(2027년 800만원)</li>
+      <li><a href="https://www.law.go.kr/LSW/lsRvsRsnListP.do?chrClsCd=010102&amp;lsId=009873&amp;lsRvsGubun=all" target="_blank" rel="noopener">국가법령정보센터 「종합부동산세법 제정·개정이유」</a> — 2026. 12. 22. 개정이유(실거주자 부담 완화·주택가액 기준 단일 세율)</li>
+      <li><a href="https://law.go.kr/LSW/lsLinkProc.do?joNo=011100&amp;lsNm=%EC%A7%80%EB%B0%A9%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">국가법령정보센터 「지방세법 제111조(세율)」 [시행 2026. 7. 1.] [법률 제21308호]</a> — 주택 재산세 표준세율(0.1%·0.15%·0.25%·0.4%)</li>
+      <li><a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=011102&amp;lsNm=%EC%A7%80%EB%B0%A9%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">국가법령정보센터 「지방세법 제111조의2(1세대 1주택에 대한 주택 세율 특례)」</a> — 시가표준액 9억원 이하 1세대 1주택 특례세율(0.05%·0.1%·0.2%·0.35%)</li>
+      <li><a href="https://law.go.kr/LSW/lsLinkProc.do?joNo=010900&amp;lsNm=%EC%A7%80%EB%B0%A9%EC%84%B8%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=11" target="_blank" rel="noopener">국가법령정보센터 「지방세법 시행령 제109조(공정시장가액비율)」</a> — 주택 60%, 2026년 1세대 1주택 3억 이하 43%·6억 이하 44%·6억 초과 45%</li>
+      <li><a href="https://www.law.go.kr/LSW/lsInfoR.do?chrClsCd=010202&amp;efYd=20260601&amp;lsiSeq=286395" target="_blank" rel="noopener">국가법령정보센터 「지방세법 시행령」 [시행 2026. 6. 1.] [대통령령 제36364호]</a> — 제109조의2(과세표준상한 5%), 제110조의2(재산세 1세대 1주택 범위)</li>
+      <li><a href="https://www.law.go.kr/LSW/lsInfoR.do?efYd=20260701&amp;lsiSeq=282559" target="_blank" rel="noopener">국가법령정보센터 「지방세법」 [시행 2026. 7. 1.] [법률 제21308호]</a> — 제110조(과세표준·과세표준상한), 제112조(도시지역분 0.14%), 제151조(지방교육세 20%)</li>
+      <li><a href="https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&amp;chrClsCd=010202&amp;efYd=20261001&amp;lsiSeq=290557&amp;urlMode=lsInfoP" target="_blank" rel="noopener">국가법령정보센터 「농어촌특별세법 제5조」</a> — 종합부동산세액의 100분의 20</li>
+      <li><a href="https://www.nts.go.kr/comm/nttFileDownload.do?fileKey=d81842040c4d6527362a658ef6d0d611" target="_blank" rel="noopener">국세청 「2026년 종합부동산세 요약표」 (2026. 8. 20. 현재)</a> — 세율표·1세대 1주택 세액공제·세부담상한 초과세액 계산식·분납·과세표준 계산</li>
+      <li><a href="https://www.hometax.go.kr" target="_blank" rel="noopener">국세청 홈택스</a> — 종합부동산세 조회·모의계산·신고·납부 (확인 2026-12-23)</li>
+      <li><a href="https://www.bok.or.kr" target="_blank" rel="noopener">한국은행 기준금리(참고)</a> — 전월세 전환율·대출 계산기의 기준금리 참고</li>
+    </ul>
+    <p style="margin-bottom:0;font-size:13px;color:var(--muted)">
+      ※ 법령·기준은 개정될 수 있습니다. 신고·납부 직전에 국가법령정보센터와 홈택스에서 시행 중인 기준을 다시 확인하세요.
+    </p>
+  </div>
+
+  <h2>함께 보면 좋은 계산기</h2>
+  <div class="rel">
+    <a href="/property-capital-gains-tax-calculator/"><strong>2026 아파트·주택 양도소득세 &amp; 1세대 1주택 비과세·장기보유특별공제 계산기</strong><span>12억원 초과 고가주택 안분 · 장특공 최대 80% · 기본세율 6~45% · 다주택 중과 +20/+30%p · 단기 70%/60% · 지방소득세 10%</span></a>
+    <a href="/housing-acquisition-tax-calculator/"><strong>2026 아파트·주택 취득세 &amp; 생애최초 감면·지방교육세·농특세 계산기</strong><span>6억 이하 1%·6~9억 1~3%·9억 초과 3%·다주택 8%/12% · 생애최초 감면 200만/300만원 · 농특세 85㎡ 초과</span></a>
+    <a href="/gift-tax-calculator/"><strong>2026 증여세 면제한도 &amp; 혼인·출산 증여재산 공제 계산기</strong><span>직계존속 5,000만원·배우자 6억원·혼인·출산 1억원 — 증여받은 주택의 취득가액 판단에 참고</span></a>
+    <a href="/inheritance-tax-calculator/"><strong>2026 상속세 면제한도 &amp; 일괄공제·배우자상속공제 계산기</strong><span>기초공제 2억원 vs 일괄공제 5억원 비교 · 배우자상속공제 최소 5억~최대 30억</span></a>
+    <a href="/jeonse-wolse-conversion-calculator/"><strong>2026 전월세 전환율 계산기</strong><span>전세보증금·월세 전환과 법정 전환율 상한(기준금리+2%, 연 10%)</span></a>
+    <a href="/loan-calculator/"><strong>대출 이자 계산기</strong><span>주택담보대출 원리금균등·원금균등 상환과 총 이자 비교 — 보유세 자금 계획에</span></a>
+    <a href="/us-stock-tax-tracker-extension/"><strong>미국주식 양도차익·250만원 공제 트래커 확장 ($5)</strong><span>해외주식 양도소득세(20%+지방 10%·연 250만원 공제)는 국내주택과 합산하지 않고 따로 신고합니다</span></a>
+    <a href="/guide-capital-gains-tax.html"><strong>양도소득세 절세 가이드</strong><span>1세대 1주택 비과세·장기보유특별공제·고가주택 안분을 읽기 자료로 정리</span></a>
+  </div>
+
+  <h2>함께 보면 좋은 것 — 직접 만든 디지털 상품</h2>
+  <div class="rel">
+    <a href="https://kmong.com/gig/914716" target="_blank" rel="noopener"><strong>미국주식 포트폴리오 양도세 자동계산 엑셀 템플릿 (크몽 19,000원)</strong><span>해외주식 양도세 250만원 공제·환율·물타기 — 이 사이트 운영자 직접 제작(제휴 링크 아님).</span></a>
+    <a href="https://kmong.com/gig/915895" target="_blank" rel="noopener"><strong>2026 자동화 가계부 월말결산 엑셀 템플릿 (크몽 19,000원)</strong><span>보유세·재산세·현금흐름 정리 — 이 사이트 운영자 직접 제작(제휴 링크 아님).</span></a>
+    <a href="https://bunkerfree2.gumroad.com/l/2026-yearend-tax-planner-kr" target="_blank" rel="noopener"><strong>2026 연말정산 절세 플래너 — 체크리스트 + 자동 계산 엑셀 ($7)</strong><span>이 사이트 운영자 직접 제작(검로드).</span></a>
+    <a href="https://bunkerfree2.gumroad.com/l/us-stock-tax-tracker-extension" target="_blank" rel="noopener"><strong>US Stock Capital Gains &amp; 2.5M Tax Tracker (크롬 확장 · $5)</strong><span>해외주식 양도세 — 이 사이트 운영자 직접 제작(검로드).</span></a>
+    <a href="https://bunkerfree2.gumroad.com/l/2027-net-worth-tracker" target="_blank" rel="noopener"><strong>2027 Net Worth &amp; Savings Goal Tracker ($9)</strong><span>집·자산을 정리하는 순자산 대시보드 — 이 사이트 운영자 직접 제작(검로드).</span></a>
+    <a href="/"><strong>희철리서치랩 생활·재테크 계산기 허브</strong><span>주택 취득세·양도세·종부세·연말정산·상속·증여·대출 등 계산기 35종을 한곳에서.</span></a>
+  </div>
+  <p class="affiliate-disclosure" style="margin-top:10px">
+    위 검로드·크몽 상품은 이 사이트 운영자가 직접 제작·판매하는 상품이며 제휴 링크가 아닙니다. 가격·구성·환불 조건은 각 판매 페이지의 최신 안내를 확인하세요.
+  </p>
+
+  <h2>함께 많이 찾는 책</h2>
+  <div class="books">
+    <a class="book-card" href="https://link.coupang.com/a/jwFhJ48H1O" target="_blank" rel="noopener sponsored">
+      <span class="tag">세금·절세</span>
+      <h3>부동산 보유세·종합부동산세·절세 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>종합부동산세 기본공제·세액공제·재산세 중복분 공제와 보유세 절세 전략을 사례 중심으로 이해할 때 참고할 책을 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+    <a class="book-card" href="https://link.coupang.com/a/jwNBtv7N12" target="_blank" rel="noopener sponsored">
+      <span class="tag">부동산</span>
+      <h3>부동산 세무·재산세·다주택 정리 가이드 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>재산세 고지서 읽기, 공시가격 열람, 다주택 정리와 양도·증여·상속을 다룬 책을 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+  </div>
+  <p class="affiliate-disclosure">
+    이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    위 링크는 특정 상품이 아닌 쿠팡 검색 결과로 연결되며, 가격·재고·배송 조건은 쿠팡에서 확인하세요.
+  </p>
+
+  <div class="ad-slot">광고 영역 (하단)</div>
+
+  <!-- ② 부부 공동명의 vs 단독명의 비교 -->
+  <section class="tool" id="tool-scenario">
+    <h2 style="margin-top:0"><span class="badge">②</span> 부부 공동명의 vs 1세대 1주택 단독명의 — 유불리 자동 비교 (2026년 현행)</h2>
+    <p class="lead" style="font-size:14px;margin-top:0">같은 공시가격의 주택 1채를 <strong>단독명의(1세대 1주택: 12억원 공제 + 고령자·장기보유 세액공제)</strong>로 보유할 때와 <strong>부부 공동명의(각자 9억원 공제 · 2주택 이하 세율 · 세액공제 없음)</strong>로 보유할 때의 종부세·농어촌특별세를 비교합니다. 공동명의 1주택 특례(법 제10조의2)를 신청하면 1세대 1주택으로 계산되어 단독명의와 같은 세액이 됩니다.</p>
+
+    <div class="preset-row">
+      <span class="lbl2">예시 불러오기:</span>
+      <button type="button" class="btn-preset" data-spreset="s1">① 공시 18억 · 70세·15년 (각 9억)</button>
+      <button type="button" class="btn-preset" data-spreset="s2">② 공시 20억 · 70세·15년</button>
+      <button type="button" class="btn-preset" data-spreset="s3">③ 공시 20억 · 세액공제 없음</button>
+      <button type="button" class="btn-preset" data-spreset="s4">④ 공시 26억 · 65세·12년</button>
+    </div>
+
+    <div class="grid3">
+      <div class="field">
+        <label class="lbl" for="scPrice">주택 공시가격 (1채, 전체)</label>
+        <div class="money"><input id="scPrice" class="money-input" type="text" inputmode="numeric" value="1,800,000,000" /><span class="unit">원</span></div>
+        <p class="hint">공동명의는 지분 50%씩(각 공시가격 = 전체의 절반)으로 계산합니다.</p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="scAge">단독명의자 연령 (만 나이)</label>
+        <select id="scAge">
+          <option value="0">만 60세 미만 (0%)</option>
+          <option value="20">만 60세 이상 ~ 65세 미만 (20%)</option>
+          <option value="30">만 65세 이상 ~ 70세 미만 (30%)</option>
+          <option value="40" selected>만 70세 이상 (40%)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="lbl" for="scHold">단독명의자 보유기간</label>
+        <select id="scHold">
+          <option value="0">5년 미만 (0%)</option>
+          <option value="20">5년 이상 ~ 10년 미만 (20%)</option>
+          <option value="40">10년 이상 ~ 15년 미만 (40%)</option>
+          <option value="50" selected>15년 이상 (50%)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="sc-grid">
+      <div class="sc-card" id="scCardA">
+        <h3>A. 단독명의 (1세대 1주택)</h3>
+        <div class="v" id="scA_total">—</div>
+        <div class="s" id="scA_sub"></div>
+      </div>
+      <div class="sc-card" id="scCardB">
+        <h3>B. 부부 공동명의 — 각자 과세</h3>
+        <div class="v" id="scB_total">—</div>
+        <div class="s" id="scB_sub"></div>
+      </div>
+      <div class="sc-card" id="scCardC">
+        <h3>C. 공동명의 1주택 특례 신청</h3>
+        <div class="v" id="scC_total">—</div>
+        <div class="s" id="scC_sub"></div>
+      </div>
+    </div>
+    <div class="warn elig-ok" id="scWinner" style="margin-bottom:10px">—</div>
+    <p class="note-mini">※ 공동명의 각자 과세는 각자 지분 공시가격(공시가격 × 50%)을 기준으로 9억원씩 공제하고 2주택 이하 세율·세액공제 없음으로 계산하며, 재산세 공정시장가액비율은 60%를 가정했습니다. 공동명의 1주택 특례(제10조의2)는 9월 16일~9월 30일 신청해야 하며, 2026년에는 신청 시 1세대 1주택자로 보아 계산합니다. 2027년 개정법부터는 관할 세무서장이 '각자 과세 합계'와 '1세대 1주택 계산' 중 적은 금액으로 결정합니다(법 제10조의2 제2항).</p>
+  </section>
+
+  <!-- ③ 2027년 개정법 미리보기 -->
+  <section class="tool" id="tool-preview">
+    <h2 style="margin-top:0"><span class="badge">③</span> 2027년 개정법 미리보기 — 법률 제22153호 (2026. 12. 22. 공포 · 2027. 1. 1. 시행)</h2>
+    <p class="lead" style="font-size:14px;margin-top:0">2027년 귀속부터는 <strong>납세의무 기준 1세대 1주택 14억원</strong>, <strong>기본공제 거주 14억원·비거주 12억원</strong>, <strong>공정시장가액비율 하한 70%</strong>(시행령에서 실제 비율을 정하므로 70%로 가정), <strong>2027년 2주택 이하 경과 세율표</strong>(최고 3.5%)가 적용됩니다. 2027년 주택 수별 세율 구분과 세액공제 경과규정(거주기간 공제율과 보유기간 경과 공제율 중 큰 값, 공제금액 한도 800만원)을 반영했습니다.</p>
+
+    <div class="preset-row">
+      <span class="lbl2">예시 불러오기:</span>
+      <button type="button" class="btn-preset" data-ypreset="y1">① 1세대 1주택 거주 · 20억 · 70세·거주 12년</button>
+      <button type="button" class="btn-preset" data-ypreset="y2">② 1세대 1주택 비거주 · 20억 · 70세·보유 15년</button>
+      <button type="button" class="btn-preset" data-ypreset="y3">③ 다주택(3주택) · 25억 · 거주주택 12억</button>
+    </div>
+
+    <div class="grid3">
+      <div class="field">
+        <label class="lbl" for="y27Type">2027년 납세의무자 유형</label>
+        <select id="y27Type">
+          <option value="one_res" selected>1세대 1주택 — 소유 주택에 거주 (기준 14억 · 공제 14억)</option>
+          <option value="one_nonres">1세대 1주택 — 거주하지 않음 (기준 14억 · 공제 12억)</option>
+          <option value="other">그 외 개인 (다주택 등 · 기준 9억 · 공제 4억 + 5억×거주비율)</option>
+        </select>
+      </div>
+      <div class="field" id="y27HouseRow">
+        <label class="lbl" for="y27Houses">주택 수 (그 외 개인)</label>
+        <select id="y27Houses">
+          <option value="2" selected>2주택 이하 (2027년 경과 세율표)</option>
+          <option value="3">3주택 이상 (2028년 표 적용)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="lbl" for="y27Price">공시가격 합계</label>
+        <div class="money"><input id="y27Price" class="money-input" type="text" inputmode="numeric" value="2,000,000,000" /><span class="unit">원</span></div>
+      </div>
+      <div class="field" id="y27ResRow">
+        <label class="lbl" for="y27ResPrice">거주 주택 공시가격 (그 외 개인)</label>
+        <div class="money"><input id="y27ResPrice" class="money-input" type="text" inputmode="numeric" value="0" /><span class="unit">원</span></div>
+        <p class="hint">거주하는 주택이 없으면 0원 → 기본공제 4억원</p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="y27Age">연령 (1세대 1주택)</label>
+        <select id="y27Age">
+          <option value="0">만 60세 미만 (0%)</option>
+          <option value="20">만 60세 이상 ~ 65세 미만 (20%)</option>
+          <option value="30">만 65세 이상 ~ 70세 미만 (30%)</option>
+          <option value="40" selected>만 70세 이상 (40%)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="lbl" for="y27ResYears">거주기간 (1세대 1주택)</label>
+        <select id="y27ResYears">
+          <option value="0">5년 미만 (0%)</option>
+          <option value="20">5년 이상 ~ 10년 미만 (20%)</option>
+          <option value="40" selected>10년 이상 ~ 15년 미만 (40%)</option>
+          <option value="50">15년 이상 (50%)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="lbl" for="y27HoldYears">보유기간 (2027년 경과규정·2026년 비교)</label>
+        <select id="y27HoldYears">
+          <option value="0">5년 미만</option>
+          <option value="10">5년 이상 ~ 10년 미만</option>
+          <option value="20" selected>10년 이상 ~ 15년 미만</option>
+          <option value="25">15년 이상</option>
+        </select>
+        <p class="hint">2027년 1세대 1주택은 거주기간 공제율과 보유 경과 공제율(10/20/25%) 중 큰 값을 씁니다.</p>
+      </div>
+    </div>
+
+    <div class="result-hero y27" id="y27Hero">
+      <div class="cap" id="y27Cap">2027년 귀속 종합부동산세 + 농어촌특별세 (개정법 미리보기)</div>
+      <div class="big" id="y27Big">—</div>
+      <div class="sub" id="y27Sub"></div>
+    </div>
+    <div class="table-scroll">
+      <table class="detail">
+        <tbody id="y27Detail"></tbody>
+      </table>
+    </div>
+    <p class="note-mini">※ 2027년 개정법은 공정시장가액비율의 실제 비율(하한 70% 범위)과 거주 여부 판정·공동명의 1주택 세부 기준을 시행령에 위임하고 있어, 이 미리보기는 <strong>공정시장가액비율 70%, 1세대 1주택 재산세 공정시장가액비율 45% 연장</strong>을 가정한 추정치입니다. 2028년 이후 단일 세율표(0.5~5.0%)는 참고용으로만 안내합니다. 실제 세액은 시행령 공포 후 홈택스에서 확인하세요.</p>
+  </section>
+
+  <h2>2027년 개정법 주요 내용 (법률 제22153호)</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>구분</th><th>2026년 현행</th><th>2027년 1월 1일부터</th><th>2028년부터</th></tr></thead>
+        <tbody>
+          <tr><td>납세의무 기준 (제7조①)</td><td>1세대 1주택 12억원 · 그 외 9억원</td><td>1세대 1주택 <strong>14억원</strong> · 그 외 9억원 · 일반 법인 0원</td><td>동일</td></tr>
+          <tr><td>기본공제 (제8조①)</td><td>1세대 1주택 12억원 · 그 외 9억원</td><td>1세대 1주택 거주 <strong>14억원</strong>·비거주 12억원 · 공동명의 1주택 거주 9억원·비거주 6억원 · 그 외 4억원 + 5억원 × (거주주택 가액 ÷ 주택가액 합계)</td><td>동일</td></tr>
+          <tr><td>공정시장가액비율 하한</td><td>60% (시행령 60%)</td><td>법률 하한 <strong>70%</strong> (실제 비율은 시행령)</td><td>동일</td></tr>
+          <tr><td>세율 — 2주택 이하</td><td>0.5~2.7%</td><td>경과 세율표: 6억 초과 12억 이하 1.3% · 12억 초과 25억 이하 1.5% · 25억 초과 50억 이하 2.0% · 50억 초과 94억 이하 2.7% · 94억 초과 <strong>3.5%</strong></td><td rowspan="2">주택 수 구분 폐지 — 단일 세율표: 3억 이하 0.5% · 6억 이하 0.7% · 12억 이하 1.3% · 25억 이하 2.0% · 50억 이하 3.0% · 94억 이하 4.0% · 94억 초과 <strong>5.0%</strong></td></tr>
+          <tr><td>세율 — 3주택 이상</td><td>0.5~5.0% (12억 초과부터 2.0%·3.0%·4.0%·5.0%)</td><td>2028년 단일 세율표와 동일 (6억 초과 12억 이하 1.3%)</td></tr>
+          <tr><td>1세대 1주택 세액공제</td><td>연령 20/30/40% + <strong>보유기간</strong> 20/40/50%, 합산 80% 한도</td><td><strong>거주기간</strong>별 공제율(20/40/50%)과 보유 경과(10/20/25%) 중 큰 값, 합산 80% 한도 + <strong>공제금액 한도 800만원</strong></td><td>거주기간별 공제율만, 공제금액 한도 <strong>600만원</strong></td></tr>
+          <tr><td>공동명의 1주택 (제10조의2)</td><td>신청 시 1세대 1주택으로 계산</td><td>관할 세무서장이 '각자 과세 합계'와 '1세대 1주택 계산' 중 <strong>적은 금액</strong>으로 결정</td><td>동일</td></tr>
+          <tr><td>납부유예 (제20조의2)</td><td>총급여 7천만원·종합소득 6천만원 이하</td><td>총급여 <strong>8천만원</strong>·종합소득 7천만원 이하 + 만 65세 이상·10년 거주·세부담 소득 10% 이상 요건 신설, 납세보증보험증권 담보 시 이자상당가산액 감면</td><td>동일</td></tr>
+          <tr><td>종합합산 토지 세율 (제14조)</td><td>45억원 초과 3.0%</td><td>변경 없음 (2028. 1. 1. 시행)</td><td>45억원 초과 <strong>4.0%</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">※ 법률 제22153호(2026. 12. 22. 공포) 부칙: 제14조를 제외한 개정규정은 2027년 1월 1일 시행, 제14조는 2028년 1월 1일 시행하며, 시행 이후 납세의무가 성립하는 분부터 적용합니다.</p>
+  </div>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="card faq" id="faq">
+    <h3>2026년 종합부동산세 과세 대상은 어떻게 되나요?</h3>
+    <p>과세기준일(매년 6월 1일) 현재 주택분 재산세의 납세의무자로서 국내 주택의 공시가격을 합산한 금액이 1세대 1주택자는 12억원, 그 밖의 개인은 9억원을 초과하면 주택분 종합부동산세 납세의무자가 됩니다(종합부동산세법 제8조 제1항). 법인 또는 법인으로 보는 단체는 기본공제 0원(일반 법인)이고, 공공주택사업자·공익법인 등은 개인과 같은 기본공제를 받습니다. 기본공제를 뺀 금액에 공정시장가액비율 60%를 곱한 금액이 과세표준입니다.</p>
+    <h3>1세대 1주택자는 어떤 경우인가요?</h3>
+    <p>거주자로서 세대원 중 1명만이 주택분 재산세 과세대상인 1주택만을 단독으로 소유한 경우 그 주택을 소유한 자를 1세대 1주택자로 봅니다(종합부동산세법 시행령 제2조의3). 부부가 공동으로 1주택만 소유한 경우에는 9월 16일부터 9월 30일까지 관할 세무서장에게 신청하면 공동명의 1주택자를 1세대 1주택자로 보아 계산할 수 있습니다(법 제10조의2). 부부가 각각 1채씩 소유하면 세대 전체로는 2주택이어서 1세대 1주택자가 아닙니다. 1주택과 일시적 2주택·상속주택·지방 저가주택을 함께 가진 경우 등 특례는 신청 요건을 확인해야 합니다.</p>
+    <h3>기본공제는 얼마인가요?</h3>
+    <p>1세대 1주택자는 12억원, 제9조 제2항 제3호 세율이 적용되는 법인 외의 자(2주택 이상 다주택자 등)는 9억원, 제9조 제2항 제3호 세율이 적용되는 법인은 0원입니다(종합부동산세법 제8조 제1항). 2026년 12월 22일 공포된 개정법(법률 제22153호, 2027년 1월 1일 시행)부터는 1세대 1주택자의 경우 소유 주택에 거주하면 14억원, 거주하지 않으면 12억원으로 바뀝니다.</p>
+    <h3>공정시장가액비율은 몇 %인가요?</h3>
+    <p>2026년 귀속 주택분 종합부동산세의 공정시장가액비율은 60%입니다(종합부동산세법 시행령 제2조의4 제1항, 2022년 이후 60%). 과세표준 = (주택 공시가격 합계 − 기본공제) × 60%로 계산합니다. 예를 들어 1세대 1주택자 공시가격 20억원이면 (20억원 − 12억원) × 60% = 과세표준 4억 8,000만원입니다. 2027년 1월 1일 시행 개정법은 공정시장가액비율의 법률상 하한을 60%에서 70%로 올렸습니다(시행령에서 실제 비율을 정합니다).</p>
+    <h3>종합부동산세 세율 구간을 알려주세요.</h3>
+    <p>2026년 현행 주택분 세율은 보유 주택 수에 따라 나뉩니다(종합부동산세법 제9조 제1항). 2주택 이하는 과세표준 3억원 이하 0.5%, 6억원 이하 0.7%, 12억원 이하 1.0%, 25억원 이하 1.3%, 50억원 이하 1.5%, 94억원 이하 2.0%, 94억원 초과 2.7%의 누진세율이고, 3주택 이상은 12억원 초과 구간부터 2.0%, 3.0%, 4.0%, 5.0%로 중과합니다. 12억원 이하 구간은 3주택 이상도 0.5%·0.7%·1.0%로 같습니다.</p>
+    <h3>재산세 중복분 공제는 어떻게 계산하나요?</h3>
+    <p>같은 주택에 재산세와 종합부동산세가 겹치므로 종부세 산출세액에서 주택분 재산세 중 종부세 과세표준에 대응하는 금액을 뺍니다(법 제9조 제3항, 시행령 제4조의3 제1항). 과세관청 계산 기준으로 공제할 재산세액 = 재산세로 부과된 세액(도시지역분·지방교육세 제외) × (종부세 과세표준 × 재산세 공정시장가액비율 × 0.4%) ÷ 주택을 합산하여 재산세 표준세율로 계산한 재산세 상당액입니다. 1세대 1주택 공시가격 20억원이면 재산세 297만원 기준으로 공제 86만 4,000원이 빠집니다.</p>
+    <h3>고령자 세액공제와 장기보유 세액공제는 얼마나 되나요?</h3>
+    <p>1세대 1주택자만 받습니다(종합부동산세법 제9조 제6항·제8항). 과세기준일 현재 만 60세 이상 65세 미만 20%, 65세 이상 70세 미만 30%, 70세 이상 40%의 고령자 공제율과, 해당 주택을 5년 이상 10년 미만 보유 20%, 10년 이상 15년 미만 40%, 15년 이상 50%의 장기보유 공제율을 더해 산출세액(재산세 중복분 공제 후)에 곱합니다. 두 공제는 공제율 합계 80%까지 중복 적용합니다(예: 65세 이상 30% + 10년 이상 40% = 70%).</p>
+    <h3>종부세 계산 순서는 어떻게 되나요?</h3>
+    <p>① 공시가격 합계 − 기본공제 → × 공정시장가액비율 60% = 과세표준 ② 과세표준 × 세율 − 누진공제 = 산출세액 ③ 산출세액 − 재산세 중복분 공제 ④ 1세대 1주택자는 고령자·장기보유 세액공제(공제율 합계 80% 한도) ⑤ 세부담 상한(직전 연도 총세액의 150%) ⑥ 종합부동산세 결정세액 × 20% = 농어촌특별세. 납부할 세액은 종부세 + 농어촌특별세입니다.</p>
+    <h3>세부담 상한은 어떻게 적용되나요?</h3>
+    <p>해당 연도에 납부할 주택분 재산세액상당액과 주택분 종합부동산세액상당액의 합계가 직전 연도 그 주택에 부과된 총세액상당액의 150%를 초과하면 그 초과하는 세액은 없는 것으로 봅니다(종합부동산세법 제10조, 시행령 제5조). 직전 연도 세액은 올해 보유한 주택을 작년 6월 1일에도 보유한 것으로 보고 작년 법령(1세대 1주택자는 작년 과세기준일의 연령·보유기간)으로 다시 계산한 금액입니다. 법인(제9조 제2항 제3호 세율)에는 세부담 상한이 없습니다.</p>
+    <h3>농어촌특별세는 얼마나 붙나요?</h3>
+    <p>종합부동산세를 납부할 의무가 있는 자는 종합부동산세액의 20%에 해당하는 농어촌특별세를 함께 납부합니다(농어촌특별세법 제5조). 2026년 기준 예를 들어 종부세가 56만 8,800원이면 농어촌특별세는 11만 3,760원이고, 납부할 세액 합계는 68만 2,560원입니다. 농어촌특별세는 세액공제 대상이 아니며, 분납할 때에도 종부세와 같은 비율로 분납할 수 있습니다.</p>
+    <h3>납부기한과 분납은 어떻게 되나요?</h3>
+    <p>종합부동산세 납부기간은 매년 12월 1일부터 12월 15일까지입니다(종합부동산세법 제16조 제1항). 납부할 세액(농어촌특별세 제외)이 250만원을 초과하면 분납할 수 있는데, 250만원 초과 500만원 이하이면 250만원을 초과하는 금액, 500만원을 초과하면 세액의 50% 이하를 납부기한 경과일로부터 6개월 이내(다음 해 6월 15일)에 나눠 낼 수 있습니다(시행령 제16조). 분납하려면 납부기한까지 신청해야 합니다.</p>
+    <h3>부부 공동명의와 단독명의 중 어느 쪽이 유리한가요?</h3>
+    <p>2026년 현행 종합부동산세는 공동명의라도 신청하지 않으면 지분별로 각자 납세의무자로서 각자 9억원을 공제받고 2주택 이하 세율을 적용합니다(세액공제 없음). 반대로 공동명의 1주택 특례(법 제10조의2)를 신청하면 1세대 1주택자로 보아 12억원 공제와 고령자·장기보유 세액공제를 받습니다. 공시가격 18억원이라면 공동명의 각자 9억원 공제로 과세표준이 0원이 되어 종부세가 0원이지만, 단독명의는 12억원 공제 후 과세표준 3억 6,000만원이 발생합니다. 공시가격이 더 크면 고령·장기보유 공제를 받는 단독명의가 유리해질 수 있으니 위 명의 비교 계산기로 확인하세요.</p>
+    <h3>2027년부터 종합부동산세가 어떻게 바뀌나요?</h3>
+    <p>2026년 12월 2일 국회를 통과해 12월 22일 공포된 종합부동산세법 개정법률(법률 제22153호)이 2027년 1월 1일 시행됩니다(토지분 제14조만 2028년 1월 1일 시행). ① 납세의무 기준: 1세대 1주택자 공시가격 합계 14억원, 그 외 9억원, 일반 법인 0원 ② 기본공제: 1세대 1주택 거주 14억원·비거주 12억원, 공동명의 1주택 거주 9억원·비거주 6억원, 그 외 개인 4억원 + 5억원 × (거주주택 가액 ÷ 주택가액 합계액) ③ 공정시장가액비율 법률 하한 60% → 70% ④ 2027년 귀속 2주택 이하 경과 세율표(6억 초과 12억 이하 1.3%, 12억 초과 25억 이하 1.5%, 25억 초과 50억 이하 2.0%, 50억 초과 94억 이하 2.7%, 94억 초과 3.5%) ⑤ 2028년 귀속부터 주택 수 구분을 없앤 단일 세율표(12억 초과 2.0% ~ 94억 초과 5.0%) ⑥ 1세대 1주택 세액공제는 보유기간 대신 거주기간 기준(2027년만 거주·보유 경과 공제 중 큰 값)이고 공제금액 한도 600만원(2027년 800만원)이 새로 생깁니다.</p>
+    <h3>2027년 개정법의 장기 세액공제 경과규정은 무엇인가요?</h3>
+    <p>2027년에 납세의무가 성립하는 분은 거주기간별 공제율(5년 20%, 10년 40%, 15년 50%)과 보유기간별 경과 공제율(5년 이상 10년 미만 10%, 10년 이상 15년 미만 20%, 15년 이상 25%) 중 큰 금액을 공제합니다(법률 제22153호 제9조 제8항·제9항). 2028년 이후에는 거주기간별 공제율만 적용되므로, 거주하지 않은 1세대 1주택자는 장기 세액공제를 받지 못합니다. 고령자 공제율(20·30·40%)은 그대로이고, 공제금액은 600만원(2027년 800만원) 한도입니다.</p>
+    <h3>2026년 귀속 종부세 납부기한이 이미 지났는데요?</h3>
+    <p>2026년 귀속 종합부동산세 납부기간은 2026년 12월 1일부터 12월 15일까지였습니다(종합부동산세법 제16조 제1항). 기한을 넘기면 납부불성실 가산세가 미납세액의 1일당 0.022% 붙습니다(국세기본법 제47조의4). 아직 내지 않았다면 홈택스에서 종합부동산세를 조회해 가산세를 포함한 금액을 신고·납부하세요. 이 계산기의 금액은 고지서·홈택스의 확정 세액과 다를 수 있습니다.</p>
+    <h3>일시적 2주택·상속주택·지방 저가주택 특례도 반영되나요?</h3>
+    <p>이 계산기는 반영하지 않았습니다. 1세대 1주택자가 1주택을 양도하기 전에 다른 주택을 대체취득해 일시적 2주택이 된 경우, 1주택과 상속주택을 함께 가진 경우, 1주택과 지방 저가주택을 함께 가진 경우 등은 9월 16일부터 9월 30일까지 신청하면 1세대 1주택자로 볼 수 있습니다(법 제8조 제4항·제5항). 합산배제 임대주택·사원용 주택·미분양주택도 주택 수와 공시가격 합산에서 빠지므로(법 제8조 제2항, 시행령 제3조·제4조) 해당되면 세무서 확인이 필요합니다.</p>
+    <h3>재산세는 어떻게 추정하나요?</h3>
+    <p>이 계산기의 재산세 추정은 공시가격 × 재산세 공정시장가액비율(일반 60%, 2026년 1세대 1주택은 3억원 이하 43%·6억원 이하 44%·6억원 초과 45%) × 주택 재산세 표준세율(6천만원 이하 0.1%, 1억 5천만원 이하 0.15%, 3억원 이하 0.25%, 3억원 초과 0.4%)로 본세를 구하고, 참고로 도시지역분 0.14%와 지방교육세(재산세의 20%)를 따로 표시합니다(지방세법 제110조·제111조·제112조·제151조, 시행령 제109조). 시가표준액 9억원 이하 1세대 1주택은 특례세율(제111조의2)을 적용합니다. 과세표준상한(전년 대비 5%)·세부담 상한·조례에 따른 세율 가감·감면은 반영하지 않았으므로 실제 재산세 고지서의 본세를 직접 넣으면 더 정확합니다.</p>
+    <h3>종합부동산세 납부유예 제도가 있나요?</h3>
+    <p>1세대 1주택자(공동명의 1주택자 포함)로서 해당 연도 주택분 종합부동산세액이 100만원을 초과하고, 과세기준일 현재 만 60세 이상이거나 해당 주택을 5년 이상 보유한 자 중 직전 과세기간 총급여액 7천만원 이하(근로소득만 있거나 근로소득과 합산되지 않는 종합소득) 또는 종합소득금액 6천만원 이하인 자가 납부기한 만료 3일 전까지 담보를 제공하고 신청하면 납부를 미룰 수 있습니다(종합부동산세법 제20조의2). 2027년 개정법부터는 소득 기준이 총급여 8천만원·종합소득금액 7천만원으로 완화되고, 만 65세 이상·10년 이상 거주·세 부담이 소득의 10% 이상인 경우도 추가됩니다.</p>
+    <h3>이 계산기가 반영하지 않는 것은 무엇인가요?</h3>
+    <p>법인·공익법인·공공주택사업자의 세율과 세부담 상한 배제, 합산배제 임대주택, 1세대 1주택 특례(일시적 2주택·상속주택·지방 저가주택·동거봉양 등), 공동명의 1주택 특례 신청 결과(별도 명의 비교 계산기로 확인), 토지분 종합합산·별도합산 종부세, 재산세 과세표준상한·세부담 상한·조례 세율 가감·감면, 납부유예·분납 신청 자격 판정, 가산세는 반영하지 않았습니다. 실제 세액은 홈택스(hometax.go.kr) 종합부동산세 조회·모의계산과 관할 세무서에서 확인하세요.</p>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="푸터 메뉴">
+      <a href="/">홈</a>
+      <a href="/comprehensive-real-estate-tax-calculator/">2026 종합부동산세(종부세)·1세대 1주택 세액공제 계산기</a>
+      <a href="/property-capital-gains-tax-calculator/">주택 양도소득세·1세대 1주택 비과세·장특공 계산기</a>
+      <a href="/housing-acquisition-tax-calculator/">주택 취득세·생애최초 감면 계산기</a>
+      <a href="/inheritance-tax-calculator/">상속세 면제한도·일괄공제·배우자상속공제 계산기</a>
+      <a href="/gift-tax-calculator/">증여세 면제한도·혼인·출산 공제 계산기</a>
+      <a href="/yearend-tax-calculator/">연말정산 환급액 계산기</a>
+      <a href="/retirement-tax-calculator/">퇴직소득세 계산기</a>
+      <a href="/salary-calculator/">연봉 실수령액</a>
+      <a href="/health-insurance-calculator/">건강보험료·피부양자 판정 계산기</a>
+      <a href="/about.html">사이트 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </nav>
+    <p>© 2026 희철리서치랩 · 생활·재테크 계산기 허브</p>
+    <p class="disclaimer">
+      이 페이지의 계산 결과는 일반적인 정보 제공을 위한 참고용 모의 계산이며, 홈택스·세무서의 공식 안내나 세무·법률 자문이 아닙니다.
+      실제 세액은 과세기준일(2026. 6. 1.) 현재 주택 수와 공시가격, 만 나이·보유기간, 재산세 고지서, 합산배제·특례 적용에 따라 달라질 수 있습니다.
+      최종 확인은 홈택스(hometax.go.kr) 종합부동산세 조회·납부와 관할 세무서·세무사에서 하세요.
+    </p>
+    <p class="disclaimer">
+      이 사이트의 글·계산기·화면은 100% 직접 작성·제작한 것이며, 다른 사이트의 코드나 문구를 복제하지 않았습니다.
+      입력값은 브라우저 안에서만 계산되며 서버로 전송·저장되지 않습니다.
+    </p>
+    <p class="disclaimer">기준일 2026-12-23 · 기본공제 1세대 1주택 12억원·일반 9억원 · 공정시장가액비율 60% · 2주택 이하 0.5~2.7% · 3주택 이상 0.5~5.0% · 재산세 중복분 공제 · 고령자 20/30/40% + 장기보유 20/40/50%(합산 80% 한도) · 세부담 상한 150% · 농어촌특별세 20% · 납부기한 12.1~12.15</p>
+  </div>
+</footer>
+
+<script src="/comprehensive-real-estate-tax-calculator/calc.js"></script>
+</body>
+</html>
