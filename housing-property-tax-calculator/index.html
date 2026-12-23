@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 주택 재산세 계산기 — 1세대 1주택 특례세율·공정시장가액비율·도시지역분·지방교육세·7월/9월 분할 납부 | 무료 계산기</title>
+  <meta name="description" content="2026년 현행 지방세법(법률 제21308호, 2026.7.1. 시행) 제110조·제111조·제111조의2·제112조·제115조·제151조와 시행령(대통령령 제36364호) 제109조를 반영한 주택 재산세 계산기. 공정시장가액비율 일반 60%·2026년 1세대 1주택 3억원 이하 43%·3~6억원 44%·6억원 초과 45%, 일반세율 0.1~0.4%, 1세대 1주택 특례세율 0.05~0.35%(공시가격 9억원 이하), 도시지역분 0.14%, 지방교육세 20%, 세부담상한 105%·110%·130%, 7월·9월 50% 분할과 20만원 이하 7월 일괄, 일반 vs 특례 비교, CSV 저장·인쇄·FAQ 20문항." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/housing-property-tax-calculator/" />
+  <meta property="og:title" content="2026 주택 재산세 계산기 — 1세대 1주택 특례세율·공정시장가액비율·도시지역분·지방교육세·7월/9월 분할 납부" />
+  <meta property="og:description" content="공정시장가액비율 일반 60%·1세대 1주택 43/44/45% · 일반세율 0.1~0.4% · 특례세율 0.05~0.35%(공시가격 9억원 이하) · 도시지역분 0.14% · 지방교육세 20% · 세부담상한 105/110/130% · 7월·9월 50%씩(20만원 이하 7월 일괄)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freebunker93-lab.github.io/housing-property-tax-calculator/" />
+  <meta property="og:site_name" content="희철리서치랩 생활·재테크 계산기" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Cpath d='M7 16l9-8 9 8v9h-6v-6h-6v6H7z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6977259248859342" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2026 주택 재산세 계산기 — 1세대 1주택 특례세율·공정시장가액비율·도시지역분·지방교육세·7월/9월 분할 납부",
+    "url": "https://freebunker93-lab.github.io/housing-property-tax-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko",
+    "description": "지방세법(법률 제21308호, 2026.7.1. 시행) 제110조·제111조·제111조의2·제112조·제115조·제151조와 지방세법 시행령(대통령령 제36364호, 2026.6.1. 시행) 제109조·제109조의2를 반영해 2026년 주택 재산세를 계산하는 무료 계산기. 공정시장가액비율(일반 60%, 2026년 1세대 1주택 3억원 이하 43%·3~6억원 44%·6억원 초과 45%), 일반세율 0.1~0.4%, 1세대 1주택 특례세율 0.05~0.35%(공시가격 9억원 이하), 도시지역분 0.14%, 지방교육세 20%, 세부담상한(공시가격 3억원 이하 105%·3~6억원 110%·6억원 초과 130%), 7월·9월 50% 분할과 20만원 이하 7월 일괄, 일반 vs 특례 비교, CSV·인쇄.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "publisher": { "@type": "Organization", "name": "희철리서치랩" }
+  }
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "2026년 주택 재산세는 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "주택 재산세는 ① 과세표준 = 주택 공시가격(시가표준액) × 공정시장가액비율, ② 재산세 본세 = 과세표준 × 세율(일반 0.1~0.4%, 1세대 1주택 특례 0.05~0.35%), ③ 여기에 재산세 도시지역분(과세표준 × 0.14%)과 지방교육세(재산세 본세 × 20%)가 함께 부과되는 구조입니다(지방세법 제110조·제111조·제111조의2·제112조·제151조). 과세기준일은 매년 6월 1일이고(제114조), 주택분은 7월 16일부터 7월 31일까지와 9월 16일부터 9월 30일까지 절반씩 납부합니다(제115조). 이 계산기는 연간 합계와 7월·9월 고지 예상액을 함께 보여 줍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2026년 공정시장가액비율은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "지방세법 시행령 제109조 제1항 제2호에 따라 주택은 원칙적으로 공시가격의 60%입니다. 다만 2026년도에 납세의무가 성립하는 재산세의 과세표준을 산정할 때 1세대 1주택으로 인정되는 주택(공시가격 9억원을 초과하는 주택 포함)은 공시가격 3억원 이하 43%, 3억원 초과 6억원 이하 44%, 6억원 초과 45%를 적용합니다. 2026년 5월 29일 개정 시행령(대통령령 제36364호)은 2025년과 같은 43~45%를 유지했습니다(고유가·고물가 등 민생 어려움 고려)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "주택 재산세 일반세율(표준세율)을 알려주세요.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "지방세법 제111조 제1항 제3호 나목과 지방세법 시행규칙 별지 제59호의3서식(주택 재산세 납세고지서, 2025. 12. 31. 개정)에 따르면 과세표준 6천만원 이하 0.1%, 6천만원 초과 1억5천만원 이하 6만원 + 6천만원 초과금액의 0.15%, 1억5천만원 초과 3억원 이하 19만5,000원 + 1억5천만원 초과금액의 0.25%, 3억원 초과 57만원 + 3억원 초과금액의 0.4%입니다. 초과누진 구조이므로 구간별로 나눠 더하는 것이 아니라 위 공식(기본세액 + 초과분 × 세율)으로 계산합니다. 지방자치단체는 조례로 표준세율의 50% 범위에서 가감할 수 있습니다(제111조 제3항)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "1세대 1주택 특례세율은 얼마이고 언제까지 적용되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "지방세법 제111조의2는 공시가격(시가표준액) 9억원 이하인 1세대 1주택에 대해 과세표준 6천만원 이하 0.05%, 6천만원 초과 1억5천만원 이하 3만원 + 6천만원 초과금액의 0.1%, 1억5천만원 초과 3억원 이하 12만원 + 1억5천만원 초과금액의 0.2%, 3억원 초과 42만원 + 3억원 초과금액의 0.35%의 특례세율을 적용합니다. 이 특례는 2026년 12월 28일까지 성립한 납세의무에 한정해 유효하므로(부칙 제2조), 과세기준일 2026년 6월 1일에 성립한 2026년 재산세에 적용됩니다. 공시가격이 9억원을 초과하는 1세대 1주택에는 특례세율이 적용되지 않고, 공정시장가액비율만 45%로 낮아집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "재산세 도시지역분은 무엇이고 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "재산세 도시지역분(구 도시계획세)은 지방세법 제112조에 따라 도시지역 중 지방의회의 의결을 거쳐 지방자치단체장이 고시한 지역 안의 주택·토지·건축물에 대해 재산세 과세표준의 1천분의 1.4(0.14%)를 재산세액에 합산해 부과하는 세목입니다. 지방자치단체장은 조례로 1천분의 2.3(0.23%)을 초과하지 않는 범위에서 세율을 다르게 정할 수 있습니다(제112조 제2항). 개발제한구역의 일반 주택, 도시지역 밖 주택, 미집행 공공시설 토지 등은 과세대상에서 제외됩니다(시행령 제111조, 법 제112조 제3항)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "지방교육세는 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "지방세법 제150조 제6호와 제151조 제1항 제6호에 따라 재산세액(제112조 제1항 제2호 및 제2항에 따른 도시지역분은 제외)의 100분의 20이 지방교육세로 부과됩니다. 즉 지방교육세 = 재산세 본세 × 20%이며, 세부담상한이 적용된 경우에는 상한 반영 후 재산세 본세를 기준으로 합니다. 도시지역분은 지방교육세의 과세표준에서 제외됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "세부담상한제는 2026년에도 적용되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "지방세법 제122조는 2023년 3월 14일 개정(법률 제19230호, 2024년 1월 1일 시행)으로 주택에 대한 세부담상한을 폐지하고 주택 과세표준상한제를 도입했습니다. 다만 법률 제19230호 부칙 제15조에 따라 개정 규정 시행 전에 주택 재산세가 과세된 주택에 대해서는 2028년 12월 31일까지 종전 규정이 적용됩니다. 종전 규정의 주택 세부담상한율은 공시가격 3억원 이하 105%, 3억원 초과 6억원 이하 110%, 6억원 초과 130%이고(법인 소유 주택은 주택 상한 적용 제외로 150%), 직전 연도에 그 주택에 부과된 재산세액(본세) 상당액과 비교합니다. 이 계산기는 전년도 재산세 본세를 입력하면 이 상한을 적용해 경감액을 계산합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "주택 재산세 과세표준상한제는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "지방세법 제110조 제3항(2024년 6월 1일 시행)과 시행령 제109조의2에 따라 주택의 과세표준은 ① 공시가격 × 공정시장가액비율로 산정한 금액과 ② 과세표준상한액 중 적은 금액으로 합니다. 과세표준상한액 = 직전 연도 과세표준 상당액(직전 연도 공시가격 × 과세기준일 현재 공정시장가액비율) + 당해 연도 과세표준 × 100분의 5입니다. 직전 연도 공시가격이 없으면 해당 연도 공시가격을 사용합니다. 이 계산기는 전년도 공시가격을 입력받지 않으므로 과세표준상한을 반영하지 않으며, 공시가격이 급등한 해에는 실제 고지액이 계산 결과보다 낮을 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "7월과 9월에 나눠 내는 기준은 무엇인가요? 20만원 이하이면 한 번에 낸다던데요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "지방세법 제115조 제1항 제3호는 주택에 대해 해당 연도에 부과·징수할 세액의 2분의 1은 7월 16일부터 7월 31일까지, 나머지 2분의 1은 9월 16일부터 9월 30일까지 납부하도록 하고, 해당 연도에 부과할 세액이 20만원 이하인 경우에는 조례로 정하는 바에 따라 7월 16일부터 7월 31일까지 한꺼번에 부과·징수할 수 있다고 규정합니다. 20만원 기준은 지방교육세·지역자원시설세를 뺀 재산세액(본세+도시지역분) 기준으로 보는 것이 일반적이며, 조례에 따라 다를 수 있습니다. 서울특별시는 조례로 도시지역분을 포함한 재산세액이 10만원 이하인 주택을 7월에 전액 부과하고 있습니다(강동구·금천구·구로구 2026년 안내). 이 계산기는 재산세액(본세+도시지역분)이 20만원 이하면 7월 일괄로 표시합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "재산세를 나눠 낼 수 있나요? (분할납부)",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "지방세법 제118조와 같은 법 시행령 제116조에 따라 재산세 납부세액이 250만원을 초과하는 경우 납부기한까지 관할 시·군·구청에 신청하면 일부를 납부기한이 지난 날부터 3개월 이내에 분할납부할 수 있습니다. 납부세액이 500만원 이하이면 250만원을 초과하는 금액을 납부기한까지 내고 나머지를, 500만원을 초과하면 납부세액의 50% 이상을 납부기한까지 내고 나머지를 3개월 이내에 납부합니다. 신청하면 고지서를 기한 내 납부분과 분납부분으로 나눠 다시 발급합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "1세대 1주택 재산세 납부유예 제도는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "지방세법 제118조의2는 1세대 1주택(공시가격 9억원 초과 주택 포함)의 재산세액(함께 부과하는 지방세 포함)을 납부기한 만료 3일 전까지 신청해 납부유예 할 수 있게 합니다. 요건은 ① 과세기준일 현재 1세대 1주택 소유자, ② 만 60세 이상이거나 해당 주택을 5년 이상 보유, ③ 직전 과세기간 총급여 7천만원 이하(또는 종합소득금액 6천만원 이하), ④ 해당 연도 납부세액 100만원 초과, ⑤ 국세·지방세 체납 없음, ⑥ 유예할 세액에 상당하는 담보 제공입니다. 유예 기간에는 납부지연가산세가 부과되지 않지만, 주택을 양도·증여하거나 소유자가 사망하면 허가가 취소되고 유예 세액과 이자상당가산액을 납부해야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "물납 제도도 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "지방세법 제117조에 따라 재산세 납부세액이 1천만원을 초과하는 경우 납세의무자의 신청을 받아 해당 지방자치단체의 관할구역에 있는 부동산에 대해서만 물납을 허가할 수 있습니다. 물납은 납부기한 10일 전까지 신청하고, 지방자치단체장이 5일 이내에 허가 여부를 통지합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "1세대 1주택은 어떻게 판정하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "지방세법 시행령 제110조의2에 따르면 과세기준일 현재 세대별 주민등록표에 함께 기재되어 있는 가족(동거인 제외)으로 구성된 1세대가 국내에 주택을 1개만 소유하는 경우입니다. 다만 종업원 제공 주택, 기숙사, 5년 이내 미분양 주택, 가정어린이집, 5년 이내 상속 주택, 5년 이내 혼인 전 소유 주택 등은 주택 수에서 제외하고, 2024~2026년에 취득한 인구감소지역·인구감소관심지역 주택의 특례도 있습니다. 배우자와 19세 미만 자녀, 부모는 같은 주민등록표에 없어도 1세대에 속한 것으로 봅니다. 공유지분이나 부속토지만 소유해도 각각 1개의 주택으로 보며, 같은 세대가 1개의 주택을 공동소유한 경우에는 1개의 주택으로 봅니다. 종합부동산세의 1세대 1주택 판정 기준과는 다릅니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "공시가격 9억원 경계에서 재산세가 얼마나 달라지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "공시가격 9억원 이하 1세대 1주택은 공정시장가액비율 45%와 특례세율을 적용해 과세표준 4억500만원 → 42만원 + 1억500만원×0.35% = 787,500원(재산세 본세)입니다. 공시가격이 9억 100만원이 되면 공정시장가액비율 45%는 그대로지만 특례세율이 적용되지 않아 일반세율로 과세표준 4억545만원 → 57만원 + 1억545만원×0.4% = 991,800원이 됩니다. 경계에서 204,300원 차이가 납니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "공시가격 3억원·6억원 경계는 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1세대 1주택 공정시장가액비율은 공시가격 3억원 이하 43%, 3억원 초과 6억원 이하 44%, 6억원 초과 45%입니다(시행령 제109조 제1항 제2호). 예를 들어 공시가격 3억원이면 과세표준 1억2,900만원(43%), 3억 1만원이면 1억3,200만 4,400원(44%)이 됩니다. 일반 주택은 구간과 관계없이 60%입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "도시지역분이 부과되지 않는 경우도 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "도시지역분은 「국토의 계획 및 이용에 관한 법률」 제6조 제1호에 따른 도시지역 중 지방의회의 의결을 거쳐 지방자치단체장이 고시한 지역 안의 토지·건축물·주택에 부과됩니다(지방세법 제112조 제1항). 도시지역 밖(읍·면 지역 등)이거나 적용대상 지역으로 고시되지 않은 곳은 부과되지 않고, 개발제한구역의 일반 주택, 미집행 공공시설 토지 등도 제외됩니다. 관할 시·군·구청에 고시 여부를 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "지역자원시설세(소방분)는 왜 계산에 포함되지 않나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "소방분 지역자원시설세는 재산세와는 별개 세목으로, 소방시설로 이익을 받는 건축물(주택의 건축물 부분 포함)과 선박에 부과됩니다(지방세법 제142조 제2항 제3호). 주택의 건축물 부분에 대한 과세표준은 공시가격이 아니라 지방자치단체장이 산정한 건축물 부분 가액에 공정시장가액비율을 곱한 금액이므로(제146조 제4항), 공시가격만으로 계산할 수 없어 이 계산기에서는 제외했습니다. 실제 재산세 고지서에는 지역자원시설세가 함께 병기됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "재산세와 종합부동산세는 어떻게 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "재산세는 6월 1일 현재 주택 소유자에게 모든 주택에 대해 시·군·구가 부과하는 지방세로 7월과 9월에 납부합니다. 종합부동산세는 국세로, 1세대 1주택 12억원 등 공제액을 초과하는 주택분 공시가격 합산액에 대해 과세하며 12월 1일부터 12월 15일까지 납부합니다. 종합부동산세를 계산할 때는 같은 해에 부과된 재산세 중 공시가격 기준으로 중복되는 부분을 공제합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2026년에 바뀐 재산세 제도가 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026년 5월 29일 개정 지방세법 시행령(대통령령 제36364호)은 2026년에 납세의무가 성립하는 재산세의 1세대 1주택 공정시장가액비율을 2025년과 같은 43%·44%·45%로 유지했습니다. 2025년 12월 31일 개정 지방세법(법률 제21308호)은 1세대 1주택 범위에 2026년 1월 1일부터 12월 31일까지 취득한 인구감소관심지역 수도권 외 4억원 이하 주택 등을 추가하고, 도시지역분 과세대상에서 미집행 공공시설 토지 등을 명확히 했습니다. 1세대 1주택 특례세율은 2026년 12월 28일까지 성립한 납세의무에 한정해 유효하므로 2027년 이후 적용 여부는 법령 개정을 확인해야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이 계산기가 반영하지 않는 것은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이 계산기는 주택 재산세 본세(일반세율·1세대 1주택 특례세율), 공정시장가액비율, 도시지역분, 지방교육세, 세부담상한(전년도 재산세 입력 시), 7월·9월 고지 예상액을 계산합니다. 지방자치단체 조례에 따른 세율 가감(±50%), 감면(지방세특례제한법), 과세표준상한제, 지역자원시설세, 세부담상한의 도시지역분 적용, 1세대 1주택의 개별 판정, 분할납부·납부유예·물납의 실제 허가, 공시가격 이의신청 결과는 반영하지 않습니다. 실제 고지액은 관할 시·군·구청 고지서와 위택스에서 확인하세요."
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+    .tool, .card { word-break: keep-all; }
+    h1, h2, h3, .hero .lead, .faq p, .card li, .card p { word-break: keep-all; overflow-wrap: break-word; }
+    [hidden] { display: none !important; }
+    .tool { background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow); margin-bottom:18px; }
+    .tool h2 { margin-top:0; }
+    .field { margin-bottom:16px; }
+    .field label.lbl { display:block; font-size:13px; font-weight:700; color:#374151; margin-bottom:6px; }
+    .hint { font-size:12px; color:var(--muted); margin-top:5px; line-height:1.55; }
+    .money { position:relative; }
+    .money input { width:100%; padding:12px 44px 12px 13px; border:1px solid #d1d5db; border-radius:11px; font-size:17px; font-weight:700; letter-spacing:-0.01em; }
+    .money .unit { position:absolute; right:13px; top:50%; transform:translateY(-50%); font-size:14px; color:var(--muted); font-weight:600; }
+    input[type="text"], input[type="number"], input[type="date"], select { width:100%; padding:11px 12px; border:1px solid #d1d5db; border-radius:11px; font-size:15px; background:#fff; color:var(--text); }
+    input:disabled, select:disabled { background:#f3f4f6; color:#6b7280; }
+    input:focus, select:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(29,78,216,.12); }
+    .chips { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+    .hero .chips span { background:#fff; border:1px solid #c7d5ee; color:#1d4ed8; font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:999px; }
+    .grid2 { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; }
+    .grid3 { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; }
+    @media (max-width:720px){ .grid2, .grid3 { grid-template-columns:1fr; } }
+    .subhead { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:800; color:var(--primary-dark); margin:22px 0 12px; padding-top:16px; border-top:1px dashed var(--border); }
+    .subhead:first-of-type { margin-top:4px; padding-top:0; border-top:0; }
+    .subhead .no { width:22px; height:22px; border-radius:50%; background:var(--primary); color:#fff; font-size:12px; display:inline-flex; align-items:center; justify-content:center; flex:none; }
+    .result-hero { background:linear-gradient(135deg,#1e3a8a,#2563eb); color:#fff; border-radius:16px; padding:24px; margin-bottom:16px; }
+    .result-hero .cap { font-size:13px; opacity:.85; }
+    .result-hero .big { font-size:28px; font-weight:800; letter-spacing:-0.035em; line-height:1.25; margin:2px 0 6px; word-break:keep-all; }
+    .result-hero .sub { font-size:13.5px; opacity:.92; line-height:1.6; }
+    .result-hero .mini { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-top:18px; }
+    .result-hero .mini div { background:rgba(255,255,255,.13); border-radius:11px; padding:10px 12px; }
+    .result-hero .mini .k { font-size:11.5px; opacity:.85; }
+    .result-hero .mini .v { font-size:15px; font-weight:800; margin-top:2px; }
+    @media (max-width:620px){ .result-hero .big { font-size:21px; } .result-hero .mini { grid-template-columns:1fr 1fr; } .result-hero .mini .v { font-size:13px; letter-spacing:-0.03em; } }
+    table.detail th:first-child, table.detail td:first-child { width:auto; }
+    table.detail td.num { text-align:right; font-weight:700; white-space:nowrap; }
+    table.detail { min-width:520px; }
+    .table-scroll { overflow-x:auto; }
+    @media (max-width:620px){
+      table th, table td { padding:9px 6px; font-size:12.5px; }
+      table.detail td.num { font-size:12px; }
+      .scroll-hint { display:block; }
+    }
+    .scroll-hint { display:none; font-size:12px; color:var(--muted); margin:-6px 0 10px; }
+    tr.total-row th, tr.total-row td { background:#f3f6fb; font-weight:800; }
+    .note-mini { font-size:12.5px; color:var(--muted); margin-top:12px; word-break:keep-all; }
+    .faq h3 { font-size:15.5px; margin:18px 0 5px; }
+    .faq p { font-size:14px; color:#4b5563; margin:0; }
+    .rel { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    @media (max-width:620px){ .rel { grid-template-columns:1fr; } }
+    .rel a { display:block; background:#fff; border:1px solid var(--border); border-radius:14px; padding:16px; }
+    .rel a:hover { border-color:#c7d5ee; text-decoration:none; }
+    .rel strong { display:block; font-size:15px; margin-bottom:3px; }
+    .rel span { font-size:13px; color:var(--muted); }
+    .disclaimer-box {
+      word-break: keep-all;
+      border:1px solid #f3d9a4; border-left:5px solid var(--warn); background:var(--warn-soft);
+      border-radius:0 12px 12px 0; padding:14px 16px; margin:0 0 18px; font-size:13.5px; color:#5b4a20;
+    }
+    .disclaimer-box strong { display:block; color:#8a5a06; font-size:14px; margin-bottom:3px; }
+    .disclaimer-box span { display:block; margin-top:6px; font-size:12.5px; color:#7a6a45; }
+    .badge { display:inline-block; font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:999px; background:#eef2ff; color:#3730a3; margin-left:6px; vertical-align:middle; }
+    .stat-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:16px; }
+    @media (max-width:620px){ .stat-row { grid-template-columns:1fr 1fr; } }
+    .stat { background:#fff; border:1px solid var(--border); border-radius:12px; padding:12px 14px; }
+    .stat .k { font-size:11.5px; color:var(--muted); font-weight:700; }
+    .stat .v { font-size:16.5px; font-weight:800; margin-top:3px; letter-spacing:-0.02em; }
+    .stat .v.sm { font-size:14px; }
+    .btn-reset { margin-top:6px; border:1px solid #c7d5ee; background:#fff; color:var(--primary); font-size:12.5px; font-weight:700; padding:7px 13px; border-radius:999px; cursor:pointer; }
+    .btn-reset:hover { background:var(--primary-soft); }
+    .btn-preset { margin-top:6px; border:1px solid #c7d5ee; background:#fff; color:#1e3a8a; font-size:12.5px; font-weight:700; padding:7px 13px; border-radius:999px; cursor:pointer; }
+    .btn-preset:hover { background:var(--primary-soft); }
+    .btn-act { margin:12px 8px 0 0; border:1px solid var(--primary); background:var(--primary); color:#fff; font-size:13px; font-weight:700; padding:9px 15px; border-radius:10px; cursor:pointer; }
+    .btn-act.secondary { background:#fff; color:var(--primary); }
+    .btn-act:hover { opacity:.92; }
+    a, .formula { overflow-wrap:break-word; }
+    .src-list li { margin-bottom:8px; }
+    .formula { background:#f8fafc; border:1px solid var(--border); border-radius:11px; padding:12px 14px; font-size:13px; line-height:1.8; margin:0 0 14px; }
+    .ex-box { border:1px dashed #c7d5ee; border-radius:12px; padding:14px 16px; background:#fbfcff; margin:0 0 14px; }
+    .ex-box h3 { margin:0 0 6px; font-size:15px; }
+    .ex-box ul { margin:0; padding-left:18px; font-size:13.5px; line-height:1.75; }
+    .warn { border:1px solid #c7d5ee; background:#f8fafc; border-radius:12px; padding:14px 16px; font-size:13.5px; line-height:1.65; color:#374151; word-break:keep-all; }
+    .warn strong { font-size:14px; }
+    .preset-row { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:12px; }
+    .preset-row .lbl2 { font-size:12.5px; font-weight:700; color:var(--muted); }
+    .part-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-bottom:14px; }
+    @media (max-width:720px){ .part-grid { grid-template-columns:1fr; } }
+    .part-card { border:1px solid var(--border); border-radius:14px; padding:14px 16px; background:#fff; }
+    .part-card h3 { margin:0 0 4px; font-size:14px; }
+    .part-card .v { font-size:21px; font-weight:800; letter-spacing:-0.02em; }
+    .part-card .s { font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.5; }
+    .part-card.sum { border-color:#2563eb; background:#eff6ff; }
+    .part-card.sum .v { color:#1d4ed8; }
+    .rate-table caption { text-align:left; font-weight:800; font-size:14px; padding:8px 0; color:#1e3a8a; }
+    #rateTables tr.on td, #fmvTable tr.on td { background:#e0ecff; color:#1d4ed8; font-weight:800; }
+    #rateTables tr.on td:first-child::before, #fmvTable tr.on td:first-child::before { content:"▶ "; font-size:11px; }
+    #rateTables td, #rateTables th { white-space:nowrap; }
+    .cmp-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-bottom:12px; }
+    @media (max-width:720px){ .cmp-grid { grid-template-columns:1fr; } }
+    .cmp-card { border:1px solid var(--border); border-radius:14px; padding:14px 16px; background:#fff; }
+    .cmp-card h3 { margin:0 0 4px; font-size:14px; }
+    .cmp-card .v { font-size:20px; font-weight:800; letter-spacing:-0.02em; }
+    .cmp-card .s { font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.55; }
+    .cmp-card.g { border-top:4px solid #9ca3af; }
+    .cmp-card.s { border-top:4px solid #2563eb; }
+    .cmp-card.d { border-top:4px solid #0d9488; background:#f0fdfa; }
+    @media print {
+      .site-header, .site-footer, .ad-slot, .rel, .books, .affiliate-disclosure, .preset-row, #resetBtn, .btn-act { display:none !important; }
+      body { background:#fff; }
+      .wrap { max-width:none; padding:0; }
+      .tool, .card { box-shadow:none; break-inside:avoid; }
+      .result-hero { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>희철리서치랩</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/housing-acquisition-tax-calculator/">주택 취득세 계산기</a>
+      <a href="/property-capital-gains-tax-calculator/">양도세 계산기</a>
+      <a href="/comprehensive-real-estate-tax-calculator/">종부세 계산기</a>
+      <a href="/housing-property-tax-calculator/" aria-current="page">재산세 계산기</a>
+      <a href="/real-estate-brokerage-fee-calculator/">중개보수 계산기</a>
+      <a href="/inheritance-tax-calculator/">상속세 계산기</a>
+      <a href="/gift-tax-calculator/">증여세 면제한도</a>
+      <a href="/yearend-tax-calculator/">연말정산 환급액</a>
+      <a href="/retirement-tax-calculator/">퇴직소득세</a>
+      <a href="/salary-calculator/">연봉 실수령액</a>
+      <a href="/health-insurance-calculator/">건강보험료·피부양자</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">2026 현행 · 지방세법 [법률 제21308호, 2026.7.1. 시행] 제110조·제111조·제111조의2·제112조·제115조·제151조 · 시행령 [대통령령 제36878호] 제109조·제109조의2 · 기준일 2026-12-24 · 무료</span>
+    <h1>2026 주택 재산세 계산기 — 1세대 1주택 특례세율·공정시장가액비율·도시지역분·지방교육세·7월/9월 분할 납부</h1>
+    <p class="lead">
+      아파트·주택의 <strong>2026년 주택 재산세</strong>를 <strong>지방세법 제110조·제111조·제111조의2·제112조·제151조</strong>와
+      <strong>2026년 시행령 공정시장가액비율</strong>(일반 60% · 1세대 1주택 3억원 이하 43% / 3~6억원 44% / 6억원 초과 45%)로 계산합니다.
+      주택 공시가격을 넣으면 <strong>과세표준</strong>, <strong>일반세율(0.1~0.4%) vs 1세대 1주택 특례세율(0.05~0.35%)</strong>,
+      <strong>세부담상한(105% / 110% / 130%)</strong> 비교, <strong>도시지역분 0.14%</strong>, <strong>지방교육세 20%</strong>,
+      <strong>7월·9월 고지 예상액</strong>(20만원 이하 7월 일괄)까지 한눈에 보여 줍니다.
+      세율표와 공정시장가액비율표는 현재 구간을 자동으로 강조합니다.
+    </p>
+    <div class="chips">
+      <span>일반세율 0.1~0.4%</span>
+      <span>1세대 1주택 특례 0.05~0.35%</span>
+      <span>공정시장가액비율 일반 60%</span>
+      <span>1주택 43%·44%·45%</span>
+      <span>도시지역분 0.14%</span>
+      <span>지방교육세 20%</span>
+      <span>세부담상한 105·110·130%</span>
+      <span>7월·9월 50%씩</span>
+      <span>20만원 이하 7월 일괄</span>
+      <span>일반 vs 특례 비교</span>
+    </div>
+  </section>
+
+  <div class="disclaimer-box" role="note">
+    <strong>⚠ 참고용 모의 계산입니다 · 세무·법률 자문이 아닙니다</strong>
+    이 계산기는 <strong style="display:inline">2026년 12월 24일 기준</strong> 지방세법(법률 제21308호, 2026. 7. 1. 시행) 제110조·제111조·제111조의2·제112조·제114조·제115조·제117조·제118조·제118조의2·제122조·제151조, 지방세법 시행령(대통령령 제36878호) 제109조·제109조의2·제110조의2·제116조·제118조, 지방세법 시행규칙 별지 제59호의3서식(2025. 12. 31. 개정)을 반영한 추정치이며
+    <strong style="display:inline">실제 고지액은 지자체 조례(세율 가감·도시지역분 세율·7월 일괄 기준)·감면·과세표준상한·지역자원시설세에 따라 달라질 수 있습니다.</strong>
+    과세표준상한제, 지방세특례제한법 감면, 지역자원시설세(소방분), 1세대 1주택의 개별 판정은 반영하지 않았습니다.
+    <span>실제 납부 전 관할 시·군·구청 고지서와 위택스(WETAX)에서 확인하세요.</span>
+  </div>
+
+  <div class="ad-slot">광고 영역 (상단)</div>
+
+  <div class="stat-row">
+    <div class="stat"><div class="k">주택 재산세 일반세율 (표준세율)</div><div class="v">0.1 ~ 0.4%</div></div>
+    <div class="stat"><div class="k">1세대 1주택 특례세율 (공시가격 9억 이하)</div><div class="v">0.05 ~ 0.35%</div></div>
+    <div class="stat"><div class="k">공정시장가액비율 (2026년)</div><div class="v sm">일반 60% · 1주택 43/44/45%</div></div>
+    <div class="stat"><div class="k">도시지역분 · 지방교육세</div><div class="v">0.14% · 20%</div></div>
+  </div>
+
+  <!-- ① 주택 재산세 계산 -->
+  <section class="tool" id="tool-tax">
+    <h2 style="margin-top:0"><span class="badge">①</span> 2026 주택 재산세 계산 — 공시가격 → 과세표준 → 본세·도시지역분·지방교육세 → 7월/9월 고지</h2>
+
+    <div class="preset-row">
+      <span class="lbl2">예시 불러오기:</span>
+      <button type="button" class="btn-preset" data-preset="p1">① 1주택 6억 · 도시지역</button>
+      <button type="button" class="btn-preset" data-preset="p2">② 1주택 3억 (43%)</button>
+      <button type="button" class="btn-preset" data-preset="p3">③ 다주택 10억 · 일반</button>
+      <button type="button" class="btn-preset" data-preset="p4">④ 9억 경계 (특례)</button>
+      <button type="button" class="btn-preset" data-preset="p5">⑤ 9억 100만 (경계 초과)</button>
+      <button type="button" class="btn-preset" data-preset="p6">⑥ 1.5억 · 도시지역 외 (7월 일괄)</button>
+      <button type="button" class="btn-preset" data-preset="p7">⑦ 세부담상한 · 전년 30만원</button>
+      <button type="button" class="btn-preset" data-preset="p8">⑧ 1주택 12억 (9억 초과)</button>
+      <button type="button" class="btn-preset" data-preset="p9">⑨ 다주택 4억 · 도시지역 외</button>
+      <button type="button" class="btn-reset" id="resetBtn">초기 예시로 되돌리기</button>
+    </div>
+
+    <div class="subhead"><span class="no">1</span> 주택 유형 · 공시가격</div>
+    <div class="grid3">
+      <div class="field">
+        <label class="lbl" for="oneHouse">1세대 1주택 여부 (재산세 기준)</label>
+        <select id="oneHouse">
+          <option value="yes" selected>1세대 1주택 — 공정시장가액 43~45% + 특례세율(9억 이하)</option>
+          <option value="no">그 외 (다주택·법인 등) — 공정시장가액 60% + 일반세율</option>
+        </select>
+        <p class="hint">1세대 1주택으로 선택해도 공시가격이 9억원을 초과하면 특례세율은 적용되지 않고 공정시장가액비율 45%만 적용됩니다(지방세법 제111조의2).</p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="publicPrice">주택 공시가격 (시가표준액)</label>
+        <div class="money"><input id="publicPrice" class="money-input" type="text" inputmode="numeric" value="600,000,000" /><span class="unit">원</span></div>
+        <p class="hint">2026년 6월 1일 기준 주택공시가격(아파트·연립·단독 공시가격). 부속토지를 포함한 가액입니다.</p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="urbanArea">도시지역분 부과 여부</label>
+        <select id="urbanArea">
+          <option value="yes" selected>도시지역 — 도시지역분 0.14% 부과</option>
+          <option value="no">도시지역 외 · 미부과 — 도시지역분 없음</option>
+        </select>
+        <p class="hint">도시지역 중 지자체가 고시한 지역의 주택에 과세표준 × 0.14%(1천분의 1.4)를 부과합니다. 조례로 0.23% 이내에서 달리 정할 수 있습니다(제112조).</p>
+      </div>
+    </div>
+
+    <div class="subhead"><span class="no">2</span> 전년도 재산세 (선택) — 세부담상한 비교</div>
+    <div class="grid2">
+      <div class="field">
+        <label class="lbl" for="prevTax">전년도 주택 재산세 본세 (비워 두면 상한 미적용)</label>
+        <div class="money"><input id="prevTax" class="money-input" type="text" inputmode="numeric" value="" placeholder="예: 300,000" /><span class="unit">원</span></div>
+        <p class="hint">지난해 고지서의 '재산세(주택)' 본세만 입력하세요(도시지역분·지방교육세 제외). 공시가격 3억원 이하 105% · 3~6억원 110% · 6억원 초과 130% 상한과 비교합니다.</p>
+      </div>
+      <div class="field">
+        <p class="hint" style="margin-top:30px">
+          <strong>세부담상한제(경과 적용)</strong>: 2024년 1월 1일 전에 재산세가 과세된 개인 소유 주택은 2028년 12월 31일까지 종전 세부담상한(105% / 110% / 130%)이 적용됩니다(법률 제19230호 부칙 제15조). 법인 소유 주택은 150%입니다.
+          2024년부터 새로 과세되는 주택은 세부담상한 대신 <strong>과세표준상한제</strong>(직전 연도 과세표준 상당액 + 당해 연도 과세표준 × 5%)가 적용됩니다(제110조 제3항).
+        </p>
+      </div>
+    </div>
+
+    <div class="result-hero" id="resHero">
+      <div class="cap" id="resCap">연간 주택 재산세 합계 (재산세 본세 + 도시지역분 + 지방교육세)</div>
+      <div class="big" id="resBig">—</div>
+      <div class="sub" id="resSub"></div>
+      <div class="mini">
+        <div><div class="k">과세표준</div><div class="v" id="miniTaxable">—</div></div>
+        <div><div class="k">공정시장가액비율</div><div class="v" id="miniFmv">—</div></div>
+        <div><div class="k">적용 세율</div><div class="v" id="miniRate">—</div></div>
+        <div><div class="k">납부 방식</div><div class="v" id="miniSchedule">—</div></div>
+      </div>
+    </div>
+
+    <div class="warn" id="resMsg" style="margin-top:6px"></div>
+
+    <h3>세목별 구성</h3>
+    <div class="part-grid">
+      <div class="part-card">
+        <h3>재산세 본세</h3>
+        <div class="v" id="partA_total">—</div>
+        <div class="s" id="partA_sub"></div>
+      </div>
+      <div class="part-card">
+        <h3>재산세 도시지역분</h3>
+        <div class="v" id="partB_total">—</div>
+        <div class="s" id="partB_sub"></div>
+      </div>
+      <div class="part-card">
+        <h3>지방교육세</h3>
+        <div class="v" id="partC_total">—</div>
+        <div class="s" id="partC_sub"></div>
+      </div>
+    </div>
+
+    <h3>7월 · 9월 고지 예상액</h3>
+    <div class="part-grid">
+      <div class="part-card">
+        <h3>7월 고지 예상 (1기분)</h3>
+        <div class="v" id="schJuly">—</div>
+        <div class="s" id="schJulyNote"></div>
+      </div>
+      <div class="part-card">
+        <h3>9월 고지 예상 (2기분)</h3>
+        <div class="v" id="schSep">—</div>
+        <div class="s" id="schSepNote"></div>
+      </div>
+      <div class="part-card sum">
+        <h3>연간 합계</h3>
+        <div class="v" id="schTotal">—</div>
+        <div class="s">재산세 본세 + 도시지역분 + 지방교육세 (지역자원시설세 제외)</div>
+      </div>
+    </div>
+    <p class="note-mini">※ 지방세법 제115조 제1항 제3호: 주택은 연간 1/2씩 7월 16일~31일, 9월 16일~30일에 납부합니다. 해당 연도에 부과할 세액이 20만원 이하이면 조례로 정하는 바에 따라 7월에 일괄 부과할 수 있습니다(서울시는 도시지역분 포함 10만원 이하 → 7월 전액).</p>
+
+    <h3>재산세 계산 내역</h3>
+    <span class="scroll-hint">← 표를 좌우로 밀면 전체 열이 보입니다.</span>
+    <div class="table-scroll">
+      <table class="detail">
+        <thead><tr><th>구분</th><th style="text-align:right">금액 · 내용</th></tr></thead>
+        <tbody id="detailBody"></tbody>
+      </table>
+    </div>
+    <button type="button" class="btn-act" id="printBtn">인쇄 / PDF로 저장</button>
+    <button type="button" class="btn-act secondary" id="csvBtn">CSV 저장</button>
+    <p class="note-mini">
+      ※ 원 미만은 버립니다. 과세표준 = 주택 공시가격 × 공정시장가액비율(일반 60% · 1세대 1주택 43/44/45%).
+      <strong>일반세율</strong>: 6천만원 이하 0.1% · 6천만~1억5천만원 6만원 + 초과분 0.15% · 1억5천만~3억원 19만5,000원 + 초과분 0.25% · 3억원 초과 57만원 + 초과분 0.4%.
+      <strong>1세대 1주택 특례세율(공시가격 9억원 이하)</strong>: 6천만원 이하 0.05% · 6천만~1억5천만원 3만원 + 초과분 0.1% · 1억5천만~3억원 12만원 + 초과분 0.2% · 3억원 초과 42만원 + 초과분 0.35%.
+      <strong>도시지역분</strong> = 과세표준 × 0.14%, <strong>지방교육세</strong> = 재산세 본세 × 20%.
+    </p>
+  </section>
+
+  <h2>2026년 세율표·공정시장가액비율표 — 현재 구간 자동 강조</h2>
+  <div class="card" id="rateTables">
+    <div class="table-scroll">
+      <table class="rate-table">
+        <caption>① 주택 재산세 일반세율(표준세율) — 지방세법 제111조 제1항 제3호 나목</caption>
+        <thead><tr><th>과세표준</th><th>세율 (산출세액)</th></tr></thead>
+        <tbody>
+          <tr data-hl="gen0"><td>6천만원 이하</td><td>0.1% (과세표준 × 0.1%)</td></tr>
+          <tr data-hl="gen1"><td>6천만원 초과 ~ 1억5천만원 이하</td><td>60,000원 + 6천만원 초과금액의 0.15%</td></tr>
+          <tr data-hl="gen2"><td>1억5천만원 초과 ~ 3억원 이하</td><td>195,000원 + 1억5천만원 초과금액의 0.25%</td></tr>
+          <tr data-hl="gen3"><td>3억원 초과</td><td>570,000원 + 3억원 초과금액의 0.4%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-scroll" style="margin-top:14px">
+      <table class="rate-table">
+        <caption>② 1세대 1주택 특례세율 — 지방세법 제111조의2 (공시가격 9억원 이하, 2026년 12월 28일까지 성립 납세의무)</caption>
+        <thead><tr><th>과세표준</th><th>특례세율 (산출세액)</th></tr></thead>
+        <tbody>
+          <tr data-hl="sp0"><td>6천만원 이하</td><td>0.05% (과세표준 × 0.05%)</td></tr>
+          <tr data-hl="sp1"><td>6천만원 초과 ~ 1억5천만원 이하</td><td>30,000원 + 6천만원 초과금액의 0.1%</td></tr>
+          <tr data-hl="sp2"><td>1억5천만원 초과 ~ 3억원 이하</td><td>120,000원 + 1억5천만원 초과금액의 0.2%</td></tr>
+          <tr data-hl="sp3"><td>3억원 초과</td><td>420,000원 + 3억원 초과금액의 0.35%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">※ 초과누진 구조입니다. 해당 과세표준 전체에 한 세율을 곱하는 것이 아니라, 위 산출세액 공식(기본세액 + 구간 초과분 × 세율)으로 계산합니다. 지방자치단체는 조례로 표준세율의 50% 범위에서 세율을 가감할 수 있습니다(제111조 제3항).</p>
+
+    <div class="table-scroll" style="margin-top:14px">
+      <table class="rate-table" id="fmvTable">
+        <caption>③ 2026년 주택 공정시장가액비율 — 지방세법 시행령 제109조 제1항 제2호 (2026. 5. 29. 개정)</caption>
+        <thead><tr><th>구분</th><th>공시가격</th><th>공정시장가액비율</th></tr></thead>
+        <tbody>
+          <tr data-hl="sp43"><td>1세대 1주택 (9억원 초과 포함)</td><td>3억원 이하</td><td>43%</td></tr>
+          <tr data-hl="sp44"><td>1세대 1주택 (9억원 초과 포함)</td><td>3억원 초과 ~ 6억원 이하</td><td>44%</td></tr>
+          <tr data-hl="sp45"><td>1세대 1주택 (9억원 초과 포함)</td><td>6억원 초과</td><td>45%</td></tr>
+          <tr data-hl="gen60"><td>그 외 주택 (다주택·법인 등)</td><td>구간 없음</td><td>60%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">※ 1세대 1주택 공정시장가액비율(43·44·45%)은 공시가격 9억원을 초과하는 1세대 1주택에도 적용되지만, 특례세율(제111조의2)은 공시가격 9억원 이하에만 적용됩니다.</p>
+  </div>
+
+  <!-- ② 일반 vs 1세대 1주택 특례 비교 -->
+  <section class="tool" id="tool-compare">
+    <h2 style="margin-top:0"><span class="badge">②</span> 일반 vs 1세대 1주택 특례 비교 — 같은 공시가격에서 얼마가 다른가</h2>
+    <p class="lead" style="font-size:14px;margin-top:0">위에서 입력한 공시가격·도시지역분 여부를 기준으로, <strong>그 외 주택(공정시장가액 60% + 일반세율)</strong>과 <strong>1세대 1주택(43~45% + 특례세율, 9억원 초과 시 일반세율)</strong>의 연간 세액을 나란히 비교합니다. 세부담상한·과세표준상한은 반영하지 않은 순수 세율 비교입니다.</p>
+    <div class="cmp-grid">
+      <div class="cmp-card g">
+        <h3>그 외 주택 — 공정시장가액 60% + 일반세율</h3>
+        <div class="v" id="cmpGeneral_total">—</div>
+        <div class="s" id="cmpGeneral_sub"></div>
+      </div>
+      <div class="cmp-card s">
+        <h3>1세대 1주택 — 공정시장가액 43~45% + 특례세율</h3>
+        <div class="v" id="cmpSpecial_total">—</div>
+        <div class="s" id="cmpSpecial_sub"></div>
+      </div>
+      <div class="cmp-card d">
+        <h3>차이 (1세대 1주택 적용 시 절감액)</h3>
+        <div class="v" id="cmpDiff_total">—</div>
+        <div class="s" id="cmpDiff_sub"></div>
+      </div>
+    </div>
+    <div class="warn" id="cmpMsg"></div>
+  </section>
+
+  <div class="ad-slot">광고 영역 (중단)</div>
+
+  <h2>2026년 주택 재산세 기준값 한눈에 보기</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>항목</th><th>2026년 12월 24일 기준</th><th>근거</th></tr></thead>
+        <tbody>
+          <tr><td>과세기준일</td><td>매년 <strong>6월 1일</strong> 현재 주택 소유자</td><td>지방세법 제114조</td></tr>
+          <tr><td>과세표준</td><td>주택 공시가격(시가표준액) × <strong>공정시장가액비율</strong> — 일반 <strong>60%</strong>, 2026년 1세대 1주택 <strong>3억원 이하 43% · 3억원 초과 6억원 이하 44% · 6억원 초과 45%</strong></td><td>법 제110조, 시행령 제109조①</td></tr>
+          <tr><td>일반세율 (표준세율)</td><td>6천만원 이하 <strong>0.1%</strong> · 6천만~1억5천만원 <strong>6만원 + 초과분 0.15%</strong> · 1억5천만~3억원 <strong>19만5,000원 + 초과분 0.25%</strong> · 3억원 초과 <strong>57만원 + 초과분 0.4%</strong></td><td>법 제111조①3호 나목, 시행규칙 별지 제59호의3</td></tr>
+          <tr><td>1세대 1주택 특례세율</td><td>공시가격 9억원 이하: 6천만원 이하 <strong>0.05%</strong> · 6천만~1억5천만원 <strong>3만원 + 초과분 0.1%</strong> · 1억5천만~3억원 <strong>12만원 + 초과분 0.2%</strong> · 3억원 초과 <strong>42만원 + 초과분 0.35%</strong> (2026년 12월 28일까지 성립 납세의무)</td><td>법 제111조의2, 부칙 제2조</td></tr>
+          <tr><td>재산세 도시지역분</td><td>도시지역 중 지자체가 고시한 지역의 주택: 과세표준 × <strong>0.14%</strong>(1천분의 1.4). 조례로 <strong>0.23%</strong> 이내에서 달리 정할 수 있음</td><td>법 제112조</td></tr>
+          <tr><td>지방교육세</td><td>재산세액(<strong>도시지역분 제외</strong>)의 <strong>20%</strong> — 즉 재산세 본세 × 20%</td><td>법 제150조6호, 제151조①6호</td></tr>
+          <tr><td>세부담상한 (경과 적용)</td><td>공시가격 <strong>3억원 이하 105% · 3억원 초과 6억원 이하 110% · 6억원 초과 130%</strong> — 2024. 1. 1. 전에 재산세가 과세된 개인 소유 주택에 <strong>2028년 12월 31일까지</strong> 적용. 법인 소유 주택 150%</td><td>법 제122조 단서, 법률 제19230호 부칙 제15조</td></tr>
+          <tr><td>과세표준상한제</td><td>과세표준 = min(공시가격 × 공정시장가액비율, <strong>직전 연도 과세표준 상당액 + 당해 연도 과세표준 × 5%</strong>) — 2024년 6월 1일부터</td><td>법 제110조③, 시행령 제109조의2</td></tr>
+          <tr><td>납기 (주택)</td><td>1/2은 <strong>7월 16일 ~ 7월 31일</strong>, 1/2은 <strong>9월 16일 ~ 9월 30일</strong>. 해당 연도에 부과할 세액이 <strong>20만원 이하</strong>이면 조례로 정하는 바에 따라 <strong>7월 일괄</strong>(서울시는 도시지역분 포함 10만원 이하)</td><td>법 제115조①3호</td></tr>
+          <tr><td>분할납부</td><td>납부세액 <strong>250만원 초과</strong> 시 납부기한까지 신청 → 납부기한 경과일부터 <strong>3개월 이내</strong>. 500만원 이하: 250만원 초과금액 / 500만원 초과: 50% 이상 기한 내</td><td>법 제118조, 시행령 제116조</td></tr>
+          <tr><td>납부유예 (1세대 1주택)</td><td>공시가격 9억원 초과 포함. <strong>만 60세 이상 또는 5년 이상 보유</strong>, 총급여 7천만원 이하(또는 종합소득금액 6천만원 이하), 납부세액 <strong>100만원 초과</strong>, 체납 없음, 담보 제공. <strong>납부기한 만료 3일 전까지</strong> 신청</td><td>법 제118조의2</td></tr>
+          <tr><td>물납</td><td>납부세액 <strong>1천만원 초과</strong> 시 신청, 해당 지자체 관할구역 내 부동산으로만 허가. 납부기한 10일 전까지 신청</td><td>법 제117조</td></tr>
+          <tr><td>지역자원시설세 (소방분)</td><td>주택의 <strong>건축물 부분</strong> 시가표준액 기준 0.04~0.12% (공시가격 기준 아님) — 재산세 고지서에 함께 병기, 이 계산기 제외</td><td>법 제142조②3호, 제146조④</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2>재산세 계산식 · 예시</h2>
+  <div class="card">
+    <div class="formula">
+      과세표준 = 주택 공시가격 × 공정시장가액비율(일반 60% · 1세대 1주택 43/44/45%)<br>
+      재산세 본세(산출세액) = 일반세율 또는 1세대 1주택 특례세율(공시가격 9억원 이하) 적용 — 기본세액 + 구간 초과분 × 세율<br>
+      세부담상한 = min(산출세액, 전년도 재산세 본세 × 105% / 110% / 130% — 공시가격 3억원 이하 / 3~6억원 / 6억원 초과)<br>
+      도시지역분 = 과세표준 × 0.14% &nbsp;·&nbsp; 지방교육세 = 재산세 본세(상한 반영) × 20%<br>
+      연간 합계 = 재산세 본세 + 도시지역분 + 지방교육세 &nbsp;·&nbsp; 7월·9월 각 1/2 (재산세액[본세+도시지역분] 20만원 이하 → 7월 일괄, 조례 확인)
+    </div>
+
+    <div class="ex-box">
+      <h3>예시 1 — 1세대 1주택 · 공시가격 6억원 · 도시지역 (기본 예시)</h3>
+      <ul>
+        <li>공정시장가액비율 <strong>44%</strong>(3억원 초과 6억원 이하) → 과세표준 6억 × 44% = <strong>2억6,400만원</strong></li>
+        <li>특례세율(1억5천만원 초과 3억원 이하): 120,000원 + 1억1,400만원 × 0.2% = <strong>348,000원</strong> (재산세 본세)</li>
+        <li>도시지역분 2억6,400만원 × 0.14% = 369,600원 · 지방교육세 348,000원 × 20% = 69,600원 → 연간 합계 <strong>787,200원</strong></li>
+        <li>7월 <strong>393,600원</strong> · 9월 <strong>393,600원</strong> · 같은 조건의 그 외 주택(60% + 일반세율) 1,476,000원보다 <strong>688,800원</strong> 적습니다.</li>
+      </ul>
+    </div>
+
+    <div class="ex-box">
+      <h3>예시 2 — 1세대 1주택 · 공시가격 3억원 (공정시장가액 43%)</h3>
+      <ul>
+        <li>과세표준 3억 × 43% = 1억2,900만원 → 특례세율(6천만원 초과 1억5천만원 이하): 30,000원 + 6,900만원 × 0.1% = <strong>99,000원</strong></li>
+        <li>도시지역분 180,600원 · 지방교육세 19,800원 → 연간 합계 <strong>299,400원</strong> · 7월·9월 각 149,700원</li>
+      </ul>
+    </div>
+
+    <div class="ex-box">
+      <h3>예시 3 — 그 외 주택(다주택) · 공시가격 10억원 · 도시지역</h3>
+      <ul>
+        <li>공정시장가액비율 60% → 과세표준 <strong>6억원</strong> → 일반세율(3억원 초과): 570,000원 + 3억원 × 0.4% = <strong>1,770,000원</strong></li>
+        <li>도시지역분 840,000원 · 지방교육세 354,000원 → 연간 합계 <strong>2,964,000원</strong> · 7월·9월 각 1,482,000원</li>
+      </ul>
+    </div>
+
+    <div class="ex-box">
+      <h3>예시 4 — 공시가격 9억원 경계 (1세대 1주택 · 특례 적용)</h3>
+      <ul>
+        <li>공정시장가액비율 45% → 과세표준 4억500만원 → 특례세율(3억원 초과): 420,000원 + 1억500만원 × 0.35% = <strong>787,500원</strong></li>
+        <li>도시지역분 567,000원 · 지방교육세 157,500원 → 연간 합계 <strong>1,512,000원</strong></li>
+      </ul>
+    </div>
+
+    <div class="ex-box">
+      <h3>예시 5 — 공시가격 9억 100만원 경계 (1세대 1주택 · 특례 미적용)</h3>
+      <ul>
+        <li>공정시장가액비율은 45% 그대로(1세대 1주택) → 과세표준 <strong>4억545만원</strong>이지만, 공시가격 9억원 초과로 <strong>일반세율</strong> 적용</li>
+        <li>일반세율: 570,000원 + 1억545만원 × 0.4% = <strong>991,800원</strong> — 9억원(787,500원)보다 <strong>204,300원</strong> 많습니다.</li>
+        <li>도시지역분 567,630원 · 지방교육세 198,360원 → 연간 합계 <strong>1,757,790원</strong> · 7월 878,895원 / 9월 878,895원</li>
+      </ul>
+    </div>
+
+    <div class="ex-box">
+      <h3>예시 6 — 7월 일괄 납부: 1세대 1주택 · 공시가격 1억5,000만원 · 도시지역 외</h3>
+      <ul>
+        <li>과세표준 1억5,000만원 × 43% = 6,450만원 → 특례세율: 30,000원 + 450만원 × 0.1% = <strong>34,500원</strong></li>
+        <li>도시지역분 0원 · 지방교육세 6,900원 → 연간 합계 <strong>41,400원</strong>. 재산세액(본세+도시지역분) 34,500원이 20만원 이하라 <strong>7월 일괄</strong> → 7월 41,400원, 9월 고지 없음(조례 확인)</li>
+      </ul>
+    </div>
+
+    <div class="ex-box">
+      <h3>예시 7 — 세부담상한: 1세대 1주택 · 공시가격 6억원 · 전년도 재산세 본세 300,000원</h3>
+      <ul>
+        <li>산출세액 348,000원 vs 세부담상한 상한액 300,000원 × <strong>110%</strong>(공시가격 3억원 초과 6억원 이하) = <strong>330,000원</strong></li>
+        <li>상한액 330,000원으로 경감(경감 18,000원) · 도시지역분 369,600원 · 지방교육세 330,000원 × 20% = 66,000원 → 연간 합계 <strong>765,600원</strong> · 7월·9월 각 382,800원</li>
+      </ul>
+    </div>
+
+    <div class="ex-box">
+      <h3>예시 8 — 1세대 1주택 · 공시가격 12억원 (9억원 초과 → 공정시장가액만 45%)</h3>
+      <ul>
+        <li>과세표준 12억 × 45% = 5억4,000만원 → 일반세율: 570,000원 + 2억4,000만원 × 0.4% = <strong>1,530,000원</strong></li>
+        <li>도시지역분 756,000원 · 지방교육세 306,000원 → 연간 합계 <strong>2,592,000원</strong> — 그 외 주택(60% 기준 2,250,000원 본세)보다 720,000원 적습니다.</li>
+      </ul>
+    </div>
+
+    <div class="ex-box">
+      <h3>예시 9 — 그 외 주택(다주택) · 공시가격 4억원 · 도시지역 외</h3>
+      <ul>
+        <li>과세표준 4억 × 60% = 2억4,000만원 → 일반세율(1억5천만원 초과 3억원 이하): 195,000원 + 9,000만원 × 0.25% = <strong>420,000원</strong></li>
+        <li>도시지역분 0원 · 지방교육세 84,000원 → 연간 합계 <strong>504,000원</strong> · 7월·9월 각 252,000원</li>
+      </ul>
+    </div>
+    <p class="note-mini">※ 모든 예시는 위 계산기 프리셋과 같은 값입니다. 원 미만은 버립니다. 실제 고지액은 지자체 조례·감면·과세표준상한·지역자원시설세에 따라 달라질 수 있습니다.</p>
+  </div>
+
+  <h2>2026년에 꼭 알아둘 점과 놓치기 쉬운 주의</h2>
+  <div class="card">
+    <ul>
+      <li><strong>공정시장가액비율은 일반 60%, 1세대 1주택 43~45%</strong> — 2026년 시행령(대통령령 제36364호)은 2025년과 같은 3억원 이하 43%, 3억원 초과 6억원 이하 44%, 6억원 초과 45%를 유지했습니다. 1세대 1주택으로 인정되면 공시가격이 9억원을 초과해도 45%가 적용됩니다.</li>
+      <li><strong>특례세율은 공시가격 9억원 이하에만</strong> — 공시가격 9억원 이하 1세대 1주택만 제111조의2의 0.05~0.35% 특례세율을 적용받습니다. 9억원을 1원이라도 넘으면 일반세율(0.1~0.4%)로 바뀌어 세 부담이 크게 뜁니다(9억원 787,500원 → 9억 100만원 991,800원).</li>
+      <li><strong>특례는 2026년 12월 28일까지 성립한 납세의무에 한정</strong> — 2026년 6월 1일 과세기준일에 성립한 2026년 재산세에는 적용되지만, 2027년 이후 적용 여부는 법령 개정을 확인해야 합니다(부칙 제2조).</li>
+      <li><strong>세부담상한은 2028년까지 경과 적용</strong> — 2024년 1월 1일 전에 재산세가 과세된 개인 소유 주택은 2028년 12월 31일까지 종전 세부담상한(105% / 110% / 130%)이 적용됩니다. 직전 연도에 부과된 재산세액(본세) 상당액과 비교합니다.</li>
+      <li><strong>과세표준상한제도 함께 작동</strong> — 2024년 6월 1일부터 주택 과세표준은 공시가격 × 공정시장가액비율로 산정한 금액과, 직전 연도 공시가격 × 올해 공정시장가액비율 + 당해 연도 과세표준 × 5% 중 적은 금액입니다. 공시가격이 급등한 해에는 실제 고지액이 더 낮을 수 있습니다.</li>
+      <li><strong>도시지역분은 조례로 달라질 수 있음</strong> — 기본 0.14%지만 지자체가 조례로 0.23% 이내에서 다르게 정할 수 있습니다. 도시지역 밖이거나 고시 지역이 아니면 부과되지 않습니다.</li>
+      <li><strong>지방교육세는 도시지역분을 빼고 계산</strong> — 지방교육세 = 재산세 본세(도시지역분 제외) × 20%입니다. 세부담상한이 적용되면 상한 반영 후 본세의 20%입니다.</li>
+      <li><strong>7월·9월 나눠 내되, 20만원 이하면 7월 일괄</strong> — 해당 연도에 부과할 세액이 20만원 이하이면 조례로 정하는 바에 따라 7월에 한꺼번에 부과합니다. 서울특별시는 조례로 도시지역분 포함 10만원 이하인 주택을 7월에 전액 부과합니다.</li>
+      <li><strong>분할납부는 250만원 초과 시</strong> — 납부기한까지 신청해야 하고, 납부기한이 지난 날부터 3개월 이내에 나눠 냅니다. 고지서를 기한 내 납부분과 분납부분으로 나눠 다시 발급합니다.</li>
+      <li><strong>1세대 1주택 납부유예</strong> — 만 60세 이상 또는 5년 이상 보유, 소득요건(총급여 7천만원 이하 등), 납부세액 100만원 초과 등 요건을 갖추면 납부기한 만료 3일 전까지 신청할 수 있습니다. 담보 제공이 필요하고, 양도·증여·사망 시 허가가 취소됩니다.</li>
+      <li><strong>과세기준일 6월 1일이 전부</strong> — 6월 1일 현재 소유자가 1년 치 재산세를 부담합니다. 6월 2일 이후 주택을 팔았더라도 6월 1일 소유자였다면 그해 재산세는 매도자가 냅니다.</li>
+      <li><strong>지역자원시설세(소방분)는 별개</strong> — 주택의 건축물 부분 시가표준액 기준 0.04~0.12%로 재산세 고지서에 함께 병기됩니다. 공시가격 기준이 아니라 이 계산기에는 포함되지 않았습니다.</li>
+    </ul>
+  </div>
+
+  <h2>자주 틀리는 계산 8가지</h2>
+  <div class="card">
+    <ul>
+      <li><strong>과세표준 전체에 세율을 한 번 곱함</strong> — 주택 재산세는 초과누진 구조입니다. 6천만원을 넘는 과세표준은 '기본세액 + 초과분 × 세율'로 계산합니다(예: 과세표준 2억6,400만원 → 12만원 + 1억1,400만원 × 0.2%).</li>
+      <li><strong>1세대 1주택이면 무조건 특례세율</strong> — 특례세율(제111조의2)은 공시가격 9억원 이하 1세대 1주택에만 적용됩니다. 9억원을 넘으면 공정시장가액비율 45%만 적용되고 세율은 일반세율입니다.</li>
+      <li><strong>공정시장가액비율을 늘 60%로 계산</strong> — 2026년 1세대 1주택은 공시가격 3억원 이하 43%, 3억원 초과 6억원 이하 44%, 6억원 초과 45%입니다. 9억원을 초과한 1세대 1주택도 45%입니다.</li>
+      <li><strong>지방교육세를 도시지역분까지 곱함</strong> — 지방교육세의 과세표준은 도시지역분을 제외한 재산세액(본세)입니다(법 제151조①6호). 도시지역분 × 20%를 더하면 안 됩니다.</li>
+      <li><strong>도시지역분을 모든 주택에 붙임</strong> — 도시지역 중 지자체가 고시한 지역의 주택에만 과세표준 × 0.14%가 부과됩니다. 도시지역 밖·개발제한구역 일반 주택 등은 부과되지 않습니다.</li>
+      <li><strong>세부담상한 구간을 6억원 초과만으로 봄</strong> — 경과 적용되는 종전 세부담상한율은 공시가격 3억원 이하 105%, 3억원 초과 6억원 이하 110%, 6억원 초과 130%입니다(2024년 이전 과세된 개인 소유 주택, 2028년까지).</li>
+      <li><strong>연간 합계를 그대로 7월·9월에 반으로 나눔</strong> — 재산세액(본세+도시지역분)이 20만원 이하면 조례로 7월에 일괄 부과할 수 있습니다(서울시는 도시지역분 포함 10만원 이하). 9월 고지서가 오지 않는 경우가 정상일 수 있습니다.</li>
+      <li><strong>재산세와 종부세를 같은 세금으로 봄</strong> — 재산세는 모든 주택에 6월 1일 기준으로 시·군·구가 부과(7월·9월)하고, 종합부동산세는 공제액 초과분에 대해 국세로 12월에 부과합니다. 종부세 계산 시 재산세 중복분을 공제합니다.</li>
+    </ul>
+  </div>
+
+  <h2>주택 보유세 1년 일정 — 6월 1일부터 12월까지</h2>
+  <div class="card">
+    <ul>
+      <li><strong>① 6월 1일 — 과세기준일</strong>: 이날 현재 주택 소유자가 그해 재산세 납세의무자가 됩니다. 6월 2일 이후 매도해도 그해 재산세는 6월 1일 소유자가 냅니다.</li>
+      <li><strong>② 7월 16일 ~ 31일 — 주택 재산세 1기분</strong>: 주택분 연간 세액의 1/2(건축물분은 전액). 재산세액이 20만원 이하이면 조례에 따라 7월에 전액 부과될 수 있습니다.</li>
+      <li><strong>③ 9월 16일 ~ 30일 — 주택 재산세 2기분</strong>: 나머지 1/2(토지분은 전액). 7월에 절반만 냈다고 착각하지 말고 9월 고지서를 확인하세요.</li>
+      <li><strong>④ 9월 16일 ~ 30일 — 종합부동산세 합산배제·과세특례 신청</strong>: 종부세 대상 주택은 9월에 합산배제 신청 기간이 있습니다. <a href="/comprehensive-real-estate-tax-calculator/">종부세 계산기</a>로 미리 확인하세요.</li>
+      <li><strong>⑤ 12월 1일 ~ 15일 — 종합부동산세 납부</strong>: 1세대 1주택 12억원 등 기본공제 초과분에 대해 국세인 종부세를 납부합니다.</li>
+      <li><strong>⑥ 그 밖의 부동산 세금</strong>: 취득 시 <a href="/housing-acquisition-tax-calculator/">취득세</a>, 양도 시 <a href="/property-capital-gains-tax-calculator/">양도소득세</a>, 계약 시 <a href="/real-estate-brokerage-fee-calculator/">중개보수</a>를 함께 확인하세요.</li>
+    </ul>
+  </div>
+
+  <h2>근거 자료 (1차 출처)</h2>
+  <div class="card">
+    <ul class="src-list">
+      <li><a href="https://www.law.go.kr/LSW/lsInfoR.do?efYd=20260701&amp;lsiSeq=282559" target="_blank" rel="noopener">국가법령정보센터 「지방세법」 [시행 2026. 7. 1.] [법률 제21308호, 2025. 12. 31. 일부개정]</a> — 제110조(과세표준)·제111조(세율)·제111조의2(1세대 1주택 세율 특례)·제112조(재산세 도시지역분)·제113조(세율적용)·제114조(과세기준일)·제115조(납기)·제117조(물납)·제118조(분할납부)·제118조의2(납부유예)·제122조(세 부담의 상한)·제150조·제151조(지방교육세)·제142조·제146조(지역자원시설세)</li>
+      <li><a href="https://www.law.go.kr/LSW/lsInfoR.do?chrClsCd=010202&amp;efYd=20260601&amp;lsiSeq=286395" target="_blank" rel="noopener">국가법령정보센터 「지방세법 시행령」 [시행 2026. 6. 1.] [대통령령 제36364호, 2026. 5. 29. 일부개정]</a> — 제109조(공정시장가액비율: 주택 60%, 2026년 1세대 1주택 3억원 이하 43%·3~6억원 44%·6억원 초과 45%)·제109조의2(과세표준상한액 5%)·제110조의2(1세대 1주택의 범위)·제111조(도시지역분 토지등의 범위)·제118조(세부담상한 계산방법)</li>
+      <li><a href="https://www.law.go.kr/LSW/lsRvsRsnListP.do?chrClsCd=010102&amp;lsId=005077" target="_blank" rel="noopener">국가법령정보센터 「지방세법 시행령」 제정·개정이유 (2026. 5. 29.)</a> — 2026년 1세대 1주택 공정시장가액비율 43/44/45% 유지, 주택 과세표준상한제 도입 경위</li>
+      <li><a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=164945391" target="_blank" rel="noopener">국가법령정보센터 「지방세법 시행규칙 [별지 제59호의3서식] 주택 재산세 납세고지서」 (개정 2025. 12. 31.)</a> — 표준세율·특례세율표, 세부담상한율 105%·110%·130%, 도시지역분 0.14%, 지방교육세 20%, 과세표준상한제 계산식</li>
+      <li><a href="https://www.nabo.go.kr/board/file/down.do?fid=33317391" target="_blank" rel="noopener">국회예산정책처 「NABO Focus 제57호 — 2023년 시행 지방세 세법개정안 심의 결과 및 주요 내용」 (2023. 3. 6.)</a> — 주택 재산세 과세표준상한제 신설·세부담상한제 폐지 및 2028년까지 경과조치</li>
+      <li><a href="https://www.taxnet.co.kr/contents/taxnetpost/post-detail?gubunCode=TP0010&amp;id=1066" target="_blank" rel="noopener">택스넷 「주택경기 활성화관련 지방세법령개정 분석 (2)」 (2024. 6. 10.)</a> — 과세표준상한액 계산식(직전 연도 과세표준 상당액 + 당해 연도 과세표준 × 5%)과 적용 사례</li>
+      <li><a href="https://etax.seoul.go.kr/PrptyCalcAction.view" target="_blank" rel="noopener">서울시ETAX 「지방세모의계산 — 재산세(주택) 세율표」</a> — 일반세율·특례세율 구간별 산출세액 공식, 도시지역분·지방교육세 안내</li>
+      <li><a href="https://geumcheon.go.kr/portal/contents.do?key=199" target="_blank" rel="noopener">금천구청 「재산세」 안내 (최종수정 2026. 12. 23.)</a> — 과세기준일 6.1., 7월·9월 납기, 공정시장가액비율 60%·1세대 1주택 43/44/45%, 표준세율 0.1~0.4%·특례세율 0.05~0.35%, 본세+도시지역분 10만원 이하 7월 일시고지</li>
+      <li><a href="https://www.yeosu.go.kr/contents/7316/tax_2026.pdf" target="_blank" rel="noopener">여수시 「2026 알아두면 유익한 지방세 안내」 (2026)</a> — 1세대 1주택 특례세율 6천만원 이하 0.05%·6천만~1.5억 3만원+0.1%·1.5~3억 12만원+0.2%·3억 초과 42만원+0.35%, 재산세 납부유예 요건</li>
+      <li><a href="https://www.gangdong.go.kr/web/newportal/press/15294" target="_blank" rel="noopener">강동구청 보도자료 「7월 정기분 재산세 부과… 31일까지 납부하세요」 (2026. 7. 8.)</a> — 1세대 1주택 공정시장가액비율 43~45%, 주택분 재산세액(도시지역분 포함) 10만원 이하 7월 전액 부과</li>
+      <li><a href="https://www.guro.go.kr/www/selectBbsNttView.do?bbsNo=665&amp;key=1793&amp;nttNo=240516&amp;pageUnit=10" target="_blank" rel="noopener">구로구청 보도자료 「9월은 재산세 납부의 달!」 (2026. 9. 17.)</a> — 주택분 재산세액(도시지역분 포함) 10만원 이하 7월 전액 부과</li>
+      <li><a href="https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=13100000302" target="_blank" rel="noopener">정부24 「재산세 분할납부 신청」</a> — 납부세액 250만원 초과, 500만원 이하/초과 분납 기준, 납부기한까지 신청(지방세법 제118조·시행령 제116조·시행규칙 제61조)</li>
+      <li><a href="https://www.eumseong.go.kr/www/contents.do?key=147" target="_blank" rel="noopener">음성군청 「재산세」 안내 (최종수정 2026. 7. 1.)</a> — 주택 7.16~7.31·9.16~9.30 납기, 연간세액 20만원 이하 전액납부, 재산세액 250만원 초과 시 3개월 이내 분납</li>
+      <li><a href="https://www.taxnet.co.kr/upload-file-domain/20266/26%EB%85%84_%EC%A7%80%EB%B0%A9%EC%84%B8_%EA%B8%B8%EB%9D%BC%EC%9E%A1%EC%9D%B4_318bcb9b.pdf" target="_blank" rel="noopener">한국지방세연구원 「2026 지방세 길라잡이」</a> — 주택 연세액 20만원 이하 7월 일괄 부과·징수</li>
+      <li><a href="https://chunghada.co.kr/guide/own-property/property-tax-payment" target="_blank" rel="noopener">청하다 「재산세 납부 시기와 나눠 내기·납부유예」 (2026. 11.)</a> — 분할납부·물납·1세대 1주택 납부유예 요건과 기한(2026. 11. 15. 시행 법령 기준)</li>
+      <li><a href="https://news.seoul.go.kr/gov/archives/200106" target="_blank" rel="noopener">서울특별시 「세목별 안내 — 재산세」 (수정 2025. 9. 18.)</a> — 과세기준일·납기·20만원 이하 일괄·소액 징수면제(고지서 1장당 2천원 미만)</li>
+      <li><a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=011102&amp;lsNm=%EC%A7%80%EB%B0%A9%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">국가법령정보센터 「지방세법 제111조의2」 조문</a> — 부칙 제2조: 제111조의2·제112조·제113조 개정규정은 2026년 12월 28일까지 성립한 납세의무에 한정하여 유효</li>
+    </ul>
+    <p style="margin-bottom:0;font-size:13px;color:var(--muted)">
+      ※ 법령·조례·해석은 개정될 수 있습니다. 실제 납부 전에 국가법령정보센터와 관할 시·군·구청 고지서·위택스에서 시행 중인 기준을 다시 확인하세요.
+    </p>
+  </div>
+
+  <h2>함께 보면 좋은 계산기</h2>
+  <div class="rel">
+    <a href="/comprehensive-real-estate-tax-calculator/"><strong>2026 종합부동산세(종부세) &amp; 1세대 1주택·고령자·장기보유 세액공제 계산기</strong><span>기본공제 1세대 1주택 12억원·일반 9억원 · 공정시장가액비율 60% · 재산세 중복분 공제 · 세부담 상한 150% · 농어촌특별세 20%</span></a>
+    <a href="/property-capital-gains-tax-calculator/"><strong>2026 아파트·주택 양도소득세 &amp; 1세대 1주택 비과세·장기보유특별공제 계산기</strong><span>12억원 초과 고가주택 안분 · 장특공 최대 80% · 다주택 중과 +20/+30%p · 지방소득세 10%</span></a>
+    <a href="/housing-acquisition-tax-calculator/"><strong>2026 아파트·주택 취득세 &amp; 생애최초 감면·지방교육세·농특세 계산기</strong><span>6억 이하 1%·6~9억 1~3%·9억 초과 3%·다주택 8%/12% · 생애최초 감면 200만/300만원</span></a>
+    <a href="/real-estate-brokerage-fee-calculator/"><strong>2026 부동산 중개보수(복비) 계산기 — 주택·오피스텔·상가 상한요율 &amp; 부가세</strong><span>주택 매매 0.6~0.7%·임대차 0.5~0.6% · 한도 25·80·20·30만원 · 월세 ×100(5천만원 미만 ×70) · 일반 10%/간이 4%</span></a>
+    <a href="/property-tax-dday-tracker-extension/"><strong>주택 보유세(재산세·종부세) &amp; 부동산 세금 일정 D-day 트래커 확장</strong><span>보유 주택 최대 10채 · 2026 재산세·종부세 간이 추정 · 6/1·7/31·9/30·12/15·취득일+60일 D-day · EUC-KR CSV</span></a>
+    <a href="/jeonse-wolse-conversion-calculator/"><strong>2026 전월세 전환율 계산기</strong><span>전세보증금·월세 전환과 법정 전환율 상한(기준금리+2%, 연 10%) — 임대 중인 주택 보유세와 함께</span></a>
+    <a href="/loan-calculator/"><strong>대출 이자 계산기</strong><span>주택담보대출 원리금균등·원금균등 상환과 총 이자 비교 — 주택 구입·보유 비용 계획에</span></a>
+    <a href="/guide-capital-gains-tax.html"><strong>양도소득세 절세 가이드</strong><span>1세대 1주택 비과세·장기보유특별공제·고가주택 안분을 읽기 자료로 정리</span></a>
+  </div>
+
+  <h2>함께 보면 좋은 것 — 직접 만든 디지털 상품</h2>
+  <div class="rel">
+    <a href="https://kmong.com/gig/914716" target="_blank" rel="noopener"><strong>미국주식 포트폴리오 양도세 자동계산 엑셀 템플릿 (크몽 19,000원)</strong><span>해외주식 양도세 250만원 공제·환율·물타기 — 이 사이트 운영자 직접 제작(제휴 링크 아님).</span></a>
+    <a href="https://kmong.com/gig/915895" target="_blank" rel="noopener"><strong>2026 자동화 가계부 월말결산 엑셀 템플릿 (크몽 19,000원)</strong><span>주거비·현금흐름 정리 — 이 사이트 운영자 직접 제작(제휴 링크 아님).</span></a>
+    <a href="https://bunkerfree2.gumroad.com/l/2026-yearend-tax-planner-kr" target="_blank" rel="noopener"><strong>2026 연말정산 절세 플래너 — 체크리스트 + 자동 계산 엑셀 ($7)</strong><span>이 사이트 운영자 직접 제작(검로드).</span></a>
+    <a href="https://bunkerfree2.gumroad.com/l/property-tax-dday-tracker-extension" target="_blank" rel="noopener"><strong>Property Tax &amp; Real Estate Tax D-day Tracker (크롬 확장 · $5)</strong><span>재산세·종부세 간이 추정과 부동산 세금 일정 — 이 사이트 운영자 직접 제작(검로드).</span></a>
+    <a href="https://bunkerfree2.gumroad.com/l/2027-rental-property-landlord-kit" target="_blank" rel="noopener"><strong>2027 Rental Property, Landlord &amp; Cash Flow Planner Kit ($9)</strong><span>임대 물건·세입자·현금흐름 관리 — 이 사이트 운영자 직접 제작(검로드).</span></a>
+    <a href="/"><strong>희철리서치랩 생활·재테크 계산기 허브</strong><span>주택 취득세·양도세·종부세·재산세·중개보수·연말정산·상속·증여·대출 등 계산기 37종을 한곳에서.</span></a>
+  </div>
+  <p class="affiliate-disclosure" style="margin-top:10px">
+    위 검로드·크몽 상품은 이 사이트 운영자가 직접 제작·판매하는 상품이며 제휴 링크가 아닙니다. 가격·구성·환불 조건은 각 판매 페이지의 최신 안내를 확인하세요.
+  </p>
+
+  <h2>함께 많이 찾는 책</h2>
+  <div class="books">
+    <a class="book-card" href="https://link.coupang.com/a/jwFhJ48H1O" target="_blank" rel="noopener sponsored">
+      <span class="tag">재산세·보유세</span>
+      <h3>재산세·종부세·보유세 절세 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>공시가격·공정시장가액비율·세율 구조와 보유세 절세를 사례 중심으로 이해할 때 참고할 책을 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+    <a class="book-card" href="https://link.coupang.com/a/jwNBtv7N12" target="_blank" rel="noopener sponsored">
+      <span class="tag">부동산 세금</span>
+      <h3>부동산 세금·보유세·양도세 가이드 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>취득세·재산세·종부세·양도세를 한 권으로 정리한 책을 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+  </div>
+  <p class="affiliate-disclosure">
+    이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    위 링크는 특정 상품이 아닌 쿠팡 검색 결과로 연결되며, 가격·재고·배송 조건은 쿠팡에서 확인하세요.
+  </p>
+
+  <div class="ad-slot">광고 영역 (하단)</div>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="card faq" id="faq">
+    <h3>2026년 주택 재산세는 어떻게 계산하나요?</h3>
+    <p>주택 재산세는 ① 과세표준 = 주택 공시가격(시가표준액) × 공정시장가액비율, ② 재산세 본세 = 과세표준 × 세율(일반 0.1~0.4%, 1세대 1주택 특례 0.05~0.35%), ③ 여기에 재산세 도시지역분(과세표준 × 0.14%)과 지방교육세(재산세 본세 × 20%)가 함께 부과되는 구조입니다(지방세법 제110조·제111조·제111조의2·제112조·제151조). 과세기준일은 매년 6월 1일이고(제114조), 주택분은 7월 16일부터 7월 31일까지와 9월 16일부터 9월 30일까지 절반씩 납부합니다(제115조). 이 계산기는 연간 합계와 7월·9월 고지 예상액을 함께 보여 줍니다.</p>
+    <h3>2026년 공정시장가액비율은 얼마인가요?</h3>
+    <p>지방세법 시행령 제109조 제1항 제2호에 따라 주택은 원칙적으로 공시가격의 60%입니다. 다만 2026년도에 납세의무가 성립하는 재산세의 과세표준을 산정할 때 1세대 1주택으로 인정되는 주택(공시가격 9억원을 초과하는 주택 포함)은 공시가격 3억원 이하 43%, 3억원 초과 6억원 이하 44%, 6억원 초과 45%를 적용합니다. 2026년 5월 29일 개정 시행령(대통령령 제36364호)은 2025년과 같은 43~45%를 유지했습니다(고유가·고물가 등 민생 어려움 고려).</p>
+    <h3>주택 재산세 일반세율(표준세율)을 알려주세요.</h3>
+    <p>지방세법 제111조 제1항 제3호 나목과 지방세법 시행규칙 별지 제59호의3서식(주택 재산세 납세고지서, 2025. 12. 31. 개정)에 따르면 과세표준 6천만원 이하 0.1%, 6천만원 초과 1억5천만원 이하 6만원 + 6천만원 초과금액의 0.15%, 1억5천만원 초과 3억원 이하 19만5,000원 + 1억5천만원 초과금액의 0.25%, 3억원 초과 57만원 + 3억원 초과금액의 0.4%입니다. 초과누진 구조이므로 구간별로 나눠 더하는 것이 아니라 위 공식(기본세액 + 초과분 × 세율)으로 계산합니다. 지방자치단체는 조례로 표준세율의 50% 범위에서 가감할 수 있습니다(제111조 제3항).</p>
+    <h3>1세대 1주택 특례세율은 얼마이고 언제까지 적용되나요?</h3>
+    <p>지방세법 제111조의2는 공시가격(시가표준액) 9억원 이하인 1세대 1주택에 대해 과세표준 6천만원 이하 0.05%, 6천만원 초과 1억5천만원 이하 3만원 + 6천만원 초과금액의 0.1%, 1억5천만원 초과 3억원 이하 12만원 + 1억5천만원 초과금액의 0.2%, 3억원 초과 42만원 + 3억원 초과금액의 0.35%의 특례세율을 적용합니다. 이 특례는 2026년 12월 28일까지 성립한 납세의무에 한정해 유효하므로(부칙 제2조), 과세기준일 2026년 6월 1일에 성립한 2026년 재산세에 적용됩니다. 공시가격이 9억원을 초과하는 1세대 1주택에는 특례세율이 적용되지 않고, 공정시장가액비율만 45%로 낮아집니다.</p>
+    <h3>재산세 도시지역분은 무엇이고 얼마인가요?</h3>
+    <p>재산세 도시지역분(구 도시계획세)은 지방세법 제112조에 따라 도시지역 중 지방의회의 의결을 거쳐 지방자치단체장이 고시한 지역 안의 주택·토지·건축물에 대해 재산세 과세표준의 1천분의 1.4(0.14%)를 재산세액에 합산해 부과하는 세목입니다. 지방자치단체장은 조례로 1천분의 2.3(0.23%)을 초과하지 않는 범위에서 세율을 다르게 정할 수 있습니다(제112조 제2항). 개발제한구역의 일반 주택, 도시지역 밖 주택, 미집행 공공시설 토지 등은 과세대상에서 제외됩니다(시행령 제111조, 법 제112조 제3항).</p>
+    <h3>지방교육세는 얼마인가요?</h3>
+    <p>지방세법 제150조 제6호와 제151조 제1항 제6호에 따라 재산세액(제112조 제1항 제2호 및 제2항에 따른 도시지역분은 제외)의 100분의 20이 지방교육세로 부과됩니다. 즉 지방교육세 = 재산세 본세 × 20%이며, 세부담상한이 적용된 경우에는 상한 반영 후 재산세 본세를 기준으로 합니다. 도시지역분은 지방교육세의 과세표준에서 제외됩니다.</p>
+    <h3>세부담상한제는 2026년에도 적용되나요?</h3>
+    <p>지방세법 제122조는 2023년 3월 14일 개정(법률 제19230호, 2024년 1월 1일 시행)으로 주택에 대한 세부담상한을 폐지하고 주택 과세표준상한제를 도입했습니다. 다만 법률 제19230호 부칙 제15조에 따라 개정 규정 시행 전에 주택 재산세가 과세된 주택에 대해서는 2028년 12월 31일까지 종전 규정이 적용됩니다. 종전 규정의 주택 세부담상한율은 공시가격 3억원 이하 105%, 3억원 초과 6억원 이하 110%, 6억원 초과 130%이고(법인 소유 주택은 주택 상한 적용 제외로 150%), 직전 연도에 그 주택에 부과된 재산세액(본세) 상당액과 비교합니다. 이 계산기는 전년도 재산세 본세를 입력하면 이 상한을 적용해 경감액을 계산합니다.</p>
+    <h3>주택 재산세 과세표준상한제는 무엇인가요?</h3>
+    <p>지방세법 제110조 제3항(2024년 6월 1일 시행)과 시행령 제109조의2에 따라 주택의 과세표준은 ① 공시가격 × 공정시장가액비율로 산정한 금액과 ② 과세표준상한액 중 적은 금액으로 합니다. 과세표준상한액 = 직전 연도 과세표준 상당액(직전 연도 공시가격 × 과세기준일 현재 공정시장가액비율) + 당해 연도 과세표준 × 100분의 5입니다. 직전 연도 공시가격이 없으면 해당 연도 공시가격을 사용합니다. 이 계산기는 전년도 공시가격을 입력받지 않으므로 과세표준상한을 반영하지 않으며, 공시가격이 급등한 해에는 실제 고지액이 계산 결과보다 낮을 수 있습니다.</p>
+    <h3>7월과 9월에 나눠 내는 기준은 무엇인가요? 20만원 이하이면 한 번에 낸다던데요?</h3>
+    <p>지방세법 제115조 제1항 제3호는 주택에 대해 해당 연도에 부과·징수할 세액의 2분의 1은 7월 16일부터 7월 31일까지, 나머지 2분의 1은 9월 16일부터 9월 30일까지 납부하도록 하고, 해당 연도에 부과할 세액이 20만원 이하인 경우에는 조례로 정하는 바에 따라 7월 16일부터 7월 31일까지 한꺼번에 부과·징수할 수 있다고 규정합니다. 20만원 기준은 지방교육세·지역자원시설세를 뺀 재산세액(본세+도시지역분) 기준으로 보는 것이 일반적이며, 조례에 따라 다를 수 있습니다. 서울특별시는 조례로 도시지역분을 포함한 재산세액이 10만원 이하인 주택을 7월에 전액 부과하고 있습니다(강동구·금천구·구로구 2026년 안내). 이 계산기는 재산세액(본세+도시지역분)이 20만원 이하면 7월 일괄로 표시합니다.</p>
+    <h3>재산세를 나눠 낼 수 있나요? (분할납부)</h3>
+    <p>지방세법 제118조와 같은 법 시행령 제116조에 따라 재산세 납부세액이 250만원을 초과하는 경우 납부기한까지 관할 시·군·구청에 신청하면 일부를 납부기한이 지난 날부터 3개월 이내에 분할납부할 수 있습니다. 납부세액이 500만원 이하이면 250만원을 초과하는 금액을 납부기한까지 내고 나머지를, 500만원을 초과하면 납부세액의 50% 이상을 납부기한까지 내고 나머지를 3개월 이내에 납부합니다. 신청하면 고지서를 기한 내 납부분과 분납부분으로 나눠 다시 발급합니다.</p>
+    <h3>1세대 1주택 재산세 납부유예 제도는 무엇인가요?</h3>
+    <p>지방세법 제118조의2는 1세대 1주택(공시가격 9억원 초과 주택 포함)의 재산세액(함께 부과하는 지방세 포함)을 납부기한 만료 3일 전까지 신청해 납부유예 할 수 있게 합니다. 요건은 ① 과세기준일 현재 1세대 1주택 소유자, ② 만 60세 이상이거나 해당 주택을 5년 이상 보유, ③ 직전 과세기간 총급여 7천만원 이하(또는 종합소득금액 6천만원 이하), ④ 해당 연도 납부세액 100만원 초과, ⑤ 국세·지방세 체납 없음, ⑥ 유예할 세액에 상당하는 담보 제공입니다. 유예 기간에는 납부지연가산세가 부과되지 않지만, 주택을 양도·증여하거나 소유자가 사망하면 허가가 취소되고 유예 세액과 이자상당가산액을 납부해야 합니다.</p>
+    <h3>물납 제도도 있나요?</h3>
+    <p>지방세법 제117조에 따라 재산세 납부세액이 1천만원을 초과하는 경우 납세의무자의 신청을 받아 해당 지방자치단체의 관할구역에 있는 부동산에 대해서만 물납을 허가할 수 있습니다. 물납은 납부기한 10일 전까지 신청하고, 지방자치단체장이 5일 이내에 허가 여부를 통지합니다.</p>
+    <h3>1세대 1주택은 어떻게 판정하나요?</h3>
+    <p>지방세법 시행령 제110조의2에 따르면 과세기준일 현재 세대별 주민등록표에 함께 기재되어 있는 가족(동거인 제외)으로 구성된 1세대가 국내에 주택을 1개만 소유하는 경우입니다. 다만 종업원 제공 주택, 기숙사, 5년 이내 미분양 주택, 가정어린이집, 5년 이내 상속 주택, 5년 이내 혼인 전 소유 주택 등은 주택 수에서 제외하고, 2024~2026년에 취득한 인구감소지역·인구감소관심지역 주택의 특례도 있습니다. 배우자와 19세 미만 자녀, 부모는 같은 주민등록표에 없어도 1세대에 속한 것으로 봅니다. 공유지분이나 부속토지만 소유해도 각각 1개의 주택으로 보며, 같은 세대가 1개의 주택을 공동소유한 경우에는 1개의 주택으로 봅니다. 종합부동산세의 1세대 1주택 판정 기준과는 다릅니다.</p>
+    <h3>공시가격 9억원 경계에서 재산세가 얼마나 달라지나요?</h3>
+    <p>공시가격 9억원 이하 1세대 1주택은 공정시장가액비율 45%와 특례세율을 적용해 과세표준 4억500만원 → 42만원 + 1억500만원×0.35% = 787,500원(재산세 본세)입니다. 공시가격이 9억 100만원이 되면 공정시장가액비율 45%는 그대로지만 특례세율이 적용되지 않아 일반세율로 과세표준 4억545만원 → 57만원 + 1억545만원×0.4% = 991,800원이 됩니다. 경계에서 204,300원 차이가 납니다.</p>
+    <h3>공시가격 3억원·6억원 경계는 어떻게 되나요?</h3>
+    <p>1세대 1주택 공정시장가액비율은 공시가격 3억원 이하 43%, 3억원 초과 6억원 이하 44%, 6억원 초과 45%입니다(시행령 제109조 제1항 제2호). 예를 들어 공시가격 3억원이면 과세표준 1억2,900만원(43%), 3억 1만원이면 1억3,200만 4,400원(44%)이 됩니다. 일반 주택은 구간과 관계없이 60%입니다.</p>
+    <h3>도시지역분이 부과되지 않는 경우도 있나요?</h3>
+    <p>도시지역분은 「국토의 계획 및 이용에 관한 법률」 제6조 제1호에 따른 도시지역 중 지방의회의 의결을 거쳐 지방자치단체장이 고시한 지역 안의 토지·건축물·주택에 부과됩니다(지방세법 제112조 제1항). 도시지역 밖(읍·면 지역 등)이거나 적용대상 지역으로 고시되지 않은 곳은 부과되지 않고, 개발제한구역의 일반 주택, 미집행 공공시설 토지 등도 제외됩니다. 관할 시·군·구청에 고시 여부를 확인하세요.</p>
+    <h3>지역자원시설세(소방분)는 왜 계산에 포함되지 않나요?</h3>
+    <p>소방분 지역자원시설세는 재산세와는 별개 세목으로, 소방시설로 이익을 받는 건축물(주택의 건축물 부분 포함)과 선박에 부과됩니다(지방세법 제142조 제2항 제3호). 주택의 건축물 부분에 대한 과세표준은 공시가격이 아니라 지방자치단체장이 산정한 건축물 부분 가액에 공정시장가액비율을 곱한 금액이므로(제146조 제4항), 공시가격만으로 계산할 수 없어 이 계산기에서는 제외했습니다. 실제 재산세 고지서에는 지역자원시설세가 함께 병기됩니다.</p>
+    <h3>재산세와 종합부동산세는 어떻게 다른가요?</h3>
+    <p>재산세는 6월 1일 현재 주택 소유자에게 모든 주택에 대해 시·군·구가 부과하는 지방세로 7월과 9월에 납부합니다. 종합부동산세는 국세로, 1세대 1주택 12억원 등 공제액을 초과하는 주택분 공시가격 합산액에 대해 과세하며 12월 1일부터 12월 15일까지 납부합니다. 종합부동산세를 계산할 때는 같은 해에 부과된 재산세 중 공시가격 기준으로 중복되는 부분을 공제합니다.</p>
+    <h3>2026년에 바뀐 재산세 제도가 있나요?</h3>
+    <p>2026년 5월 29일 개정 지방세법 시행령(대통령령 제36364호)은 2026년에 납세의무가 성립하는 재산세의 1세대 1주택 공정시장가액비율을 2025년과 같은 43%·44%·45%로 유지했습니다. 2025년 12월 31일 개정 지방세법(법률 제21308호)은 1세대 1주택 범위에 2026년 1월 1일부터 12월 31일까지 취득한 인구감소관심지역 수도권 외 4억원 이하 주택 등을 추가하고, 도시지역분 과세대상에서 미집행 공공시설 토지 등을 명확히 했습니다. 1세대 1주택 특례세율은 2026년 12월 28일까지 성립한 납세의무에 한정해 유효하므로 2027년 이후 적용 여부는 법령 개정을 확인해야 합니다.</p>
+    <h3>이 계산기가 반영하지 않는 것은 무엇인가요?</h3>
+    <p>이 계산기는 주택 재산세 본세(일반세율·1세대 1주택 특례세율), 공정시장가액비율, 도시지역분, 지방교육세, 세부담상한(전년도 재산세 입력 시), 7월·9월 고지 예상액을 계산합니다. 지방자치단체 조례에 따른 세율 가감(±50%), 감면(지방세특례제한법), 과세표준상한제, 지역자원시설세, 세부담상한의 도시지역분 적용, 1세대 1주택의 개별 판정, 분할납부·납부유예·물납의 실제 허가, 공시가격 이의신청 결과는 반영하지 않습니다. 실제 고지액은 관할 시·군·구청 고지서와 위택스에서 확인하세요.</p>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="푸터 메뉴">
+      <a href="/">홈</a>
+      <a href="/housing-property-tax-calculator/">2026 주택 재산세·1세대 1주택 특례세율·공정시장가액비율·도시지역분·지방교육세 계산기</a>
+      <a href="/comprehensive-real-estate-tax-calculator/">2026 종합부동산세(종부세)·1세대 1주택 세액공제 계산기</a>
+      <a href="/property-capital-gains-tax-calculator/">주택 양도소득세·1세대 1주택 비과세·장특공 계산기</a>
+      <a href="/housing-acquisition-tax-calculator/">주택 취득세·생애최초 감면 계산기</a>
+      <a href="/real-estate-brokerage-fee-calculator/">2026 부동산 중개보수(복비)·상한요율·부가세 계산기</a>
+      <a href="/jeonse-wolse-conversion-calculator/">전월세 전환율 계산기</a>
+      <a href="/inheritance-tax-calculator/">상속세 면제한도·일괄공제·배우자상속공제 계산기</a>
+      <a href="/gift-tax-calculator/">증여세 면제한도·혼인·출산 공제 계산기</a>
+      <a href="/yearend-tax-calculator/">연말정산 환급액 계산기</a>
+      <a href="/retirement-tax-calculator/">퇴직소득세 계산기</a>
+      <a href="/salary-calculator/">연봉 실수령액</a>
+      <a href="/health-insurance-calculator/">건강보험료·피부양자 판정 계산기</a>
+      <a href="/about.html">사이트 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </nav>
+    <p>© 2026 희철리서치랩 · 생활·재테크 계산기 허브</p>
+    <p class="disclaimer">
+      이 페이지의 계산 결과는 일반적인 정보 제공을 위한 참고용 모의 계산이며, 세무·법률 자문이 아닙니다.
+      실제 재산세는 지방자치단체 조례·감면·과세표준상한·지역자원시설세에 따라 달라질 수 있습니다.
+      최종 확인은 관할 시·군·구청 고지서와 위택스(WETAX)에서 하세요.
+    </p>
+    <p class="disclaimer">
+      이 사이트의 글·계산기·화면은 100% 직접 작성·제작한 것이며, 다른 사이트의 코드나 문구를 복제하지 않았습니다.
+      입력값은 브라우저 안에서만 계산되며 서버로 전송·저장되지 않습니다.
+    </p>
+    <p class="disclaimer">기준일 2026-12-24 · 지방세법 [법률 제21308호, 2026.7.1. 시행] 제110조·제111조·제111조의2·제112조·제115조·제151조 · 시행령 [대통령령 제36364호, 2026.6.1. 시행] 제109조 · 공정시장가액비율 일반 60% · 1세대 1주택 43/44/45% · 일반세율 0.1~0.4% · 특례세율 0.05~0.35% · 도시지역분 0.14% · 지방교육세 20% · 세부담상한 105/110/130% · 7월·9월 50%씩(20만원 이하 7월 일괄)</p>
+  </div>
+</footer>
+
+<script src="/housing-property-tax-calculator/calc.js"></script>
+</body>
+</html>
