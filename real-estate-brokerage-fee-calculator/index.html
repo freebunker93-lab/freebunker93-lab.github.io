@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 부동산 중개보수(복비) 계산기 — 주택·오피스텔·상가 매매/전세/월세 상한요율 &amp; 부가세 계산 | 월세 환산 ×100·×70 · 쌍방 합계</title>
+  <meta name="description" content="2026년 현행 공인중개사법 시행규칙(국토교통부령 제1611호, 2026.8.28. 시행) 제20조·별표 1·별표 2와 서울특별시 조례 별표 1로 부동산 중개보수(복비)를 계산하는 무료 계산기. 주택 매매·교환(0.6~0.7%, 한도 25·80만원), 주택 임대차(0.5~0.6%, 한도 20·30만원), 주거용 오피스텔(매매 0.5%·임대차 0.4%), 상가·토지·비주거용 오피스텔(0.9% 이내 협의), 월세 환산보증금(보증금+월차임×100, 5천만원 미만 ×70), 한도액, 일반과세자 부가세 10%·간이과세자 4%·미적용, 쌍방 합계 vs 일방 부담, 협의 요율, 상한요율표 자동 강조, FAQ 19문항." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/real-estate-brokerage-fee-calculator/" />
+  <meta property="og:title" content="2026 부동산 중개보수(복비) 계산기 — 주택·오피스텔·상가 매매/전세/월세 상한요율 &amp; 부가세 계산" />
+  <meta property="og:description" content="주택 매매 0.6~0.7% · 임대차 0.3~0.6% · 주거용 오피스텔 0.5%/0.4% · 상가 0.9% 이내 협의 · 월세 ×100(5천만원 미만 ×70) · 한도액 25·80·20·30만원 · 일반과세 10% / 간이과세 4% · 쌍방 합계 vs 일방 부담." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freebunker93-lab.github.io/real-estate-brokerage-fee-calculator/" />
+  <meta property="og:site_name" content="희철리서치랩 생활·재테크 계산기" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Cpath d='M7 16l9-8 9 8v9h-6v-6h-6v6H7z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6977259248859342" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2026 부동산 중개보수(복비) 계산기 — 주택·오피스텔·상가 매매/전세/월세 상한요율 & 부가세 계산",
+    "url": "https://freebunker93-lab.github.io/real-estate-brokerage-fee-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko",
+    "description": "공인중개사법 시행규칙(국토교통부령 제1611호, 2026.8.28. 시행) 제20조·별표 1·별표 2를 반영해 주택 매매·교환(0.6~0.7%, 한도 25·80만원), 주택 임대차(0.5~0.6%, 한도 20·30만원), 주거용 오피스텔(매매 0.5%·임대차 0.4%), 상가·토지·비주거용 오피스텔(0.9% 이내 협의)의 중개보수 상한과 월세 환산보증금(×100, 5천만원 미만은 ×70), 일반과세 10%·간이과세 4% 부가세, 쌍방 합계·일방 부담액을 계산하는 무료 계산기.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "publisher": { "@type": "Organization", "name": "희철리서치랩" }
+  }
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "2026년 부동산 중개보수(복비)는 어떻게 정해지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "공인중개사법 제32조와 같은 법 시행규칙 제20조에 따라 중개보수는 시행규칙 별표 1(주택)·별표 2(주거용 오피스텔)의 상한요율과 한도액, 거래금액의 0.9%(주택 외) 범위 안에서 중개의뢰인과 개업공인중개사가 서로 협의하여 결정합니다(제20조 제1항·제4항). 주택의 요율·한도액은 시·도 조례가 정하며, 현재 서울특별시 조례 별표 1은 시행규칙 별표 1과 같은 내용입니다. 표에 적힌 요율은 '정가'가 아니라 '여기까지'라는 상한입니다. 2026년 8월 28일 시행된 개정 시행규칙(국토교통부령 제1611호)은 주거용 오피스텔도 상한요율 이내에서 협의하여 결정한다는 점을 조문에 명확히 했습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "주택 매매·교환의 상한요율과 한도액을 알려주세요.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "공인중개사법 시행규칙 별표 1(제20조 제1항 관련)은 다음과 같습니다. 5천만원 미만 0.6%(한도 25만원), 5천만원 이상 2억원 미만 0.5%(한도 80만원), 2억원 이상 9억원 미만 0.4%, 9억원 이상 12억원 미만 0.5%, 12억원 이상 15억원 미만 0.6%, 15억원 이상 0.7%. 거래금액에 상한요율을 곱한 금액이 한도액을 넘으면 한도액까지만 받을 수 있습니다. 누진세율처럼 구간별로 나눠 계산하는 것이 아니라 해당 거래금액 전체에 그 구간의 요율을 곱합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "주택 임대차(전세·월세)의 상한요율은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "같은 별표 1의 '임대차 등'은 5천만원 미만 0.5%(한도 20만원), 5천만원 이상 1억원 미만 0.4%(한도 30만원), 1억원 이상 6억원 미만 0.3%, 6억원 이상 12억원 미만 0.4%, 12억원 이상 15억원 미만 0.5%, 15억원 이상 0.6%입니다. 전세는 보증금이, 월세는 보증금과 월차임을 환산한 금액(아래 질문 참고)이 거래금액입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "월세는 거래금액을 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "시행규칙 제20조 제5항 제1호에 따라 보증금 + (월 단위 차임 × 100)이 거래금액입니다. 다만 그렇게 합산한 금액이 5천만원 미만이면 보증금 + (월 단위 차임 × 70)으로 다시 계산합니다. 예를 들어 보증금 500만원·월세 40만원은 보증금 + 월세×100 = 4,500만원이 5천만원 미만이므로 보증금 + 월세×70 = 3,300만원이 거래금액이 됩니다. 전세(월세 0원)는 보증금이 그대로 거래금액입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "주거용 오피스텔의 중개보수는 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "공인중개사법 시행규칙 제20조 제4항 제1호는 전용면적 85제곱미터 이하이고 상·하수도 시설이 갖추어진 전용입식 부엌, 전용수세식 화장실 및 목욕시설을 모두 갖춘 오피스텔을 주거용 오피스텔로 보고 별표 2의 상한요율(매매·교환 1천분의 5 = 0.5%, 임대차 등 1천분의 4 = 0.4%) 이내에서 의뢰인과 중개사가 협의하여 결정하도록 합니다. 2026년 8월 11일 개정(시행 2026년 8월 28일)으로 '협의하여 결정'한다는 문구가 명확해졌습니다. 이 요건에 맞지 않는 오피스텔(전용면적 85제곱미터 초과, 설비 미비, 비주거용)은 제20조 제4항 제2호에 따라 거래금액의 1천분의 9(0.9%) 이내에서 협의합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "상가·토지·비주거용 오피스텔은 요율이 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "주택 외 중개대상물은 거래금액의 1천분의 9(0.9%) 이내에서 중개의뢰인과 개업공인중개사가 서로 협의하여 결정합니다(시행규칙 제20조 제4항 제2호). 개업공인중개사는 실제 자기가 받고자 하는 상한요율을 중개보수·실비 요율표에 명시하고 게시해야 하며, 그 요율을 초과하여 받을 수 없습니다(제20조 제7항)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "한도액은 어떻게 적용되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "거래금액 × 상한요율로 계산한 금액이 한도액을 넘으면 한도액까지만 받을 수 있습니다. 예를 들어 매매 1억 9,000만원은 0.5%를 곱하면 95만원이지만 한도액 80만원이 상한이고, 매매 1억원은 0.5%인 50만원이 80만원보다 작으므로 50만원이 상한입니다. 임대차 9,000만원은 0.4%인 36만원이 한도액 30만원을 넘어 30만원이 상한입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "부가가치세는 얼마나 붙나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "부동산 중개업은 부가가치세 과세사업입니다. 일반과세자인 중개사는 중개보수의 10%를 부가가치세로 별도로 받고 세금계산서를 발급합니다. 간이과세자인 중개사는 납부세액 상당액(공급대가 × 업종별 부가가치율 40% × 10% ≈ 공급대가의 4%)을 별도로 받을 수 있습니다. 국토교통부는 2026년 4월 1일 법령해석에서 간이과세자인 공인중개사가 중개보수와 별도로 부가가치세를 받아 합계가 법정 중개보수를 넘더라도, 부가가치세를 제외한 금액이 법정 중개보수를 넘지 않으면 공인중개사법 제33조 제1항 제3호 위반이 아니라고 밝혔습니다. 부가가치세를 별도로 받기로 하는 약정이 없으면 받을 수 없습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "간이과세 공인중개사의 부가세 4%는 어떻게 나온 숫자인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "부가가치세법 시행령 제111조 제2항은 간이과세자의 업종별 부가가치율을 정하면서 '부동산 관련 서비스업'을 40%로 규정합니다. 간이과세자의 납부세액 = 과세표준(공급대가) × 부가가치율 × 10%이므로 40% × 10% = 4%가 됩니다. 간이과세 기준은 직전 연도 공급대가 합계액 1억 400만원 미만인 개인사업자입니다(부가가치세법 제61조 제1항, 시행령 제109조 제1항). 직전 연도 공급대가 4,800만원 이상인 간이과세자는 세금계산서를 발급해야 하고, 4,800만원 미만이거나 신규 개업한 간이과세자는 영수증만 발급합니다(부가가치세법 제36조). 공급대가 4,800만원 미만이면 납부의무도 면제됩니다(제69조)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "간이과세자인데 부가세 10%를 청구받았습니다. 맞나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아닙니다. 간이과세자의 납부세액 상당액은 공급대가의 4% 수준(부가가치율 40% × 10%)이고, 국토교통부 해석은 간이과세자인 공인중개사가 소비자로부터 일반과세율인 10%를 징수하는 경우 초과보수 금지에 해당할 수 있다고 안내합니다. 대법원 2023다290485 판결은 '부가가치세 별도'라고만 약정하고 금액을 정하지 않은 경우 간이과세자가 청구할 수 있는 금액은 납부세액 상당액이라고 봤습니다. '부가가치세 10% 별도'로 명시적으로 약정한 경우에만 10%를 청구할 수 있다는 점을 확인하고, 분쟁이 있으면 관할 시·군·구 부동산중개업 담당 부서에 상담하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "중개보수는 누가 부담하나요? 쌍방 합계는 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "시행규칙 제20조 제1항·제4항은 중개보수를 중개의뢰인 쌍방으로부터 각각 받되, 그 일방으로부터 받을 수 있는 한도는 별표 1·별표 2와 같다고 규정합니다. 즉 표의 상한요율·한도액은 매도인과 매수인(임대인과 임차인) 각각에 대한 한도입니다. 실무에서는 양쪽이 각각 중개보수를 지급하는 경우가 많아 쌍방 합계가 일방 한도의 2배가 될 수 있습니다. 반대로 한쪽만 의뢰하고 보수를 부담하는 약정이라면 그 의뢰인에게 적용되는 한도가 상한입니다. 어느 쪽이 얼마를 부담할지는 중개계약으로 정합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "중개보수는 언제 지급하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "공인중개사법 시행령 제27조의2에 따라 개업공인중개사와 중개의뢰인 간의 약정에 따르되, 약정이 없으면 중개대상물의 거래대금 지급이 완료된 날 지급합니다. 계약금만 주고받은 단계에서는 지급 시기가 도래하지 않았다고 볼 수 있으므로, 중개계약서에 지급 시기를 분명히 적어 두는 것이 좋습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "중개보수와 별도로 실비도 내야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "개업공인중개사는 중개대상물의 권리관계 등 확인 또는 계약금 등의 반환채무이행 보장에 소요되는 실비를 받을 수 있습니다(공인중개사법 제32조 제2항, 시행규칙 제20조 제2항). 실비는 영수증 등을 첨부하여 청구해야 하며, 매도·임대하는 의뢰인(반환채무이행 보장 실비는 매수·임차하는 의뢰인)에게 청구할 수 있습니다. 서울특별시 조례 별표 2는 제증명서·공부 발급·열람 수수료, 여비, 발급·열람 대행비(건당 1,000원), 예치수수료, 보증보험·공제 가입비 등을 실비의 범위로 정하고 있습니다. 중개보수와 실비 외에 어떠한 명목의 금품도 받을 수 없습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "상한요율을 넘겨 받으면 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "공인중개사법 제33조 제1항 제3호는 사례·증여 그 밖의 어떠한 명목으로도 법정 보수·실비를 초과하여 금품을 받는 행위를 금지합니다. 위반하면 자격정지(제36조), 등록취소(제38조), 1년 이하의 징역 또는 1천만원 이하의 벌금(제49조)에 처해질 수 있습니다. 초과 요구를 받았다면 중개계약서(확인·설명서 포함), 영수증 등을 첨부해 해당 시·군·구 부동산중개업 담당 부서에 신고할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "지자체 조례에 따라 요율이 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "주택 중개보수의 요율·한도액은 공인중개사법 제32조 제4항에 따라 시·도 조례가 정합니다. 현재 서울특별시 주택 중개보수 등에 관한 조례 별표 1(시행 2022년 12월 30일)은 시행규칙 별표 1과 같은 요율·한도액을 두고 있고, 서울·경기·부산 등 16개 시·도 요율표도 같은 내용으로 안내되고 있습니다. 다만 조례는 개정될 수 있으므로 계약 전 해당 시·도 조례를 확인하고, 중개대상물 소재지와 중개사무소 소재지가 다른 시·도이면 중개사무소 소재지를 관할하는 시·도 조례를 따릅니다(시행규칙 제20조 제3항). 경기도는 자체 조례 개정 전까지 시행규칙 별표 1을 적용한다고 안내하고 있습니다(경기도청 2026-02-05)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "상가주택처럼 주택과 주택 외가 섞여 있으면 어떤 요율을 쓰나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "시행규칙 제20조 제6항은 중개대상물인 건축물 중 주택의 면적이 2분의 1 이상이면 주택의 중개보수 규정(별표 1·조례)을, 주택의 면적이 2분의 1 미만이면 주택 외의 규정(0.9% 이내 협의)을 적용한다고 정합니다. 면적 비율은 건축물대장 등에서 전용면적·연면적을 확인해 판단해야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "분양권·교환 계약은 거래금액을 어떻게 정하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "서울시가 안내하는 기준에 따르면 주택분양권의 거래금액은 거래 당시까지 불입한 금액(융자 포함)과 프리미엄을 합산한 금액입니다. 교환계약은 교환대상 중개대상물 중 거래금액이 큰 중개대상물의 가액을 거래금액으로 하며(시행규칙 제20조 제5항 제2호), 동일한 중개대상물에 대해 동일 당사자 간에 매매를 포함한 둘 이상의 거래가 같은 기회에 이루어지면 매매계약에 관한 거래금액만 적용합니다(제20조 제5항 제3호)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2026년에 중개보수 제도가 바뀐 것은 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026년 8월 28일 시행된 개정 공인중개사법(법률 제21409호)과 시행령(대통령령 제36590호)·시행규칙(국토교통부령 제1611호)은 한국공인중개사협회에 법정단체 지위를 부여하고, 주거용 오피스텔 중개보수를 '상한요율 이내에서 협의하여 결정'한다는 점을 명확히 했으며, 중개대상물 확인·설명서에 신탁등기·공동담보 여부와 공동관리비 금액을 기재하도록 했습니다. 2026년 9월 한국공인중개사협회가 중개보수 정률제와 임장비 도입 필요성을 언급했지만, 2026년 12월 24일 기준 관련 법령 개정은 이루어지지 않아 현행 상한요율·협의제가 그대로 시행 중입니다(국토교통부는 임장비 명목의 보수는 공인중개사법 제33조 위반 소지가 있다는 입장)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이 계산기가 반영하지 않는 것은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이 계산기는 주택(매매·교환·임대차), 주거용 오피스텔, 상가·토지·비주거용 오피스텔의 상한요율·한도액과 부가세 유형별 금액을 추정합니다. 실비의 개별 판정, 부가세 별도 약정의 유무·내용 판단, 분양권 프리미엄의 적정성, 시·도 조례 개정, 세무사·변호사의 개별 자문은 다루지 않습니다. 실제 계약 전에는 시·도 조례와 중개사무소의 요율표, 중개계약서를 확인하고, 분쟁이 있으면 관할 시·군·구 부동산중개업 담당 부서에 문의하세요."
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+    .tool, .card { word-break: keep-all; }
+    h1, h2, h3, .hero .lead, .faq p, .card li, .card p { word-break: keep-all; overflow-wrap: break-word; }
+    [hidden] { display: none !important; }
+    .tool { background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow); margin-bottom:18px; }
+    .tool h2 { margin-top:0; }
+    .field { margin-bottom:16px; }
+    .field label.lbl { display:block; font-size:13px; font-weight:700; color:#374151; margin-bottom:6px; }
+    .hint { font-size:12px; color:var(--muted); margin-top:5px; line-height:1.55; }
+    .money { position:relative; }
+    .money input { width:100%; padding:12px 44px 12px 13px; border:1px solid #d1d5db; border-radius:11px; font-size:17px; font-weight:700; letter-spacing:-0.01em; }
+    .money .unit { position:absolute; right:13px; top:50%; transform:translateY(-50%); font-size:14px; color:var(--muted); font-weight:600; }
+    input[type="text"], input[type="number"], input[type="date"], select { width:100%; padding:11px 12px; border:1px solid #d1d5db; border-radius:11px; font-size:15px; background:#fff; color:var(--text); }
+    input:disabled, select:disabled { background:#f3f4f6; color:#6b7280; }
+    input:focus, select:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(29,78,216,.12); }
+    .chips { display:flex; gap:8px; flex-wrap:wrap; margin-top:9px; }
+    .hero .chips { margin-top:14px; }
+    .hero .chips span { background:#fff; border:1px solid #c7d5ee; color:#1d4ed8; font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:999px; }
+    .grid2 { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; }
+    .grid3 { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; }
+    @media (max-width:720px){ .grid2, .grid3 { grid-template-columns:1fr; } }
+    .subhead { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:800; color:var(--primary-dark); margin:22px 0 12px; padding-top:16px; border-top:1px dashed var(--border); }
+    .subhead:first-of-type { margin-top:4px; padding-top:0; border-top:0; }
+    .subhead .no { width:22px; height:22px; border-radius:50%; background:var(--primary); color:#fff; font-size:12px; display:inline-flex; align-items:center; justify-content:center; flex:none; }
+    .result-hero { background:linear-gradient(135deg,#1e3a8a,#2563eb); color:#fff; border-radius:16px; padding:24px; margin-bottom:16px; }
+    .result-hero .cap { font-size:13px; opacity:.85; }
+    .result-hero .big { font-size:28px; font-weight:800; letter-spacing:-0.035em; line-height:1.25; margin:2px 0 6px; word-break:keep-all; }
+    .result-hero .sub { font-size:13.5px; opacity:.92; line-height:1.6; }
+    .result-hero .mini { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-top:18px; }
+    .result-hero .mini div { background:rgba(255,255,255,.13); border-radius:11px; padding:10px 12px; }
+    .result-hero .mini .k { font-size:11.5px; opacity:.85; }
+    .result-hero .mini .v { font-size:16px; font-weight:800; margin-top:2px; }
+    @media (max-width:620px){ .result-hero .big { font-size:21px; } .result-hero .mini { grid-template-columns:1fr 1fr; } .result-hero .mini .v { font-size:13.5px; letter-spacing:-0.03em; } }
+    table.detail th:first-child, table.detail td:first-child { width:auto; }
+    table.detail td.num { text-align:right; font-weight:700; white-space:nowrap; }
+    table.detail { min-width:520px; }
+    .table-scroll { overflow-x:auto; }
+    @media (max-width:620px){
+      table th, table td { padding:9px 6px; font-size:12.5px; }
+      table.detail td.num { font-size:12px; }
+      .scroll-hint { display:block; }
+    }
+    .scroll-hint { display:none; font-size:12px; color:var(--muted); margin:-6px 0 10px; }
+    tr.total-row th, tr.total-row td { background:#f3f6fb; font-weight:800; }
+    .note-mini { font-size:12.5px; color:var(--muted); margin-top:12px; word-break:keep-all; }
+    .faq h3 { font-size:15.5px; margin:18px 0 5px; }
+    .faq p { font-size:14px; color:#4b5563; margin:0; }
+    .rel { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    @media (max-width:620px){ .rel { grid-template-columns:1fr; } }
+    .rel a { display:block; background:#fff; border:1px solid var(--border); border-radius:14px; padding:16px; }
+    .rel a:hover { border-color:#c7d5ee; text-decoration:none; }
+    .rel strong { display:block; font-size:15px; margin-bottom:3px; }
+    .rel span { font-size:13px; color:var(--muted); }
+    .disclaimer-box {
+      word-break: keep-all;
+      border:1px solid #f3d9a4; border-left:5px solid var(--warn); background:var(--warn-soft);
+      border-radius:0 12px 12px 0; padding:14px 16px; margin:0 0 18px; font-size:13.5px; color:#5b4a20;
+    }
+    .disclaimer-box strong { display:block; color:#8a5a06; font-size:14px; margin-bottom:3px; }
+    .disclaimer-box span { display:block; margin-top:6px; font-size:12.5px; color:#7a6a45; }
+    .badge { display:inline-block; font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:999px; background:#eef2ff; color:#3730a3; margin-left:6px; vertical-align:middle; }
+    .stat-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:16px; }
+    @media (max-width:620px){ .stat-row { grid-template-columns:1fr 1fr; } }
+    .stat { background:#fff; border:1px solid var(--border); border-radius:12px; padding:12px 14px; }
+    .stat .k { font-size:11.5px; color:var(--muted); font-weight:700; }
+    .stat .v { font-size:16.5px; font-weight:800; margin-top:3px; letter-spacing:-0.02em; }
+    .btn-reset { margin-top:6px; border:1px solid #c7d5ee; background:#fff; color:var(--primary); font-size:12.5px; font-weight:700; padding:7px 13px; border-radius:999px; cursor:pointer; }
+    .btn-reset:hover { background:var(--primary-soft); }
+    .btn-preset { margin-top:6px; border:1px solid #c7d5ee; background:#fff; color:#1e3a8a; font-size:12.5px; font-weight:700; padding:7px 13px; border-radius:999px; cursor:pointer; }
+    .btn-preset:hover { background:var(--primary-soft); }
+    .btn-rate { margin-top:0; border:1px solid #c7d5ee; background:#fff; color:#1e3a8a; font-size:12.5px; font-weight:700; padding:7px 12px; border-radius:999px; cursor:pointer; }
+    .btn-rate:hover { background:var(--primary-soft); }
+    .btn-act { margin:12px 8px 0 0; border:1px solid var(--primary); background:var(--primary); color:#fff; font-size:13px; font-weight:700; padding:9px 15px; border-radius:10px; cursor:pointer; }
+    .btn-act.secondary { background:#fff; color:var(--primary); }
+    .btn-act:hover { opacity:.92; }
+    a, .formula { overflow-wrap:break-word; }
+    .src-list li { margin-bottom:8px; }
+    .formula { background:#f8fafc; border:1px solid var(--border); border-radius:11px; padding:12px 14px; font-size:13px; line-height:1.8; margin:0 0 14px; }
+    .ex-box { border:1px dashed #c7d5ee; border-radius:12px; padding:14px 16px; background:#fbfcff; margin:0 0 14px; }
+    .ex-box h3 { margin:0 0 6px; font-size:15px; }
+    .ex-box ul { margin:0; padding-left:18px; font-size:13.5px; line-height:1.75; }
+    .warn { border:1px solid #c7d5ee; background:#f8fafc; border-radius:12px; padding:14px 16px; font-size:13.5px; line-height:1.65; color:#374151; word-break:keep-all; }
+    .warn.elig-ok { border-color:#a7e3c4; background:#ecfdf5; color:#065f46; }
+    .warn strong { font-size:14px; }
+    .preset-row { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:12px; }
+    .preset-row .lbl2 { font-size:12.5px; font-weight:700; color:var(--muted); }
+    .part-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-bottom:14px; }
+    @media (max-width:720px){ .part-grid { grid-template-columns:1fr; } }
+    .part-card { border:1px solid var(--border); border-radius:14px; padding:14px 16px; background:#fff; }
+    .part-card h3 { margin:0 0 4px; font-size:14px; }
+    .part-card .v { font-size:21px; font-weight:800; letter-spacing:-0.02em; }
+    .part-card .s { font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.5; }
+    .part-card.sum { border-color:#2563eb; background:#eff6ff; }
+    .part-card.sum .v { color:#1d4ed8; }
+    .rate-table caption { text-align:left; font-weight:800; font-size:14px; padding:8px 0; color:#1e3a8a; }
+    #rateTables tr.on td { background:#e0ecff; color:#1d4ed8; font-weight:800; }
+    #rateTables tr.on td:first-child::before { content:"▶ "; font-size:11px; }
+    #rateTables td, #rateTables th { white-space:nowrap; }
+    .vat-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-bottom:12px; }
+    @media (max-width:720px){ .vat-grid { grid-template-columns:1fr; } }
+    .vat-card { border:1px solid var(--border); border-radius:14px; padding:14px 16px; background:#fff; }
+    .vat-card h3 { margin:0 0 4px; font-size:14px; }
+    .vat-card .v { font-size:20px; font-weight:800; letter-spacing:-0.02em; }
+    .vat-card .s { font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.55; }
+    .vat-card.g { border-top:4px solid #2563eb; }
+    .vat-card.s { border-top:4px solid #0d9488; }
+    .vat-card.n { border-top:4px solid #9ca3af; }
+    @media print {
+      .site-header, .site-footer, .ad-slot, .rel, .books, .affiliate-disclosure, .preset-row, #resetBtn, .btn-act, .rate-btns { display:none !important; }
+      body { background:#fff; }
+      .wrap { max-width:none; padding:0; }
+      .tool, .card { box-shadow:none; break-inside:avoid; }
+      .result-hero { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>희철리서치랩</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/housing-acquisition-tax-calculator/">주택 취득세 계산기</a>
+      <a href="/property-capital-gains-tax-calculator/">양도세 계산기</a>
+      <a href="/comprehensive-real-estate-tax-calculator/">종부세 계산기</a>
+      <a href="/real-estate-brokerage-fee-calculator/" aria-current="page">중개보수 계산기</a>
+      <a href="/inheritance-tax-calculator/">상속세 계산기</a>
+      <a href="/gift-tax-calculator/">증여세 면제한도</a>
+      <a href="/yearend-tax-calculator/">연말정산 환급액</a>
+      <a href="/retirement-tax-calculator/">퇴직소득세</a>
+      <a href="/salary-calculator/">연봉 실수령액</a>
+      <a href="/health-insurance-calculator/">건강보험료·피부양자</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">2026 현행 · 공인중개사법 [법률 제21409호, 2026.8.28. 시행] 제32조·제33조 · 시행규칙 [국토교통부령 제1611호, 2026.8.28. 시행] 제20조·별표 1·별표 2 · 부가가치세법 시행령 제111조 · 기준일 2026-12-24 · 무료</span>
+    <h1>2026 부동산 중개보수(복비) 계산기 — 주택·오피스텔·상가 매매/전세/월세 상한요율 &amp; 부가세 계산</h1>
+    <p class="lead">
+      아파트·주택 매매, 전세·월세, <strong>주거용 오피스텔</strong>, 상가·토지 거래의 <strong>중개보수(복비)</strong>를
+      <strong>2026년 현행 공인중개사법 시행규칙 별표 1·별표 2</strong>와 서울특별시 조례 별표 1로 계산합니다.
+      거래금액(월세는 <strong>보증금 + 월차임×100</strong>, 합산액이 5천만원 미만이면 <strong>×70</strong>)을 넣으면
+      <strong>상한요율·한도액</strong>, <strong>상한 중개보수</strong>, 협의 요율, <strong>부가세 유형별 금액</strong>(일반과세자 10% · 간이과세자 4% · 미적용),
+      <strong>매도인·매수인(임대인·임차인) 각각 부담액과 쌍방 합계</strong>를 한눈에 보여 줍니다.
+      상한요율표는 현재 거래 구간을 자동으로 강조합니다.
+    </p>
+    <div class="chips">
+      <span>주택 매매 0.6~0.7%</span>
+      <span>주택 임대차 0.3~0.6%</span>
+      <span>한도액 25만·80만·20만·30만원</span>
+      <span>주거용 오피스텔 매매 0.5% · 임대차 0.4%</span>
+      <span>상가·토지 0.9% 이내 협의</span>
+      <span>월세 ×100 / 5천만원 미만 ×70</span>
+      <span>일반과세 10%</span>
+      <span>간이과세 4%</span>
+      <span>쌍방 합계 vs 일방 부담</span>
+      <span>상한요율표 자동 하이라이트</span>
+    </div>
+  </section>
+
+  <div class="disclaimer-box" role="note">
+    <strong>⚠ 참고용 모의 계산입니다 · 법률·세무 자문이 아닙니다</strong>
+    이 계산기는 <strong style="display:inline">2026년 12월 24일 기준</strong> 공인중개사법(법률 제21409호, 2026. 8. 28. 시행) 제32조·제33조, 공인중개사법 시행규칙(국토교통부령 제1611호, 2026. 8. 28. 시행) 제20조·별표 1·별표 2, 서울특별시 주택 중개보수 등에 관한 조례(조례 제8585호, 2022. 12. 30. 시행) 별표 1, 부가가치세법 시행령(대통령령 제36133호, 2026. 4. 1. 시행) 제109조·제111조, 국토교통부 2026. 4. 1. 법령해석을 반영한 추정치이며
+    <strong style="display:inline">실제 중개보수는 법정 상한 이내에서 중개의뢰인과 개업공인중개사가 협의하여 결정합니다.</strong>
+    시·도 조례 개정, 실비의 개별 판정, 부가세 별도 약정의 내용, 분양권 프리미엄의 적정성은 반영하지 않았습니다.
+    <span>계약 전 해당 시·도 조례·중개사무소 요율표·중개계약서를 확인하고, 분쟁은 관할 시·군·구 부동산중개업 담당 부서에 문의하세요.</span>
+  </div>
+
+  <div class="ad-slot">광고 영역 (상단)</div>
+
+  <div class="stat-row">
+    <div class="stat"><div class="k">주택 매매·교환 (별표 1)</div><div class="v">0.4 ~ 0.7%</div></div>
+    <div class="stat"><div class="k">주택 임대차 등 (별표 1)</div><div class="v">0.3 ~ 0.6%</div></div>
+    <div class="stat"><div class="k">주거용 오피스텔 (별표 2)</div><div class="v">매매 0.5% · 임대차 0.4%</div></div>
+    <div class="stat"><div class="k">상가·토지·비주거 (제20조④2호)</div><div class="v">0.9% 이내 협의</div></div>
+  </div>
+
+  <!-- ① 중개보수 계산 -->
+  <section class="tool" id="tool-fee">
+    <h2 style="margin-top:0"><span class="badge">①</span> 2026 부동산 중개보수 계산 — 상한요율 · 한도액 · 월세 환산 · 부가세 · 쌍방 합계</h2>
+
+    <div class="preset-row">
+      <span class="lbl2">예시 불러오기:</span>
+      <button type="button" class="btn-preset" data-preset="p1">① 아파트 매매 8.5억 · 일반과세</button>
+      <button type="button" class="btn-preset" data-preset="p2">② 아파트 매매 12.5억 · 0.6%</button>
+      <button type="button" class="btn-preset" data-preset="p3">③ 전세 5억 · 0.3%</button>
+      <button type="button" class="btn-preset" data-preset="p4">④ 월세 보증금 1억·월 100만 (×100)</button>
+      <button type="button" class="btn-preset" data-preset="p5">⑤ 월세 보증금 500만·월 40만 (×70)</button>
+      <button type="button" class="btn-preset" data-preset="p6">⑥ 주거용 오피스텔 매매 2.5억</button>
+      <button type="button" class="btn-preset" data-preset="p7">⑦ 상가 5억 (0.9% 이내 협의)</button>
+      <button type="button" class="btn-preset" data-preset="p8">⑧ 간이과세자 매매 8.5억 (4%)</button>
+      <button type="button" class="btn-preset" data-preset="p9">⑨ 한도액 적용 매매 1.9억 (80만원)</button>
+      <button type="button" class="btn-reset" id="resetBtn">초기 예시로 되돌리기</button>
+    </div>
+
+    <div class="subhead"><span class="no">1</span> 물건 유형 · 거래금액</div>
+    <div class="grid3">
+      <div class="field">
+        <label class="lbl" for="ptype">물건 유형 (적용 요율표)</label>
+        <select id="ptype">
+          <option value="house_sale" selected>주택 매매·교환 — 별표 1 (0.6~0.7%)</option>
+          <option value="house_lease">주택 임대차 등(전세·월세) — 별표 1 (0.5~0.6%)</option>
+          <option value="officetel_sale">주거용 오피스텔 매매·교환 — 별표 2 (0.5%)</option>
+          <option value="officetel_lease">주거용 오피스텔 임대차 등 — 별표 2 (0.4%)</option>
+          <option value="nonresidential">상가·토지·비주거용 오피스텔 등 — 0.9% 이내 협의</option>
+        </select>
+        <p class="hint">주거용 오피스텔: 전용면적 85㎡ 이하 + 전용입식 부엌, 전용수세식 화장실·목욕시설을 모두 갖춘 오피스텔(제20조④1호). 그 외는 0.9% 이내 협의.</p>
+      </div>
+      <div class="field" id="saleRow">
+        <label class="lbl" for="dealAmount" id="dealLabel">매매가격(거래금액)</label>
+        <div class="money"><input id="dealAmount" class="money-input" type="text" inputmode="numeric" value="850,000,000" /><span class="unit">원</span></div>
+        <p class="hint">교환은 거래금액이 큰 쪽 공개대상물의 가액(제20조⑤2호). 분양권은 불입금(융자 포함) + 프리미엄.</p>
+      </div>
+      <div class="field" id="leaseRow" hidden>
+        <label class="lbl" for="deposit">보증금</label>
+        <div class="money"><input id="deposit" class="money-input" type="text" inputmode="numeric" value="0" /><span class="unit">원</span></div>
+        <p class="hint">전세는 월세를 0원으로 두고 보증금만 입력하세요.</p>
+      </div>
+      <div class="field" id="leaseRow2" hidden>
+        <label class="lbl" for="monthlyRent">월차임(월세)</label>
+        <div class="money"><input id="monthlyRent" class="money-input" type="text" inputmode="numeric" value="0" /><span class="unit">원</span></div>
+        <p class="hint">거래금액 = 보증금 + 월차임×100. 그 합산액이 5천만원 미만이면 보증금 + 월차임×70(제20조⑤1호).</p>
+      </div>
+    </div>
+
+    <div class="subhead"><span class="no">2</span> 부가세 유형 · 협의 요율 (상한 이내)</div>
+    <div class="grid2">
+      <div class="field">
+        <label class="lbl" for="vatType">부가가치세 유형 (중개사무소 과세 유형)</label>
+        <select id="vatType">
+          <option value="general" selected>일반과세자 — 부가가치세 10% 별도 (세금계산서)</option>
+          <option value="simple">간이과세자 — 납부세액 상당 4% (공급대가 × 부가가치율 40% × 10%)</option>
+          <option value="none">부가가치세 미적용 · 별도 표기 없음 (0%)</option>
+        </select>
+        <p class="hint">간이과세 기준: 직전 연도 공급대가 1억 400만원 미만 개인사업자(부가가치세법 제61조, 시행령 제109조①). 간이과세자는 직전 연도 공급대가 4,800만원 이상이면 세금계산서, 미만·신규면 영수증만 발급합니다. 부가세 별도 약정이 없으면 받을 수 없습니다.</p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="agreedRate">협의 요율 (%, 비워 두면 상한요율)</label>
+        <input id="agreedRate" type="text" inputmode="decimal" value="" placeholder="예: 0.35" />
+        <div class="preset-row rate-btns" style="margin-top:8px">
+          <span class="lbl2">빠른 선택:</span>
+          <button type="button" class="btn-rate" data-rate="cap">상한요율</button>
+          <button type="button" class="btn-rate" data-rate="90">상한의 90%</button>
+          <button type="button" class="btn-rate" data-rate="80">80%</button>
+          <button type="button" class="btn-rate" data-rate="70">70%</button>
+          <button type="button" class="btn-rate" data-rate="50">50%</button>
+        </div>
+        <p class="hint">상한요율을 넘게 입력하면 상한요율로 자동 제한합니다. 실제 보수는 이 범위 안에서 의뢰인과 중개사가 협의해 정합니다.</p>
+      </div>
+    </div>
+
+    <div class="result-hero" id="resHero">
+      <div class="cap" id="resCap">일방(매도인 또는 매수인) 부담 중개보수 + 부가세</div>
+      <div class="big" id="resBig">—</div>
+      <div class="sub" id="resSub"></div>
+      <div class="mini">
+        <div><div class="k">거래금액(산정)</div><div class="v" id="miniAmount">—</div></div>
+        <div><div class="k">상한요율 · 한도액</div><div class="v" id="miniRate">—</div></div>
+        <div><div class="k">상한 중개보수 (일방)</div><div class="v" id="miniCap">—</div></div>
+        <div><div class="k">쌍방 합계 (부가세 포함)</div><div class="v" id="miniBoth">—</div></div>
+      </div>
+    </div>
+
+    <div class="warn" id="resMsg" style="margin-top:6px"></div>
+
+    <h3>일방 부담 vs 쌍방 합계</h3>
+    <div class="part-grid">
+      <div class="part-card">
+        <h3 id="payA">매도인 부담</h3>
+        <div class="v" id="partA_total">—</div>
+        <div class="s" id="partA_sub"></div>
+      </div>
+      <div class="part-card">
+        <h3 id="payB">매수인 부담</h3>
+        <div class="v" id="partB_total">—</div>
+        <div class="s" id="partB_sub"></div>
+      </div>
+      <div class="part-card sum">
+        <h3 id="payC">쌍방 합계 (각자 같은 보수 가정)</h3>
+        <div class="v" id="partC_total">—</div>
+        <div class="s" id="partC_sub"></div>
+      </div>
+    </div>
+    <p class="note-mini">※ 시행규칙 제20조 제1항·제4항은 중개보수를 <strong>중개의뢰인 쌍방으로부터 각각</strong> 받되 <strong>그 일방으로부터 받을 수 있는 한도</strong>를 별표 1·별표 2로 정합니다. 그래서 표의 상한요율·한도액은 매도인과 매수인(임대인과 임차인) 각각에 대한 한도이고, 양쪽이 각각 지급하면 합계는 2배가 됩니다. 한쪽만 의뢰·부담하는 약정이면 그 의뢰인에게 적용되는 한도가 상한입니다.</p>
+
+    <h3>중개보수 계산 내역</h3>
+    <span class="scroll-hint">← 표를 좌우로 밀면 전체 열이 보입니다.</span>
+    <div class="table-scroll">
+      <table class="detail">
+        <thead><tr><th>구분</th><th style="text-align:right">금액 · 내용</th></tr></thead>
+        <tbody id="detailBody"></tbody>
+      </table>
+    </div>
+    <button type="button" class="btn-act" id="printBtn">인쇄 / PDF로 저장</button>
+    <button type="button" class="btn-act secondary" id="csvBtn">CSV 저장</button>
+    <p class="note-mini">
+      ※ 원 미만은 버립니다. <strong>주택 매매·교환</strong>: 5천만원 미만 0.6%(한도 25만원) · 5천만원~2억원 0.5%(한도 80만원) · 2억원~9억원 0.4% · 9억원~12억원 0.5% · 12억원~15억원 0.6% · 15억원 이상 0.7%.
+      <strong>주택 임대차 등</strong>: 5천만원 미만 0.5%(한도 20만원) · 5천만원~1억원 0.4%(한도 30만원) · 1억원~6억원 0.3% · 6억원~12억원 0.4% · 12억원~15억원 0.5% · 15억원 이상 0.6%.
+      <strong>주거용 오피스텔</strong>: 매매·교환 0.5% · 임대차 등 0.4%. <strong>그 외 상가·토지·비주거용 오피스텔</strong>: 거래금액의 0.9% 이내 협의.
+      상한 중개보수 = min(거래금액 × 상한요율, 한도액). 부가세는 일반과세자 10%, 간이과세자 납부세액 상당 4%(공급대가 기준, 보수 기준 약 4%).
+    </p>
+  </section>
+
+  <h2>적용 상한요율표 — 현재 거래 구간 자동 강조</h2>
+  <div class="card" id="rateTables">
+    <div class="table-scroll">
+      <table class="rate-table">
+        <caption>① 주택 매매·교환 — 공인중개사법 시행규칙 별표 1 (제20조 제1항 관련)</caption>
+        <thead><tr><th>거래금액</th><th>상한요율</th><th>한도액</th></tr></thead>
+        <tbody>
+          <tr data-hl="sale0"><td>5천만원 미만</td><td>1천분의 6 (0.6%)</td><td>25만원</td></tr>
+          <tr data-hl="sale1"><td>5천만원 이상 ~ 2억원 미만</td><td>1천분의 5 (0.5%)</td><td>80만원</td></tr>
+          <tr data-hl="sale2"><td>2억원 이상 ~ 9억원 미만</td><td>1천분의 4 (0.4%)</td><td>없음</td></tr>
+          <tr data-hl="sale3"><td>9억원 이상 ~ 12억원 미만</td><td>1천분의 5 (0.5%)</td><td>없음</td></tr>
+          <tr data-hl="sale4"><td>12억원 이상 ~ 15억원 미만</td><td>1천분의 6 (0.6%)</td><td>없음</td></tr>
+          <tr data-hl="sale5"><td>15억원 이상</td><td>1천분의 7 (0.7%)</td><td>없음</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-scroll" style="margin-top:14px">
+      <table class="rate-table">
+        <caption>② 주택 임대차 등(전세·월세) — 공인중개사법 시행규칙 별표 1</caption>
+        <thead><tr><th>거래금액</th><th>상한요율</th><th>한도액</th></tr></thead>
+        <tbody>
+          <tr data-hl="lease0"><td>5천만원 미만</td><td>1천분의 5 (0.5%)</td><td>20만원</td></tr>
+          <tr data-hl="lease1"><td>5천만원 이상 ~ 1억원 미만</td><td>1천분의 4 (0.4%)</td><td>30만원</td></tr>
+          <tr data-hl="lease2"><td>1억원 이상 ~ 6억원 미만</td><td>1천분의 3 (0.3%)</td><td>없음</td></tr>
+          <tr data-hl="lease3"><td>6억원 이상 ~ 12억원 미만</td><td>1천분의 4 (0.4%)</td><td>없음</td></tr>
+          <tr data-hl="lease4"><td>12억원 이상 ~ 15억원 미만</td><td>1천분의 5 (0.5%)</td><td>없음</td></tr>
+          <tr data-hl="lease5"><td>15억원 이상</td><td>1천분의 6 (0.6%)</td><td>없음</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-scroll" style="margin-top:14px">
+      <table class="rate-table">
+        <caption>③ 주거용 오피스텔 · 주택 외 — 시행규칙 별표 2 · 제20조 제4항</caption>
+        <thead><tr><th>구분</th><th>상한요율</th></tr></thead>
+        <tbody>
+          <tr data-hl="ot-sale"><td>주거용 오피스텔 매매·교환 (전용 85㎡ 이하 + 설비 3종)</td><td>1천분의 5 (0.5%)</td></tr>
+          <tr data-hl="ot-lease"><td>주거용 오피스텔 임대차 등</td><td>1천분의 4 (0.4%)</td></tr>
+          <tr data-hl="nonres"><td>그 외 오피스텔 · 상가 · 토지 · 비주거용 (제20조④2호)</td><td>거래금액의 1천분의 9 (0.9%) 이내 협의</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">※ 상한요율표는 <strong>거래금액 × 상한요율</strong>로 계산한 금액이 한도액을 넘으면 한도액까지만 받을 수 있다는 뜻입니다(서울특별시 조례 별표 1 비고). 서울특별시 조례 별표 1(시행 2022. 12. 30., 조례 제8585호)은 시행규칙 별표 1과 같은 요율·한도액입니다. 지자체 조례는 개정될 수 있으니 계약 전 해당 시·도 조례를 확인하세요.</p>
+  </div>
+
+  <!-- ② 부가세 유형별 비교 -->
+  <section class="tool" id="tool-vat">
+    <h2 style="margin-top:0"><span class="badge">②</span> 부가가치세 유형별 비교 — 일반과세자 10% vs 간이과세자 4% vs 미적용</h2>
+    <p class="lead" style="font-size:14px;margin-top:0">위에서 입력한 중개보수를 기준으로 중개사무소의 과세 유형에 따라 일방 부담액과 쌍방 합계가 어떻게 달라지는지 나란히 보여 줍니다. 부가가치세는 <strong>중개보수(공급가액)에 별도로</strong> 붙습니다.</p>
+    <div class="vat-grid">
+      <div class="vat-card g">
+        <h3>일반과세자 — 10% 별도</h3>
+        <div class="v" id="vat-general-total">—</div>
+        <div class="s" id="vat-general-sub"></div>
+        <p class="hint">부가가치세법 제30조 세율 10%를 공급가액에 적용해 별도 청구하고 세금계산서를 발급합니다.</p>
+      </div>
+      <div class="vat-card s">
+        <h3>간이과세자 — 납부세액 상당 4%</h3>
+        <div class="v" id="vat-simple-total">—</div>
+        <div class="s" id="vat-simple-sub"></div>
+        <p class="hint">납부세액 = 공급대가 × 부가가치율 40%(부동산 관련 서비스업) × 10% → 공급대가의 4%. 직전 연도 공급대가 4,800만원 미만은 납부의무 면제·영수증 발급, 4,800만원 이상은 세금계산서 발급의무(부가가치세법 제36조).</p>
+      </div>
+      <div class="vat-card n">
+        <h3>부가세 미적용 · 별도 표기 없음</h3>
+        <div class="v" id="vat-none-total">—</div>
+        <div class="s" id="vat-none-sub"></div>
+        <p class="hint">부가세 별도 약정이 없으면 보수만 청구합니다. '부가세 별도'라고만 정하고 금액이 없으면 대법원 2023다290485 판결상 납부세액 상당액 기준입니다.</p>
+      </div>
+    </div>
+    <div class="warn" id="vatCompareMsg"></div>
+    <p class="note-mini">※ 국토교통부 2026. 4. 1. 법령해석: 간이과세자인 공인중개사가 중개보수와 별도로 부가가치세를 받아 합계가 법정 중개보수를 넘더라도, <strong>부가가치세를 제외한 금액이 법정 중개보수를 넘지 않으면</strong> 공인중개사법 제33조 제1항 제3호 위반이 아닙니다. 반대로 간이과세자가 일반과세율 10%를 징수하는 것은 초과보수 금지에 해당할 수 있다고 안내합니다. 이 계산기는 간이과세 부가세를 보수(공급가액)의 4%로 단순 계산하며, 공급대가 기준으로 정확히 계산하면 보수의 약 4.17%(보수/24)입니다.</p>
+  </section>
+
+  <div class="ad-slot">광고 영역 (중단)</div>
+
+  <h2>2026년 중개보수 기준값 한눈에 보기</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>항목</th><th>2026년 12월 24일 기준</th><th>근거</th></tr></thead>
+        <tbody>
+          <tr><td>주택 매매·교환 상한요율</td><td>5천만원 미만 <strong>0.6%</strong>(한도 25만원) · 5천만~2억원 <strong>0.5%</strong>(한도 80만원) · 2억~9억원 <strong>0.4%</strong> · 9억~12억원 <strong>0.5%</strong> · 12억~15억원 <strong>0.6%</strong> · 15억원 이상 <strong>0.7%</strong></td><td>시행규칙 별표 1, 서울시 조례 별표 1</td></tr>
+          <tr><td>주택 임대차 등 상한요율</td><td>5천만원 미만 <strong>0.5%</strong>(한도 20만원) · 5천만~1억원 <strong>0.4%</strong>(한도 30만원) · 1억~6억원 <strong>0.3%</strong> · 6억~12억원 <strong>0.4%</strong> · 12억~15억원 <strong>0.5%</strong> · 15억원 이상 <strong>0.6%</strong></td><td>시행규칙 별표 1</td></tr>
+          <tr><td>주거용 오피스텔</td><td>전용 85㎡ 이하 + 전용입식 부엌·전용수세식 화장실·목욕시설 → 매매·교환 <strong>0.5%</strong>, 임대차 등 <strong>0.4%</strong> 이내 협의</td><td>시행규칙 제20조④1호, 별표 2</td></tr>
+          <tr><td>주택 외(상가·토지·비주거용 오피스텔)</td><td>거래금액의 <strong>0.9%</strong> 이내에서 협의(중개사가 사무소에 요율표 게시)</td><td>시행규칙 제20조④2호·⑦</td></tr>
+          <tr><td>월세 거래금액</td><td>보증금 + 월차임 <strong>×100</strong>. 그 합산액이 <strong>5천만원 미만이면 ×70</strong>으로 재산정</td><td>시행규칙 제20조⑤1호</td></tr>
+          <tr><td>한도액</td><td>거래금액 × 상한요율 결과가 한도액(매매 25·80만원, 임대차 20·30만원)을 넘으면 한도액까지만</td><td>시행규칙 별표 1</td></tr>
+          <tr><td>부가가치세</td><td>일반과세자 <strong>10%</strong> 별도(세금계산서) · 간이과세자 납부세액 상당 <strong>4%</strong>(공급대가 × 부가가치율 40% × 10%) · 별도 약정 없으면 미적용</td><td>부가가치세법 제30조·제61조, 시행령 제109조①·제111조②, 국토부 2026.4.1. 해석</td></tr>
+          <tr><td>쌍방 부담</td><td>중개의뢰인 쌍방으로부터 <strong>각각</strong> 받되 일방 한도가 별표 1·별표 2. 양쪽 각각 지급 시 합계는 2배</td><td>시행규칙 제20조①·④</td></tr>
+          <tr><td>지급 시기</td><td>약정에 따르되, 약정이 없으면 거래대금 지급이 완료된 날</td><td>공인중개사법 시행령 제27조의2</td></tr>
+          <tr><td>실비</td><td>권리관계 확인·계약금 반환채무이행 보장 비용을 영수증 첨부로 별도 청구 가능</td><td>공인중개사법 제32조②, 시행규칙 제20조②, 서울시 조례 별표 2</td></tr>
+          <tr><td>초과 수수 금지</td><td>법정 보수·실비 초과 금품 수령 금지 — 자격정지·등록취소·1년 이하 징역 또는 1천만원 이하 벌금</td><td>공인중개사법 제33조①3호·제36조·제38조·제49조</td></tr>
+          <tr><td>2026.8.28. 개정 시행</td><td>한국공인중개사협회 법정단체화(법률 제21409호) · 주거용 오피스텔 중개보수 '협의하여 결정' 명확화 · 확인·설명서에 신탁등기·공동담보·공동관리비 추가</td><td>시행규칙 국토교통부령 제1611호, 시행령 대통령령 제36590호</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2>중개보수 계산식 · 예시</h2>
+  <div class="card">
+    <div class="formula">
+      거래금액(매매) = 매매가격 · (임대차) 월세 있으면 min(보증금 + 월차임×100, 5천만원 미만이면 보증금 + 월차임×70) · 전세는 보증금<br>
+      상한 중개보수(일방) = min(거래금액 × 상한요율, 한도액) &nbsp;·&nbsp; 협의 보수 = min(거래금액 × 협의 요율, 한도액, 상한 중개보수)<br>
+      부가세 = 보수 × 10%(일반과세자) 또는 보수 × 4%(간이과세자 납부세액 상당) 또는 0(미적용)<br>
+      일방 부담액 = 보수 + 부가세 &nbsp;·&nbsp; 쌍방 합계 = 2 × (보수 + 부가세)
+    </div>
+
+    <div class="ex-box">
+      <h3>예시 1 — 아파트 매매 8억 5,000만원 · 일반과세자 (기본 예시)</h3>
+      <ul>
+        <li>거래금액 8억 5,000만원 → <strong>2억원 이상 9억원 미만 · 0.4%</strong> → 상한 중개보수 8.5억 × 0.4% = <strong>3,400,000원</strong> (한도액 없음)</li>
+        <li>일반과세자 부가세 10% = 340,000원 → 일방 합계 <strong>3,740,000원</strong> · 쌍방 합계 <strong>7,480,000원</strong> (보수 6,800,000 + 부가세 680,000)</li>
+      </ul>
+    </div>
+
+    <div class="ex-box">
+      <h3>예시 2 — 아파트 매매 12억 5,000만원 · 일반과세자</h3>
+      <ul>
+        <li>12억원 이상 15억원 미만 · 0.6% → 12.5억 × 0.6% = <strong>7,500,000원</strong> · 부가세 750,000원 → 일방 <strong>8,250,000원</strong> · 쌍방 <strong>16,500,000원</strong></li>
+        <li>15억원이면 0.7%·10,500,000원이 되어 경계에서 상한이 크게 뛰어넘습니다(14억 9,000만원: 8,940,000원).</li>
+      </ul>
+    </div>
+
+    <div class="ex-box">
+      <h3>예시 3 — 전세 5억원 · 일반과세자</h3>
+      <ul>
+        <li>임대차 1억원 이상 6억원 미만 · 0.3% → 5억 × 0.3% = <strong>1,500,000원</strong> · 부가세 150,000원 → 일방 <strong>1,650,000원</strong> · 쌍방 <strong>3,300,000원</strong></li>
+      </ul>
+    </div>
+
+    <div class="ex-box">
+      <h3>예시 4 — 월세 보증금 1억원 · 월세 100만원 (×100 적용)</h3>
+      <ul>
+        <li>보증금 1억원 + 월차임 100만원 × 100 = <strong>2억원</strong> (5천만원 이상이라 ×100) → 1억원 이상 6억원 미만 · 0.3%</li>
+        <li>상한 중개보수 <strong>600,000원</strong> · 부가세 60,000원 → 일방 <strong>660,000원</strong> · 쌍방 <strong>1,320,000원</strong></li>
+      </ul>
+    </div>
+
+    <div class="ex-box">
+      <h3>예시 5 — 월세 보증금 500만원 · 월세 40만원 (×70 적용)</h3>
+      <ul>
+        <li>보증금 500만원 + 월차임 40만원 × 100 = 4,500만원 → <strong>5천만원 미만이므로 ×70으로 재산정</strong>: 500만원 + 2,800만원 = <strong>3,300만원</strong></li>
+        <li>3,300만원 → 5천만원 미만 · 0.5% → 165,000원(한도 20만원 이하) · 부가세 16,500원 → 일방 <strong>181,500원</strong> · 쌍방 <strong>363,000원</strong></li>
+      </ul>
+    </div>
+
+    <div class="ex-box">
+      <h3>예시 6 — 한도액 적용: 매매 1억 9,000만원</h3>
+      <ul>
+        <li>1억 9,000만원은 5천만원 이상 2억원 미만 · 0.5% → 1.9억 × 0.5% = 950,000원이지만 <strong>한도액 80만원</strong>이 상한 → 상한 중개보수 <strong>800,000원</strong></li>
+        <li>부가세 80,000원 → 일방 <strong>880,000원</strong> · 쌍방 <strong>1,760,000원</strong>. 2억원이 되면 0.4%·800,000원으로 같고, 1억원은 0.5%·500,000원(한도 80만원 이하)입니다.</li>
+      </ul>
+    </div>
+
+    <div class="ex-box">
+      <h3>예시 7 — 주거용 오피스텔 매매 2억 5,000만원 · 상가 5억원</h3>
+      <ul>
+        <li>주거용 오피스텔(전용 85㎡ 이하 + 설비 3종): 0.5% → <strong>1,250,000원</strong> · 부가세 125,000원 → 일방 <strong>1,375,000원</strong> · 쌍방 <strong>2,750,000원</strong></li>
+        <li>상가 5억원: 0.9% 이내 협의 → 상한 4,500,000원 · 부가세 450,000원 → 일방 <strong>4,950,000원</strong> · 쌍방 <strong>9,900,000원</strong></li>
+      </ul>
+    </div>
+
+    <div class="ex-box">
+      <h3>예시 8 — 간이과세자 매매 8억 5,000만원 (4%) 및 협의 요율</h3>
+      <ul>
+        <li>보수 3,400,000원 · 간이과세 납부세액 상당 4% = 136,000원 → 일방 <strong>3,536,000원</strong> · 쌍방 <strong>7,072,000원</strong> (일반과세자 7,480,000원과 408,000원 차이)</li>
+        <li>같은 거래에서 상한의 80%(0.32%)로 협의하면 8.5억 × 0.32% = <strong>2,720,000원</strong> (+부가세 272,000원 = 일방 2,992,000원)</li>
+      </ul>
+    </div>
+    <p class="note-mini">※ 모든 예시는 위 계산기 프리셋과 같은 값입니다. 원 미만은 버립니다. 실제 계약에서는 시·도 조례와 중개사무소 요율표, 부가세 별도 약정을 확인하세요.</p>
+  </div>
+
+  <h2>월세 거래금액 환산 — ×100과 ×70, 정확히 이해하기</h2>
+  <div class="card">
+    <ul>
+      <li><strong>원칙: 보증금 + (월차임 × 100)</strong> — 공인중개사법 시행규칙 제20조 제5항 제1호. 월 단위 차임액에 100을 곱해 보증금에 합산한 금액이 거래금액입니다.</li>
+      <li><strong>예외: 합산액이 5천만원 미만이면 (월차임 × 70)</strong> — 같은 호 단서. "본문의 규정에 따라 합산한 금액"(즉 ×100 결과)이 5천만원 미만인 경우에만 ×70을 적용합니다. ×70 결과가 얼마인지로 다시 판단하지 않습니다.</li>
+      <li><strong>경계 사례</strong> — 보증금 1,000만원·월세 40만원: ×100 = 5,000만원 → 5천만원 <strong>미만</strong>이 아니므로 ×100을 그대로 적용해 거래금액 5,000만원(임대차 5천만원 이상 1억원 미만 · 0.4%). 4,999만원이면 ×70으로 재산정합니다.</li>
+      <li><strong>전세(월차임 0원)</strong> — 차임이 없으므로 보증금 자체가 거래금액입니다.</li>
+      <li><strong>환산 결과가 5천만원 미만인 경우</strong> — 예: 보증금 500만원·월세 40만원 → 3,300만원 → 별표 1 임대차 '5천만원 미만' 구간 0.5%(한도 20만원)를 적용합니다.</li>
+      <li><strong>주의</strong> — 이 환산은 중개보수 산정용입니다. 전월세전환율(임대차보호법 시행령) 계산과는 다른 기준이므로, 전월세 전환 계산은 <a href="/jeonse-wolse-conversion-calculator/">전월세 전환율 계산기</a>를 사용하세요.</li>
+    </ul>
+  </div>
+
+  <h2>부가가치세 · 세금계산서 · 영수증 · 실비</h2>
+  <div class="card">
+    <ul>
+      <li><strong>일반과세자</strong> — 부가가치세법 제30조 세율 10%를 공급가액(중개보수)에 곱해 별도로 거래징수하고 세금계산서를 발급합니다(제31조·제32조). 매수인·임차인이 사업자라면 매입세액 공제 대상입니다.</li>
+      <li><strong>간이과세자</strong> — 직전 연도 공급대가 1억 400만원 미만 개인사업자(부가가치세법 제61조①, 시행령 제109조①). 납부세액 = 공급대가 × 업종별 부가가치율 × 10%이고, 부동산 관련 서비스업 부가가치율은 40%(시행령 제111조②)이므로 <strong>공급대가의 4%</strong>입니다.</li>
+      <li><strong>세금계산서 발급</strong> — 직전 연도 공급대가 4,800만원 이상 간이과세자는 다음 해 7월 1일부터 그다음 해 6월 30일까지 세금계산서를 발급해야 합니다(부가가치세법 제36조). 4,800만원 미만이거나 신규 개업한 간이과세자는 세금계산서를 발급할 수 없고 영수증만 발급합니다.</li>
+      <li><strong>납부의무 면제</strong> — 간이과세자는 해당 과세기간 사업장별 공급대가 합계액이 4,800만원 미만이면 부가가치세 납부의무가 면제됩니다(부가가치세법 제69조).</li>
+      <li><strong>국토교통부 2026. 4. 1. 법령해석</strong> — 간이과세자인 공인중개사가 중개보수와 별도로 부가가치세를 받아 합계가 법정 중개보수를 넘더라도, 부가가치세를 제외한 금액이 법정 중개보수를 넘지 않으면 공인중개사법 제33조 제1항 제3호 위반이 아닙니다. 다만 간이과세자인 공인중개사가 소비자로부터 일반과세율 10%를 징수하는 경우 초과보수 금지에 해당될 수 있다고 안내합니다(국토교통부 1차 해석).</li>
+      <li><strong>대법원 2023다290485</strong> — 계약서에 '부가가치세 별도'라고만 하고 구체적 금액을 정하지 않았다면, 간이과세자인 사업자가 청구할 수 있는 부가가치세 상당액은 납부세액 상당액(현재 중개업은 4%)입니다. 10%를 받으려면 '부가가치세 10% 별도'라는 명시적 약정이 필요합니다.</li>
+      <li><strong>부가세 약정이 없으면</strong> — 중개보수 외에 부가가치세를 별도로 청구할 수 없습니다(대법원 99다33984 등). 중개계약서에 부가세 별도 여부와 요율·금액을 적어 두세요.</li>
+      <li><strong>실비</strong> — 공인중개사법 제32조 제2항·시행규칙 제20조 제2항. 권리관계 등의 확인 또는 계약금 등의 반환채무이행 보장에 드는 비용으로, 영수증 등을 첨부해 매도·임대인(반환채무이행 보장 실비는 매수·임차인)에게 청구할 수 있습니다. 서울시 조례 별표 2는 제증명서·공부 발급·열람 수수료, 여비, 발급·열람 대행비(건당 1,000원), 예치수수료, 보증보험·공제 가입비 등을 범위로 정합니다. 중개보수와 실비 외의 금품은 받을 수 없습니다.</li>
+      <li><strong>지급 시기</strong> — 공인중개사법 시행령 제27조의2: 약정에 따르되 약정이 없으면 거래대금 지급이 완료된 날. 중개계약서에 지급 시기를 정해 두는 것이 분쟁 예방에 좋습니다.</li>
+    </ul>
+  </div>
+
+  <h2>2026년에 꼭 알아둘 점과 놓치기 쉬운 주의</h2>
+  <div class="card">
+    <ul>
+      <li><strong>상한요율은 '정가'가 아니라 '한도'</strong> — 공인중개사법 제32조는 중개보수를 상한 이내에서 중개의뢰인과 개업공인중개사가 협의해 정한다고 규정합니다. 중개사가 상한요율을 부르더라도 협의할 여지가 있습니다.</li>
+      <li><strong>부가가치세는 별도 약정이 있어야 받을 수 있음</strong> — 일반과세자 10%는 세금계산서와 함께 별도 청구, 간이과세자는 4%(납부세액 상당). 약정이 없으면 청구할 수 없습니다.</li>
+      <li><strong>월세 ×100 → 5천만원 미만이면 ×70</strong> — 기준은 ×100으로 합산한 금액입니다. 정확히 5천만원이면 ×70을 쓰지 않고 그대로 ×100을 적용합니다.</li>
+      <li><strong>한도액은 상한요율을 곱한 금액이 넘을 때만 작동</strong> — 매매 5천만원 미만은 25만원, 5천만~2억원은 80만원, 임대차 5천만원 미만은 20만원, 5천만~1억원은 30만원입니다.</li>
+      <li><strong>표의 한도는 '일방' 기준</strong> — 법정 한도는 매도인·매수인(임대인·임차인) 각각에 대한 한도입니다. 쌍방 합계는 최대 2배가 될 수 있습니다.</li>
+      <li><strong>주거용 오피스텔 요건을 확인</strong> — 전용면적 85㎡ 이하이고 상·하수도 시설이 갖추어진 전용입식 부엌, 전용수세식 화장실 및 목욕시설을 모두 갖춘 경우에만 별표 2(0.5%/0.4%)가 적용됩니다. 아니면 0.9% 이내 협의입니다.</li>
+      <li><strong>주택 면적 2분의 1 기준</strong> — 상가주택처럼 주택과 주택 외가 섞인 건축물은 주택 면적이 1/2 이상이면 주택 요율, 1/2 미만이면 0.9% 이내 협의를 적용합니다(제20조⑥).</li>
+      <li><strong>상한요율 초과 금지</strong> — 초과 수수는 자격정지·등록취소·1년 이하 징역 또는 1천만원 이하 벌금 대상입니다(제33조·제36조·제38조·제49조).</li>
+      <li><strong>지급 시기는 거래대금 지급 완료일이 기본</strong> — 약정이 없으면 거래대금 지급이 완료된 날 지급합니다(시행령 제27조의2).</li>
+      <li><strong>실비는 영수증 첨부</strong> — 권리관계 확인·반환채무이행 보장 비용으로 한정되고, 중개보수와는 별도입니다(제32조②, 제20조②).</li>
+      <li><strong>시·도 조례가 달라질 수 있음</strong> — 현재는 서울·경기·부산 등 요율표가 같지만, 중개사무소 소재지와 물건 소재지가 다른 시·도이면 중개사무소 소재지 조례를 따릅니다(제20조③). 계약 전 해당 시·도 조례를 확인하세요.</li>
+      <li><strong>분양권·교환 계약</strong> — 분양권은 거래 당시까지 불입한 금액(융자 포함) + 프리미엄이 거래금액(서울시 안내). 교환은 큰 쪽 가액, 같은 기회의 매매 포함 복수 거래는 매매 거래금액만 적용합니다(제20조⑤2·3).</li>
+      <li><strong>무등록 중개·불법 수수</strong> — 공인중개사 등록 없이 중개하거나 요율표에 없는 금품을 요구하는 것은 신고 대상입니다. 분쟁은 관할 시·군·구 부동산중개업 담당 부서(또는 국토교통부 신고센터)에 문의·신고할 수 있습니다.</li>
+    </ul>
+  </div>
+
+  <h2>자주 틀리는 계산 8가지</h2>
+  <div class="card">
+    <ul>
+      <li><strong>모든 거래금액에 0.4%를 곱함</strong> — 0.4%는 2억원 이상 9억원 미만 구간의 요율입니다. 9억원 이상은 0.5%, 12억원 이상은 0.6%, 15억원 이상은 0.7%로 다시 높아집니다.</li>
+      <li><strong>구간별로 나눠 누진 계산</strong> — 종합부동산세처럼 구간별 누진이 아니라, 해당 거래금액 전체에 그 구간의 요율을 한 번 곱합니다.</li>
+      <li><strong>×70을 ×100 결과가 아니라 ×70 결과로 판단</strong> — 시행규칙 제20조⑤1호 단서는 "본문의 규정에 따라 합산한 금액"(보증금 + 월차임×100)이 5천만원 미만인 경우에만 ×70을 적용합니다.</li>
+      <li><strong>한도액을 무시</strong> — 매매 1억 9,000만원(0.5% = 95만원)은 한도액 80만원, 임대차 9,000만원(0.4% = 36만원)은 한도액 30만원이 상한입니다.</li>
+      <li><strong>부가세를 상한요율 안에 포함</strong> — 상한요율·한도액은 부가가치세를 제외한 중개보수 기준입니다. 일반과세자는 그 위에 10%를 별도로 더합니다.</li>
+      <li><strong>간이과세자에게 부가세 10% 적용</strong> — 간이과세자는 납부세액 상당 4%(공급대가 기준)이고, 10%를 징수하면 초과보수 금지 위반 소지가 있습니다.</li>
+      <li><strong>쌍방 합계를 일방 한도로 착각</strong> — 별표 1·2의 요율·한도액은 매도인·매수인(임대인·임차인) 각각에 대한 한도입니다. 쌍방이 각각 지급하면 합계는 2배입니다.</li>
+      <li><strong>오피스텔을 무조건 0.5%/0.4%로 계산</strong> — 전용 85㎡ 이하 + 설비 3종 요건을 갖춘 주거용 오피스텔만 별표 2가 적용되고, 그 외는 0.9% 이내 협의입니다.</li>
+    </ul>
+  </div>
+
+  <h2>부동산 거래 5단계 체크리스트 — 중개보수·세금 한눈에</h2>
+  <div class="card">
+    <ul>
+      <li><strong>① 계약 전 — 요율표 확인</strong>: 중개사무소에 게시된 중개보수·실비 요율표(제20조⑦)와 중개계약서의 보수·부가세 약정을 확인합니다. 상한요율·한도액은 위 표에서 거래금액 구간으로 찾습니다.</li>
+      <li><strong>② 계약 — 중개계약서·확인설명서</strong>: 중개보수 금액 또는 요율, 부가가치세 별도 여부(10%/4%/없음), 지급 시기(약정 없으면 거래대금 지급 완료일), 실비 청구 항목을 적어 두세요. 2026. 8. 28.부터 확인·설명서에 신탁등기·공동담보 여부와 공동관리비 금액도 기재합니다.</li>
+      <li><strong>③ 잔금 — 중개보수 지급</strong>: 약정한 보수 + 부가세(약정이 있는 경우)를 지급하고 세금계산서 또는 영수증을 받습니다. 한도액·상한요율을 초과했는지 계산기로 확인하세요.</li>
+      <li><strong>④ 취득 후 — 취득세</strong>: 주택 취득세는 6억원 이하 1%·6~9억원 1~3%·9억원 초과 3%, 다주택·법인은 8%/12%. <a href="/housing-acquisition-tax-calculator/">주택 취득세·생애최초 감면 계산기</a>로 미리 확인하세요.</li>
+      <li><strong>⑤ 보유·양도 — 보유세와 양도세</strong>: 재산세(7월·9월), 종합부동산세(12월 1~15일), 양도소득세(양도월 말일+2개월)까지 함께 챙기세요. <a href="/comprehensive-real-estate-tax-calculator/">종부세 계산기</a> · <a href="/property-capital-gains-tax-calculator/">양도세 계산기</a> · <a href="/jeonse-wolse-conversion-calculator/">전월세 전환율 계산기</a>.</li>
+    </ul>
+  </div>
+
+  <h2>근거 자료 (1차 출처)</h2>
+  <div class="card">
+    <ul class="src-list">
+      <li><a href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=288753&amp;urlMode=lsInfoP" target="_blank" rel="noopener">국가법령정보센터 「공인중개사법 시행규칙」 [시행 2026. 8. 28.] [국토교통부령 제1611호, 2026. 8. 11. 일부개정]</a> — 제20조(중개보수 및 실비의 한도 등)·별표 1·별표 2</li>
+      <li><a href="https://www.law.go.kr/LSW/lsLinkInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1013419503" target="_blank" rel="noopener">국가법령정보센터 「공인중개사법 시행규칙 제20조」 조문</a> — 제1항(주택 쌍방·일방 한도), 제4항(주거용 오피스텔 85㎡·설비 요건, 그 외 0.9%), 제5항(월세 ×100·×70, 교환, 복수 거래), 제6항(주택 면적 1/2), 제7항(요율표 명시 의무)</li>
+      <li><a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=168170253" target="_blank" rel="noopener">국가법령정보센터 「공인중개사법 시행규칙 [별표 1] 주택 중개보수 상한요율(제20조제1항 관련)」</a> — 매매·교환 0.6/0.5/0.4/0.5/0.6/0.7%, 한도액 25만·80만원 · 임대차 등 0.5/0.4/0.3/0.4/0.5/0.6%, 한도액 20만·30만원</li>
+      <li><a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=168170299" target="_blank" rel="noopener">국가법령정보센터 「공인중개사법 시행규칙 [별표 2] 오피스텔 중개보수 요율(제20조제4항 관련)」</a> — 매매·교환 1천분의 5(0.5%), 임대차 등 1천분의 4(0.4%)</li>
+      <li><a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1017629463" target="_blank" rel="noopener">국가법령정보센터 「부가가치세법 제61조(간이과세의 적용 범위)」</a> — 직전 연도 공급대가 8천만원~130% 범위(시행령 1억 400만원) 미만 개인사업자</li>
+      <li><a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=011100&amp;lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=11" target="_blank" rel="noopener">국가법령정보센터 「부가가치세법 시행령 제111조(간이과세자의 과세표준 및 세액의 계산)」 [시행 2026. 4. 1.] [대통령령 제36133호]</a> — 업종별 부가가치율: 부동산 관련 서비스업 40% → 공급대가 × 40% × 10% = 4%</li>
+      <li><a href="https://law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1032955877" target="_blank" rel="noopener">국가법령정보센터 「부가가치세법 시행령 제109조(간이과세의 적용 범위)」</a> — 1억 400만원(2024. 1. 1. 이후 과세기간부터)</li>
+      <li><a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156774032" target="_blank" rel="noopener">대한민국 정책브리핑 「「공인중개사법」 시행령 및 시행규칙 개정안··· 28일부터 시행」 (2026. 8. 11. 국토교통부 보도자료)</a> — 한국공인중개사협회 법정단체화, 주거용 오피스텔 중개보수 협의 명확화, 공동관리비 확인·설명</li>
+      <li><a href="https://www.law.go.kr/LSW/ordinInfoR.do?ordinSeq=1773273" target="_blank" rel="noopener">국가법령정보센터 「서울특별시 주택 중개보수 등에 관한 조례」 [시행 2022. 12. 30.] [서울특별시조례 제8585호]</a> — 제2조·별표 1(요율·한도액), 제3조·별표 2(실비의 한도)</li>
+      <li><a href="https://land.seoul.go.kr/land/broker/brokerageCommission.do" target="_blank" rel="noopener">서울특별시 부동산 중개보수 요율표 안내</a> — 주택(매매·교환/임대차), 오피스텔, 주택 외, 적용기준(부가세 별도, 지급 시기, 월세 환산, 주택 면적 1/2, 분양권)</li>
+      <li><a href="https://www.gg.go.kr/bbs/boardView.do?bIdx=83794&amp;bsIdx=656&amp;menuId=2082" target="_blank" rel="noopener">경기도청 「부동산 중개보수」 (2026-02-05)</a> — 경기도는 조례 개정 전까지 시행규칙 별표 1 적용, 오피스텔 0.5%/0.4%, 그 외 0.9% 이내</li>
+      <li><a href="https://juso.gg.go.kr/reb/selectRebRateView.do" target="_blank" rel="noopener">경기부동산포털 「경기도 부동산 중개보수 요율 안내」</a> — 오피스텔·주택 외 요율 대조</li>
+      <li><a href="https://irts.molit.go.kr/com/cmn/popup/fee/rtecsFeeRtoPopup.do" target="_blank" rel="noopener">국토교통부 부동산거래 전자계약시스템 「중개보수 요율표」</a> — 거래금액 산정(월세 보증금 + 월차임×100, 5천만원 미만 ×70)</li>
+      <li><a href="https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=10834&amp;mode=2&amp;ofiClsCd=350102" target="_blank" rel="noopener">국토교통부 1차 해석(공인중개사법 질의회신 사례집) — 간이과세자 부가세 별도 수령</a> — 부가세 제외 금액이 법정 중개보수 이내면 초과수수가 아니며, 일반과세율 10% 징수는 제33조 제1항 제3호 위반 소지</li>
+      <li><a href="https://www.moleg.go.kr/lawinfo/nwLwAnInfo.mo?cs_seq=356669&amp;mid=a10106020000" target="_blank" rel="noopener">법제처 법령해석 15-0523 (2016. 1. 18.) — 간이과세자인 공인중개사의 부가가치세 별도 수령</a> — 법정 중개보수는 부가가치세를 제외한 금액, 부가세 상당액을 제외하고 판단</li>
+      <li><a href="https://www.nts.go.kr/comm/nttFileDownload.do?fileKey=46d636c4ff6b4f035a82ab518eabc553" target="_blank" rel="noopener">국세청 「2026년 제1기 확정 부가가치세 신고안내 매뉴얼」 (2026. 7.)</a> — 간이과세 기준금액 1억 400만원, 세금계산서 발급의무 4,800만원, 납부의무 면제 4,800만원</li>
+      <li><a href="https://www.moleg.go.kr/lawinfo/makingInfo.mo?lawCd=0&amp;lawSeq=86976&amp;lawType=TYPE5&amp;mid=a10104010000" target="_blank" rel="noopener">법제처 입법예고 「공인중개사법 시행규칙 일부개정령안」 (공고 제2026-729호, 2026. 6. 2.)</a> — 개정이유: ① 한국공인중개사협회 법정 지위 반영 ② 주거용 오피스텔 중개보수 '협의하여 결정' 명확화 ③ 확인·설명서에 신탁등기·공동담보·공동관리비 추가</li>
+    </ul>
+    <p style="margin-bottom:0;font-size:13px;color:var(--muted)">
+      ※ 법령·조례·해석은 개정될 수 있습니다. 계약 직전에 국가법령정보센터와 해당 시·도 조례에서 시행 중인 기준을 다시 확인하세요.
+    </p>
+  </div>
+
+  <h2>함께 보면 좋은 계산기</h2>
+  <div class="rel">
+    <a href="/comprehensive-real-estate-tax-calculator/"><strong>2026 종합부동산세(종부세) &amp; 1세대 1주택·고령자·장기보유 세액공제 계산기</strong><span>기본공제 1세대 1주택 12억원·일반 9억원 · 공정시장가액비율 60% · 재산세 중복분 공제 · 세부담 상한 150% · 농어촌특별세 20%</span></a>
+    <a href="/property-capital-gains-tax-calculator/"><strong>2026 아파트·주택 양도소득세 &amp; 1세대 1주택 비과세·장기보유특별공제 계산기</strong><span>12억원 초과 고가주택 안분 · 장특공 최대 80% · 다주택 중과 +20/+30%p · 지방소득세 10%</span></a>
+    <a href="/housing-acquisition-tax-calculator/"><strong>2026 아파트·주택 취득세 &amp; 생애최초 감면·지방교육세·농특세 계산기</strong><span>6억 이하 1%·6~9억 1~3%·9억 초과 3%·다주택 8%/12% · 생애최초 감면 200만/300만원</span></a>
+    <a href="/jeonse-wolse-conversion-calculator/"><strong>2026 전월세 전환율 계산기</strong><span>전세보증금·월세 전환과 법정 전환율 상한(기준금리+2%, 연 10%) — 중개보수와 별개 계산</span></a>
+    <a href="/loan-calculator/"><strong>대출 이자 계산기</strong><span>주택담보대출 원리금균등·원금균등 상환과 총 이자 비교 — 매매·전세 자금 계획에</span></a>
+    <a href="/gift-tax-calculator/"><strong>2026 증여세 면제한도 &amp; 혼인·출산 증여재산 공제 계산기</strong><span>직계존속 5,000만원·배우자 6억원·혼인·출산 1억원 — 부모 지원으로 주택 마련할 때</span></a>
+    <a href="/inheritance-tax-calculator/"><strong>2026 상속세 면제한도 &amp; 일괄공제·배우자상속공제 계산기</strong><span>기초공제 2억원 vs 일괄공제 5억원 비교 · 배우자상속공제 최소 5억~최대 30억</span></a>
+    <a href="/guide-capital-gains-tax.html"><strong>양도소득세 절세 가이드</strong><span>1세대 1주택 비과세·장기보유특별공제·고가주택 안분을 읽기 자료로 정리</span></a>
+  </div>
+
+  <h2>함께 보면 좋은 것 — 직접 만든 디지털 상품</h2>
+  <div class="rel">
+    <a href="https://kmong.com/gig/914716" target="_blank" rel="noopener"><strong>미국주식 포트폴리오 양도세 자동계산 엑셀 템플릿 (크몽 19,000원)</strong><span>해외주식 양도세 250만원 공제·환율·물타기 — 이 사이트 운영자 직접 제작(제휴 링크 아님).</span></a>
+    <a href="https://kmong.com/gig/915895" target="_blank" rel="noopener"><strong>2026 자동화 가계부 월말결산 엑셀 템플릿 (크몽 19,000원)</strong><span>주거비·현금흐름 정리 — 이 사이트 운영자 직접 제작(제휴 링크 아님).</span></a>
+    <a href="https://bunkerfree2.gumroad.com/l/2026-yearend-tax-planner-kr" target="_blank" rel="noopener"><strong>2026 연말정산 절세 플래너 — 체크리스트 + 자동 계산 엑셀 ($7)</strong><span>이 사이트 운영자 직접 제작(검로드).</span></a>
+    <a href="https://bunkerfree2.gumroad.com/l/us-stock-tax-tracker-extension" target="_blank" rel="noopener"><strong>US Stock Capital Gains &amp; 2.5M Tax Tracker (크롬 확장 · $5)</strong><span>해외주식 양도세 — 이 사이트 운영자 직접 제작(검로드).</span></a>
+    <a href="https://bunkerfree2.gumroad.com/l/2027-rental-property-landlord-kit" target="_blank" rel="noopener"><strong>2027 Rental Property, Landlord &amp; Cash Flow Planner Kit ($9)</strong><span>임대 물건·세입자·현금흐름 관리 — 이 사이트 운영자 직접 제작(검로드).</span></a>
+    <a href="/"><strong>희철리서치랩 생활·재테크 계산기 허브</strong><span>주택 취득세·양도세·종부세·중개보수·연말정산·상속·증여·대출 등 계산기 36종을 한곳에서.</span></a>
+  </div>
+  <p class="affiliate-disclosure" style="margin-top:10px">
+    위 검로드·크몽 상품은 이 사이트 운영자가 직접 제작·판매하는 상품이며 제휴 링크가 아닙니다. 가격·구성·환불 조건은 각 판매 페이지의 최신 안내를 확인하세요.
+  </p>
+
+  <h2>함께 많이 찾는 책</h2>
+  <div class="books">
+    <a class="book-card" href="https://link.coupang.com/a/jwFhJ48H1O" target="_blank" rel="noopener sponsored">
+      <span class="tag">부동산 거래·세금</span>
+      <h3>부동산 매매·전세 계약·중개보수·절세 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>부동산 매매·전세·월세 계약과 중개보수, 취득세·양도세·보유세를 사례 중심으로 이해할 때 참고할 책을 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+    <a class="book-card" href="https://link.coupang.com/a/jwNBtv7N12" target="_blank" rel="noopener sponsored">
+      <span class="tag">부동산</span>
+      <h3>부동산 계약·등기·세무 가이드 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>중개계약서 확인, 등기부등본 읽기, 임대차 계약과 세금 신고를 다룬 책을 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+  </div>
+  <p class="affiliate-disclosure">
+    이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    위 링크는 특정 상품이 아닌 쿠팡 검색 결과로 연결되며, 가격·재고·배송 조건은 쿠팡에서 확인하세요.
+  </p>
+
+  <div class="ad-slot">광고 영역 (하단)</div>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="card faq" id="faq">
+    <h3>2026년 부동산 중개보수(복비)는 어떻게 정해지나요?</h3>
+    <p>공인중개사법 제32조와 같은 법 시행규칙 제20조에 따라 중개보수는 시행규칙 별표 1(주택)·별표 2(주거용 오피스텔)의 상한요율과 한도액, 거래금액의 0.9%(주택 외) 범위 안에서 중개의뢰인과 개업공인중개사가 서로 협의하여 결정합니다(제20조 제1항·제4항). 주택의 요율·한도액은 시·도 조례가 정하며, 현재 서울특별시 조례 별표 1은 시행규칙 별표 1과 같은 내용입니다. 표에 적힌 요율은 &#x27;정가&#x27;가 아니라 &#x27;여기까지&#x27;라는 상한입니다. 2026년 8월 28일 시행된 개정 시행규칙(국토교통부령 제1611호)은 주거용 오피스텔도 상한요율 이내에서 협의하여 결정한다는 점을 조문에 명확히 했습니다.</p>
+    <h3>주택 매매·교환의 상한요율과 한도액을 알려주세요.</h3>
+    <p>공인중개사법 시행규칙 별표 1(제20조 제1항 관련)은 다음과 같습니다. 5천만원 미만 0.6%(한도 25만원), 5천만원 이상 2억원 미만 0.5%(한도 80만원), 2억원 이상 9억원 미만 0.4%, 9억원 이상 12억원 미만 0.5%, 12억원 이상 15억원 미만 0.6%, 15억원 이상 0.7%. 거래금액에 상한요율을 곱한 금액이 한도액을 넘으면 한도액까지만 받을 수 있습니다. 누진세율처럼 구간별로 나눠 계산하는 것이 아니라 해당 거래금액 전체에 그 구간의 요율을 곱합니다.</p>
+    <h3>주택 임대차(전세·월세)의 상한요율은 얼마인가요?</h3>
+    <p>같은 별표 1의 &#x27;임대차 등&#x27;은 5천만원 미만 0.5%(한도 20만원), 5천만원 이상 1억원 미만 0.4%(한도 30만원), 1억원 이상 6억원 미만 0.3%, 6억원 이상 12억원 미만 0.4%, 12억원 이상 15억원 미만 0.5%, 15억원 이상 0.6%입니다. 전세는 보증금이, 월세는 보증금과 월차임을 환산한 금액(아래 질문 참고)이 거래금액입니다.</p>
+    <h3>월세는 거래금액을 어떻게 계산하나요?</h3>
+    <p>시행규칙 제20조 제5항 제1호에 따라 보증금 + (월 단위 차임 × 100)이 거래금액입니다. 다만 그렇게 합산한 금액이 5천만원 미만이면 보증금 + (월 단위 차임 × 70)으로 다시 계산합니다. 예를 들어 보증금 500만원·월세 40만원은 보증금 + 월세×100 = 4,500만원이 5천만원 미만이므로 보증금 + 월세×70 = 3,300만원이 거래금액이 됩니다. 전세(월세 0원)는 보증금이 그대로 거래금액입니다.</p>
+    <h3>주거용 오피스텔의 중개보수는 얼마인가요?</h3>
+    <p>공인중개사법 시행규칙 제20조 제4항 제1호는 전용면적 85제곱미터 이하이고 상·하수도 시설이 갖추어진 전용입식 부엌, 전용수세식 화장실 및 목욕시설을 모두 갖춘 오피스텔을 주거용 오피스텔로 보고 별표 2의 상한요율(매매·교환 1천분의 5 = 0.5%, 임대차 등 1천분의 4 = 0.4%) 이내에서 의뢰인과 중개사가 협의하여 결정하도록 합니다. 2026년 8월 11일 개정(시행 2026년 8월 28일)으로 &#x27;협의하여 결정&#x27;한다는 문구가 명확해졌습니다. 이 요건에 맞지 않는 오피스텔(전용면적 85제곱미터 초과, 설비 미비, 비주거용)은 제20조 제4항 제2호에 따라 거래금액의 1천분의 9(0.9%) 이내에서 협의합니다.</p>
+    <h3>상가·토지·비주거용 오피스텔은 요율이 어떻게 되나요?</h3>
+    <p>주택 외 중개대상물은 거래금액의 1천분의 9(0.9%) 이내에서 중개의뢰인과 개업공인중개사가 서로 협의하여 결정합니다(시행규칙 제20조 제4항 제2호). 개업공인중개사는 실제 자기가 받고자 하는 상한요율을 중개보수·실비 요율표에 명시하고 게시해야 하며, 그 요율을 초과하여 받을 수 없습니다(제20조 제7항).</p>
+    <h3>한도액은 어떻게 적용되나요?</h3>
+    <p>거래금액 × 상한요율로 계산한 금액이 한도액을 넘으면 한도액까지만 받을 수 있습니다. 예를 들어 매매 1억 9,000만원은 0.5%를 곱하면 95만원이지만 한도액 80만원이 상한이고, 매매 1억원은 0.5%인 50만원이 80만원보다 작으므로 50만원이 상한입니다. 임대차 9,000만원은 0.4%인 36만원이 한도액 30만원을 넘어 30만원이 상한입니다.</p>
+    <h3>부가가치세는 얼마나 붙나요?</h3>
+    <p>부동산 중개업은 부가가치세 과세사업입니다. 일반과세자인 중개사는 중개보수의 10%를 부가가치세로 별도로 받고 세금계산서를 발급합니다. 간이과세자인 중개사는 납부세액 상당액(공급대가 × 업종별 부가가치율 40% × 10% ≈ 공급대가의 4%)을 별도로 받을 수 있습니다. 국토교통부는 2026년 4월 1일 법령해석에서 간이과세자인 공인중개사가 중개보수와 별도로 부가가치세를 받아 합계가 법정 중개보수를 넘더라도, 부가가치세를 제외한 금액이 법정 중개보수를 넘지 않으면 공인중개사법 제33조 제1항 제3호 위반이 아니라고 밝혔습니다. 부가가치세를 별도로 받기로 하는 약정이 없으면 받을 수 없습니다.</p>
+    <h3>간이과세 공인중개사의 부가세 4%는 어떻게 나온 숫자인가요?</h3>
+    <p>부가가치세법 시행령 제111조 제2항은 간이과세자의 업종별 부가가치율을 정하면서 &#x27;부동산 관련 서비스업&#x27;을 40%로 규정합니다. 간이과세자의 납부세액 = 과세표준(공급대가) × 부가가치율 × 10%이므로 40% × 10% = 4%가 됩니다. 간이과세 기준은 직전 연도 공급대가 합계액 1억 400만원 미만인 개인사업자입니다(부가가치세법 제61조 제1항, 시행령 제109조 제1항). 직전 연도 공급대가 4,800만원 이상인 간이과세자는 세금계산서를 발급해야 하고, 4,800만원 미만이거나 신규 개업한 간이과세자는 영수증만 발급합니다(부가가치세법 제36조). 공급대가 4,800만원 미만이면 납부의무도 면제됩니다(제69조).</p>
+    <h3>간이과세자인데 부가세 10%를 청구받았습니다. 맞나요?</h3>
+    <p>아닙니다. 간이과세자의 납부세액 상당액은 공급대가의 4% 수준(부가가치율 40% × 10%)이고, 국토교통부 해석은 간이과세자인 공인중개사가 소비자로부터 일반과세율인 10%를 징수하는 경우 초과보수 금지에 해당할 수 있다고 안내합니다. 대법원 2023다290485 판결은 &#x27;부가가치세 별도&#x27;라고만 약정하고 금액을 정하지 않은 경우 간이과세자가 청구할 수 있는 금액은 납부세액 상당액이라고 봤습니다. &#x27;부가가치세 10% 별도&#x27;로 명시적으로 약정한 경우에만 10%를 청구할 수 있다는 점을 확인하고, 분쟁이 있으면 관할 시·군·구 부동산중개업 담당 부서에 상담하세요.</p>
+    <h3>중개보수는 누가 부담하나요? 쌍방 합계는 어떻게 되나요?</h3>
+    <p>시행규칙 제20조 제1항·제4항은 중개보수를 중개의뢰인 쌍방으로부터 각각 받되, 그 일방으로부터 받을 수 있는 한도는 별표 1·별표 2와 같다고 규정합니다. 즉 표의 상한요율·한도액은 매도인과 매수인(임대인과 임차인) 각각에 대한 한도입니다. 실무에서는 양쪽이 각각 중개보수를 지급하는 경우가 많아 쌍방 합계가 일방 한도의 2배가 될 수 있습니다. 반대로 한쪽만 의뢰하고 보수를 부담하는 약정이라면 그 의뢰인에게 적용되는 한도가 상한입니다. 어느 쪽이 얼마를 부담할지는 중개계약으로 정합니다.</p>
+    <h3>중개보수는 언제 지급하나요?</h3>
+    <p>공인중개사법 시행령 제27조의2에 따라 개업공인중개사와 중개의뢰인 간의 약정에 따르되, 약정이 없으면 중개대상물의 거래대금 지급이 완료된 날 지급합니다. 계약금만 주고받은 단계에서는 지급 시기가 도래하지 않았다고 볼 수 있으므로, 중개계약서에 지급 시기를 분명히 적어 두는 것이 좋습니다.</p>
+    <h3>중개보수와 별도로 실비도 내야 하나요?</h3>
+    <p>개업공인중개사는 중개대상물의 권리관계 등 확인 또는 계약금 등의 반환채무이행 보장에 소요되는 실비를 받을 수 있습니다(공인중개사법 제32조 제2항, 시행규칙 제20조 제2항). 실비는 영수증 등을 첨부하여 청구해야 하며, 매도·임대하는 의뢰인(반환채무이행 보장 실비는 매수·임차하는 의뢰인)에게 청구할 수 있습니다. 서울특별시 조례 별표 2는 제증명서·공부 발급·열람 수수료, 여비, 발급·열람 대행비(건당 1,000원), 예치수수료, 보증보험·공제 가입비 등을 실비의 범위로 정하고 있습니다. 중개보수와 실비 외에 어떠한 명목의 금품도 받을 수 없습니다.</p>
+    <h3>상한요율을 넘겨 받으면 어떻게 되나요?</h3>
+    <p>공인중개사법 제33조 제1항 제3호는 사례·증여 그 밖의 어떠한 명목으로도 법정 보수·실비를 초과하여 금품을 받는 행위를 금지합니다. 위반하면 자격정지(제36조), 등록취소(제38조), 1년 이하의 징역 또는 1천만원 이하의 벌금(제49조)에 처해질 수 있습니다. 초과 요구를 받았다면 중개계약서(확인·설명서 포함), 영수증 등을 첨부해 해당 시·군·구 부동산중개업 담당 부서에 신고할 수 있습니다.</p>
+    <h3>지자체 조례에 따라 요율이 다른가요?</h3>
+    <p>주택 중개보수의 요율·한도액은 공인중개사법 제32조 제4항에 따라 시·도 조례가 정합니다. 현재 서울특별시 주택 중개보수 등에 관한 조례 별표 1(시행 2022년 12월 30일)은 시행규칙 별표 1과 같은 요율·한도액을 두고 있고, 서울·경기·부산 등 16개 시·도 요율표도 같은 내용으로 안내되고 있습니다. 다만 조례는 개정될 수 있으므로 계약 전 해당 시·도 조례를 확인하고, 중개대상물 소재지와 중개사무소 소재지가 다른 시·도이면 중개사무소 소재지를 관할하는 시·도 조례를 따릅니다(시행규칙 제20조 제3항). 경기도는 자체 조례 개정 전까지 시행규칙 별표 1을 적용한다고 안내하고 있습니다(경기도청 2026-02-05).</p>
+    <h3>상가주택처럼 주택과 주택 외가 섞여 있으면 어떤 요율을 쓰나요?</h3>
+    <p>시행규칙 제20조 제6항은 중개대상물인 건축물 중 주택의 면적이 2분의 1 이상이면 주택의 중개보수 규정(별표 1·조례)을, 주택의 면적이 2분의 1 미만이면 주택 외의 규정(0.9% 이내 협의)을 적용한다고 정합니다. 면적 비율은 건축물대장 등에서 전용면적·연면적을 확인해 판단해야 합니다.</p>
+    <h3>분양권·교환 계약은 거래금액을 어떻게 정하나요?</h3>
+    <p>서울시가 안내하는 기준에 따르면 주택분양권의 거래금액은 거래 당시까지 불입한 금액(융자 포함)과 프리미엄을 합산한 금액입니다. 교환계약은 교환대상 중개대상물 중 거래금액이 큰 중개대상물의 가액을 거래금액으로 하며(시행규칙 제20조 제5항 제2호), 동일한 중개대상물에 대해 동일 당사자 간에 매매를 포함한 둘 이상의 거래가 같은 기회에 이루어지면 매매계약에 관한 거래금액만 적용합니다(제20조 제5항 제3호).</p>
+    <h3>2026년에 중개보수 제도가 바뀐 것은 있나요?</h3>
+    <p>2026년 8월 28일 시행된 개정 공인중개사법(법률 제21409호)과 시행령(대통령령 제36590호)·시행규칙(국토교통부령 제1611호)은 한국공인중개사협회에 법정단체 지위를 부여하고, 주거용 오피스텔 중개보수를 &#x27;상한요율 이내에서 협의하여 결정&#x27;한다는 점을 명확히 했으며, 중개대상물 확인·설명서에 신탁등기·공동담보 여부와 공동관리비 금액을 기재하도록 했습니다. 2026년 9월 한국공인중개사협회가 중개보수 정률제와 임장비 도입 필요성을 언급했지만, 2026년 12월 24일 기준 관련 법령 개정은 이루어지지 않아 현행 상한요율·협의제가 그대로 시행 중입니다(국토교통부는 임장비 명목의 보수는 공인중개사법 제33조 위반 소지가 있다는 입장).</p>
+    <h3>이 계산기가 반영하지 않는 것은 무엇인가요?</h3>
+    <p>이 계산기는 주택(매매·교환·임대차), 주거용 오피스텔, 상가·토지·비주거용 오피스텔의 상한요율·한도액과 부가세 유형별 금액을 추정합니다. 실비의 개별 판정, 부가세 별도 약정의 유무·내용 판단, 분양권 프리미엄의 적정성, 시·도 조례 개정, 세무사·변호사의 개별 자문은 다루지 않습니다. 실제 계약 전에는 시·도 조례와 중개사무소의 요율표, 중개계약서를 확인하고, 분쟁이 있으면 관할 시·군·구 부동산중개업 담당 부서에 문의하세요.</p>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="푸터 메뉴">
+      <a href="/">홈</a>
+      <a href="/real-estate-brokerage-fee-calculator/">2026 부동산 중개보수(복비)·상한요율·부가세 계산기</a>
+      <a href="/comprehensive-real-estate-tax-calculator/">2026 종합부동산세(종부세)·1세대 1주택 세액공제 계산기</a>
+      <a href="/property-capital-gains-tax-calculator/">주택 양도소득세·1세대 1주택 비과세·장특공 계산기</a>
+      <a href="/housing-acquisition-tax-calculator/">주택 취득세·생애최초 감면 계산기</a>
+      <a href="/jeonse-wolse-conversion-calculator/">전월세 전환율 계산기</a>
+      <a href="/inheritance-tax-calculator/">상속세 면제한도·일괄공제·배우자상속공제 계산기</a>
+      <a href="/gift-tax-calculator/">증여세 면제한도·혼인·출산 공제 계산기</a>
+      <a href="/yearend-tax-calculator/">연말정산 환급액 계산기</a>
+      <a href="/retirement-tax-calculator/">퇴직소득세 계산기</a>
+      <a href="/salary-calculator/">연봉 실수령액</a>
+      <a href="/health-insurance-calculator/">건강보험료·피부양자 판정 계산기</a>
+      <a href="/about.html">사이트 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </nav>
+    <p>© 2026 희철리서치랩 · 생활·재테크 계산기 허브</p>
+    <p class="disclaimer">
+      이 페이지의 계산 결과는 일반적인 정보 제공을 위한 참고용 모의 계산이며, 법률·세무 자문이 아닙니다.
+      실제 중개보수는 법정 상한 이내에서 중개의뢰인과 개업공인중개사가 협의하여 결정하며, 시·도 조례·부가세 약정·실비에 따라 달라질 수 있습니다.
+      최종 확인은 해당 시·도 조례, 중개사무소 요율표, 중개계약서와 관할 시·군·구 부동산중개업 담당 부서에서 하세요.
+    </p>
+    <p class="disclaimer">
+      이 사이트의 글·계산기·화면은 100% 직접 작성·제작한 것이며, 다른 사이트의 코드나 문구를 복제하지 않았습니다.
+      입력값은 브라우저 안에서만 계산되며 서버로 전송·저장되지 않습니다.
+    </p>
+    <p class="disclaimer">기준일 2026-12-24 · 공인중개사법 시행규칙 [국토교통부령 제1611호, 2026.8.28. 시행] 제20조·별표 1·별표 2 · 주택 매매 0.6/0.5/0.4/0.5/0.6/0.7% · 임대차 0.5/0.4/0.3/0.4/0.5/0.6% · 한도 25·80·20·30만원 · 주거용 오피스텔 0.5%/0.4% · 주택 외 0.9% 이내 협의 · 월세 ×100(5천만원 미만 ×70) · 일반과세 10% · 간이과세 4%</p>
+  </div>
+</footer>
+
+<script src="/real-estate-brokerage-fee-calculator/calc.js"></script>
+</body>
+</html>
