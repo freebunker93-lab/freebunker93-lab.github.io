@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>가전·디지털 보증기간·영수증·교환/반품·AS D-day 트래커 — 크롬 확장프로그램 (반품 마감 7·14·30일 · 보증 만료 1·2·3·5·10년 D-day, 보증 7·30·90일 배지, 연간·카테고리별 지출 합계, 반품·AS 체크리스트 16항목, EUC-KR CSV)</title>
+  <meta name="description" content="가전·디지털·가구·생활 제품을 등록하면 구매일 기준 반품·교환 마감일(기본 7일 전자상거래법 단순변심 참고, 14일·30일 프리셋)과 보증기간(1·2·3·5·10년) D-day를 자동 계산합니다. 보증 만료 7·30·90일 배지, 연간·카테고리별 지출 합계와 SVG 차트, 반품·AS 체크리스트 16항목(구매 직후·반품·교환·AS 접수·보관·증빙), AS 연락처·시리얼·영수증 메모·증빙 체크, 툴바 D-day 배지, 한국어·영어, EUC-KR CSV 13열, JSON 백업. 권한 storage 하나, 외부 네트워크 0건." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/warranty-receipt-tracker-extension/" />
+  <meta property="og:title" content="가전·디지털 보증기간·영수증·교환/반품·AS D-day 트래커 — 크롬 확장프로그램" />
+  <meta property="og:description" content="반품 마감 7·14·30일 · 보증 만료 1·2·3·5·10년 D-day, 보증 7·30·90일 배지, 연간·카테고리별 지출 합계, 반품·AS 체크리스트 16항목, 툴바 D-day 배지. 100% 로컬, 권한 storage 하나." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freebunker93-lab.github.io/warranty-receipt-tracker-extension/" />
+  <meta property="og:image" content="https://freebunker93-lab.github.io/warranty-receipt-tracker-extension/img/cover-1280x720.png" />
+  <meta property="og:site_name" content="희철리서치랩 생활·재테크 계산기" />
+  <link rel="icon" href="/warranty-receipt-tracker-extension/img/icon128.png" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6977259248859342" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "가전·디지털 보증기간·영수증·교환/반품·AS D-day 트래커 (Appliance & Gadget Warranty, Return Window & Receipt D-day Tracker)",
+  "url": "https://freebunker93-lab.github.io/warranty-receipt-tracker-extension/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Chrome, Edge, Brave, Whale (Chromium)",
+  "softwareVersion": "1.0.0",
+  "inLanguage": [
+    "ko",
+    "en"
+  ],
+  "description": "가전·디지털·가구·생활 제품을 등록하면 구매일 기준 반품·교환 마감일(기본 7일 전자상거래법 단순변심 참고, 14일·30일 프리셋)과 보증기간(1·2·3·5·10년) D-day를 자동 계산합니다. 보증 만료 7·30·90일 배지, 연간·카테고리별 지출 합계와 SVG 차트, 반품·AS 체크리스트 16항목(구매 직후·반품·교환·AS 접수·보관·증빙), AS 연락처·시리얼·영수증 메모·증빙 체크, 툴바 D-day 배지, 한국어·영어, EUC-KR CSV 13열, JSON 백업. 권한 storage 하나, 외부 네트워크 0건.",
+  "featureList": "전자상거래 등에서의 소비자보호에 관한 법률(법률 제21312호, 2026-07-21 시행) 제17조(청약철회 7일·3개월/30일)·제18조(3영업일 환급, 반환비용), 전자상거래법 시행령 제21조의3(지연배상금 연 15%), 소비자기본법 제16조·시행령 제8조 별표 1(품질보증기간 기산, 제조일+3개월, 수리 1개월·재수리 2개월), 소비자분쟁해결기준(공정거래위원회고시 제2025-14호) 별표 Ⅱ(구입 후 10일·1개월·품질보증기간·2회/4회 수리)·별표 Ⅲ(품목별 품질보증기간·부품보유기간·핵심부품), 제조물책임법 제7조(3년·10년) 기반. 반품·교환 마감 7·14·30일 프리셋, 보증기간 1·2·3·5·10년 프리셋, 구매일 기준 D-day 자동 계산, 툴바 D-day 배지, 보증 만료 7·30·90일 배지, 요약·임박 D-day 목록(90일 이내), 카테고리별 지출 SVG 차트, 카테고리별·연도별 지출 합계, 제품 등록·수정·삭제(가전·디지털·가구·생활, 구매처, 가격, AS 연락처, 시리얼·영수증 메모, 영수증·증빙 체크), 목록·필터(검색, 카테고리, 상태, 정렬 4종), 반품·AS 체크리스트 16항목(추가·삭제·완료 토글·복원), 한국어·영어, EUC-KR·UTF-8 BOM CSV 13열, JSON 백업·복원, 예시 데이터",
+  "offers": {
+    "@type": "Offer",
+    "price": "5",
+    "priceCurrency": "USD",
+    "url": "https://bunkerfree2.gumroad.com/l/warranty-receipt-tracker-extension"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "희철리서치랩"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "반품·교환 마감일은 어떻게 계산되나요? — 7일 프리셋과 전자상거래법 제17조",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "확장은 구매일 + 선택 일수(7일·14일·30일)로 반품·교환 마감일을 계산합니다. 기본 7일 프리셋은 전자상거래 등에서의 소비자보호에 관한 법률(법률 제21312호, 2026-07-21 시행) 제17조 제1항 제1호의 단순변심 청약철회 기간을 참고한 값으로, 계약내용에 관한 서면을 받은 날부터 7일, 서면을 받은 때보다 재화 공급이 늦으면 재화를 공급받은 날부터 7일입니다. 표시·광고 내용과 다르거나 계약내용과 다르게 이행된 경우에는 공급받은 날부터 3개월 이내, 그 사실을 안 날부터 30일 이내에 청약철회할 수 있습니다(제17조 제3항). 확장은 구매일을 기준으로 계산하므로 실제 수령일이 다르면 그 차이만큼 뒤로 미뤄 실제 날짜를 확인하세요. 예: 2026-12-18 구매·7일 → 2026-12-25(D-1)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "청약철회가 제한되는 경우와 환불 기한은? — 3영업일 · 지연배상금 연 15%",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "전자상거래법 제17조 제2항은 소비자 책임으로 재화가 멸실·훼손된 경우(내용 확인을 위한 포장 훼손은 제외), 소비자의 사용·일부 소비로 가치가 현저히 감소한 경우, 시간이 지나 다시 판매하기 곤란할 정도로 가치가 감소한 경우, 복제 가능 재화의 포장을 훼손한 경우, 디지털콘텐츠 제공이 개시된 경우 등을 청약철회 제한 사유로 둡니다. 사업자는 재화를 반환받은 날부터 3영업일 이내에 대금을 환급해야 하고(제18조 제2항), 지연 시 지연배상금 이율은 연 15%입니다(시행령 제21조의3). 단순변심 청약철회의 반환비용은 소비자가 부담하며 사업자는 위약금·손해배상을 청구할 수 없고(제18조 제9항), 표시·광고 불일치 청약철회의 반환비용은 사업자가 부담합니다(제18조 제10항)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "보증기간은 언제부터 세나요? — 구입일·인도일 기산, 영수증 분실 시 제조일+3개월",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "소비자기본법 시행령 제8조 별표 1(일반적 소비자분쟁해결기준)에 따라 품질보증기간은 소비자가 물품을 구입하거나 제공받은 날부터 기산합니다. 계약일과 인도일이 다르면 인도일을 기준으로 하고, 교환받은 물품은 교환받은 날부터 다시 셉니다. 품질보증서·영수증을 받지 않았거나 분실해 판매일자를 확인하기 곤란하면 해당 물품의 제조일이나 수입통관일부터 3개월이 지난 날부터 품질보증기간을 기산합니다. 그래서 확장은 구매일 입력과 함께 영수증·증빙 보관 체크와 시리얼·영수증 메모를 함께 두었습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "품목별 기본 품질보증기간은 얼마인가요? — 소비자분쟁해결기준 별표 Ⅲ",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "공정거래위원회고시 제2025-14호 소비자분쟁해결기준(2025-12-18 시행) 별표 Ⅲ의 가전제품 기본값은 TV·냉장고 1년(부품보유 9년), 에어컨 냉방 전용 2년·냉난방 겸용 1년(8년), 세탁기·의류건조기·의류관리기·전자레인지·정수기·가습기·제습기·전기청소기 1년(7년), 난로·선풍기·냉풍기·전기장판 2년(5년), 카메라·내비게이션·디지털피아노 1년(5년), 데스크탑·노트북·태블릿·휴대용 음향기기 1년(4년), 스마트폰·휴대폰 2년·배터리 1년(4년), 전기면도기·전기조리기기·헤어드라이어 1년(3년), 복사기 6개월(5년), 별도 기간이 없는 품목 1년(5년)입니다. 사업자가 품질보증서에 더 긴 기간을 표시하면 그 기간이 우선하므로 확장의 보증기간 프리셋(1·2·3·5·10년)을 보증서에 맞춰 고르세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "핵심부품 보증과 부품보유기간은 어떻게 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "품질보증기간은 정상 사용 중 하자를 무상으로 고쳐 주는 기간이고, 부품보유기간은 사업자가 수리용 부품을 확보해야 하는 기간입니다. 별표 Ⅲ의 핵심부품 무상수리 기간은 에어컨 컴프레서 4년, 세탁기 모터·냉장고 컴프레서·전자레인지 마그네트론 3년, 의류건조기·의류관리기 컴프레서 3년, LCD·LED·PDP 패널 2년(소비자가 확인 가능한 타이머가 부착된 제품으로 5,000시간 초과 시 만료), 데스크탑·노트북 메인보드 2년입니다. 부품보유기간은 제조일자부터 기산하며(TV·냉장고 9년, 세탁기 7년 등) 무상수리 기간이 지나도 돈을 내고 수리할 수 있는 기간을 뜻합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "구입 후 10일·1개월 이내 고장과 수리 불가 기준은? — 별표 Ⅱ",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "소비자분쟁해결기준 별표 Ⅱ(가전제품)는 구입 후 10일 이내 정상적인 사용 상태에서 발생한 성능·기능상 하자로 중요한 수리가 필요하면 제품교환 또는 구입가 환급, 구입 후 1개월 이내면 제품교환 또는 무상수리, 품질보증기간 이내 하자는 무상수리(수리 불가능 시 제품교환 또는 구입가 환급, 교환 불가능 시 구입가 환급)로 정합니다. 품질보증기간 이내에 동일하자에 대해 2회까지 수리했는데 재발하거나 여러 부위 하자를 4회까지 수리했는데 재발하면 수리 불가능으로 봅니다. 품질보증기간이 지난 뒤 수리 불가능 시에는 정액 감가상각한 잔여금에 구입가의 10%를 가산해 환급합니다(부품보유기간 한정)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "수리가 늦어지거나 같은 고장이 재발하면? — 1개월·2개월 기준",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "소비자기본법 시행령 별표 1에 따라 소비자가 수리를 의뢰한 날부터 1개월이 지나도 사업자가 수리된 물품을 인도하지 못하면, 품질보증기간 이내에는 같은 종류의 물품으로 교환하거나(교환 불가 시 환급) 환급해야 합니다. 유상으로 수리한 날부터 2개월 이내에 정상 사용 중 수리한 부분에 종전과 같은 고장이 재발하면 무상으로 수리하고, 수리가 불가능하면 종전에 받은 수리비를 환급합니다. 확장의 반품·AS 체크리스트 'AS 접수' 단계에 수리 의뢰일·접수번호 기록과 2개월 내 재발 시 무상수리 요청 항목을 넣어 두었습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "툴바 배지와 7·30·90일 기준은 어떻게 동작하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "확장은 열려 있는 기한(반품 마감·보증 만료) 가운데 가장 가까운 날까지의 D-day를 툴바 아이콘에 표시합니다. D-DAY는 코랄(#e4572e), D-7 이내는 앰버(#f0be46), D-30 이내는 오렌지(#e98a3c), D-90 이내는 틸(#0e9f93)이고, 91일 이상 남았거나 기한이 없으면 배지를 비웁니다. 요약 탭의 임박 D-day 목록은 90일 이내 기한을 날짜순으로 보여 주고, 목록·표에서는 반품 마감·보증 만료 각각에 7·30·90일 기준 배지를 붙입니다. 예시 데이터 기준 툴바 배지는 D-1(앰버)입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "제품은 어떤 항목으로 등록하고 고치나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "등록·수정 탭에서 제품명(필수), 카테고리(가전·디지털·가구·생활), 구매처, 구매일(필수), 가격, 반품·교환 마감 프리셋(7일·14일·30일), 보증기간(1·2·3·5·10년), AS 연락처, 시리얼·영수증 메모, 영수증·증빙 보관 체크를 입력합니다. 등록된 제품 목록에서 수정을 누르면 입력칸에 불러와 고치거나 삭제할 수 있고, 목록·필터 탭에서는 제품명·구매처·시리얼 검색, 카테고리·상태(반품 임박 7일 이내·보증 임박 30일 이내·보증 유효·보증 만료) 필터, 정렬(D-day순·최근 구매순·가격 높은순·이름순)을 쓸 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "연간·카테고리별 지출 합계는 어떻게 집계되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "등록한 제품의 가격을 구매일의 연도와 카테고리로만 나눠 합계를 냅니다. 예시 7개 제품 기준으로 총 3,104,000원, 올해(2026) 2,366,000원이며 카테고리별로 가전 1,137,000원·디지털 1,549,000원·가구 329,000원·생활 89,000원입니다. 연도별로는 2026년 2,366,000원(5개), 2025년 149,000원(1개), 2024년 589,000원(1개)입니다. 요약 탭의 SVG 막대 차트와 카테고리·연도 표가 같은 숫자를 보여 줍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "반품·AS 체크리스트 16항목은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "구매 직후 5항목(배송 후 7일 이내 개봉·초기 불량 확인, 영수증·주문내역·카드전표 캡처 보관, 모델명·시리얼·제조일 사진 저장, 품질보증서·보증기간 확인, 반품·교환 마감일 캘린더 등록), 반품·교환 5항목(구매처 접수, 하자·파손 사진·영상, 재포장, 택배 접수·운송장 번호, 환불·교환 확인), AS 접수 4항목(제조사 A/S 센터 접수, 수리 의뢰일·접수번호 기록, 수리 내역·교환 부품·비용 영수증 보관, 수리 후 2개월 내 동일 고장 재발 시 무상수리 요청), 보관·증빙 2항목(증빙 사진·영수증 백업, 폐가전·중고 처분 전 계정·개인정보 초기화)입니다. 항목을 추가·삭제하고 완료를 토글할 수 있으며 삭제한 기본 항목은 '기본 항목 복원'으로 되돌립니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "CSV·JSON·언어는 어떻게 쓰나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "백업·CSV 탭에서 CSV를 EUC-KR(CP949, 한국 엑셀용) 또는 UTF-8 BOM으로 내려받습니다. 열은 13개(구분, 제품명·항목, 카테고리·단계, 구매처, 구매일, 가격(원), 반품마감일, 반품 D-day, 보증만료일, 보증 D-day, AS 연락처, 시리얼·영수증 메모, 증빙)이고 예시 기준 제품 7행 + 체크리스트 16행 + 전체 메모 1행 = 25행이 들어갑니다. JSON 백업·복원과 두 번 눌러 적용하는 전체 지우기도 있습니다. 버튼 하나로 화면·표·차트·CSV 헤더까지 영어로 바뀌고 선택한 언어는 다음에 열 때도 유지됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "개인정보·보안은 어떻게 보호되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "요청 권한은 storage 하나뿐이고 host 권한·tabs·콘텐츠 스크립트·쿠키·북마크·파일 접근이 없습니다. 외부 네트워크 요청 0건이며 주소·서버·계정이 없습니다. 입력한 제품·구매처·AS 연락처·시리얼 메모는 이 브라우저의 chrome.storage.local(키 warranty-receipt-tracker-v1)에만 저장됩니다. 백업·CSV 탭의 허브 링크 4종은 클릭할 때만 새 탭에서 열리고, 확장 자체는 외부로 어떤 요청도 보내지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이 확장이 반영하지 않는 것은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "제조사·구매처의 개별 약관과 품질보증서에 적힌 기간(확장은 1·2·3·5·10년 프리셋), 실제 수령일과 구매일의 차이, 리퍼·중고·전시품의 별도 보증, 해외 구매·병행수입, 보험·배상 청구와 소비자분쟁조정의 개별 결정은 반영하지 않습니다. 이 확장은 참고용 기록·D-day 도구이며 법률·소비자분쟁·세무 자문이 아닙니다. 제조물책임법(법률 제14764호) 제7조의 손해배상 청구권 소멸시효(손해와 책임자를 안 날부터 3년, 제조물을 공급한 날부터 10년)도 참고용입니다."
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+    .hero h1 { margin-bottom: 6px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 20px; }
+    .chips span { font-size: 13px; font-weight: 700; color: var(--text); background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 6px 13px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0 8px; }
+    .cta-row .small { font-size: 12.5px; color: var(--muted); }
+    .shot { margin: 0; }
+    .shot img { width: 100%; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 8px 24px rgba(16, 26, 60, .10); }
+    .shot.wide { margin: 18px 0 6px; }
+    .shot.wide img { max-width: 780px; }
+    .shot figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
+    .tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 700px) { .tool-grid { grid-template-columns: 1fr; } }
+    .tool-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px 17px; box-shadow: var(--shadow); }
+    .tool-card h3 { margin: 4px 0 8px; font-size: 16px; }
+    .tool-card p { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+    .tool-card .tagline { display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: .02em; color: #0a544d; background: #dff5f1; border-radius: 999px; padding: 3px 9px; }
+    .tool-card .meta { font-size: 12.5px; color: #7d879d; margin: 0; }
+    .steps { counter-reset: s; list-style: none; padding: 0; }
+    .steps li { counter-increment: s; position: relative; padding-left: 44px; margin-bottom: 14px; }
+    .steps li::before { content: counter(s); position: absolute; left: 0; top: -2px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: #e8edff; color: #1b2559; font-weight: 800; font-size: 13px; }
+    code.f { background: #f2f3f7; border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; font-size: 13px; }
+    table.calc { width: 100%; border-collapse: collapse; }
+    table.calc th, table.calc td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; font-size: 14px; vertical-align: top; }
+    table.calc th { color: var(--muted); font-size: 12.5px; }
+    table.calc td.num, table.calc th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .table-scroll { overflow-x: auto; }
+    .privacy-list { padding-left: 20px; }
+    .privacy-list li { font-size: 14.5px; }
+    .faq details { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 9px; }
+    .faq summary { cursor: pointer; font-weight: 800; font-size: 14.5px; }
+    .faq details p { margin: 9px 0 0; }
+    .rel { display: grid; gap: 10px; }
+    .rel a { display: block; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 13px 15px; }
+    .rel a strong { display: block; font-size: 14.8px; color: var(--primary); }
+    .rel a span { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+    pre.sample { background: #101a30; color: #dfe7ff; border-radius: 12px; padding: 14px 16px; font-size: 13px; overflow-x: auto; line-height: 1.55; }
+    pre.sample b { color: #6fe3c0; font-weight: 700; }
+    pre.sample i { color: #f2b73d; font-style: normal; }
+    main, p, li, td, th { word-break: keep-all; }
+    .ad-slot { margin: 18px 0; }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>희철리서치랩</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/electricity-bill-calculator/">전기요금 계산기</a>
+      <a href="/heating-bill-calculator/">난방비 계산기</a>
+      <a href="/appliances-guide/">가전 가이드</a>
+      <a href="/subscription-tracker-extension/">구독 D-day 확장</a>
+      <a href="/warranty-receipt-tracker-extension/" aria-current="page">보증·반품 D-day 확장</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">Chrome 확장프로그램 · v1.0.0 · Manifest V3 · $5</span>
+    <h1>가전 보증기간과 반품 마감, D-day로 놓치지 않게</h1>
+    <p class="lead">
+      제품을 등록하면 구매일 기준 <strong>반품·교환 마감일(7일·14일·30일 프리셋)</strong>과 <strong>보증기간(1·2·3·5·10년)</strong> D-day를 자동으로 계산합니다.
+      보증 만료 <strong>7·30·90일</strong> 배지, <strong>연간·카테고리별 지출 합계</strong>와 SVG 차트, <strong>반품·AS 체크리스트 16항목</strong>,
+      AS 연락처·시리얼·영수증 메모·<strong>증빙 체크</strong>, <strong>툴바 D-day 배지</strong>, <strong>한국어·영어</strong>, <strong>EUC-KR CSV 13열</strong>, <strong>JSON 백업</strong>까지 지원하는
+      <strong>가전·디지털 보증기간·영수증·교환/반품·AS D-day 트래커</strong>입니다.
+      요청 권한은 <strong>storage 하나</strong>, 네트워크 요청은 <strong>0건</strong>입니다.
+    </p>
+    <div class="chips">
+      <span>반품·교환 마감 7 · 14 · 30일 프리셋</span>
+      <span>보증기간 1 · 2 · 3 · 5 · 10년 프리셋</span>
+      <span>보증 만료 7 · 30 · 90일 배지</span>
+      <span>임박 D-day 목록 (90일 이내)</span>
+      <span>카테고리별 지출 SVG 차트</span>
+      <span>카테고리별 · 연도별 지출 합계</span>
+      <span>반품·AS 체크리스트 16항목</span>
+      <span>AS 연락처 · 시리얼 · 영수증 메모 · 증빙 체크</span>
+      <span>툴바 D-day 배지 · 한국어·영어</span>
+      <span>EUC-KR CSV 13열 · JSON 백업 · 100% 로컬</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn" href="https://bunkerfree2.gumroad.com/l/warranty-receipt-tracker-extension" target="_blank" rel="noopener">Gumroad에서 내려받기 ($5)</a>
+      <a class="btn secondary" href="#install">설치 방법 보기</a>
+      <span class="small">ZIP 53.6KB · 한국어/영어 UI · 설치 후 계정 로그인 없음</span>
+    </div>
+  </section>
+
+  <div class="note" role="note">
+    <strong>참고용 기록·D-day 도구이며 법률·소비자분쟁·세무 자문이 아닙니다.</strong>
+    전자상거래 등에서의 소비자보호에 관한 법률(법률 제21312호, 2026-07-21 시행) 제17조·제18조와 시행령 제21조의3, 소비자기본법 제16조와 시행령 제8조 별표 1,
+    소비자분쟁해결기준(공정거래위원회고시 제2025-14호) 별표 Ⅱ·Ⅲ, 제조물책임법(법률 제14764호) 제7조를 참고했습니다.
+    반품·청약철회 기간은 실제 수령일과 구매처 약관, 무상수리 범위는 제조사 품질보증서와 소비자분쟁해결기준 원문으로 확인하세요. 확인일은 2026-12-24입니다.
+  </div>
+
+  <div class="ad-slot">광고 영역 (상단)</div>
+
+  <h2>화면 미리보기</h2>
+  <figure class="shot wide">
+    <img src="/warranty-receipt-tracker-extension/img/cover-1280x720.png" width="1280" height="720" alt="가전·디지털 보증기간·영수증·교환/반품·AS D-day 트래커 표지 — 반품 7·14·30일, 보증 1·2·3·5·10년, 보증 7·30·90일 배지, 지출 합계" />
+    <figcaption><strong>표지</strong> — 가전 보증기간과 반품 마감을 D-day로. 무선청소기 반품 2026-12-25 → D-1 · 전자레인지 보증 2026-12-28 → D-4 · 총 지출 3,104,000원 · 올해 2,366,000원.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/warranty-receipt-tracker-extension/img/popup-summary.png" width="780" height="600" loading="lazy" alt="① 요약·임박 D-day — 등록 7개, 총 3,104,000원, 올해(2026) 2,366,000원, 반품 임박 1·보증 임박 2, 임박 D-day 목록 D-1/D-4/D-19" />
+    <figcaption><strong>① 요약·임박 D-day</strong> — 등록 제품·총 지출·올해 지출·반품 임박·보증 임박 다섯 카드와 90일 이내 임박 D-day 목록을 한 화면에 보여 줍니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/warranty-receipt-tracker-extension/img/popup-due-list.png" width="780" height="600" loading="lazy" alt="② 임박 D-day 목록 — 반품 마감 무선청소기 V15 2026-12-25 D-1, 보증 만료 전자레인지 23L 2026-12-28 D-4, 무선이어폰 버즈4 2027-01-12 D-19" />
+    <figcaption><strong>② 임박 D-day 목록</strong> — 반품 마감과 보증 만료를 날짜순으로 정렬하고 7·30·90일 기준 색으로 구분한 D-day 배지를 붙입니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/warranty-receipt-tracker-extension/img/popup-chart.png" width="780" height="600" loading="lazy" alt="③ 카테고리별 지출 SVG 차트와 카테고리·연도 합계표 — 가전 1,137,000원 · 디지털 1,549,000원 · 가구 329,000원 · 생활 89,000원" />
+    <figcaption><strong>③ 카테고리별 지출 차트</strong> — 카테고리별 지출을 SVG 막대로 비교하고 카테고리별·연도별 합계표와 비중을 함께 보여 줍니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/warranty-receipt-tracker-extension/img/popup-register.png" width="780" height="600" loading="lazy" alt="④ 등록·수정 — 제품명, 카테고리, 구매처, 구매일, 가격, 반품 마감 7·14·30일, 보증기간 1·2·3·5·10년, AS 연락처, 시리얼·영수증 메모, 증빙 체크" />
+    <figcaption><strong>④ 등록·수정</strong> — 제품 정보를 입력해 추가하고, 등록된 제품 목록에서 수정·삭제합니다. 등록 즉시 반품 마감·보증 만료 D-day가 계산됩니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/warranty-receipt-tracker-extension/img/popup-list.png" width="780" height="600" loading="lazy" alt="⑤ 목록·필터 — 제품명·구매처·시리얼 검색, 카테고리·상태 필터, D-day순·최근 구매순·가격 높은순·이름순 정렬, 증빙 체크 토글" />
+    <figcaption><strong>⑤ 목록·필터</strong> — 검색·카테고리·상태·정렬로 제품을 좁혀 보고, 표시 제품 합계와 반품·보증 임박 수를 자동 집계합니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/warranty-receipt-tracker-extension/img/popup-checklist.png" width="780" height="600" loading="lazy" alt="⑥ 반품·AS 체크리스트 — 구매 직후 5 · 반품·교환 5 · AS 접수 4 · 보관·증빙 2 = 16항목, 4/16(25%)" />
+    <figcaption><strong>⑥ 반품·AS 체크리스트</strong> — 구매 직후·반품·교환·AS 접수·보관·증빙 네 단계 기본 16항목을 추가·삭제·복원·완료 토글과 진행률 바로 관리합니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/warranty-receipt-tracker-extension/img/popup-export.png" width="780" height="600" loading="lazy" alt="⑦ 백업·CSV — EUC-KR CSV 13열, UTF-8 BOM CSV, JSON 백업·복원, 2단계 전체 지우기, 허브 페이지 4종 링크" />
+    <figcaption><strong>⑦ 백업·CSV</strong> — EUC-KR(한국 엑셀용)·UTF-8 BOM CSV 13열, JSON 백업·복원, 2단계 전체 지우기와 허브 생활 계산기·가이드 4종 링크.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/warranty-receipt-tracker-extension/img/popup-en.png" width="780" height="600" loading="lazy" alt="⑧ 한국어·영어 전환 — 버튼 하나로 화면·표·차트·CSV 헤더까지 영어로 바뀌고 선택 언어 저장" />
+    <figcaption><strong>⑧ 한국어·영어 전환</strong> — 버튼 하나로 화면·표·차트·CSV 헤더까지 영어로 바뀌고, 선택한 언어는 다음에 열 때도 유지됩니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/warranty-receipt-tracker-extension/img/inside-1280x720.png" width="1280" height="720" loading="lazy" alt="한눈에 보기 — 총 3,104,000원 · 반품 D-1 무선청소기 · 보증 D-4 전자레인지 · D-19 무선이어폰 · 체크 4/16" />
+    <figcaption><strong>한눈에 보기</strong> — 예시 제품 7개로 요약·임박 D-day 화면과 반품/AS 체크리스트 화면을 나란히 봅니다.</figcaption>
+  </figure>
+
+  <h2>왜 만들었나 — 반품은 7일, 보증은 1년, 영수증은 잃어버리기 쉽습니다</h2>
+  <pre class="sample">예시 제품 7개 · 가상의 샘플 (기준일 2026-12-24)
+<b>반품 마감</b>  무선청소기 V15  구매 2026-12-18 · 7일  → 2026-12-25 <i>D-1</i>
+<b>보증 만료</b>  전자레인지 23L  구매 2025-12-28 · 1년  → 2026-12-28 <i>D-4</i>
+            무선이어폰 버즈4 구매 2026-01-12 · 1년  → 2027-01-12 <i>D-19</i>
+            공기청정기 360  구매 2024-11-29 · 2년  → 2026-11-29 <i>지남(D+25)</i>
+<b>지출 합계</b>  총 <b>3,104,000원</b> · 올해(2026) <b>2,366,000원</b> · 2025년 149,000원 · 2024년 589,000원
+<b>카테고리</b>  가전 <b>1,137,000원</b> · 디지털 <b>1,549,000원</b> · 가구 329,000원 · 생활 89,000원
+<b>임박 배지</b>  반품 임박(7일) 1 · 보증 임박(30일) 2 · 90일 이내 2 · 툴바 배지 <i>D-1</i>(앰버) · 체크리스트 4/16 (25%)
+
+날짜 계산 예
+  2026-12-18 + 7일 = <b>2026-12-25</b> · 2026-12-18 + 1년 = <b>2027-12-18</b> · 2024-02-29 + 1년 = <b>2025-02-28</b> (윤년 보정)
+  2026-12-24 + 30일 = <b>2027-01-23</b> · 2025-12-28 + 1년 = 2026-12-28 (D-4)
+</pre>
+
+  <h2>무엇을 할 수 있나</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>탭</th><th>기능</th><th>근거·기준</th></tr></thead>
+    <tbody>
+      <tr><td><strong>① 요약·임박 D-day</strong></td><td>등록 제품·총 지출·올해 지출·반품 임박(7일)·보증 임박(30일) 카드, 90일 이내 임박 D-day 목록(반품 마감·보증 만료를 날짜순으로), 카테고리별 지출 SVG 차트, 카테고리별·연도별 지출 합계표, 체크리스트 진행률, 툴바 D-day 배지.</td><td>구매일 기준 D-day · 보증 7·30·90일 배지 · 구매 연도·카테고리 집계</td></tr>
+      <tr><td><strong>② 등록·수정</strong></td><td>제품명(필수)·카테고리(가전/디지털/가구/생활)·구매처·구매일(필수)·가격·반품/교환 마감(7일·14일·30일)·보증기간(1·2·3·5·10년)·AS 연락처·시리얼/영수증 메모·영수증·증빙 보관 체크를 입력하고, 등록된 제품 목록에서 수정·삭제합니다.</td><td>전자상거래법 제17조①1(7일) · 소비자기본법 시행령 별표 1(구입일 기산) · 소비자분쟁해결기준 별표 Ⅲ</td></tr>
+      <tr><td><strong>③ 목록·필터</strong></td><td>제품명·구매처·시리얼 검색, 카테고리 필터, 상태 필터(전체 / 반품 임박 7일 이내 / 보증 임박 30일 이내 / 보증 유효 / 보증 만료), 정렬(D-day순·최근 구매순·가격 높은순·이름순), 영수증·증빙 보관 체크 토글, 표시 제품 합계·임박 수 집계.</td><td>chrome.storage.local (키 warranty-receipt-tracker-v1)</td></tr>
+      <tr><td><strong>④ 반품/AS 체크리스트</strong></td><td>구매 직후 5 · 반품·교환 5 · AS 접수 4 · 보관·증빙 2 = 기본 16항목을 단계별로 표시합니다. 항목 추가·삭제·완료 토글, 기본 항목 복원, 진행률 바, 7일 이내 임박 D-day 알림.</td><td>전자상거래법 제17조·제18조(3영업일 환급) · 소비자기본법 시행령 별표 1(1개월·2개월) · 별표 Ⅱ(10일·1개월·2회/4회)</td></tr>
+      <tr><td><strong>⑤ 백업·CSV</strong></td><td>EUC-KR(한국 엑셀용)·UTF-8 BOM CSV 13열(예시 25행), JSON 백업·복원, 2단계 전체 지우기, 허브 생활 계산기·가이드 4종 링크(가전 가이드·전기요금·난방비·구독 D-day 확장), 한국어/영어 전환.</td><td>권한 storage 하나 · 외부 네트워크 0건</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>반품·AS 체크리스트 16항목</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>단계</th><th>기본 항목</th><th class="num">개수</th></tr></thead>
+    <tbody>
+      <tr><td><strong>구매 직후</strong></td><td>배송 후 7일 이내 개봉·초기 불량 확인 · 영수증·주문내역·카드전표 캡처 보관 · 모델명·시리얼·제조일 사진 저장(뒷면 스티커) · 품질보증서·보증기간 확인(구입일 기산) · 반품·교환 마감일 캘린더 등록</td><td class="num">5</td></tr>
+      <tr><td><strong>반품·교환</strong></td><td>구매처에 반품·교환 접수(주문번호·사유) · 하자·파손 사진·영상 촬영(포장·택 포함) · 포장·구성품·사은품 빠짐없이 재포장 · 택배 접수·운송장 번호 저장 · 환불·교환 확인(반환일부터 3영업일 환급 기준)</td><td class="num">5</td></tr>
+      <tr><td><strong>AS 접수</strong></td><td>제조사 A/S 센터 접수(모델명·시리얼) · 수리 의뢰일·접수번호 기록(1개월 인도 기준) · 수리 내역·교환 부품·비용 영수증 보관 · 수리 후 2개월 내 동일 고장 재발 시 무상수리 요청</td><td class="num">4</td></tr>
+      <tr><td><strong>보관·증빙</strong></td><td>증빙 사진·영수증 백업(PDF·클라우드) · 폐가전·중고 처분 전 계정·개인정보 초기화</td><td class="num">2</td></tr>
+      <tr><td><strong>합계</strong></td><td>기본 16항목 · 항목 추가·삭제·복원 · 예시 4/16 완료(25%)</td><td class="num">16</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>D-day 배지 기준 — 7 · 30 · 90일</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>남은 일수</th><th>툴바 배지 색</th><th>표시</th></tr></thead>
+    <tbody>
+      <tr><td>D-DAY</td><td>코랄 #e4572e</td><td>D-DAY</td></tr>
+      <tr><td>D-7 ~ D-1 (7일 이내)</td><td>앰버 #f0be46</td><td>D-N · 임박</td></tr>
+      <tr><td>D-30 ~ D-8 (30일 이내)</td><td>오렌지 #e98a3c</td><td>D-N · 한 달 이내</td></tr>
+      <tr><td>D-90 ~ D-31 (90일 이내)</td><td>틸 #0e9f93</td><td>D-N · 90일 이내</td></tr>
+      <tr><td>91일 이상 · 기한 없음</td><td>배지 없음</td><td>—</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small" style="color:var(--muted)">요약 탭의 임박 D-day 목록은 90일 이내 기한을 날짜순으로 보여 줍니다. 반품 마감이 지나면 반품 D-day는 '지남(D+N)'으로 남고, 보증 만료가 지나면 '보증 만료' 상태가 됩니다.</p>
+
+  <h2>품질보증기간 참고표 — 소비자분쟁해결기준 별표 Ⅲ (공정거래위원회고시 제2025-14호)</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>품목</th><th class="num">품질보증기간</th><th class="num">부품보유기간 (제조일부터)</th></tr></thead>
+    <tbody>
+      <tr><td>TV·냉장고</td><td class="num">1년</td><td class="num">9년</td></tr>
+      <tr><td>에어컨(냉방 전용) / 에어컨(냉난방 겸용)</td><td class="num">2년 / 1년</td><td class="num">8년</td></tr>
+      <tr><td>세탁기·의류건조기·의류관리기·전자레인지·정수기·가습기·제습기·전기청소기</td><td class="num">1년</td><td class="num">7년</td></tr>
+      <tr><td>난로·선풍기·냉풍기·전기장판</td><td class="num">2년</td><td class="num">5년</td></tr>
+      <tr><td>카메라·내비게이션·디지털피아노</td><td class="num">1년</td><td class="num">5년</td></tr>
+      <tr><td>데스크탑·노트북·태블릿·휴대용 음향기기</td><td class="num">1년</td><td class="num">4년</td></tr>
+      <tr><td>스마트폰·휴대폰</td><td class="num">2년 (배터리 1년)</td><td class="num">4년</td></tr>
+      <tr><td>전기면도기·전기조리기기·헤어드라이어</td><td class="num">1년</td><td class="num">3년</td></tr>
+      <tr><td>복사기 / 별도 기간이 없는 품목</td><td class="num">6개월 / 1년</td><td class="num">5년 / 5년</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small" style="color:var(--muted)">핵심부품 무상수리: 에어컨 컴프레서 4년 · 세탁기 모터·냉장고 컴프레서·전자레인지 마그네트론 3년 · 의류건조기·의류관리기 컴프레서 3년 · LCD·LED·PDP 패널 2년 · 데스크탑·노트북 메인보드 2년. 사업자가 품질보증서에 표시한 기간이 더 길면 그 기간이 우선합니다(소비자기본법 시행령 별표 1).</p>
+
+  <h2>전자상거래법 주요 기간 — 반품·청약철회·환급</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>구분</th><th>기간</th><th>근거</th></tr></thead>
+    <tbody>
+      <tr><td>단순변심 청약철회</td><td>계약내용에 관한 서면을 받은 날부터 <strong>7일</strong> (공급이 늦으면 공급받은 날부터 7일)</td><td>전자상거래법 제17조①1</td></tr>
+      <tr><td>표시·광고 불일치 청약철회</td><td>공급받은 날부터 <strong>3개월</strong> 이내, 안 날부터 <strong>30일</strong> 이내</td><td>제17조③</td></tr>
+      <tr><td>대금 환급</td><td>재화를 반환받은 날부터 <strong>3영업일</strong> 이내 · 지연 시 지연배상금 연 <strong>15%</strong></td><td>제18조② · 시행령 제21조의3</td></tr>
+      <tr><td>반환비용</td><td>단순변심은 소비자 부담(위약금·손해배상 청구 금지), 표시·광고 불일치는 사업자 부담</td><td>제18조⑨·⑩</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small" style="color:var(--muted)">확장의 반품 마감 프리셋 7일은 구매일 기준으로 계산한 참고일입니다. 실제 법정 기간은 수령일(서면을 받은 날)부터 기산하므로 수령일이 늦으면 그만큼 마감도 늦춰집니다.</p>
+
+  <h2>예시 숫자 (검증된 값, 가상의 제품 7개)</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>사례</th><th>계산</th><th class="num">결과</th></tr></thead>
+    <tbody>
+      <tr><td>무선청소기 V15 · 구매 2026-12-18 · 7일 / 1년</td><td>반품 2026-12-18+7일 · 보증 2027-12-18</td><td class="num">반품 <strong>2026-12-25 D-1</strong> · 보증 <strong>D-359</strong></td></tr>
+      <tr><td>전자레인지 23L · 구매 2025-12-28 · 1년</td><td>보증 2026-12-28</td><td class="num">보증 <strong>2026-12-28 D-4</strong></td></tr>
+      <tr><td>무선이어폰 버즈4 · 구매 2026-01-12 · 1년</td><td>보증 2027-01-12</td><td class="num">보증 <strong>2027-01-12 D-19</strong></td></tr>
+      <tr><td>공기청정기 360 · 구매 2024-11-29 · 2년</td><td>보증 2026-11-29 (지남)</td><td class="num">보증 <strong>D+25 (만료)</strong></td></tr>
+      <tr><td>윤년 2월 29일 구매 · 1년</td><td>2024-02-29 + 1년 → 말일 보정</td><td class="num"><strong>2025-02-28</strong></td></tr>
+      <tr><td>7개 제품 합계</td><td>총 지출 · 올해(2026) · 카테고리별</td><td class="num"><strong>3,104,000원</strong> · 2,366,000원 · 가전 1,137,000 / 디지털 1,549,000</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small" style="color:var(--muted)">확장의 D-day 엔진과 독립 파이썬 모델이 같은 값을 냅니다. 확인일 2026-12-24.</p>
+
+  <div class="ad-slot">광고 영역 (중단)</div>
+
+  <h2>설치 방법 (2분)</h2>
+  <ol class="steps" id="install">
+    <li>Gumroad에서 ZIP을 내려받아 압축을 풀면 <code class="f">warranty-receipt-tracker</code> 폴더가 나옵니다.</li>
+    <li>크롬(엣지·브레이브·웨일 포함) 주소창에 <code class="f">chrome://extensions</code>를 입력합니다.</li>
+    <li>오른쪽 위 <strong>개발자 모드</strong>를 켭니다.</li>
+    <li><strong>압축해제된 확장 프로그램을 로드</strong>(Load unpacked)를 누르고 <code class="f">manifest.json</code>이 들어 있는 <code class="f">warranty-receipt-tracker</code> 폴더를 고릅니다.</li>
+    <li>툴바 퍼즐 아이콘에서 압정을 눌러 고정한 뒤 아이콘을 클릭합니다. <strong>요약·임박 D-day</strong> 탭의 <strong>예시 데이터</strong>로 가상의 제품 7개를 불러와 먼저 확인해 볼 수 있고, <strong>백업·CSV</strong> 탭의 <strong>전체 지우기</strong>로 모두 지운 뒤 시작하면 됩니다.</li>
+  </ol>
+
+  <h2>개인정보·보안</h2>
+  <ul class="privacy-list">
+    <li><strong>권한 storage 하나</strong> — host 권한·tabs·콘텐츠 스크립트·쿠키·북마크·파일 접근이 없습니다.</li>
+    <li><strong>외부 네트워크 요청 0건</strong> — 어떤 데이터도 업로드·동기화하지 않습니다. 주소·서버·계정이 없습니다. 허브 링크 4종은 클릭할 때만 새 탭에서 열립니다.</li>
+    <li><strong>저장 위치</strong> — 이 브라우저의 <code class="f">chrome.storage.local</code>(키 <code class="f">warranty-receipt-tracker-v1</code>)에만 저장됩니다.</li>
+    <li><strong>툴바 배지</strong> — 백그라운드 서비스 워커가 같은 로컬 저장소만 읽어 가장 가까운 기한의 D-day를 아이콘에 표시합니다(D-DAY 코랄 · 7일 이내 앰버 · 30일 이내 오렌지 · 90일 이내 틸).</li>
+    <li><strong>삭제</strong> — 백업·CSV 탭의 <strong>전체 지우기</strong>(두 번 누르면 적용) 또는 확장 삭제. 삭제하면 저장된 제품·체크리스트·메모가 함께 사라집니다.</li>
+  </ul>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="faq">
+    <details><summary>반품·교환 마감일은 어떻게 계산되나요? — 7일 프리셋과 전자상거래법 제17조</summary><p>확장은 구매일 + 선택 일수(7일·14일·30일)로 반품·교환 마감일을 계산합니다. 기본 7일 프리셋은 전자상거래 등에서의 소비자보호에 관한 법률(법률 제21312호, 2026-07-21 시행) 제17조 제1항 제1호의 단순변심 청약철회 기간을 참고한 값으로, 계약내용에 관한 서면을 받은 날부터 7일, 서면을 받은 때보다 재화 공급이 늦으면 재화를 공급받은 날부터 7일입니다. 표시·광고 내용과 다르거나 계약내용과 다르게 이행된 경우에는 공급받은 날부터 3개월 이내, 그 사실을 안 날부터 30일 이내에 청약철회할 수 있습니다(제17조 제3항). 확장은 구매일을 기준으로 계산하므로 실제 수령일이 다르면 그 차이만큼 뒤로 미뤄 실제 날짜를 확인하세요. 예: 2026-12-18 구매·7일 → 2026-12-25(D-1).</p></details>
+    <details><summary>청약철회가 제한되는 경우와 환불 기한은? — 3영업일 · 지연배상금 연 15%</summary><p>전자상거래법 제17조 제2항은 소비자 책임으로 재화가 멸실·훼손된 경우(내용 확인을 위한 포장 훼손은 제외), 소비자의 사용·일부 소비로 가치가 현저히 감소한 경우, 시간이 지나 다시 판매하기 곤란할 정도로 가치가 감소한 경우, 복제 가능 재화의 포장을 훼손한 경우, 디지털콘텐츠 제공이 개시된 경우 등을 청약철회 제한 사유로 둡니다. 사업자는 재화를 반환받은 날부터 3영업일 이내에 대금을 환급해야 하고(제18조 제2항), 지연 시 지연배상금 이율은 연 15%입니다(시행령 제21조의3). 단순변심 청약철회의 반환비용은 소비자가 부담하며 사업자는 위약금·손해배상을 청구할 수 없고(제18조 제9항), 표시·광고 불일치 청약철회의 반환비용은 사업자가 부담합니다(제18조 제10항).</p></details>
+    <details><summary>보증기간은 언제부터 세나요? — 구입일·인도일 기산, 영수증 분실 시 제조일+3개월</summary><p>소비자기본법 시행령 제8조 별표 1(일반적 소비자분쟁해결기준)에 따라 품질보증기간은 소비자가 물품을 구입하거나 제공받은 날부터 기산합니다. 계약일과 인도일이 다르면 인도일을 기준으로 하고, 교환받은 물품은 교환받은 날부터 다시 셉니다. 품질보증서·영수증을 받지 않았거나 분실해 판매일자를 확인하기 곤란하면 해당 물품의 제조일이나 수입통관일부터 3개월이 지난 날부터 품질보증기간을 기산합니다. 그래서 확장은 구매일 입력과 함께 영수증·증빙 보관 체크와 시리얼·영수증 메모를 함께 두었습니다.</p></details>
+    <details><summary>품목별 기본 품질보증기간은 얼마인가요? — 소비자분쟁해결기준 별표 Ⅲ</summary><p>공정거래위원회고시 제2025-14호 소비자분쟁해결기준(2025-12-18 시행) 별표 Ⅲ의 가전제품 기본값은 TV·냉장고 1년(부품보유 9년), 에어컨 냉방 전용 2년·냉난방 겸용 1년(8년), 세탁기·의류건조기·의류관리기·전자레인지·정수기·가습기·제습기·전기청소기 1년(7년), 난로·선풍기·냉풍기·전기장판 2년(5년), 카메라·내비게이션·디지털피아노 1년(5년), 데스크탑·노트북·태블릿·휴대용 음향기기 1년(4년), 스마트폰·휴대폰 2년·배터리 1년(4년), 전기면도기·전기조리기기·헤어드라이어 1년(3년), 복사기 6개월(5년), 별도 기간이 없는 품목 1년(5년)입니다. 사업자가 품질보증서에 더 긴 기간을 표시하면 그 기간이 우선하므로 확장의 보증기간 프리셋(1·2·3·5·10년)을 보증서에 맞춰 고르세요.</p></details>
+    <details><summary>핵심부품 보증과 부품보유기간은 어떻게 다른가요?</summary><p>품질보증기간은 정상 사용 중 하자를 무상으로 고쳐 주는 기간이고, 부품보유기간은 사업자가 수리용 부품을 확보해야 하는 기간입니다. 별표 Ⅲ의 핵심부품 무상수리 기간은 에어컨 컴프레서 4년, 세탁기 모터·냉장고 컴프레서·전자레인지 마그네트론 3년, 의류건조기·의류관리기 컴프레서 3년, LCD·LED·PDP 패널 2년(소비자가 확인 가능한 타이머가 부착된 제품으로 5,000시간 초과 시 만료), 데스크탑·노트북 메인보드 2년입니다. 부품보유기간은 제조일자부터 기산하며(TV·냉장고 9년, 세탁기 7년 등) 무상수리 기간이 지나도 돈을 내고 수리할 수 있는 기간을 뜻합니다.</p></details>
+    <details><summary>구입 후 10일·1개월 이내 고장과 수리 불가 기준은? — 별표 Ⅱ</summary><p>소비자분쟁해결기준 별표 Ⅱ(가전제품)는 구입 후 10일 이내 정상적인 사용 상태에서 발생한 성능·기능상 하자로 중요한 수리가 필요하면 제품교환 또는 구입가 환급, 구입 후 1개월 이내면 제품교환 또는 무상수리, 품질보증기간 이내 하자는 무상수리(수리 불가능 시 제품교환 또는 구입가 환급, 교환 불가능 시 구입가 환급)로 정합니다. 품질보증기간 이내에 동일하자에 대해 2회까지 수리했는데 재발하거나 여러 부위 하자를 4회까지 수리했는데 재발하면 수리 불가능으로 봅니다. 품질보증기간이 지난 뒤 수리 불가능 시에는 정액 감가상각한 잔여금에 구입가의 10%를 가산해 환급합니다(부품보유기간 한정).</p></details>
+    <details><summary>수리가 늦어지거나 같은 고장이 재발하면? — 1개월·2개월 기준</summary><p>소비자기본법 시행령 별표 1에 따라 소비자가 수리를 의뢰한 날부터 1개월이 지나도 사업자가 수리된 물품을 인도하지 못하면, 품질보증기간 이내에는 같은 종류의 물품으로 교환하거나(교환 불가 시 환급) 환급해야 합니다. 유상으로 수리한 날부터 2개월 이내에 정상 사용 중 수리한 부분에 종전과 같은 고장이 재발하면 무상으로 수리하고, 수리가 불가능하면 종전에 받은 수리비를 환급합니다. 확장의 반품·AS 체크리스트 'AS 접수' 단계에 수리 의뢰일·접수번호 기록과 2개월 내 재발 시 무상수리 요청 항목을 넣어 두었습니다.</p></details>
+    <details><summary>툴바 배지와 7·30·90일 기준은 어떻게 동작하나요?</summary><p>확장은 열려 있는 기한(반품 마감·보증 만료) 가운데 가장 가까운 날까지의 D-day를 툴바 아이콘에 표시합니다. D-DAY는 코랄(#e4572e), D-7 이내는 앰버(#f0be46), D-30 이내는 오렌지(#e98a3c), D-90 이내는 틸(#0e9f93)이고, 91일 이상 남았거나 기한이 없으면 배지를 비웁니다. 요약 탭의 임박 D-day 목록은 90일 이내 기한을 날짜순으로 보여 주고, 목록·표에서는 반품 마감·보증 만료 각각에 7·30·90일 기준 배지를 붙입니다. 예시 데이터 기준 툴바 배지는 D-1(앰버)입니다.</p></details>
+    <details><summary>제품은 어떤 항목으로 등록하고 고치나요?</summary><p>등록·수정 탭에서 제품명(필수), 카테고리(가전·디지털·가구·생활), 구매처, 구매일(필수), 가격, 반품·교환 마감 프리셋(7일·14일·30일), 보증기간(1·2·3·5·10년), AS 연락처, 시리얼·영수증 메모, 영수증·증빙 보관 체크를 입력합니다. 등록된 제품 목록에서 수정을 누르면 입력칸에 불러와 고치거나 삭제할 수 있고, 목록·필터 탭에서는 제품명·구매처·시리얼 검색, 카테고리·상태(반품 임박 7일 이내·보증 임박 30일 이내·보증 유효·보증 만료) 필터, 정렬(D-day순·최근 구매순·가격 높은순·이름순)을 쓸 수 있습니다.</p></details>
+    <details><summary>연간·카테고리별 지출 합계는 어떻게 집계되나요?</summary><p>등록한 제품의 가격을 구매일의 연도와 카테고리로만 나눠 합계를 냅니다. 예시 7개 제품 기준으로 총 3,104,000원, 올해(2026) 2,366,000원이며 카테고리별로 가전 1,137,000원·디지털 1,549,000원·가구 329,000원·생활 89,000원입니다. 연도별로는 2026년 2,366,000원(5개), 2025년 149,000원(1개), 2024년 589,000원(1개)입니다. 요약 탭의 SVG 막대 차트와 카테고리·연도 표가 같은 숫자를 보여 줍니다.</p></details>
+    <details><summary>반품·AS 체크리스트 16항목은 무엇인가요?</summary><p>구매 직후 5항목(배송 후 7일 이내 개봉·초기 불량 확인, 영수증·주문내역·카드전표 캡처 보관, 모델명·시리얼·제조일 사진 저장, 품질보증서·보증기간 확인, 반품·교환 마감일 캘린더 등록), 반품·교환 5항목(구매처 접수, 하자·파손 사진·영상, 재포장, 택배 접수·운송장 번호, 환불·교환 확인), AS 접수 4항목(제조사 A/S 센터 접수, 수리 의뢰일·접수번호 기록, 수리 내역·교환 부품·비용 영수증 보관, 수리 후 2개월 내 동일 고장 재발 시 무상수리 요청), 보관·증빙 2항목(증빙 사진·영수증 백업, 폐가전·중고 처분 전 계정·개인정보 초기화)입니다. 항목을 추가·삭제하고 완료를 토글할 수 있으며 삭제한 기본 항목은 '기본 항목 복원'으로 되돌립니다.</p></details>
+    <details><summary>CSV·JSON·언어는 어떻게 쓰나요?</summary><p>백업·CSV 탭에서 CSV를 EUC-KR(CP949, 한국 엑셀용) 또는 UTF-8 BOM으로 내려받습니다. 열은 13개(구분, 제품명·항목, 카테고리·단계, 구매처, 구매일, 가격(원), 반품마감일, 반품 D-day, 보증만료일, 보증 D-day, AS 연락처, 시리얼·영수증 메모, 증빙)이고 예시 기준 제품 7행 + 체크리스트 16행 + 전체 메모 1행 = 25행이 들어갑니다. JSON 백업·복원과 두 번 눌러 적용하는 전체 지우기도 있습니다. 버튼 하나로 화면·표·차트·CSV 헤더까지 영어로 바뀌고 선택한 언어는 다음에 열 때도 유지됩니다.</p></details>
+    <details><summary>개인정보·보안은 어떻게 보호되나요?</summary><p>요청 권한은 storage 하나뿐이고 host 권한·tabs·콘텐츠 스크립트·쿠키·북마크·파일 접근이 없습니다. 외부 네트워크 요청 0건이며 주소·서버·계정이 없습니다. 입력한 제품·구매처·AS 연락처·시리얼 메모는 이 브라우저의 chrome.storage.local(키 warranty-receipt-tracker-v1)에만 저장됩니다. 백업·CSV 탭의 허브 링크 4종은 클릭할 때만 새 탭에서 열리고, 확장 자체는 외부로 어떤 요청도 보내지 않습니다.</p></details>
+    <details><summary>이 확장이 반영하지 않는 것은 무엇인가요?</summary><p>제조사·구매처의 개별 약관과 품질보증서에 적힌 기간(확장은 1·2·3·5·10년 프리셋), 실제 수령일과 구매일의 차이, 리퍼·중고·전시품의 별도 보증, 해외 구매·병행수입, 보험·배상 청구와 소비자분쟁조정의 개별 결정은 반영하지 않습니다. 이 확장은 참고용 기록·D-day 도구이며 법률·소비자분쟁·세무 자문이 아닙니다. 제조물책임법(법률 제14764호) 제7조의 손해배상 청구권 소멸시효(손해와 책임자를 안 날부터 3년, 제조물을 공급한 날부터 10년)도 참고용입니다.</p></details>
+  </div>
+
+  <h2>함께 보면 좋은 것</h2>
+  <div class="rel">
+    <a href="/subscription-tracker-extension/"><strong>구독·정기결제 갱신·누수 리포트 D-day 트래커 확장 ($5)</strong><span>정기결제 갱신일과 연간 지출을 관리하는 자매 확장프로그램.</span></a>
+    <a href="/expense-sorter-extension/"><strong>영수증·지출 분류 도우미 확장 ($5)</strong><span>영수증을 세금 신고용 지출 기록으로 정리하는 자매 확장프로그램.</span></a>
+    <a href="/card-csv-cleaner-extension/"><strong>카드 명세서 CSV 정리기 확장 ($5)</strong><span>카드·은행 명세서 CSV를 정리해 엑셀로 내보내는 자매 확장프로그램.</span></a>
+    <a href="/yearend-checklist-extension/"><strong>2026 연말정산 체크리스트 확장 ($5)</strong><span>연말정산 서류와 공제 항목을 D-day로 챙기는 자매 확장프로그램.</span></a>
+    <a href="/appliances-guide/"><strong>겨울 생활 가전 가이드 (무료)</strong><span>가습기·공기청정기·전기요금·난방비를 한 번에 비교하는 무료 허브 가이드.</span></a>
+    <a href="/electricity-bill-calculator/"><strong>2026 전기요금 계산기 (무료)</strong><span>누진제 구간·기본요금·계절별 사용량으로 가전 전기요금을 계산하는 무료 도구.</span></a>
+    <a href="/heating-bill-calculator/"><strong>2026 난방비 계산기 (무료)</strong><span>도시가스·지역난방 요금으로 겨울 난방비를 계산하는 무료 도구.</span></a>
+    <a href="https://kmong.com/gig/914716" target="_blank" rel="noopener"><strong>미국주식 포트폴리오 양도세 자동계산 엑셀 템플릿 (크몽 19,000원)</strong><span>이 사이트 운영자가 직접 제작·판매하는 상품입니다 — 제휴 링크가 아닙니다.</span></a>
+    <a href="https://kmong.com/gig/915895" target="_blank" rel="noopener"><strong>2026 자동화 가계부 월말결산 엑셀 템플릿 (크몽 19,000원)</strong><span>이 사이트 운영자가 직접 제작·판매하는 상품입니다 — 제휴 링크가 아닙니다.</span></a>
+  </div>
+  <p class="small" style="color:var(--muted)">위 크몽 상품 2종은 이 사이트 운영자가 직접 제작·판매하는 자체 상품이며 제휴 링크가 아닙니다. 가격·구성·환불 조건은 각 판매 페이지의 최신 안내를 확인하세요. 다른 확장프로그램·계산기·검로드 링크도 이 사이트 운영자가 직접 만든 자체 상품입니다.</p>
+
+  <h2>함께 많이 찾는 책</h2>
+  <div class="books">
+    <a class="book-card" href="https://link.coupang.com/a/jwFhJ48H1O" target="_blank" rel="noopener sponsored">
+      <span class="tag">가전·소비자 생활</span>
+      <h3>가전제품 사용·관리·소비자 권리 안내 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>가전제품 고장·수리·교환·환불과 소비자 분쟁 대응을 이해할 때 참고할 책을 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+    <a class="book-card" href="https://link.coupang.com/a/jwNBtv7N12" target="_blank" rel="noopener sponsored">
+      <span class="tag">생활 정리·살림</span>
+      <h3>집안 살림·가계 관리·생활 정리 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>가전 관리, 영수증·증빙 정리, 생활비 관리 습관을 다룬 책을 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+  </div>
+  <p class="affiliate-disclosure">
+    이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    위 링크는 특정 상품이 아닌 쿠팡 검색 결과로 연결되며, 가격·재고·배송 조건은 쿠팡에서 확인하세요.
+  </p>
+
+  <section class="tool-grid" style="margin-top:18px">
+    <div class="tool-card">
+      <span class="tagline">v1.0.0 · 2026-12-24</span>
+      <h3>이 버전에서 확인한 것</h3>
+      <p>실제 크로미움에 확장을 로드해 120개 팝업 항목 + 52개 ZIP 항목 = 172개 자동 검사를 통과했습니다.
+      D-day 계산·보증 7·30·90일 상태 경계·윤년 보정·뱃지 색·합계·릴리스 1차 출처 기대값은 이 페이지와 별도로 작성한 파이썬 모델에서 가져와 대조했고,
+      예시 제품 7개·경계값(0·7·8·30·31·90·91일, 2024-02-29)·EUC-KR/UTF-8 CSV 13열·JSON 복원·툴바 배지를 실제 팝업에서 확인했습니다.</p>
+      <p class="meta">외부 요청 0건, 콘솔 오류 0건, 780px·390px 가로 넘침 0건, 저장 후 새로고침 유지까지 확인했습니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">만든 방식</span>
+      <h3>100% 자체 제작</h3>
+      <p>화면·D-day 계산 엔진·보증기간 참고표·차트·CSV 변환기·EUC-KR 변환기·아이콘·커버를 모두 직접 만들었습니다. 외부 이미지·아이콘 세트·타사 코드·생성형 AI 이미지가 들어 있지 않고, 폰트는 시스템 폰트만 씁니다.</p>
+      <p class="meta">수록된 예시 제품과 예시 숫자는 기능을 보여 주기 위한 가상의 샘플이며 실제 제품·보증 조건이 아닙니다.</p>
+    </div>
+  </section>
+
+  <div class="ad-slot">광고 영역 (하단)</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><strong>희철리서치랩</strong> · 생활·재테크 계산기와 직접 만든 디지털 상품</p>
+    <p><a href="/">홈</a> · <a href="/about.html">소개</a> · <a href="/privacy.html">개인정보처리방침</a> · <a href="https://bunkerfree2.gumroad.com/l/warranty-receipt-tracker-extension" target="_blank" rel="noopener">Gumroad 상품 페이지</a></p>
+    <p class="small">가전·디지털 보증기간·영수증·교환/반품·AS D-day 트래커 v1.0.0 · 2026-12-24 · 참고용 기록·D-day 도구 · 법률·소비자분쟁 자문 아님</p>
+  </div>
+</footer>
+
+</body>
+</html>
