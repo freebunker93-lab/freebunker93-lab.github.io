@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 금융소득종합과세 계산기 — 이자·배당 2,000만원 초과 추가세액·비교과세·건강보험 피부양자/소득월액 판정 | 무료 계산기</title>
+  <meta name="description" content="소득세법 제14조·제17조·제55조·제56조·제57조·제62조·제129조와 지방세법 제93조·제103조의13, 국민건강보험법 제71조·시행령 제41조·시행규칙 제44조·별표 1의2, 보건복지부고시 제2025-222호(2026년 보험료율 7.19%·장기요양 0.9448%)를 반영한 2026년 금융소득종합과세 계산기. 이자·배당 2,000만원 초과 시 비교과세(제62조 제1호 종합과세 방식 vs 제2호 분리과세 방식 중 큰 금액), 배당가산 10%(2026년 지급분)·배당세액공제, 외국납부세액공제, 추가 납부 예상세액(소득세+지방소득세), 한계세율, 피부양자 자격 판정(합산소득 2,000만원·재산 5.4억/9억·1,000만원), 직장가입자 보수 외 소득월액보험료(연 2,000만원 초과분 × 7.19%), 지역가입자 소득분, CSV·인쇄·FAQ 20문항." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/financial-income-tax-calculator/" />
+  <meta property="og:title" content="2026 금융소득종합과세 계산기 — 이자·배당 2,000만원 초과 추가세액·비교과세·건강보험 판정" />
+  <meta property="og:description" content="금융소득 2,000만원 초과 시 비교과세(제62조)로 추가 납부세액·한계세율 계산 · 배당가산 10%·배당세액공제 · 외국납부세액공제 · 피부양자 탈락(2,000만원·재산 5.4억/9억) · 직장가입자 보수 외 소득월액보험료 7.19%." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freebunker93-lab.github.io/financial-income-tax-calculator/" />
+  <meta property="og:site_name" content="희철리서치랩 생활·재테크 계산기" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Cpath d='M7 16l9-8 9 8v9h-6v-6h-6v6H7z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6977259248859342" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2026 금융소득종합과세 계산기 — 이자·배당 2,000만원 초과 추가세액·비교과세·건강보험 피부양자/소득월액 판정",
+    "url": "https://freebunker93-lab.github.io/financial-income-tax-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko",
+    "description": "소득세법 제14조·제17조·제55조·제56조·제57조·제62조·제129조와 지방세법 제93조·제103조의13, 국민건강보험법 제71조·시행령 제41조·시행규칙 제44조·별표 1의2, 보건복지부고시 제2025-222호(2026년 보험료율 7.19%·장기요양 0.9448%)를 반영한 2026년 금융소득종합과세 무료 계산기. 이자·배당 2,000만원 초과 시 비교과세(제62조 제1호 종합과세 방식 vs 제2호 분리과세 방식 중 큰 금액), 배당가산 10%(2026년 지급분)·배당세액공제, 외국납부세액공제, 추가 납부 예상세액(소득세+지방소득세), 한계세율, 피부양자 자격 판정(2,000만원·재산 5.4억/9억·1,000만원), 직장가입자 보수 외 소득월액보험료, 지역가입자 소득분 보험료, CSV·인쇄.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "publisher": { "@type": "Organization", "name": "희철리서치랩" }
+  }
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "금융소득종합과세 기준은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "거주자의 연간 금융소득(이자소득+배당소득 중 비과세·분리과세 소득을 제외한 금액)이 2,000만원을 초과하면 그 금융소득을 다른 종합소득(근로·사업·연금·기타)과 합산해 종합소득세 기본세율(6~45%)로 과세합니다(소득세법 제14조 제3항 제6호, 제62조). 2,000만원 이하이면서 소득세가 원천징수된 금융소득은 소득세 14% + 지방소득세 1.4%(합계 15.4%) 원천징수로 납세의무가 종결됩니다(분리과세). 기준금액 초과 여부는 배당가산(Gross-up) 전 금액으로 판정합니다(소득세법 제14조 제4항)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2,000만원을 조금 넘으면 세금이 갑자기 확 늘어나나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 소득세법 제62조의 비교과세(종합과세 방식과 분리과세 방식 중 큰 금액) 구조 때문에 기준금액인 2,000만원까지는 원천징수세율 14%가 그대로 적용되고, 2,000만원을 초과하는 부분만 다른 종합소득과 합산해 기본세율로 계산합니다. 다른 종합소득이 없다면 상당 구간까지는 분리과세 방식(14%)이 더 커서 추가 납부 세액이 0원입니다. 이자·배당이 3,000만원이고 다른 소득이 없으면 종합과세 대상이지만 추가 납부는 0원입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "비교과세(제62조)는 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "① 종합과세 방식(제62조 제1호) = (2,000만원 초과 금융소득 + 다른 종합소득금액 − 종합소득공제) × 기본세율 + 2,000만원 × 14%이고, ② 분리과세 방식(제62조 제2호) = 금융소득(배당가산 전) × 14% + (다른 종합소득금액 − 종합소득공제) × 기본세율입니다. 두 금액 중 큰 금액이 산출세액입니다. 배당가산 대상 배당은 ①에서만 가산되며, ②는 가산 전 금융소득으로 계산합니다(국세청 「금융소득 종합과세 해설」 계산 사례)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "배당가산(Gross-up)과 배당세액공제는 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "국내 법인의 배당처럼 법인세를 이미 낸 이익에서 나온 배당은 2,000만원 초과분 중 가산 대상 배당에 대해 2026년 12월 31일까지 지급받은 배당은 10%, 2027년 1월 1일 이후 지급받는 배당은 11%를 배당소득금액에 더합니다(소득세법 제17조 제3항, 법률 제21221호 부칙 제14조). 더한 금액(배당가산액)은 산출세액에서 배당세액공제로 빼 주는데, 공제액은 ① 배당가산액과 ② (종합소득 산출세액 − 분리과세 방식 세액) 중 적은 금액입니다(소득세법 제56조). 외국법인 배당, 집합투자기구 이익, 일부 의제배당은 가산·공제 대상이 아닙니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "해외주식 배당도 금융소득종합과세에 포함되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 외국법인이 지급하는 해외주식 배당은 배당소득으로서 금융소득종합과세 대상입니다(소득세법 제17조 제1항 제6호). 미국 주식 배당은 한·미 조세조약 제12조 제2항에 따라 보통 15%가 미국에서 원천징수되며, 국내 종합소득세 신고 때 외국납부세액공제(소득세법 제57조, 산출세액 × 국외소득 ÷ 종합소득금액을 한도로 이미 낸 세액 공제)를 받습니다. 국내에서 원천징수되지 않은 해외 금융소득은 금액이 2,000만원 이하이더라도 다른 소득과 합산해 종합소득세 확정신고를 해야 합니다(국세청 「해외주식과 세금」)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "해외주식 양도차익도 금융소득종합과세에 포함되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 해외주식 매매차익은 금융소득(이자·배당)이 아니라 양도소득세 대상입니다(소득세법 제94조). 다른 소득과 합산하지 않는 분리과세 구조로, 해외주식 양도소득통산 250만원을 공제한 뒤 기본세율(6~45%)로 과세하며 다음 해 5월에 확정신고합니다. 미국은 주식 양도차익에 대해 원천징수하지 않으므로 국내 양도소득세만 신고합니다. 금융소득종합과세 2,000만원 계산에는 넣지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "원천징수세율 14%는 모든 이자·배당에 적용되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "일반적인 이자소득과 배당소득은 소득세 14%(지방소득세 1.4% 포함 15.4%)가 원천징수됩니다(소득세법 제129조 제1항 제1호 라목·제2호 나목). 예외로 비영업대금의 이익은 25%, 출자공동사업자의 배당은 25%이며 출자공동사업자 배당은 2,000만원 이하라도 종합과세됩니다. 이자·배당으로 보지 않는 비과세·분리과세 소득(ISA, 연금저축·IRP 운용수익, 비과세종합저축 등)은 이 계산기의 금융소득에 넣지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ISA·연금저축·IRP에서 생긴 소득도 합산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ISA(개인종합자산관리계좌)에서 발생한 소득은 비과세 또는 9% 분리과세(초과분)로 과세가 종결되어 금융소득종합과세 합산 대상에서 빠집니다. 연금저축·IRP의 운용수익은 과세이연되어 연금 수령 시 연금소득으로 과세되므로 역시 금융소득 합산 대상이 아닙니다. 다만 ISA 만기 후 연금계좌로 전환하지 않고 해지해 받는 이자·배당 중 분리과세 한도를 넘는 금액은 일반 과세로 전환되므로 계좌별 과세 방식을 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "금융소득 전체가 합산되나요, 2,000만원 초과분만 합산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "종합소득 과세표준에는 금융소득 전액이 포함되지만, 2,000만원까지는 원천징수세율 14%를 적용한 세액으로 계산하고 2,000만원을 초과하는 금액만 다른 종합소득과 합산해 기본세율을 적용합니다(소득세법 제62조 제1호). 그래서 2,000만원 이하 부분은 실질적으로 분리과세와 같고, 초과분에만 다른 소득과 합친 한계세율이 적용됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "금융소득종합과세 신고는 언제, 어디에 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "금융소득이 2,000만원을 초과하면 다음 해 5월 1일부터 5월 31일까지(성실신고확인대상자는 6월 30일까지) 주소지 관할 세무서 또는 홈택스에서 종합소득세 확정신고를 해야 합니다(소득세법 제70조·제73조). 근로소득만 있는 직장인도 금융소득이 2,000만원을 초과하면 연말정산과 별도로 확정신고 대상이 됩니다. 원천징수된 세액은 기납부세액으로 공제되므로 추가로 낼 세액만 납부하면 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "건강보험 피부양자는 금융소득이 얼마를 넘으면 탈락하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "피부양자의 소득요건은 이자·배당·사업·근로·연금·기타소득의 합계액이 연 2,000만원 이하인 것입니다(국민건강보험법 시행규칙 별표 1의2 제1호 가목). 재산세 과세표준 합계가 5억 4천만원을 초과하고 9억원 이하이면 연 소득 1,000만원 이하, 9억원을 초과하면 소득과 관계없이 탈락입니다(같은 표 제2호). '이자·배당 1,000만원을 넘으면 피부양자 탈락'은 사실이 아닙니다. 1,000만원은 ① 건강보험료 소득월액에 분리과세 금융소득을 합산하는 기준(시행규칙 제44조 제1항 단서)과 ② 재산 5.4억원 초과 구간의 소득 기준에 쓰이는 숫자입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "직장가입자도 금융소득 때문에 건강보험료가 오르나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 직장가입자도 보수(월급) 외의 소득이 연간 2,000만원을 초과하면 초과분을 12개월로 나눈 보수 외 소득월액에 건강보험료율 7.19%를 곱한 보수 외 소득월액보험료가 별도로 부과되며 전액 본인이 부담합니다(국민건강보험법 제69조 제4항 제2호·제71조 제1항, 시행령 제41조 제4항). 여기에 장기요양보험료(건강보험료 × 13.14%)가 붙고, 월 상한은 4,591,740원입니다(보건복지부고시 제2025-222호). 다만 원천징수된 이자·배당 합계가 1,000만원 이하이면 보수 외 소득에 합산하지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이자·배당이 1,000만원 이하면 보험료에서 왜 빠지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "국민건강보험법 시행규칙 제44조 제1항 단서는 「소득세법」 제14조 제3항 제6호에 따른 소득(원천징수된 이자·배당)이 1,000만원 이하인 경우에는 해당 이자소득과 배당소득을 소득월액에 합산하지 않도록 정하고 있습니다. 1,000만원을 초과하면 전액 합산합니다. 그래서 이자·배당이 1,500만원이면 종합과세 기준(2,000만원) 이하라 소득세는 분리과세로 끝나지만, 직장가입자 보수 외 소득에는 합산되어 다른 소득(사업·기타·연금 등)과 합쳐 2,000만원을 넘으면 보험료가 붙을 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "보수 외 소득월액보험료는 언제부터 오르나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "공단은 소득월액보험료를 산정할 때 매년 1월부터 10월까지는 전전년도 소득 자료를, 11월과 12월에는 전년도 소득 자료를 반영합니다(시행령 제41조 제3항, 연금소득은 전년도). 예를 들어 2026년 11~12월과 2027년 1~10월에는 2025년 귀속 소득으로 보험료를 매기고, 2027년 11~12월부터 2026년 귀속 소득이 반영됩니다. 소득이 줄었다면 사유를 증명해 소득월액 조정을 신청할 수 있습니다(같은 법 시행령 제41조의2)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "지역가입자는 금융소득이 있으면 보험료가 얼마나 오르나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "지역가입자 보험료는 세대 단위로 소득분과 재산분을 더해 계산합니다. 소득분은 소득월액(연간 반영 소득 ÷ 12) × 7.19%이고, 사업·기타·이자·배당 소득은 전액, 근로·연금소득은 50%만 반영합니다(시행규칙 제44조). 다만 분리과세 금융소득(이자·배당)이 1,000만원 이하이면 소득월액에 합산하지 않고, 초과하면 전액 반영합니다. 소득분은 하한 20,160원, 상한 4,591,740원이며 여기에 장기요양보험료(13.14%)가 붙습니다. 재산분(재산등급 점수 × 211.5원)은 이 계산기에 없으므로 건강보험료 계산기에서 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "금융소득종합과세로 세금이 가장 많이 늘어나는 경우는 언제인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "다른 종합소득의 한계세율이 14%보다 높을 때입니다. 초과분에 다른 종합소득과 합친 한계세율(예: 과세표준 5,000만원 초과 구간 24%, 8,800만원 초과 구간 35%)이 적용되고, 여기서 이미 낸 원천징수세율 14%를 뺀 차이만큼 추가 납부가 생깁니다. 예를 들어 국내 배당 3,000만원과 다른 종합소득금액 5,000만원이면 추가 납부는 소득세 240,000원 + 지방소득세 24,000원입니다. 반대로 다른 소득이 없으면 비교과세 제2호(14%)에 걸려 추가 납부가 0원일 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "금융소득이 1,000만원 이하이면 무조건 14% 원천징수로 끝나나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "원천징수된 이자·배당의 합계가 2,000만원 이하이면 소득세 14% + 지방소득세 1.4% 원천징수로 납세의무가 종결됩니다. 다만 ① 국내에서 원천징수되지 않은 해외 금융소득이 있거나 ② 출자공동사업자의 배당(25% 원천징수)이 있으면 2,000만원 이하라도 종합과세 대상이 될 수 있습니다. 비영업대금의 이익(25% 원천징수)도 일반 원천징수세율과 달라 별도로 확인해야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2026년 귀속과 2027년 귀속은 무엇이 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이 계산기는 2026년 1월 1일부터 12월 31일까지 발생·지급된 소득(2027년 5월 신고)을 기준으로 합니다. 2026년 12월 31일 이전에 지급받은 배당은 배당가산율이 10%이고, 2027년 1월 1일 이후 지급받는 배당은 11%로 올라갑니다(소득세법 제17조 제3항, 법률 제21221호 부칙 제14조 경과조치). 2026년 귀속 종합소득세 기본세율(6~45%)과 2,000만원 기준금액은 그대로입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "출자공동사업자 배당과 비영업대금의 이익은 어떻게 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "출자공동사업자(공동사업에서 손익분배비율에 따라 배당을 받는 자)의 배당은 원천징수세율이 25%이고 금액과 관계없이 종합과세됩니다(소득세법 제17조 제1항 제8호, 제129조). 비영업대금의 이익(개인이 대여한 금전의 이자)도 원천징수세율이 25%라 일반 이자·배당(14%)과 세율이 다릅니다. 이 계산기는 일반 이자·배당(14%)만 계산하므로, 해당 소득이 있으면 금융소득에 14% 기준으로 넣지 말고 세무 상담으로 조정하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이 계산기가 반영하지 않는 것은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이 계산기는 이자·배당(국내·해외) 금융소득의 비교과세, 배당가산·배당세액공제, 외국납부세액공제, 그리고 2026년 건강보험료율(7.19%) 기준 피부양자 판정·보수 외 소득월액보험료·지역가입자 소득분을 추정합니다. 비영업대금의 이익(25%)·출자공동사업자 배당, 고배당기업 배당 분리과세 특례, ISA·연금계좌, 종합소득세 세액공제·감면(근로소득세액공제·자녀세액공제·연금계좌세액공제 등), 다른 종합소득의 기납부세액, 2027년 이후 배당가산율 11%, 재산분 건강보험료·각종 경감은 반영하지 않습니다. 참고용 모의 계산이며 세무·법률 자문이 아닙니다."
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+    .tool, .card { word-break: keep-all; }
+    h1, h2, h3, .hero .lead, .faq p, .card li, .card p { word-break: keep-all; overflow-wrap: break-word; }
+    [hidden] { display: none !important; }
+    .tool { background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow); margin-bottom:18px; }
+    .tool h2 { margin-top:0; }
+    .field { margin-bottom:16px; }
+    .field label.lbl { display:block; font-size:13px; font-weight:700; color:#374151; margin-bottom:6px; }
+    .hint { font-size:12px; color:var(--muted); margin-top:5px; line-height:1.55; }
+    .money { position:relative; }
+    .money input { width:100%; padding:12px 44px 12px 13px; border:1px solid #d1d5db; border-radius:11px; font-size:17px; font-weight:700; letter-spacing:-0.01em; }
+    .money .unit { position:absolute; right:13px; top:50%; transform:translateY(-50%); font-size:14px; color:var(--muted); font-weight:600; }
+    input[type="text"], input[type="number"], input[type="date"], select { width:100%; padding:11px 12px; border:1px solid #d1d5db; border-radius:11px; font-size:15px; background:#fff; color:var(--text); }
+    input:focus, select:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(29,78,216,.12); }
+    .grid2 { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; }    .grid3 { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; }
+    .grid4 { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:12px; }
+    @media (max-width:720px){ .grid2, .grid3, .grid4 { grid-template-columns:1fr; } }
+    @media (max-width:620px){ .grid4 { grid-template-columns:1fr 1fr; } }
+    .subhead { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:800; color:var(--primary-dark); margin:22px 0 12px; padding-top:16px; border-top:1px dashed var(--border); }
+    .subhead:first-of-type { margin-top:4px; padding-top:0; border-top:0; }
+    .subhead .no { width:22px; height:22px; border-radius:50%; background:var(--primary); color:#fff; font-size:12px; display:inline-flex; align-items:center; justify-content:center; flex:none; }
+    .result-hero { background:linear-gradient(135deg,#1e3a8a,#2563eb); color:#fff; border-radius:16px; padding:24px; margin-bottom:16px; }
+    .result-hero .cap { font-size:13px; opacity:.85; }
+    .result-hero .big { font-size:28px; font-weight:800; letter-spacing:-0.035em; line-height:1.25; margin:2px 0 6px; word-break:keep-all; }
+    .result-hero .sub { font-size:13.5px; opacity:.92; line-height:1.6; word-break:keep-all; }
+    .result-hero .mini { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-top:18px; }
+    .result-hero .mini div { background:rgba(255,255,255,.13); border-radius:11px; padding:10px 12px; }
+    .result-hero .mini .k { font-size:11.5px; opacity:.85; }
+    .result-hero .mini .v { font-size:15px; font-weight:800; margin-top:2px; }
+    @media (max-width:620px){ .result-hero .big { font-size:21px; } .result-hero .mini { grid-template-columns:1fr 1fr; } .result-hero .mini .v { font-size:13px; letter-spacing:-0.03em; } }
+    table.detail th:first-child, table.detail td:first-child { width:auto; }
+    table.detail td.num { text-align:right; font-weight:700; white-space:nowrap; }
+    table.detail { min-width:520px; }
+    .table-scroll { overflow-x:auto; }
+    @media (max-width:620px){
+      table th, table td { padding:9px 6px; font-size:12.5px; }
+      table.detail td.num { font-size:12px; }
+      .scroll-hint { display:block; }
+    }
+    .scroll-hint { display:none; font-size:12px; color:var(--muted); margin:-6px 0 10px; }
+    tr.total-row th, tr.total-row td { background:#f3f6fb; font-weight:800; }
+    .note-mini { font-size:12.5px; color:var(--muted); margin-top:12px; word-break:keep-all; }
+    .faq h3 { font-size:15.5px; margin:18px 0 5px; }
+    .faq p { font-size:14px; color:#4b5563; margin:0; }
+    .rel { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    @media (max-width:620px){ .rel { grid-template-columns:1fr; } }
+    .rel a { display:block; background:#fff; border:1px solid var(--border); border-radius:14px; padding:16px; }
+    .rel a:hover { border-color:#c7d5ee; text-decoration:none; }
+    .rel strong { display:block; font-size:15px; margin-bottom:3px; }
+    .rel span { font-size:13px; color:var(--muted); }
+    .disclaimer-box {
+      word-break: keep-all;
+      border:1px solid #f3d9a4; border-left:5px solid var(--warn); background:var(--warn-soft);
+      border-radius:0 12px 12px 0; padding:14px 16px; margin:0 0 18px; font-size:13.5px; color:#5b4a20;
+    }
+    .disclaimer-box strong { display:block; color:#8a5a06; font-size:14px; margin-bottom:3px; }
+    .disclaimer-box span { display:block; margin-top:6px; font-size:12.5px; color:#7a6a45; }
+    .badge { display:inline-block; font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:999px; background:#eef2ff; color:#3730a3; margin-left:6px; vertical-align:middle; }
+    .chips { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+    .hero .chips span { background:#fff; border:1px solid #c7d5ee; color:#1d4ed8; font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:999px; }
+    .stat-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:16px; }
+    @media (max-width:620px){ .stat-row { grid-template-columns:1fr 1fr; } }
+    .stat { background:#fff; border:1px solid var(--border); border-radius:12px; padding:12px 14px; }
+    .stat .k { font-size:11.5px; color:var(--muted); font-weight:700; }
+    .stat .v { font-size:16.5px; font-weight:800; margin-top:3px; letter-spacing:-0.02em; }
+    .stat .v.sm { font-size:14px; }
+    .btn-reset { margin-top:6px; border:1px solid #c7d5ee; background:#fff; color:var(--primary); font-size:12.5px; font-weight:700; padding:7px 13px; border-radius:999px; cursor:pointer; }
+    .btn-reset:hover { background:var(--primary-soft); }
+    .btn-preset { margin:6px 0 0 0; border:1px solid #c7d5ee; background:#fff; color:#1e3a8a; font-size:12.5px; font-weight:700; padding:7px 13px; border-radius:999px; cursor:pointer; }
+    .btn-preset:hover { background:var(--primary-soft); }
+    .btn-act { margin:12px 8px 0 0; border:1px solid var(--primary); background:var(--primary); color:#fff; font-size:13px; font-weight:700; padding:9px 15px; border-radius:10px; cursor:pointer; }
+    .btn-act.secondary { background:#fff; color:var(--primary); }
+    .btn-act:hover { opacity:.92; }
+    a, .formula { overflow-wrap:break-word; }
+    .src-list li { margin-bottom:8px; }
+    .formula { background:#f8fafc; border:1px solid var(--border); border-radius:11px; padding:12px 14px; font-size:13px; line-height:1.8; margin:0 0 14px; }
+    .ex-box { border:1px dashed #c7d5ee; border-radius:12px; padding:14px 16px; background:#fbfcff; margin:0 0 14px; }
+    .ex-box h3 { margin:0 0 6px; font-size:15px; }
+    .ex-box ul { margin:0; padding-left:18px; font-size:13.5px; line-height:1.75; }
+    .warn { border:1px solid #c7d5ee; background:#f8fafc; border-radius:12px; padding:14px 16px; font-size:13.5px; line-height:1.65; color:#374151; word-break:keep-all; }
+    .warn strong { font-size:14px; }
+    .preset-row { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:12px; }
+    .preset-row .lbl2 { font-size:12.5px; font-weight:700; color:var(--muted); }
+    .part-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-bottom:14px; }
+    @media (max-width:720px){ .part-grid { grid-template-columns:1fr; } }
+    .part-card { border:1px solid var(--border); border-radius:14px; padding:14px 16px; background:#fff; }
+    .part-card h3 { margin:0 0 4px; font-size:14px; }
+    .part-card .v { font-size:21px; font-weight:800; letter-spacing:-0.02em; }
+    .part-card .s { font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.5; }
+    .part-card.sum { border-color:#2563eb; background:#eff6ff; }
+    .part-card.sum .v { color:#1d4ed8; }
+    .part-card.a { border-top:4px solid #9ca3af; }
+    .part-card.b { border-top:4px solid #2563eb; }
+    .part-card.c { border-top:4px solid #0d9488; }
+    .cmp-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-bottom:12px; }
+    @media (max-width:720px){ .cmp-grid { grid-template-columns:1fr; } }
+    .cmp-card { border:1px solid var(--border); border-radius:14px; padding:14px 16px; background:#fff; }
+    .cmp-card h3 { margin:0 0 4px; font-size:14px; }
+    .cmp-card .v { font-size:20px; font-weight:800; letter-spacing:-0.02em; }
+    .cmp-card .s { font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.55; }
+    .cmp-card.hl { border-color:#2563eb; background:#eff6ff; }
+    #bracketTable tbody tr.on td { background:#e0ecff; color:#1d4ed8; font-weight:800; }
+    #bracketTable tbody tr.on td:first-child::before { content:"▶ "; font-size:11px; }
+    .health-hero { background:linear-gradient(135deg,#0f766e,#0d9488); color:#fff; border-radius:16px; padding:24px; margin-bottom:16px; }
+    .health-hero .cap { font-size:13px; opacity:.88; }
+    .health-hero .big { font-size:26px; font-weight:800; letter-spacing:-0.03em; line-height:1.3; margin:2px 0 6px; word-break:keep-all; }
+    .health-hero .sub { font-size:13.5px; opacity:.94; line-height:1.65; word-break:keep-all; }
+    @media (max-width:620px){ .health-hero .big { font-size:21px; } }
+    table.health th { white-space:nowrap; }
+    table.health td.hnote { font-size:12.5px; color:var(--muted); }
+    table.health { min-width:520px; }
+    @media print {
+      .site-header, .site-footer, .ad-slot, .rel, .books, .affiliate-disclosure, .preset-row, #resetBtn, .btn-act { display:none !important; }
+      body { background:#fff; }
+      .wrap { max-width:none; padding:0; }
+      .tool, .card { box-shadow:none; break-inside:avoid; }
+      .result-hero, .health-hero { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>희철리서치랩</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/financial-income-tax-calculator/" aria-current="page">금융소득종합과세</a>
+      <a href="/health-insurance-calculator/">건강보험료·피부양자</a>
+      <a href="/dividend-tax-tracker-extension/">배당금·2,000만원 확장</a>
+      <a href="/us-stock-tax-tracker-extension/">미국주식 양도세 확장</a>
+      <a href="/yearend-tax-calculator/">연말정산 환급액</a>
+      <a href="/pension-tax-credit-calculator/">연금저축·IRP 공제</a>
+      <a href="/salary-calculator/">연봉 실수령액</a>
+      <a href="/guide-may-tax-filing.html">5월 종합소득세 신고</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">2026년 귀속 · 소득세법 제14조·제17조·제55조·제56조·제57조·제62조·제129조 · 지방세법 제93조·제103조의13 · 국민건강보험법 제71조·시행령 제41조·시행규칙 제44조·별표 1의2 · 2026년 보험료율 7.19% · 기준일 2026-12-25 · 무료</span>
+    <h1>2026 금융소득종합과세 계산기 — 이자·배당 2,000만원 초과 추가세액 · 비교과세 · 건보 피부양자/소득월액 판정</h1>
+    <p class="lead">
+      이자·배당·해외 금융소득이 <strong>연 2,000만원</strong>을 넘을 때 <strong>실제로 추가 납부할 세액</strong>을 계산합니다.
+      <strong>비교과세</strong>(소득세법 제62조 제1호 종합과세 방식 vs 제2호 분리과세 방식 중 큰 금액),
+      <strong>배당가산 10%</strong>(2026년 지급분)·<strong>배당세액공제</strong>, <strong>외국납부세액공제</strong>(미국 배당 15%),
+      <strong>이미 낸 원천징수 15.4%</strong>와의 차이, 그리고 <strong>건강보험 피부양자 자격 판정</strong>과
+      <strong>직장가입자 보수 외 소득월액보험료</strong>(연 2,000만원 초과분 × 7.19%)·<strong>지역가입자 소득분</strong>까지 한 번에 보여 줍니다.
+    </p>
+    <div class="chips">
+      <span>종합과세 기준 2,000만원</span>
+      <span>원천징수 14% + 지방 1.4% = 15.4%</span>
+      <span>비교과세 제62조</span>
+      <span>배당가산 10% (2027년 11%)</span>
+      <span>기본세율 6~45%</span>
+      <span>해외 배당 외국납부세액공제</span>
+      <span>피부양자 2,000만원 · 재산 5.4억/9억</span>
+      <span>보수 외 소득월액 7.19%</span>
+      <span>이자·배당 1,000만원 기준</span>
+      <span>2026년 귀속</span>
+    </div>
+  </section>
+
+  <div class="disclaimer-box" role="note">
+    <strong>⚠ 참고용 모의 계산입니다 · 세무·법률 자문이 아닙니다</strong>
+    이 계산기는 <strong style="display:inline">2026년 12월 25일 기준</strong> 소득세법(제14조·제17조·제47조·제55조·제56조·제57조·제62조·제129조), 지방세법(제93조·제103조의13), 국민건강보험법(제69조·제71조·제73조)과 같은 법 시행령(제41조)·시행규칙(제44조·별표 1의2), 보건복지부고시 제2025-222호(월별 보험료 상한·하한), 2026년 건강보험료율 7.19%·장기요양보험료율 0.9448%를 반영한 추정치입니다.
+    <strong style="display:inline">실제 세액은 비영업대금의 이익(25%)·출자공동사업자 배당, 고배당기업 배당 분리과세 특례, ISA·연금계좌, 세액공제·감면, 다른 소득의 기납부세액, 2027년 이후 배당가산율(11%), 재산분 건강보험료·각종 경감 등에 따라 달라질 수 있습니다.</strong>
+    <span>신고 전에 국세청 홈택스·관할 세무서와 국민건강보험공단(1577-1000)의 최신 안내를 확인하세요.</span>
+  </div>
+
+  <div class="ad-slot">광고 영역 (상단)</div>
+
+  <div class="stat-row">
+    <div class="stat"><div class="k">금융소득종합과세 기준금액</div><div class="v">2,000만원</div></div>
+    <div class="stat"><div class="k">원천징수세율 (소득세 + 지방소득세)</div><div class="v">14% + 1.4%</div></div>
+    <div class="stat"><div class="k">배당가산율 (2026년 지급분 / 2027년~)</div><div class="v sm">10% / 11%</div></div>
+    <div class="stat"><div class="k">건강보험료율 · 장기요양 (2026년)</div><div class="v sm">7.19% · 13.14%</div></div>
+  </div>
+
+  <!-- ① 금융소득종합과세 계산 -->
+  <section class="tool" id="tool-tax">
+    <h2 style="margin-top:0"><span class="badge">①</span> 금융소득종합과세 계산 — 금융소득 입력 → 비교과세 → 추가 납부 예상세액</h2>
+
+    <div class="preset-row">
+      <span class="lbl2">예시 불러오기:</span>
+      <button type="button" class="btn-preset" data-preset="p1">① 배당 3,000만 (다른 소득 0)</button>
+      <button type="button" class="btn-preset" data-preset="p2">② 배당 3,000만 + 다른 소득 5,000만</button>
+      <button type="button" class="btn-preset" data-preset="p3">③ 이자 1,000만 + 배당 1,500만 + 다른 소득 8,000만</button>
+      <button type="button" class="btn-preset" data-preset="p4">④ 이자 5,000만 + 다른 소득 2,000만</button>
+      <button type="button" class="btn-preset" data-preset="p5">⑤ 이자 2,000만 정확히 (기준 이하)</button>
+      <button type="button" class="btn-preset" data-preset="p6">⑥ 이자 2,000만 + 1원 (초과·비교과세)</button>
+      <button type="button" class="btn-preset" data-preset="p7">⑦ 해외 배당 3,000만 (미국 15% 원천징수)</button>
+      <button type="button" class="btn-preset" data-preset="p8">⑧ 직장가입자 이자 1,500만 + 배당 1,000만</button>
+      <button type="button" class="btn-preset" data-preset="p9">⑨ 피부양자 이자 1,100만 + 배당 1,000만 (탈락)</button>
+      <button type="button" class="btn-preset" data-preset="p10">⑩ 배당 5,000만 + 다른 소득 1억 (35% 구간)</button>
+      <button type="button" class="btn-preset" data-preset="p11">⑪ 피부양자 이자 900만 · 재산 6억 (유지)</button>
+      <button type="button" class="btn-reset" id="resetBtn">초기 예시로 되돌리기</button>
+    </div>
+
+    <div class="subhead"><span class="no">1</span> 금융소득 (2026년 귀속 — 세전·원화 금액)</div>
+    <div class="grid2">
+      <div class="field">
+        <label class="lbl" for="interest">국내 이자소득 (예적금·채권·CMA·발행어음 등)</label>
+        <div class="money"><input id="interest" type="text" inputmode="numeric" value="0" /><span class="unit">원</span></div>
+        <p class="hint">이자 지급 시 14%+1.4%가 원천징수된 세전 이자입니다. 비과세·분리과세 소득(ISA, 비과세종합저축 등)은 넣지 않습니다.</p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="divGU">국내 배당소득 — 배당가산(10%) 대상 (내국법인 배당·국내 주식배당)</label>
+        <div class="money"><input id="divGU" type="text" inputmode="numeric" value="30,000,000" /><span class="unit">원</span></div>
+        <p class="hint">2,000만원 초과분 중 이 금액에 해당하는 몫에 10%를 더하고(배당가산) 같은 금액을 세액에서 뺍니다(배당세액공제).</p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="divNoGU">국내 배당소득 — 배당가산 비대상 (집합투자기구 이익·리츠 배당 등)</label>
+        <div class="money"><input id="divNoGU" type="text" inputmode="numeric" value="0" /><span class="unit">원</span></div>
+        <p class="hint">국내 증권사가 해외주식 배당을 대리 지급하며 14% 원천징수한 경우(현지세 차감)도 이 칸에 넣습니다.</p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="foreign">해외 이자·배당소득 (국내 원천징수 없이 현지 수령 · 원화 환산)</label>
+        <div class="money"><input id="foreign" type="text" inputmode="numeric" value="0" /><span class="unit">원</span></div>
+        <p class="hint">해외 계좌·현지 수령분입니다. 국내에서 원천징수되지 않았으므로 2,000만원 이하라도 종합과세 대상이 됩니다. 원화 환산은 수령일(또는 신고 시) 기준 환율로 하세요.</p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="foreignRate">해외 원천징수세율 (%) — 외국납부세액공제 계산용</label>
+        <input id="foreignRate" type="number" min="0" max="40" step="0.1" value="15" />
+        <p class="hint">미국 배당은 한·미 조세조약 제12조 제2항에 따라 보통 15%를 미국에서 원천징수합니다. 해외 원천징수가 없으면 0으로 두세요.</p>
+      </div>
+    </div>
+
+    <div class="subhead"><span class="no">2</span> 다른 종합소득 (근로·사업·연금·기타) — 금융소득 합산·비교과세용</div>
+    <div class="grid2">
+      <div class="field">
+        <label class="lbl" for="mode">입력 방식</label>
+        <select id="mode">
+          <option value="direct" selected>직접 입력 (다른 종합소득금액·종합소득공제 직접 입력)</option>
+          <option value="simple">간편 모드 (직장인 — 연간 총급여·부양가족 수)</option>
+        </select>
+        <p class="hint">간편 모드는 총급여에서 근로소득공제(소득세법 제47조)를 자동 계산하고, 종합소득공제는 기본공제 1인당 150만원만 반영합니다.</p>
+      </div>
+      <div class="field" id="directWrap">
+        <label class="lbl" for="other">다른 종합소득금액 (근로소득금액·사업소득금액·연금소득금액·기타소득금액 합계)</label>
+        <div class="money"><input id="other" type="text" inputmode="numeric" value="50,000,000" /><span class="unit">원</span></div>
+        <p class="hint">근로소득금액 = 총급여 − 근로소득공제. 직장가입자라면 근로소득(보수)은 제외하고 사업·연금·기타 소득만 넣습니다(근로소득은 종합소득세 계산에만 반영).</p>
+      </div>
+      <div class="field" id="simpleWrap" hidden>
+        <label class="lbl" for="grossSalary">연간 총급여 (비과세 제외)</label>
+        <div class="money"><input id="grossSalary" type="text" inputmode="numeric" value="50,000,000" /><span class="unit">원</span></div>
+        <p class="hint">근로소득공제 자동 계산: 500만 이하 70% · 1,500만까지 40% · 4,500만까지 15% · 1억까지 5% · 1억 초과 2% (한도 2,000만원).</p>
+      </div>
+      <div class="field" id="familyWrap" hidden>
+        <label class="lbl" for="familyCount">부양가족 수 (본인 포함 · 기본공제 1인당 150만원)</label>
+        <input id="familyCount" type="number" min="1" max="20" step="1" value="1" />
+        <p class="hint">기본공제만 반영합니다(경로우대·장애인·부녀자·한부모 추가공제, 연금보험료공제·특별소득공제·세액공제 제외).</p>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="field" id="deductWrap">
+        <label class="lbl" for="deduct">종합소득공제 합계 (기본공제·연금보험료공제·특별소득공제·그 밖의 소득공제)</label>
+        <div class="money"><input id="deduct" type="text" inputmode="numeric" value="0" /><span class="unit">원</span></div>
+        <p class="hint">종합소득금액에서 빼는 공제액 합계입니다. 모르면 간편 모드를 쓰거나 0으로 두고 결과를 참고용으로 보세요.</p>
+      </div>
+      <div class="field" id="healthKindWrap">
+        <label class="lbl" for="healthOtherKind">다른 종합소득의 종류 (건강보험 소득월액 평가용)</label>
+        <select id="healthOtherKind">
+          <option value="full" selected>사업·기타소득 (보험료에 100% 반영)</option>
+          <option value="half">근로·연금소득 (보험료에 50% 반영)</option>
+        </select>
+        <p class="hint">소득세 계산에는 영향이 없고, 건강보험 보수 외 소득월액·지역 소득월액의 평가율에만 쓰입니다.</p>
+      </div>
+    </div>
+
+    <div class="subhead"><span class="no">3</span> 건강보험 가입유형</div>
+    <div class="grid2">
+      <div class="field">
+        <label class="lbl" for="insurance">가입유형</label>
+        <select id="insurance">
+          <option value="employee" selected>직장가입자 (보수 외 소득월액보험료)</option>
+          <option value="dependent">피부양자 (자격 요건 판정)</option>
+          <option value="regional">지역가입자 (소득분 보험료)</option>
+        </select>
+        <p class="hint">직장가입자는 보수 외 소득(이자·배당 1,000만원 초과 시 전액 + 사업·기타 100%, 근로·연금 50%)이 연 2,000만원을 넘으면 보험료가 별도로 붙습니다.</p>
+      </div>
+      <div class="field" id="propertyWrap" hidden>
+        <label class="lbl" for="propertyTaxBase">재산세 과세표준 합계 (토지·건축물·주택·선박·항공기 · 피부양자 재산요건)</label>
+        <div class="money"><input id="propertyTaxBase" type="text" inputmode="numeric" value="0" /><span class="unit">원</span></div>
+        <p class="hint">시세·공시가격이 아닌 재산세 과세표준 합계입니다. 5.4억원 이하 → 소득 2,000만원 이하, 5.4억 초과~9억 이하 → 소득 1,000만원 이하, 9억 초과 → 탈락.</p>
+      </div>
+    </div>
+
+    <div class="result-hero" id="resHero">
+      <div class="cap" id="resCap">금융소득종합과세 추가 납부 예상세액 (소득세 + 지방소득세)</div>
+      <div class="big" id="resBig">—</div>
+      <div class="sub" id="resSub"></div>
+      <div class="mini">
+        <div><div class="k">총 금융소득 (배당가산 전)</div><div class="v" id="miniGross">—</div></div>
+        <div><div class="k">금융소득 최종 부담 (세금)</div><div class="v" id="miniBurden">—</div></div>        <div><div class="k">비교과세 적용 방식</div><div class="v" id="miniMethod">—</div></div>
+        <div><div class="k">한계세율</div><div class="v" id="miniMarginal">—</div></div>
+      </div>
+    </div>
+
+    <div class="warn" id="resMsg" style="margin-top:6px"></div>
+
+    <h3>분리과세 vs 종합과세 — 추가 납부 예상세액</h3>
+    <div class="part-grid">
+      <div class="part-card a">
+        <h3>① 분리과세 — 원천징수 15.4%</h3>
+        <div class="v" id="cardA_total">—</div>
+        <div class="s" id="cardA_sub"></div>
+      </div>
+      <div class="part-card b">
+        <h3>② 종합과세 최종 부담 (금융소득 몫)</h3>
+        <div class="v" id="cardB_total">—</div>
+        <div class="s" id="cardB_sub"></div>
+      </div>
+      <div class="part-card c sum" id="cardC">
+        <h3>③ 추가 납부 예상세액 (소득세+지방세)</h3>
+        <div class="v" id="cardC_total">—</div>
+        <div class="s" id="cardC_sub"></div>
+      </div>
+    </div>
+    <p class="note-mini">※ ③ 추가 납부 예상세액 = ② 종합과세 최종 부담 − ① 이미 원천징수된 세금(15.4%). 다른 종합소득은 별도로 정산(연말정산·종합소득세 신고)되었다고 보고 금융소득 때문에 늘어나는 몫만 계산합니다. 해외 원천징수세액은 외국납부세액공제로 반영합니다.</p>
+
+    <h3>비교과세 계산 구조 (소득세법 제62조 — 두 방식 중 큰 금액)</h3>
+    <div class="cmp-grid">
+      <div class="cmp-card">
+        <h3>① 종합과세 방식 (제62조 제1호)</h3>
+        <div class="v" id="cmpA">—</div>
+        <div class="s" id="cmpA_sub"></div>
+      </div>
+      <div class="cmp-card">
+        <h3>② 분리과세 방식 (제62조 제2호)</h3>
+        <div class="v" id="cmpB">—</div>
+        <div class="s" id="cmpB_sub"></div>
+      </div>
+      <div class="cmp-card hl">
+        <h3>적용 산출세액 (①·② 중 큰 금액)</h3>
+        <div class="v" id="cmpBig">—</div>
+        <div class="s" id="cmpBig_sub"></div>
+      </div>
+    </div>
+    <div class="cmp-grid">
+      <div class="cmp-card">
+        <h3>배당세액공제</h3>
+        <div class="v" id="cmpCredit">—</div>
+        <div class="s" id="cmpCredit_sub"></div>
+      </div>
+      <div class="cmp-card">
+        <h3>외국납부세액공제</h3>
+        <div class="v" id="cmpForeign">—</div>
+        <div class="s" id="cmpForeign_sub"></div>
+      </div>
+      <div class="cmp-card">
+        <h3>최종 소득세 산출세액</h3>
+        <div class="v" id="cmpFinal">—</div>
+        <div class="s" id="cmpFinal_sub"></div>
+      </div>
+    </div>
+
+    <h3>계산 내역</h3>
+    <span class="scroll-hint">← 표를 좌우로 밀면 전체 열이 보입니다.</span>
+    <div class="table-scroll">
+      <table class="detail">
+        <thead><tr><th>구분</th><th style="text-align:right">금액 · 내용</th></tr></thead>
+        <tbody id="detailBody"></tbody>
+      </table>
+    </div>
+    <button type="button" class="btn-act" id="printBtn">인쇄 / PDF로 저장</button>
+    <button type="button" class="btn-act secondary" id="csvBtn">CSV 저장</button>
+    <p class="note-mini">
+      ※ 비교과세 산출세액 = Max[ ① (2,000만원 초과 금융소득 + 다른 종합소득금액 − 종합소득공제) × 기본세율 + 2,000만원 × 14%, ② 금융소득(배당가산 전) × 14% + (다른 종합소득금액 − 종합소득공제) × 기본세율 ].
+      여기서 배당세액공제(가산액 한도)와 외국납부세액공제를 빼고, 이미 원천징수된 세액(15.4%)을 차감합니다. 원 미만 절사 차이로 ±1원 차이가 있을 수 있습니다.
+    </p>
+  </section>
+
+  <!-- ② 건강보험 영향 -->
+  <section class="tool" id="tool-health">
+    <h2 style="margin-top:0"><span class="badge">②</span> 건강보험 영향 — 피부양자 자격 판정 · 직장가입자 보수 외 소득월액보험료 · 지역가입자 소득분</h2>
+    <p class="lead" style="font-size:14px;margin-top:0">2026년 건강보험료율 <strong>7.19%</strong>, 장기요양보험료율 <strong>0.9448%</strong>(건강보험료의 13.14%), 소득월액보험료·지역 월별 보험료 상한 <strong>4,591,740원</strong>·하한 20,160원 기준입니다. 위에서 고른 가입유형과 금융소득이 그대로 반영됩니다.</p>
+
+    <div class="health-hero" id="healthHero">
+      <div class="cap" id="healthCap">건강보험 영향</div>
+      <div class="big" id="healthBig">—</div>
+      <div class="sub" id="healthSub"></div>
+    </div>
+
+    <span class="scroll-hint">← 표를 좌우로 밀면 전체 열이 보입니다.</span>
+    <div class="table-scroll">
+      <table class="health">
+        <thead><tr><th>항목</th><th>금액 · 판정</th><th>계산 기준</th></tr></thead>
+        <tbody id="healthBody"></tbody>
+      </table>
+    </div>
+    <p class="note-mini">
+      ※ 국민건강보험법 제69조 제4항·제71조·제73조, 시행령 제41조(소득월액·2,000만원 공제·자료 반영시기), 시행규칙 제44조(1,000만원 이하 분리과세 금융소득 미합산, 근로·연금 50%), 시행규칙 별표 1의2(피부양자 소득·재산요건), 보건복지부고시 제2025-222호(2026년 상한·하한)와 국민건강보험공단 안내를 반영했습니다. 재산분 보험료·소득월액 조정·각종 경감은 별도입니다.
+    </p>
+  </section>
+
+  <div class="ad-slot">광고 영역 (중단)</div>
+
+  <h2>2026년 종합소득세 기본세율표 — 현재 입력의 과세표준 구간 자동 강조</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table id="bracketTable">
+        <thead><tr><th>과세표준</th><th>세율</th><th>누진공제</th><th>산출세액 계산식</th></tr></thead>
+        <tbody>
+          <tr data-hl="b0"><td>1,400만원 이하</td><td>6%</td><td>0원</td><td>과세표준 × 6%</td></tr>
+          <tr data-hl="b1"><td>1,400만원 초과~5,000만원 이하</td><td>15%</td><td>126만원</td><td>과세표준 × 15% − 126만원</td></tr>
+          <tr data-hl="b2"><td>5,000만원 초과~8,800만원 이하</td><td>24%</td><td>576만원</td><td>과세표준 × 24% − 576만원</td></tr>
+          <tr data-hl="b3"><td>8,800만원 초과~1억 5,000만원 이하</td><td>35%</td><td>1,544만원</td><td>과세표준 × 35% − 1,544만원</td></tr>
+          <tr data-hl="b4"><td>1억 5,000만원 초과~3억원 이하</td><td>38%</td><td>1,994만원</td><td>과세표준 × 38% − 1,994만원</td></tr>
+          <tr data-hl="b5"><td>3억원 초과~5억원 이하</td><td>40%</td><td>2,594만원</td><td>과세표준 × 40% − 2,594만원</td></tr>
+          <tr data-hl="b6"><td>5억원 초과~10억원 이하</td><td>42%</td><td>3,594만원</td><td>과세표준 × 42% − 3,594만원</td></tr>
+          <tr data-hl="b7"><td>10억원 초과</td><td>45%</td><td>6,594만원</td><td>과세표준 × 45% − 6,594만원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">※ 소득세법 제55조(2023년 이후 동일, 2026년 7월 1일 시행 법률 제21221호)와 국세청 기본세율표. 강조 행은 '초과 금융소득 + 다른 종합소득금액 − 종합소득공제' 과세표준이 속한 구간입니다(비교과세 제2호가 채택되면 14%가 한계세율).</p>
+  </div>
+
+  <h2>2026년 금융소득종합과세·건강보험 기준값 한눈에 보기</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>항목</th><th>2026년 12월 25일 기준</th><th>근거</th></tr></thead>
+        <tbody>
+          <tr><td>종합과세 기준금액</td><td>이자·배당 등 금융소득 합계 <strong>연 2,000만원 초과</strong> (초과분을 다른 종합소득과 합산) · 판정은 배당가산 전 금액</td><td>소득세법 제14조 제3항 제6호·제4항, 제62조</td></tr>
+          <tr><td>원천징수세율</td><td>이자·배당 <strong>14%</strong> + 개인지방소득세 <strong>1.4%</strong> = 15.4% (비영업대금 이익·출자공동사업자 배당은 25%)</td><td>소득세법 제129조 제1항, 지방세법 제103조의13</td></tr>
+          <tr><td>비교과세</td><td>제1호(종합과세 방식)와 제2호(분리과세 방식) 중 <strong>큰 금액</strong> = 산출세액. 제2호는 배당가산 전 금융소득 × 14% + 다른 소득 산출세액</td><td>소득세법 제62조, 지방세법 제93조 제2항</td></tr>
+          <tr><td>배당가산(Gross-up)</td><td>2,000만원 초과분 중 가산 대상 배당에 <strong>10%</strong>(2026년 12월 31일 이전 지급분) · <strong>11%</strong>(2027년 1월 1일 이후 지급분). 이자 → 비가산 배당 → 가산 배당 순으로 초과분 배분</td><td>소득세법 제17조 제3항, 시행령 제116조의2, 법률 제21221호 부칙 제14조</td></tr>
+          <tr><td>배당세액공제</td><td>배당가산액 한도. 공제액 = min(배당가산액, 종합소득 산출세액 − 분리과세 방식 세액)</td><td>소득세법 제56조</td></tr>
+          <tr><td>외국납부세액공제</td><td>해외에서 낸 세금(미국 배당 15%)을 산출세액 한도(산출세액 × 국외소득 ÷ 종합소득금액) 내에서 공제</td><td>소득세법 제57조, 한·미 조세조약 제12조 제2항</td></tr>
+          <tr><td>기본세율</td><td>종합소득세 6%~45% 8구간(위 기본세율표)</td><td>소득세법 제55조</td></tr>
+          <tr><td>개인지방소득세</td><td>소득세액의 <strong>10%</strong> (비교과세도 같은 구조)</td><td>지방세법 제93조</td></tr>
+          <tr><td>해외주식 양도차익</td><td>금융소득종합과세 <strong>제외</strong> — 양도소득세(연 250만원 공제, 기본세율, 다음 해 5월 확정신고)</td><td>소득세법 제94조, 국세청 「해외주식과 세금」</td></tr>
+          <tr><td>신고기한</td><td>다음 해 <strong>5월 1일~5월 31일</strong>(성실신고확인대상자 6월 30일) · 홈택스 또는 관할 세무서</td><td>소득세법 제70조·제73조</td></tr>
+          <tr><td>피부양자 소득요건</td><td>이자·배당·사업·근로·연금·기타소득 합계 <strong>연 2,000만원 이하</strong> · 사업소득 원칙 불가 · 기혼자는 부부 모두</td><td>시행규칙 별표 1의2 제1호</td></tr>
+          <tr><td>피부양자 재산요건</td><td>재산세 과표 합계 <strong>5.4억원 이하</strong>, 또는 <strong>5.4억 초과~9억원 이하 &amp; 소득 1,000만원 이하</strong> · 9억원 초과 탈락</td><td>시행규칙 별표 1의2 제2호</td></tr>
+          <tr><td>직장가입자 보수 외 소득</td><td>연간 <strong>2,000만원 초과</strong> 시 (초과분 ÷ 12) × 평가율 × <strong>7.19%</strong> 전액 본인 부담 + 장기요양 13.14% · 월 상한 4,591,740원</td><td>국민건강보험법 제69조 제4항·제71조, 시행령 제41조, 고시 제2025-222호</td></tr>
+          <tr><td>분리과세 금융소득 1,000만원 기준</td><td>원천징수된 이자·배당 합계 <strong>1,000만원 이하</strong> → 보험료 소득월액에 미합산 · <strong>초과 → 전액 합산</strong> (근로·연금은 50%)</td><td>시행규칙 제44조 제1항</td></tr>
+          <tr><td>2026년 건강보험료율</td><td>건강보험료율 <strong>7.19%</strong> · 장기요양보험료율 <strong>0.9448%</strong>(건강보험료의 13.14%) · 재산점수당 211.5원</td><td>시행령 제44조, 노인장기요양보험법 시행령 제4조, 공단 안내(2025.12.26)</td></tr>
+          <tr><td>보험료 상한·하한</td><td>보수월액보험료 상한 9,183,480원 / 보수 외 소득월액보험료·지역 월 보험료 상한 <strong>4,591,740원</strong> / 하한 20,160원</td><td>보건복지부고시 제2025-222호(시행 2026.1.1)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2>배당가산·배당세액공제 대상 구분</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>배당 종류</th><th>배당가산(10%)</th><th>배당세액공제</th><th>비고</th></tr></thead>
+        <tbody>
+          <tr><td>내국법인 배당·국내 상장주식 배당·법인으로 보는 단체 배당</td><td><strong>대상</strong></td><td><strong>대상</strong></td><td>2,000만원 초과분 중 가산 대상 배당에만 적용</td></tr>
+          <tr><td>의제배당(일부 제외), 법인세법상 배당처분 금액, 경영참여형 사모펀드 배당</td><td>대상</td><td>대상</td><td>자기주식 소각이익 자본전입 등 일부 의제배당은 제외</td></tr>
+          <tr><td>외국법인 배당(해외주식 배당)</td><td>비대상</td><td>비대상</td><td>외국납부세액공제(제57조)로 이중과세 조정</td></tr>
+          <tr><td>집합투자기구(펀드·ETF) 이익·리츠 배당 등</td><td>비대상(일부 제외)</td><td>비대상</td><td>국내 상장주식 배당과 구분해 입력</td></tr>
+          <tr><td>출자공동사업자 배당(25% 원천징수)</td><td>비대상</td><td>비대상</td><td>2,000만원 이하라도 종합과세 — 이 계산기 범위 밖</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">※ 소득세법 제17조 제3항·시행령 제27조의3, 국세청 「금융소득 종합과세 해설」 기준. 실제 가산 대상 여부는 배당 지급 명세와 세무 상담으로 확인하세요.</p>
+  </div>
+
+  <h2>금융소득종합과세 계산식 · 예시</h2>
+  <div class="card">
+    <div class="formula">
+      금융소득 = 국내 이자 + 국내 배당 + 해외 이자·배당 (비과세·분리과세 제외, 배당가산 전)<br>
+      종합과세 대상 = 금융소득 &gt; 20,000,000원 (또는 해외 금융소득이 원천징수 없이 수령되어 1원이라도 있는 경우)<br>
+      배당가산액 = 2,000만원 초과분 중 가산 대상 배당 × 10% (2026년 지급분) · 2027년 지급분부터 11%<br>
+      비교과세 산출세액 = Max[ ① (초과 금융소득 + 배당가산액 + 다른 종합소득금액 − 종합소득공제) × 기본세율 + 2,000만원 × 14%, ② 금융소득 × 14% + (다른 종합소득금액 − 종합소득공제) × 기본세율 ]<br>
+      최종 소득세 = 비교과세 산출세액 − 배당세액공제(가산액 한도) − 외국납부세액공제 → 지방소득세 = 소득세 × 10%<br>
+      추가 납부 = (금융소득 몫 최종 부담 − 이미 원천징수된 세액 15.4%) · 다른 종합소득의 기납부세액은 이미 정산된 것으로 봄
+    </div>
+
+    <div class="ex-box">
+      <h3>예시 1 — 국내 배당 3,000만원 · 다른 소득 없음 (프리셋 ①) → 추가 납부 0원</h3>
+      <ul>
+        <li>금융소득 30,000,000원 &gt; 20,000,000원 → 종합과세 대상 · 배당가산액 = (3,000만 − 2,000만) × 10% = <strong>1,000,000원</strong></li>
+        <li>① 종합과세 방식 = (1,100만 × 6%) + 2,000만 × 14% = 660,000 + 2,800,000 = <strong>3,460,000원</strong></li>
+        <li>② 분리과세 방식 = 3,000만 × 14% = <strong>4,200,000원</strong> → 큰 금액 4,200,000원 채택 · 배당세액공제 = min(1,000,000, 4,200,000 − 4,200,000) = <strong>0원</strong></li>
+        <li>금융소득 최종 부담 4,620,000원(소득세 4,200,000 + 지방 420,000) = 이미 원천징수된 4,620,000원 → <strong>추가 납부 0원</strong> (실효세율 15.4%)</li>
+      </ul>
+    </div>
+
+    <div class="ex-box">
+      <h3>예시 2 — 국내 배당 3,000만원 + 다른 종합소득금액 5,000만원 (프리셋 ②) → 추가 납부 264,000원</h3>
+      <ul>
+        <li>배당가산액 1,000,000원 → 종합과세 금융소득 31,000,000원</li>
+        <li>① 종합과세 방식 = (1,100만 + 5,000만 = 6,100만) × 24% − 576만 + 280만 = 8,880,000 + 2,800,000 = <strong>11,680,000원</strong></li>
+        <li>② 분리과세 방식 = 3,000만 × 14% + 5,000만 × 15% − 126만 = 4,200,000 + 6,240,000 = <strong>10,440,000원</strong> → ① 채택</li>
+        <li>배당세액공제 = min(1,000,000, 11,680,000 − 10,440,000 = 1,240,000) = <strong>1,000,000원</strong> → 최종 산출세액 10,680,000원</li>
+        <li>금융소득 몫 소득세 = 10,680,000 − 6,240,000 = 4,440,000원 + 지방 444,000원 = 4,884,000원 → 원천징수 4,620,000원 차감 → <strong>소득세 240,000원 + 지방소득세 24,000원 = 264,000원</strong> (한계세율 24%)</li>
+      </ul>
+    </div>
+
+    <div class="ex-box">
+      <h3>예시 3 — 국내 이자 1,000만원 + 배당 1,500만원 + 다른 종합소득금액 8,000만원 (프리셋 ③) → 추가 납부 132,000원</h3>
+      <ul>
+        <li>금융소득 25,000,000원 · 이자 1,000만원이 먼저 2,000만원을 채우고 배당 1,000만원까지 채움 → 초과분 500만원 → 배당가산액 <strong>500,000원</strong></li>
+        <li>① 종합과세 방식 = (550만 + 8,000만 = 8,550만) × 24% − 576만 + 280만 = 14,760,000 + 2,800,000 = <strong>17,560,000원</strong></li>
+        <li>② 분리과세 방식 = 2,500만 × 14% + (8,000만 × 24% − 576만) = 3,500,000 + 13,440,000 = <strong>16,940,000원</strong> → ① 채택 · 배당세액공제 500,000원 → 17,060,000원</li>
+        <li>금융소득 몫 소득세 3,620,000 + 지방 362,000 = 3,982,000원 − 원천징수 3,850,000원 → <strong>소득세 120,000원 + 지방 12,000원 = 132,000원</strong></li>
+      </ul>
+    </div>
+
+    <div class="ex-box">
+      <h3>예시 4 — 국내 이자 5,000만원 + 다른 종합소득금액 2,000만원 (프리셋 ④) → 추가 납부 330,000원</h3>
+      <ul>
+        <li>이자는 배당가산 대상이 아니므로 가산 0원 · 초과분 3,000만원 + 다른 소득 2,000만원 = 5,000만원</li>
+        <li>① = 5,000만 × 15% − 126만 + 280만 = 6,240,000 + 2,800,000 = <strong>9,040,000원</strong> · ② = 5,000만 × 14% + (2,000만 × 15% − 126만) = 7,000,000 + 1,740,000 = <strong>8,740,000원</strong> → ① 채택</li>
+        <li>금융소득 몫 소득세 7,300,000 + 지방 730,000 = 8,030,000원 − 원천징수 7,700,000원 → <strong>330,000원</strong> (한계세율 15%, 실효세율 16.06%)</li>
+      </ul>
+    </div>
+
+    <div class="ex-box">
+      <h3>예시 5 — 국내 이자 2,000만원 정확히 (프리셋 ⑤) vs 2,000만원 + 1원 (프리셋 ⑥)</h3>
+      <ul>
+        <li>2,000만원 정확히: 기준금액 이하 → 종합과세 대상 아님 · 원천징수 2,000만 × 15.4% = <strong>3,080,000원</strong>으로 종결 · 추가 0원</li>
+        <li>2,000만원 + 1원: 종합과세 대상이지만 ① = 1원 × 6% + 280만 = 2,800,000원, ② = 20,000,001 × 14% = 2,800,000원 → ② 채택 → 추가 납부 <strong>0원</strong> (비교과세 하한)</li>
+      </ul>
+    </div>
+
+    <div class="ex-box">
+      <h3>예시 6 — 해외 배당 3,000만원 · 미국 원천징수 15% (프리셋 ⑦) → 국내 추가 납부 0원</h3>
+      <ul>
+        <li>해외 배당은 국내 원천징수가 없어 2,000만원 이하라도 종합과세 대상 · 배당가산 비대상 → 가산 0원</li>
+        <li>① = (1,000만 × 6%) + 280만 = 3,400,000원 · ② = 3,000만 × 14% = <strong>4,200,000원</strong> 채택</li>
+        <li>미국 원천징수 4,500,000원 → 외국납부세액공제 한도(4,200,000 × 3,000만 ÷ 3,000만) = 4,200,000원 → 최종 소득세 <strong>0원</strong> · 국내 추가 납부 0원</li>
+      </ul>
+    </div>
+
+    <div class="ex-box">
+      <h3>예시 7 — 직장가입자 · 이자 1,500만원 + 배당 1,000만원 (프리셋 ⑧) → 세금 추가 0원 · 건보료 월 33,888원</h3>
+      <ul>
+        <li>금융소득 25,000,000원 · 배당가산액 500,000원 · ① 3,130,000원 vs ② 3,500,000원 → ② 채택 → 추가 납부 <strong>0원</strong></li>
+        <li>직장가입자 보수 외 소득: 이자·배당 2,500만원(1,000만원 초과 → 전액 반영) &gt; 2,000만원 → (2,500만 − 2,000만) ÷ 12 = 416,666원 × 7.19% = <strong>29,958원</strong> + 장기요양 3,930원 = 월 <strong>33,888원</strong> (연 406,656원)</li>
+      </ul>
+    </div>
+
+    <div class="ex-box">
+      <h3>예시 8 — 피부양자 · 이자 1,100만원 + 배당 1,000만원 · 재산세 과표 3억원 (프리셋 ⑨) → 탈락 주의</h3>
+      <ul>
+        <li>합산소득 21,000,000원 &gt; 2,000만원 → <strong>피부양자 탈락</strong> → 지역가입자 전환</li>
+        <li>지역가입자 소득분: 이자·배당 2,100만원(1,000만원 초과 → 전액) ÷ 12 = 소득월액 1,750,000원 × 7.19% = <strong>125,825원</strong> + 장기요양 16,530원 = 월 <strong>142,355원</strong> (연 1,708,260원 · 재산분 별도)</li>
+        <li>소득세는 비교과세 ② 2,940,000원 = 원천징수 3,234,000원 → 추가 납부 0원</li>
+      </ul>
+    </div>
+
+    <div class="ex-box">
+      <h3>예시 9 — 국내 배당 5,000만원 + 다른 종합소득금액 1억원 (프리셋 ⑩) → 추가 납부 4,785,000원</h3>
+      <ul>
+        <li>배당가산액 = 3,000만 × 10% = <strong>3,000,000원</strong> → 종합과세 금융소득 53,000,000원</li>
+        <li>① = (3,300만 + 1억 = 1억 3,300만) × 35% − 1,544만 + 280만 = 31,110,000 + 2,800,000 = <strong>33,910,000원</strong> · ② = 5,000만 × 14% + (1억 × 35% − 1,544만) = 7,000,000 + 19,560,000 = <strong>26,560,000원</strong></li>
+        <li>배당세액공제 = min(3,000,000, 33,910,000 − 26,560,000) = <strong>3,000,000원</strong> (전액) → 최종 산출세액 30,910,000원</li>
+        <li>금융소득 몫 소득세 11,350,000 + 지방 1,135,000 = 12,485,000원 − 원천징수 7,700,000원 → <strong>4,785,000원</strong> (한계세율 35%, 실효세율 24.97%)</li>
+      </ul>
+    </div>
+
+    <div class="ex-box">
+      <h3>예시 10 — 피부양자 · 이자 900만원 · 재산세 과표 6억원 (프리셋 ⑪) → 유지</h3>
+      <ul>
+        <li>재산세 과표 6억원은 5.4억원 초과~9억원 이하 구간 → 소득 1,000만원 이하이면 유지 · 합산소득 9,000,000원 ≤ 1,000만원 → <strong>유지</strong></li>
+        <li>같은 재산에서 이자·배당이 10,000,001원이 되면 1,000만원 초과로 <strong>탈락</strong>합니다.</li>
+      </ul>
+    </div>
+    <p class="note-mini">※ 모든 예시는 위 계산기 프리셋과 같은 값입니다. 원 미만 절사·원천징수 지급 건별 끝수 버림 차이로 ±1~수십 원 차이가 있을 수 있습니다.</p>
+  </div>
+
+  <h2>2026년에 꼭 알아둘 점과 놓치기 쉬운 주의</h2>
+  <div class="card">
+    <ul>
+      <li><strong>2,000만원 기준은 '원천징수된 소득' 기준</strong> — 소득세법 제14조 제3항 제6호는 제127조에 따라 원천징수된 이자·배당만 합산 배제 대상으로 정합니다. 국내 원천징수 없이 현지에서 받은 해외 금융소득이 있으면 합계가 2,000만원 이하여도 종합소득세 확정신고 대상입니다.</li>
+      <li><strong>배당가산율은 2026년 지급분 10%, 2027년 지급분 11%</strong> — 소득세법 제17조 제3항이 2027년 1월 1일부터 11%로 올라가지만, 부칙 제14조가 2026년 12월 31일 이전 지급 배당은 종전(10%) 규정을 따르도록 정했습니다. 2026년 귀속 신고에는 10%를 적용합니다.</li>
+      <li><strong>배당가산은 '초과분'에만, 순서대로</strong> — 2,000만원은 이자소득 → 가산 비대상 배당 → 가산 대상 배당 순으로 채우고(시행령 제116조의2), 남은 가산 대상 배당에만 10%를 더합니다. 이자가 많을수록 배당이 초과분으로 밀려 올라갑니다.</li>
+      <li><strong>배당세액공제는 한도가 있음</strong> — 배당가산액 전액이 아니라 (종합소득 산출세액 − 분리과세 방식 세액) 중 적은 금액만 공제합니다. 다른 소득이 적어 ②가 큰 경우 공제액이 0원이 될 수 있습니다.</li>
+      <li><strong>비교과세 제2호는 배당가산 전 금액으로 계산</strong> — 국세청 해설 계산 사례와 같이 ② 분리과세 방식은 가산 전 금융소득 × 14%로 계산합니다. 가산액은 ①에만 들어갑니다.</li>
+      <li><strong>해외주식 배당은 종합과세, 해외주식 양도차익은 양도소득세</strong> — 해외 배당은 금융소득(배당소득)으로 합산 대상이고 미국 15% 원천징수는 외국납부세액공제로 조정합니다. 해외주식 매매차익은 양도소득세(분리과세, 연 250만원 공제)로 금융소득종합과세에 넣지 않습니다.</li>
+      <li><strong>국내 증권사가 대리 지급한 해외 배당</strong> — 국내에서 원천징수(14%에서 현지세 차감)한 경우에는 '국내 배당(배당가산 비대상)'으로 입력하세요. 그러면 국내 원천징수 15.4% 기준으로 계산됩니다.</li>
+      <li><strong>이자·배당 1,000만원 기준은 '보험료' 기준</strong> — 피부양자 탈락 기준이 아닙니다. 원천징수된 이자·배당 합계가 1,000만원 이하이면 건강보험 소득월액(보수 외 소득월액)에 합산하지 않고, 1,000만원을 넘으면 전액 합산합니다(시행규칙 제44조 제1항 단서). 소득세 기준(2,000만원)보다 낮으므로 보험료가 먼저 붙을 수 있습니다.</li>
+      <li><strong>직장가입자도 보수 외 소득이 2,000만원을 넘으면 보험료가 붙음</strong> — 초과분 ÷ 12 × 7.19%를 전액 본인이 부담하고 장기요양 13.14%가 붙습니다. 월 상한은 4,591,740원입니다.</li>
+      <li><strong>건강보험 소득 자료는 늦게 반영</strong> — 1~10월은 전전년도, 11~12월은 전년도 소득 자료를 반영합니다(연금소득은 전년도). 2026년 11~12월·2027년 1~10월에는 2025년 귀속 소득이 기준입니다.</li>
+      <li><strong>피부양자 기혼자는 부부 모두 소득요건 충족</strong> — 본인만 2,000만원 이하이면 되는 것이 아니고, 배우자도 각각 요건을 충족해야 합니다. 사업소득이 있으면 원칙적으로 피부양자가 될 수 없습니다(사업자등록 없음·장애인 등 500만원 이하 예외).</li>
+      <li><strong>종합과세 신고는 다음 해 5월</strong> — 근로소득만 있는 직장인도 금융소득이 2,000만원을 초과하면 연말정산과 별도로 종합소득세 확정신고를 해야 합니다. 원천징수세액은 기납부세액으로 공제됩니다.</li>
+    </ul>
+  </div>
+
+  <h2>자주 틀리는 계산 8가지</h2>
+  <div class="card">
+    <ul>
+      <li><strong>기준금액 판정에 배당가산 금액을 넣음</strong> — 2,000만원 초과 여부는 배당가산 전 금액으로 판정합니다(소득세법 제14조 제4항).</li>
+      <li><strong>모든 배당에 10% 가산·공제가 붙는다고 생각</strong> — 해외법인 배당, 집합투자기구 이익, 일부 의제배당·리츠 배당은 가산 대상이 아닙니다.</li>
+      <li><strong>배당세액공제를 가산액 전액으로 계산</strong> — (산출세액 − 분리과세 방식 세액) 한도를 넘지 못합니다.</li>
+      <li><strong>2,000만원을 넘으면 전액 누진세율로 계산</strong> — 초과분만 다른 소득과 합산하고 2,000만원까지는 14%를 적용합니다(제62조 제1호 나목).</li>
+      <li><strong>'이자·배당 1,000만원 넘으면 피부양자 탈락'으로 오해</strong> — 피부양자는 합산소득 2,000만원(재산 5.4억 초과 시 1,000만원) 기준이고, 1,000만원은 건강보험료 소득월액 합산 기준입니다.</li>
+      <li><strong>직장가입자는 금융소득 때문에 건보료가 늘지 않는다고 생각</strong> — 보수 외 소득 2,000만원 초과 시 보수 외 소득월액보험료가 별도로 붙습니다.</li>
+      <li><strong>해외주식 양도차익을 금융소득종합과세에 넣음</strong> — 해외주식 양도차익은 양도소득세(분리과세) 대상입니다. 배당만 금융소득종합과세 대상입니다.</li>
+      <li><strong>2026년 배당가산율을 11%로 계산</strong> — 2026년 지급분은 10%, 11%는 2027년 1월 1일 이후 지급분입니다.</li>
+    </ul>
+  </div>
+
+  <h2>근거 자료 (1차 출처)</h2>
+  <div class="card">
+    <ul class="src-list">
+      <li><a href="https://law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1029623903" target="_blank" rel="noopener">국가법령정보센터 「소득세법 제62조(이자소득 등에 대한 종합과세 시 세액 계산의 특례)」</a> [시행 2026. 7. 1.] [법률 제21221호, 2025. 12. 23., 일부개정] — 제1호(종합과세 방식)·제2호(분리과세 방식) 중 큰 금액, 2,000만원 초과분 합산, 2,000만원 × 14%</li>
+      <li><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7873&amp;mi=2227" target="_blank" rel="noopener">국세청 「과세표준과 산출세액 — 기본세율」</a> — 1,400만원 이하 6% ~ 10억원 초과 45% 8구간 기본세율표·누진공제</li>
+      <li><a href="https://b.nts.go.kr/comm/nttFileDownload.do?fileKey=fed0e2cb2e3dd00d89f0733a2a7f9d43" target="_blank" rel="noopener">국세청 「2025년 귀속 금융소득 종합과세 해설」 (2026. 4.)</a> — 2,000만원 기준, 비교과세(제62조) 계산 사례(② 분리과세 방식은 가산 전 금융소득 × 14%), 배당가산 10%·이자→비가산 배당→가산 배당 순서(시행령 제116조의2), 배당세액공제 한도, 원천징수세율(비영업대금 25%)</li>
+      <li><a href="https://www.law.go.kr/lsLinkProc.do?joNo=001700000&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=10" target="_blank" rel="noopener">국가법령정보센터 「소득세법 제17조(배당소득)」</a> — 제3항 배당가산(2026.12.31. 이전 지급분 10% → 2027.1.1. 이후 11%), 가산 제외 배당</li>
+      <li><a href="https://www.law.go.kr/LSW/lsRvsDocInfoR.do?lsiSeq=280405" target="_blank" rel="noopener">국가법령정보센터 「소득세법 일부개정법률 (법률 제21221호, 2025. 12. 23. 공포)」</a> — 제17조 제3항 10%→11% 개정(2027.1.1. 시행), 부칙 제14조(2026.12.31. 이전 지급 배당은 종전 10% 적용)</li>
+      <li><a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1021008833" target="_blank" rel="noopener">국가법령정보센터 「국민건강보험법 시행령 제41조(소득월액)」</a> [시행 2026. 12. 24.] — 소득월액 포함 소득, 제4항 '대통령령으로 정하는 금액' 연간 2,000만원, 제3항 자료 반영시기(1~10월 전전년도, 11~12월 전년도)</li>
+      <li><a href="https://law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1027080671" target="_blank" rel="noopener">국가법령정보센터 「국민건강보험법 시행규칙 제44조(소득 산정방법 및 평가기준)」</a> [시행 2026. 9. 28.] — 제1항 단서(「소득세법」 제14조 제3항 제6호 소득 1,000만원 이하 이자·배당 미합산), 제2항(사업·기타 100%, 근로·연금 50%)</li>
+      <li><a href="https://www.nhis.or.kr/nhis/policy/wbhada07400m01.do" target="_blank" rel="noopener">국민건강보험공단 「피부양자 자격의 인정기준 중 소득 및 재산요건」</a> — 시행규칙 별표 1의2(개정 2025. 4. 23.): 합산소득 연 2,000만원, 사업소득 500만원 예외, 기혼자 부부, 재산세 과표 5.4억원·9억원·1,000만원, 형제자매 1.8억원</li>
+      <li><a href="https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&amp;flSeq=162807125" target="_blank" rel="noopener">법제처 「국민건강보험법 시행규칙 [별표 1의2] 피부양자 자격의 인정기준 중 소득 및 재산요건」 (개정 2025. 4. 23.)</a> — 조문 원문</li>
+      <li><a href="https://www.nhis.or.kr/nhis/policy/wbhada01900m01.do" target="_blank" rel="noopener">국민건강보험공단 「직장가입자 보수 외 소득월액보험료」</a> — {(연간 보수 외 소득 − 2,000만원) × 1/12} × 소득평가율(이자·배당·사업·기타 100%, 근로·연금 50%) × 건강보험료율, 직장가입자 본인 부담</li>
+      <li><a href="https://www.nhis.or.kr/nhis/together/wbhaea01000m01.do?articleNo=11008009&amp;mode=view" target="_blank" rel="noopener">국민건강보험공단 「2026년도 보험료율 기준 안내」 (2025. 12. 26.)</a> — 직장가입자 건강보험료율 7.19%(전년 대비 1.48% 인상), 재산보험료부과점수당 211.5원, 장기요양보험료율 0.9448%(건강보험료의 13.14%)</li>
+      <li><a href="https://www.law.go.kr/LSW/admRulLsInfoR.do?admRulSeq=2100000270472" target="_blank" rel="noopener">보건복지부고시 제2025-222호 「월별 건강보험료액의 상한과 하한에 관한 고시」 (2025. 12. 24. · 시행 2026. 1. 1.)</a> — 보수월액보험료 상한 9,183,480원 / 보수 외 소득월액보험료·지역가입자 월별 보험료액 상한 4,591,740원 / 하한 20,160원</li>
+      <li><a href="https://taxlaw.nts.go.kr/downloadPDFFile.do?fleId=300000000001047678&amp;fleSn=923559" target="_blank" rel="noopener">국세청 「해외주식과 세금 (개인투자자용)」</a> — 해외주식 배당은 배당소득(종합소득세 합산), 2,000만원 이하라도 국내 원천징수 없는 국외 금융소득은 확정신고, 외국납부세액공제(소득세법 제57조), 해외주식 처분은 양도소득세(소득세법 제94조)</li>
+      <li><a href="https://www.law.go.kr/LSW/trtyInfoR.do?trtySeq=1711" target="_blank" rel="noopener">국가법령정보센터 「대한민국과 미합중국간의 소득에 관한 조세조약 제12조(배당)」</a> — 제2항 (a) 총배당액의 15% (개인), (b) 법인 10%</li>
+      <li><a href="https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1021859181" target="_blank" rel="noopener">국가법령정보센터 「소득세법 제47조(근로소득공제)」</a> — 총급여 500만원 이하 70%, 1,500만원까지 350만원+40%, 4,500만원까지 750만원+15%, 1억원까지 1,200만원+5%, 1억원 초과 1,475만원+2%, 한도 2,000만원</li>
+      <li><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7871" target="_blank" rel="noopener">국세청 「근로소득금액」</a> — 근로소득공제 구간별 공제액·공제한도 2,000만원</li>
+      <li><a href="https://www.nhis.or.kr/nhis/minwon/retrieveJobCalcView.do" target="_blank" rel="noopener">국민건강보험공단 「직장보험료 모의계산」</a> — 보수 외 소득(연 2,000만원 초과) 구분 입력(사업소득 등 / 연금소득 / 근로소득, 근로·연금 50% 반영)</li>
+    </ul>
+    <p style="margin-bottom:0;font-size:13px;color:var(--muted)">
+      ※ 법령·고시·보험료율은 수시로 바뀔 수 있습니다. 신고·납부 전에 국세청 홈택스·관할 세무서·국민건강보험공단(1577-1000)에서 최신 기준을 확인하세요. (기준일 2026-12-25)
+    </p>
+  </div>
+
+  <h2>함께 보면 좋은 계산기</h2>
+  <div class="rel">
+    <a href="/dividend-tax-tracker-extension/"><strong>국내·미국 주식 배당금 &amp; 금융소득 2,000만원 종합과세 트래커 (크롬 확장 · $5)</strong><span>배당·이자 누적 현황으로 2,000만원 도달 시점과 종합과세 위험을 미리 확인</span></a>
+    <a href="/us-stock-tax-tracker-extension/"><strong>미국주식 양도소득세 &amp; 연 250만원 공제 트래커 (크롬 확장 · $5)</strong><span>해외주식 매매차익은 금융소득종합과세와 별도인 양도소득세 — 양도차익·환율·250만원 공제 관리</span></a>
+    <a href="/health-insurance-calculator/"><strong>2026 건강보험료 계산기 — 지역가입자 vs 퇴직 후 임의계속가입 &amp; 피부양자 탈락 요건 판정</strong><span>지역가입자 소득분 + 재산분(재산점수 × 211.5원)과 피부양자 소득·재산 요건 종합 판정</span></a>
+    <a href="/yearend-tax-calculator/"><strong>2026 연말정산 환급액 계산기</strong><span>근로소득 세액공제·소득공제 반영 — 다른 종합소득금액과 종합소득공제를 확인할 때</span></a>
+    <a href="/pension-tax-credit-calculator/"><strong>연금저축·IRP·퇴직연금 세액공제 계산기</strong><span>연금계좌 운용수익은 과세이연 — 연금저축·IRP 납입 한도와 세액공제</span></a>
+    <a href="/salary-calculator/"><strong>연봉 실수령액 계산기</strong><span>총급여·근로소득공제·기납부 세액을 파악할 때 — 간편 모드 총급여 입력 참고</span></a>
+    <a href="/guide-may-tax-filing.html"><strong>5월 종합소득세 신고 가이드 — 홈택스 셀프 신고 절차·서류·분납·가산세</strong><span>금융소득종합과세 확정신고도 5월에 함께 신고합니다</span></a>
+    <a href="/guide-capital-gains-tax.html"><strong>해외주식 양도소득세 가이드 — 22% 세율 구조·환율·FIFO</strong><span>해외주식 양도차익은 금융소득종합과세와 분리된 양도소득세 대상</span></a>
+    <a href="/inheritance-tax-calculator/"><strong>상속세 면제한도·일괄공제·배우자상속공제 계산기</strong><span>금융자산 상속·증여 설계 시 함께 확인</span></a>
+  </div>
+
+  <h2>함께 보면 좋은 것 — 직접 만든 디지털 상품</h2>
+  <div class="rel">
+    <a href="https://kmong.com/gig/914716" target="_blank" rel="noopener"><strong>미국주식 포트폴리오 양도세 자동계산 엑셀 템플릿 (크몽 19,000원)</strong><span>해외주식 양도세 250만원 공제·환율·물타기 — 이 사이트 운영자 직접 제작(제휴 링크 아님).</span></a>
+    <a href="https://kmong.com/gig/915895" target="_blank" rel="noopener"><strong>2026 자동화 가계부 월말결산 엑셀 템플릿 (크몽 19,000원)</strong><span>주거비·현금흐름 정리 — 이 사이트 운영자 직접 제작(제휴 링크 아님).</span></a>
+    <a href="https://kmong.com/gig/918644" target="_blank" rel="noopener"><strong>쿠팡 셀러 경쟁사 리뷰 분석 상세페이지 카피 (크몽 19,000원~)</strong><span>이 사이트 운영자 직접 제작(제휴 링크 아님).</span></a>
+    <a href="https://bunkerfree2.gumroad.com/l/dividend-tax-tracker-extension" target="_blank" rel="noopener"><strong>Dividend &amp; 20M Tax Tracker — 배당금 &amp; 금융소득 2,000만원 종합과세 트래커 (크롬 확장 · $5)</strong><span>배당·이자 누적 → 2,000만원 종합과세 관리 — 이 사이트 운영자 직접 제작(검로드).</span></a>
+    <a href="https://bunkerfree2.gumroad.com/l/2026-yearend-tax-planner-kr" target="_blank" rel="noopener"><strong>2026 연말정산 절세 플래너 — 체크리스트 + 자동 계산 엑셀 ($7)</strong><span>이 사이트 운영자 직접 제작(검로드).</span></a>
+    <a href="https://bunkerfree2.gumroad.com/l/2027-side-hustle-tax-bookkeeping-kit" target="_blank" rel="noopener"><strong>2027 Side Hustle, Digital Seller &amp; Tax Tracker Kit ($9)</strong><span>분기 예상세금·수입 지출 장부 — 이 사이트 운영자 직접 제작(검로드).</span></a>
+    <a href="/"><strong>희철리서치랩 생활·재테크 계산기 허브</strong><span>금융소득종합과세·건강보험료·연말정산·퇴직소득세·양도세 등 계산기 39종을 한곳에서.</span></a>
+  </div>
+  <p class="affiliate-disclosure" style="margin-top:10px">
+    위 검로드·크몽 상품은 이 사이트 운영자가 직접 제작·판매하는 상품이며 제휴 링크가 아닙니다. 가격·구성·환불 조건은 각 판매 페이지의 최신 안내를 확인하세요.
+  </p>
+
+  <h2>함께 많이 찾는 책</h2>
+  <div class="books">
+    <a class="book-card" href="https://link.coupang.com/a/jwNBtv7N12" target="_blank" rel="noopener sponsored">
+      <span class="tag">절세·재테크</span>
+      <h3>금융소득·절세·재테크 안내 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>이자·배당, 금융소득종합과세, 배당투자 등 절세와 재테크를 사례 중심으로 이해할 때 참고할 책을 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+    <a class="book-card" href="https://link.coupang.com/a/jwNALR9K20" target="_blank" rel="noopener sponsored">
+      <span class="tag">연금·노후</span>
+      <h3>연금저축·IRP·노후자금 설계 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>연금계좌 운용수익 과세이연, ISA·연금저축·IRP 납입 전략을 정리한 책을 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+  </div>
+  <p class="affiliate-disclosure">
+    이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    위 링크는 특정 상품이 아닌 쿠팡 검색 결과로 연결되며, 가격·재고·배송 조건은 쿠팡에서 확인하세요.
+  </p>
+
+  <div class="ad-slot">광고 영역 (하단)</div>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="card faq" id="faq">
+    <h3>금융소득종합과세 기준은 얼마인가요?</h3>
+    <p>거주자의 연간 금융소득(이자소득+배당소득 중 비과세·분리과세 소득을 제외한 금액)이 2,000만원을 초과하면 그 금융소득을 다른 종합소득(근로·사업·연금·기타)과 합산해 종합소득세 기본세율(6~45%)로 과세합니다(소득세법 제14조 제3항 제6호, 제62조). 2,000만원 이하이면서 소득세가 원천징수된 금융소득은 소득세 14% + 지방소득세 1.4%(합계 15.4%) 원천징수로 납세의무가 종결됩니다(분리과세). 기준금액 초과 여부는 배당가산(Gross-up) 전 금액으로 판정합니다(소득세법 제14조 제4항).</p>
+    <h3>2,000만원을 조금 넘으면 세금이 갑자기 확 늘어나나요?</h3>
+    <p>아니요. 소득세법 제62조의 비교과세(종합과세 방식과 분리과세 방식 중 큰 금액) 구조 때문에 기준금액인 2,000만원까지는 원천징수세율 14%가 그대로 적용되고, 2,000만원을 초과하는 부분만 다른 종합소득과 합산해 기본세율로 계산합니다. 다른 종합소득이 없다면 상당 구간까지는 분리과세 방식(14%)이 더 커서 추가 납부 세액이 0원입니다. 이자·배당이 3,000만원이고 다른 소득이 없으면 종합과세 대상이지만 추가 납부는 0원입니다.</p>
+    <h3>비교과세(제62조)는 어떻게 계산하나요?</h3>
+    <p>① 종합과세 방식(제62조 제1호) = (2,000만원 초과 금융소득 + 다른 종합소득금액 − 종합소득공제) × 기본세율 + 2,000만원 × 14%이고, ② 분리과세 방식(제62조 제2호) = 금융소득(배당가산 전) × 14% + (다른 종합소득금액 − 종합소득공제) × 기본세율입니다. 두 금액 중 큰 금액이 산출세액입니다. 배당가산 대상 배당은 ①에서만 가산되며, ②는 가산 전 금융소득으로 계산합니다(국세청 「금융소득 종합과세 해설」 계산 사례).</p>
+    <h3>배당가산(Gross-up)과 배당세액공제는 얼마인가요?</h3>
+    <p>국내 법인의 배당처럼 법인세를 이미 낸 이익에서 나온 배당은 2,000만원 초과분 중 가산 대상 배당에 대해 2026년 12월 31일까지 지급받은 배당은 10%, 2027년 1월 1일 이후 지급받는 배당은 11%를 배당소득금액에 더합니다(소득세법 제17조 제3항, 법률 제21221호 부칙 제14조). 더한 금액(배당가산액)은 산출세액에서 배당세액공제로 빼 주는데, 공제액은 ① 배당가산액과 ② (종합소득 산출세액 − 분리과세 방식 세액) 중 적은 금액입니다(소득세법 제56조). 외국법인 배당, 집합투자기구 이익, 일부 의제배당은 가산·공제 대상이 아닙니다.</p>
+    <h3>해외주식 배당도 금융소득종합과세에 포함되나요?</h3>
+    <p>네. 외국법인이 지급하는 해외주식 배당은 배당소득으로서 금융소득종합과세 대상입니다(소득세법 제17조 제1항 제6호). 미국 주식 배당은 한·미 조세조약 제12조 제2항에 따라 보통 15%가 미국에서 원천징수되며, 국내 종합소득세 신고 때 외국납부세액공제(소득세법 제57조, 산출세액 × 국외소득 ÷ 종합소득금액을 한도로 이미 낸 세액 공제)를 받습니다. 국내에서 원천징수되지 않은 해외 금융소득은 금액이 2,000만원 이하이더라도 다른 소득과 합산해 종합소득세 확정신고를 해야 합니다(국세청 「해외주식과 세금」).</p>
+    <h3>해외주식 양도차익도 금융소득종합과세에 포함되나요?</h3>
+    <p>아니요. 해외주식 매매차익은 금융소득(이자·배당)이 아니라 양도소득세 대상입니다(소득세법 제94조). 다른 소득과 합산하지 않는 분리과세 구조로, 해외주식 양도소득통산 250만원을 공제한 뒤 기본세율(6~45%)로 과세하며 다음 해 5월에 확정신고합니다. 미국은 주식 양도차익에 대해 원천징수하지 않으므로 국내 양도소득세만 신고합니다. 금융소득종합과세 2,000만원 계산에는 넣지 않습니다.</p>
+    <h3>원천징수세율 14%는 모든 이자·배당에 적용되나요?</h3>
+    <p>일반적인 이자소득과 배당소득은 소득세 14%(지방소득세 1.4% 포함 15.4%)가 원천징수됩니다(소득세법 제129조 제1항 제1호 라목·제2호 나목). 예외로 비영업대금의 이익은 25%, 출자공동사업자의 배당은 25%이며 출자공동사업자 배당은 2,000만원 이하라도 종합과세됩니다. 이자·배당으로 보지 않는 비과세·분리과세 소득(ISA, 연금저축·IRP 운용수익, 비과세종합저축 등)은 이 계산기의 금융소득에 넣지 않습니다.</p>
+    <h3>ISA·연금저축·IRP에서 생긴 소득도 합산하나요?</h3>
+    <p>ISA(개인종합자산관리계좌)에서 발생한 소득은 비과세 또는 9% 분리과세(초과분)로 과세가 종결되어 금융소득종합과세 합산 대상에서 빠집니다. 연금저축·IRP의 운용수익은 과세이연되어 연금 수령 시 연금소득으로 과세되므로 역시 금융소득 합산 대상이 아닙니다. 다만 ISA 만기 후 연금계좌로 전환하지 않고 해지해 받는 이자·배당 중 분리과세 한도를 넘는 금액은 일반 과세로 전환되므로 계좌별 과세 방식을 확인하세요.</p>
+    <h3>금융소득 전체가 합산되나요, 2,000만원 초과분만 합산되나요?</h3>
+    <p>종합소득 과세표준에는 금융소득 전액이 포함되지만, 2,000만원까지는 원천징수세율 14%를 적용한 세액으로 계산하고 2,000만원을 초과하는 금액만 다른 종합소득과 합산해 기본세율을 적용합니다(소득세법 제62조 제1호). 그래서 2,000만원 이하 부분은 실질적으로 분리과세와 같고, 초과분에만 다른 소득과 합친 한계세율이 적용됩니다.</p>
+    <h3>금융소득종합과세 신고는 언제, 어디에 하나요?</h3>
+    <p>금융소득이 2,000만원을 초과하면 다음 해 5월 1일부터 5월 31일까지(성실신고확인대상자는 6월 30일까지) 주소지 관할 세무서 또는 홈택스에서 종합소득세 확정신고를 해야 합니다(소득세법 제70조·제73조). 근로소득만 있는 직장인도 금융소득이 2,000만원을 초과하면 연말정산과 별도로 확정신고 대상이 됩니다. 원천징수된 세액은 기납부세액으로 공제되므로 추가로 낼 세액만 납부하면 됩니다.</p>
+    <h3>건강보험 피부양자는 금융소득이 얼마를 넘으면 탈락하나요?</h3>
+    <p>피부양자의 소득요건은 이자·배당·사업·근로·연금·기타소득의 합계액이 연 2,000만원 이하인 것입니다(국민건강보험법 시행규칙 별표 1의2 제1호 가목). 재산세 과세표준 합계가 5억 4천만원을 초과하고 9억원 이하이면 연 소득 1,000만원 이하, 9억원을 초과하면 소득과 관계없이 탈락입니다(같은 표 제2호). &#x27;이자·배당 1,000만원을 넘으면 피부양자 탈락&#x27;은 사실이 아닙니다. 1,000만원은 ① 건강보험료 소득월액에 분리과세 금융소득을 합산하는 기준(시행규칙 제44조 제1항 단서)과 ② 재산 5.4억원 초과 구간의 소득 기준에 쓰이는 숫자입니다.</p>
+    <h3>직장가입자도 금융소득 때문에 건강보험료가 오르나요?</h3>
+    <p>네. 직장가입자도 보수(월급) 외의 소득이 연간 2,000만원을 초과하면 초과분을 12개월로 나눈 보수 외 소득월액에 건강보험료율 7.19%를 곱한 보수 외 소득월액보험료가 별도로 부과되며 전액 본인이 부담합니다(국민건강보험법 제69조 제4항 제2호·제71조 제1항, 시행령 제41조 제4항). 여기에 장기요양보험료(건강보험료 × 13.14%)가 붙고, 월 상한은 4,591,740원입니다(보건복지부고시 제2025-222호). 다만 원천징수된 이자·배당 합계가 1,000만원 이하이면 보수 외 소득에 합산하지 않습니다.</p>
+    <h3>이자·배당이 1,000만원 이하면 보험료에서 왜 빠지나요?</h3>
+    <p>국민건강보험법 시행규칙 제44조 제1항 단서는 「소득세법」 제14조 제3항 제6호에 따른 소득(원천징수된 이자·배당)이 1,000만원 이하인 경우에는 해당 이자소득과 배당소득을 소득월액에 합산하지 않도록 정하고 있습니다. 1,000만원을 초과하면 전액 합산합니다. 그래서 이자·배당이 1,500만원이면 종합과세 기준(2,000만원) 이하라 소득세는 분리과세로 끝나지만, 직장가입자 보수 외 소득에는 합산되어 다른 소득(사업·기타·연금 등)과 합쳐 2,000만원을 넘으면 보험료가 붙을 수 있습니다.</p>
+    <h3>보수 외 소득월액보험료는 언제부터 오르나요?</h3>
+    <p>공단은 소득월액보험료를 산정할 때 매년 1월부터 10월까지는 전전년도 소득 자료를, 11월과 12월에는 전년도 소득 자료를 반영합니다(시행령 제41조 제3항, 연금소득은 전년도). 예를 들어 2026년 11~12월과 2027년 1~10월에는 2025년 귀속 소득으로 보험료를 매기고, 2027년 11~12월부터 2026년 귀속 소득이 반영됩니다. 소득이 줄었다면 사유를 증명해 소득월액 조정을 신청할 수 있습니다(같은 법 시행령 제41조의2).</p>
+    <h3>지역가입자는 금융소득이 있으면 보험료가 얼마나 오르나요?</h3>
+    <p>지역가입자 보험료는 세대 단위로 소득분과 재산분을 더해 계산합니다. 소득분은 소득월액(연간 반영 소득 ÷ 12) × 7.19%이고, 사업·기타·이자·배당 소득은 전액, 근로·연금소득은 50%만 반영합니다(시행규칙 제44조). 다만 분리과세 금융소득(이자·배당)이 1,000만원 이하이면 소득월액에 합산하지 않고, 초과하면 전액 반영합니다. 소득분은 하한 20,160원, 상한 4,591,740원이며 여기에 장기요양보험료(13.14%)가 붙습니다. 재산분(재산등급 점수 × 211.5원)은 이 계산기에 없으므로 건강보험료 계산기에서 확인하세요.</p>
+    <h3>금융소득종합과세로 세금이 가장 많이 늘어나는 경우는 언제인가요?</h3>
+    <p>다른 종합소득의 한계세율이 14%보다 높을 때입니다. 초과분에 다른 종합소득과 합친 한계세율(예: 과세표준 5,000만원 초과 구간 24%, 8,800만원 초과 구간 35%)이 적용되고, 여기서 이미 낸 원천징수세율 14%를 뺀 차이만큼 추가 납부가 생깁니다. 예를 들어 국내 배당 3,000만원과 다른 종합소득금액 5,000만원이면 추가 납부는 소득세 240,000원 + 지방소득세 24,000원입니다. 반대로 다른 소득이 없으면 비교과세 제2호(14%)에 걸려 추가 납부가 0원일 수 있습니다.</p>
+    <h3>금융소득이 1,000만원 이하이면 무조건 14% 원천징수로 끝나나요?</h3>
+    <p>원천징수된 이자·배당의 합계가 2,000만원 이하이면 소득세 14% + 지방소득세 1.4% 원천징수로 납세의무가 종결됩니다. 다만 ① 국내에서 원천징수되지 않은 해외 금융소득이 있거나 ② 출자공동사업자의 배당(25% 원천징수)이 있으면 2,000만원 이하라도 종합과세 대상이 될 수 있습니다. 비영업대금의 이익(25% 원천징수)도 일반 원천징수세율과 달라 별도로 확인해야 합니다.</p>
+    <h3>2026년 귀속과 2027년 귀속은 무엇이 다른가요?</h3>
+    <p>이 계산기는 2026년 1월 1일부터 12월 31일까지 발생·지급된 소득(2027년 5월 신고)을 기준으로 합니다. 2026년 12월 31일 이전에 지급받은 배당은 배당가산율이 10%이고, 2027년 1월 1일 이후 지급받는 배당은 11%로 올라갑니다(소득세법 제17조 제3항, 법률 제21221호 부칙 제14조 경과조치). 2026년 귀속 종합소득세 기본세율(6~45%)과 2,000만원 기준금액은 그대로입니다.</p>
+    <h3>출자공동사업자 배당과 비영업대금의 이익은 어떻게 다른가요?</h3>
+    <p>출자공동사업자(공동사업에서 손익분배비율에 따라 배당을 받는 자)의 배당은 원천징수세율이 25%이고 금액과 관계없이 종합과세됩니다(소득세법 제17조 제1항 제8호, 제129조). 비영업대금의 이익(개인이 대여한 금전의 이자)도 원천징수세율이 25%라 일반 이자·배당(14%)과 세율이 다릅니다. 이 계산기는 일반 이자·배당(14%)만 계산하므로, 해당 소득이 있으면 금융소득에 14% 기준으로 넣지 말고 세무 상담으로 조정하세요.</p>
+    <h3>이 계산기가 반영하지 않는 것은 무엇인가요?</h3>
+    <p>이 계산기는 이자·배당(국내·해외) 금융소득의 비교과세, 배당가산·배당세액공제, 외국납부세액공제, 그리고 2026년 건강보험료율(7.19%) 기준 피부양자 판정·보수 외 소득월액보험료·지역가입자 소득분을 추정합니다. 비영업대금의 이익(25%)·출자공동사업자 배당, 고배당기업 배당 분리과세 특례, ISA·연금계좌, 종합소득세 세액공제·감면(근로소득세액공제·자녀세액공제·연금계좌세액공제 등), 다른 종합소득의 기납부세액, 2027년 이후 배당가산율 11%, 재산분 건강보험료·각종 경감은 반영하지 않습니다. 참고용 모의 계산이며 세무·법률 자문이 아닙니다.</p>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="푸터 메뉴">
+      <a href="/">홈</a>
+      <a href="/financial-income-tax-calculator/">2026 금융소득종합과세 계산기 — 이자·배당 2,000만원 초과 추가세액·비교과세·건보 피부양자/소득월액 판정</a>
+      <a href="/health-insurance-calculator/">2026 건강보험료 계산기 — 지역가입자 vs 퇴직 후 임의계속가입 &amp; 피부양자 탈락 요건 판정</a>
+      <a href="/dividend-tax-tracker-extension/">국내·미국 주식 배당금 &amp; 금융소득 2,000만원 종합과세 트래커</a>
+      <a href="/us-stock-tax-tracker-extension/">미국주식 양도소득세 &amp; 연 250만원 공제 트래커</a>
+      <a href="/yearend-tax-calculator/">2026 연말정산 환급액 계산기</a>
+      <a href="/pension-tax-credit-calculator/">연금저축·IRP 세액공제 계산기</a>
+      <a href="/salary-calculator/">연봉 실수령액 계산기</a>
+      <a href="/guide-may-tax-filing.html">5월 종합소득세 신고 가이드</a>
+      <a href="/guide-capital-gains-tax.html">해외주식 양도소득세 가이드</a>
+      <a href="/about.html">사이트 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </nav>
+    <p>© 2026 희철리서치랩 · 생활·재테크 계산기 허브</p>
+    <p class="disclaimer">
+      이 페이지의 계산 결과는 일반적인 정보 제공을 위한 참고용 모의 계산이며, 세무·법률 자문이나 금융상품 권유가 아닙니다.
+      실제 세액·건강보험료는 다른 소득, 세액공제·감면, 소득 자료 반영시기, 공단 확인에 따라 달라질 수 있습니다.
+      신고·납부 전에 국세청 홈택스·관할 세무서와 국민건강보험공단(1577-1000)에서 확인하세요.
+    </p>
+    <p class="disclaimer">
+      이 사이트의 글·계산기·화면은 100% 직접 작성·제작한 것이며, 다른 사이트의 코드나 문구를 복제하지 않았습니다.
+      입력값은 브라우저 안에서만 계산되며 서버로 전송·저장되지 않습니다.
+    </p>
+    <p class="disclaimer">기준일 2026-12-25 · 소득세법 제14조·제17조·제47조·제55조·제56조·제57조·제62조·제129조 · 지방세법 제93조·제103조의13 · 국민건강보험법 제69조·제71조·제73조 · 시행령 제41조 · 시행규칙 제44조·별표 1의2 · 보건복지부고시 제2025-222호 · 2026년 건강보험료율 7.19% · 장기요양 0.9448%(13.14%) · 한·미 조세조약 제12조 · 금융소득 기준 2,000만원 · 원천징수 14%+1.4% · 배당가산 10%(2027년 11%) · 비교과세(제62조) · 상한 4,591,740원·하한 20,160원</p>
+  </div>
+</footer>
+
+<script src="/financial-income-tax-calculator/calc.js"></script>
+</body>
+</html>
