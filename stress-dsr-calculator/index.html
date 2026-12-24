@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 스트레스 DSR(3단계) 주담대·신용대출 한도 계산기 — 수도권 3.0%·지방 0.75%·혼합형·주기형 적용비율·단순 DSR 대비 한도 감소 | 무료 계산기</title>
+  <meta name="description" content="금융위원회 3단계 스트레스 DSR 행정지도(공고 제2025-389호·제2025-954호·제2026-362호·제2026-848호)와 은행업감독규정 별표 6(DSR 40%)·은행업감독업무시행세칙 별표 18 표 3·상호저축은행업감독규정 별표 5(DSR 50%)를 반영한 2026년 스트레스 DSR 대출 한도 계산기. 수도권·규제지역 주담대 스트레스 금리 3.0% 하한, 지방 주담대 2단계 1.5%×50%=0.75%(2027.6.30까지), 신용·기타대출 1.5%(신용대출은 총 잔액 1억원 초과 시), 혼합형 80/60/40/0%·주기형 40/30/20/0% 금리유형별 적용비율, 은행 40%·2금융권 50% DSR 한도, 원리금균등·원금균등·만기일시(산정만기 10년) 상환방식별 최대 대출 한도 역산, 실제 약정 월 상환액 vs 스트레스 DSR 반영 월 상환액, 단순 DSR 대비 한도 감소액 비교, CSV 저장·인쇄·FAQ 18문항." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/stress-dsr-calculator/" />
+  <meta property="og:title" content="2026 스트레스 DSR(3단계) 주담대·신용대출 한도 계산기 — 수도권 3.0%·지방 0.75%·혼합형·주기형 적용비율" />
+  <meta property="og:description" content="수도권·규제지역 주담대 스트레스 금리 3.0% 하한 · 지방 주담대 2단계 0.75%(2027.6.30까지) · 신용대출 1.5%(총 잔액 1억원 초과) · 혼합형 80/60/40/0%·주기형 40/30/20/0% · 은행 40%·2금융권 50% · 단순 DSR 대비 한도 감소액 비교." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freebunker93-lab.github.io/stress-dsr-calculator/" />
+  <meta property="og:site_name" content="희철리서치랩 생활·재테크 계산기" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Cpath d='M7 16l9-8 9 8v9h-6v-6h-6v6H7z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6977259248859342" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2026 스트레스 DSR(3단계) 주담대·신용대출 한도 계산기 — 지역·금리유형별 스트레스 금리와 DSR 한도",
+    "url": "https://freebunker93-lab.github.io/stress-dsr-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko",
+    "description": "금융위원회 3단계 스트레스 DSR 행정지도(2025.7.1. 시행, 공고 제2025-389호·제2025-954호·제2026-362호·제2026-848호)와 은행업감독규정 별표 6(DSR 40%)·은행업감독업무시행세칙 별표 18 표 3(부채산정방식)·상호저축은행업감독규정 별표 5(DSR 50%)를 반영해 2026년 기준 스트레스 DSR 대출 한도를 계산하는 무료 계산기. 수도권·규제지역 주담대 스트레스 금리 3.0%, 지방 주담대 2단계 1.5%×50%=0.75%, 신용·기타대출 1.5%×100%, 혼합형·주기형 금리유형별 적용비율, 신용대출 총 잔액 1억원 초과 기준, 은행 40%·2금융권 50%, 원리금균등·원금균등·만기일시 상환방식별 한도 역산, 단순 DSR 대비 한도 감소액 비교, CSV·인쇄.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "publisher": { "@type": "Organization", "name": "희철리서치랩" }
+  }
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "스트레스 DSR(3단계)은 무엇이고 2026년 현재 어떻게 적용되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "스트레스 DSR은 변동금리 대출 등의 차주가 대출 기간 중 금리 상승으로 원리금 부담이 늘어날 가능성을 감안해, DSR(총부채원리금상환비율)을 산정할 때만 일정 수준의 가산금리(스트레스 금리)를 얹어 대출 한도를 산출하는 제도입니다(실제 대출금리에는 붙지 않습니다). 단계적으로 확대되어 3단계는 2025년 7월 1일부터 시행 중이며, 은행권과 2금융권(상호·저축·여전·보험)의 DSR이 적용되는 사실상 모든 가계대출이 대상입니다. 최종 적용되는 스트레스 가산금리 = 스트레스 금리 × 기본 적용비율(3단계 100%, 지방 주담대 2단계 50%) × 대출유형별 적용비율(변동형 100%, 혼합형·주기형은 고정기간·변동주기 비중에 따라 차등)입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "수도권·규제지역 주택담보대출의 스트레스 금리는 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2025년 10월 15일 「주택시장 안정화 대책」에 따라 2025년 10월 16일부터 수도권·규제지역 주택담보대출(오피스텔 담보대출 포함)의 스트레스 금리 하한이 1.5%에서 3.0%로 상향되었습니다. 3단계 기본 적용비율 100%와 변동형의 유형별 적용비율 100%를 곱해, 변동형 기준 최종 가산금리는 3.0%p입니다. 이 계산기는 2026년 하반기~2027년 상반기(현행) 기준 하한값 3.0%를 적용합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "지방(비수도권) 주택담보대출은 왜 0.75%인가요? 언제까지인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "지방(서울·경기·인천 외, 규제지역 外) 소재 주택을 담보로 하는 주택담보대출은 3단계 스트레스 DSR 적용이 유예되어 2단계 기준(스트레스 금리 1.5% × 기본 적용비율 50%)이 적용됩니다. 유예 기간은 2025년 7월 1일부터 6개월씩 연장되어 2026년 상반기, 2026년 하반기를 거쳐 2026년 12월 10일 금융위원회 가계부채 점검회의에서 2027년 6월 30일까지 한 번 더 연장되었습니다(금융위원회 공고 제2026-848호, 2026년 12월 18일 예고). 따라서 변동형 기준 최종 가산금리는 1.5% × 50% × 100% = 0.75%p입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "지역은 어떻게 구분하나요? 비수도권에 규제지역이 있으면요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이 계산기의 '수도권·규제지역'은 서울·경기·인천과 그 밖에 규제지역(투기지역·투기과열지구·조정대상지역)으로 지정된 지역입니다. 지역 공통 기준은 '수도권·규제지역 주담대 3.0% 하한, 그 밖의 주담대(지방) 1.5% × 50%'이므로, 비수도권에 있더라도 규제지역으로 지정된 곳은 수도권과 같은 3단계(3.0% 하한)가 적용됩니다. 2025년 10월 15일 대책으로 서울 전역과 경기 12개 지역(과천, 광명, 성남 분당·수정·중원, 수원 영통·장안·팔달, 안양 동안, 용인 수지, 의왕, 하남)이 조정대상지역·투기과열지구로 지정되었습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "혼합형·주기형 주택담보대출은 스트레스 금리를 얼마나 반영하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "3단계 기준으로 변동형은 100%, 고정금리 기간 또는 금리변동주기가 5년 미만이면 100%를 반영합니다. 그 외에는 만기 대비 비중에 따라 혼합형은 30% 미만 80%·30~50% 60%·50~70% 40%·70% 이상 0%(미적용), 주기형은 30% 미만 40%·30~50% 30%·50~70% 20%·70% 이상 0%입니다. 지방 주담대(2단계)는 혼합형 30% 미만 60%·30~50% 40%·50~70% 20%·70% 이상 0%, 주기형 30% 미만 30%·30~50% 20%·50~70% 10%·70% 이상 0%입니다. 경계값은 30% 미만 → 80%, 50% 미만 → 60%, 70% 미만 → 40%, 70% 이상 → 미적용(혼합형 3단계 기준)으로 계산합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "신용대출은 스트레스 금리가 언제 붙나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "신용대출은 차주의 신용대출 총 잔액(기존 잔액 + 신규 신청금액)이 1억원을 초과하는 경우에만 스트레스 금리가 부과됩니다. 적용 방식은 스트레스 금리 1.5% × 기본 적용비율 100% × 유형별 적용비율이며, 유형별 적용비율은 만기 5년 이상 고정금리 0%(미적용), 만기 3~5년 고정금리 60%, 그 외(변동형 등) 100%입니다. 이 계산기는 스트레스 미적용 DSR 한도와 기존 신용대출 잔액의 합이 1억원을 넘으면 스트레스 금리를 적용합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "기타대출(카드론·할부 등)과 오피스텔 담보대출은 어떻게 적용되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "3단계 스트레스 DSR은 DSR이 적용되는 모든 가계대출이 대상입니다. 비주택담보대출 중 오피스텔 담보대출은 주택담보대출의 금리 적용 방식을 준용하므로 수도권·규제지역이면 스트레스 금리 3.0% 하한과 금리유형별 비율(변동형 100% 등)이 적용됩니다. 그 밖의 기타대출(카드론·할부·리스 등)은 신용대출 방식을 준용해 스트레스 금리 1.5% × 100%가 적용되며, 신용대출에만 있는 '총 잔액 1억원 초과' 기준은 적용되지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "DSR 한도는 40%인가요, 50%인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "차주단위 DSR 한도는 은행(제1금융권) 40%, 제2금융권(저축은행·여신전문금융회사·보험회사·상호금융조합) 50%입니다(은행업감독규정 별표 6, 상호저축은행업감독규정 별표 5 등). 이 한도는 총대출액(대출 신청금액 포함, 마이너스통장 같은 한도대출은 한도금액 기준)이 1억원을 초과하는 차주에게 적용됩니다. 총대출액이 1억원 이하이면 차주단위 DSR 규제 대상이 아니고 금융회사 자체 심사 기준이 적용됩니다. 긴급한 생활안정자금 목적은 여신심사위원회 승인 시 1억 5천만원 한도 내에서 DSR을 초과해 주택담보대출을 취급할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "DSR 계산에서 연간 원리금은 어떻게 산정하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "은행업감독업무시행세칙 별표 18 표 3(부채산정방식)에 따라 상품별로 원금을 나누는 기간(산정만기)이 정해져 있습니다. 주택담보대출은 원금 전액·일부 분할상환은 실제 상환액, 원금 일시상환은 대출총액 ÷ 대출기간(최대 10년)에 이자를 더합니다. 신용대출은 분할상환 외(만기일시 등)이면 대출총액 ÷ 5년, 분할상환이면 대출총액 ÷ 약정만기(5년 이상 10년 이내)에 이자를 더하고, 기타대출은 향후 1년간 실제 상환액을 반영합니다. 마이너스통장은 사용액이 아니라 한도금액 전액이 대출총액으로 잡힙니다. 이 계산기는 이자 부분을 연 심사금리 기준 단순 이자(원금 × 금리)로 근사합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이 계산기의 최대 대출 한도는 어떻게 계산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "① 연간 원리금 여력 = 연소득 × DSR 한도(40% 또는 50%) − 기존 대출 연간 원리금을 구하고, ② 그 여력 안에서 DSR 심사 금리(약정금리 + 스트레스 가산금리)와 약정 만기·상환방식을 기준으로 원금을 역산합니다(만원 미만 절사). 원리금균등은 연금현가 공식으로, 원금균등은 1년차(가장 부담이 큰 해) 원리금 기준으로, 만기일시는 시행세칙 산정만기(주담대 최대 10년, 신용대출 5년)를 적용해 역산합니다. 실제 한도는 여기에 LTV(담보인정비율), 수도권·규제지역 주택가격별 주담대 한도(시가 15억원 이하 6억원·15억 초과 25억원 이하 4억원·25억원 초과 2억원), 신용평가, 기존 대출의 실제 DSR 반영액 등이 추가로 걸려 더 작을 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "스트레스 DSR을 적용하면 한도가 얼마나 줄어드나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "연소득 6,000만원, 기존 대출 없음, 수도권·규제지역 주택담보대출, 약정금리 연 4.5%, 만기 30년, 원리금균등, 은행(DSR 40%) 기준으로 단순 DSR(스트레스 미적용) 한도는 394,720,000원이지만, 스트레스 DSR 3단계(스트레스 금리 3.0% → 심사금리 7.5%)를 적용하면 286,030,000원으로 108,690,000원(27.5%) 줄어듭니다. 같은 조건에서 지방 주담대(2단계, 0.75% → 심사금리 5.25%)는 362,180,000원으로 감소폭이 32,540,000원(8.2%)에 그칩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2026년에 달라진 점이 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026년 상반기(1월 1일~6월 30일)와 하반기(7월 1일~12월 31일) 모두 지방 주택담보대출에는 종전과 같이 2단계 스트레스 DSR이 적용되었습니다(2025년 12월 10일·2026년 6월 18일 금융위원회 행정지도). 2026년 12월 10일 금융위원회 가계부채 점검회의는 2027년 상반기(1월 1일~6월 30일)에도 지방 주담대에 2단계를 유지하기로 결정했고, 2026년 12월 18일 금융위원회 공고 제2026-848호로 행정지도 변경을 예고했습니다. 수도권·규제지역 주담대의 스트레스 금리 하한 3.0%와 신용·기타대출의 3단계(1.5% × 100%)는 그대로 유지됩니다. 스트레스 금리 수치는 매년 6월과 12월에 다시 산정되며, 2027년 상반기에 적용할 값은 2026년 12월 말 은행연합회 고시 예정입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "스트레스 금리 1.5%·3.0%는 어떻게 정해지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "스트레스 금리는 한국은행이 발표하는 예금은행 가계대출 신규취급 가중평균금리를 기준으로 과거 5년간 최고 금리(2022년 12월 5.64%)와 현재 금리(매년 5월·11월)의 차이를 바탕으로 정하고, 매년 6월과 12월에 발표해 6개월간 적용합니다. 그 밖의 대출은 1.5% 이상 3.0% 이하, 수도권·규제지역 주담대(오피스텔 포함)는 3.0% 이상의 범위에서 운용됩니다. 2026년 하반기~현행 기준으로 수도권·규제지역 주담대 3.0%, 지방 주담대 1.5%, 신용·기타대출 1.5%가 적용됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "전세자금대출이나 중도금대출도 DSR에 포함되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "전세자금대출, 예·적금담보대출, 보험계약대출은 DSR 산정 시 원금을 포함하지 않고 이자만 반영합니다. 분양 주택 중도금대출, 재건축·재개발 이주비대출, 디딤돌·보금자리론 등 정책대출, 300만원 이하 소액대출 등은 DSR 적용이 제외되는 대출입니다. 다만 2025년 10월 29일부터 1주택자가 수도권·규제지역에서 받는 전세대출은 이자상환분이 차주의 DSR에 반영됩니다. 또 다른 대출을 새로 받을 때 기존 대출 중 DSR 적용 제외 대출도 부채로 포함되는 경우가 있으므로 거래 금융회사에서 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "상환방식과 만기를 바꾸면 한도가 어떻게 달라지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "같은 소득 6,000만원·수도권 변동형·약정금리 4.5%·만기 30년·은행 기준으로 원리금균등 한도는 286,030,000원이지만, 원금균등은 1년차 원리금이 가장 커서 한도가 달라지고, 만기일시는 실제로는 이자만 내더라도 DSR 산정 시 주담대는 대출총액을 대출기간(최대 10년)으로 나눠 원금을 반영하므로 한도가 137,140,000원으로 크게 줄어듭니다. 만기를 늘리면 월 상환액이 줄어 한도가 커지지만 총 이자 부담은 늘어납니다. 같은 조건에서 2금융권(DSR 50%)은 한도가 357,540,000원으로 커지는 대신 금리가 높아 실제 이자 부담이 커집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "스트레스 DSR과 단순 DSR의 차이는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "단순 DSR은 약정금리(실제 대출금리)로 연간 원리금을 계산해 소득 대비 비율(40%·50%)을 재는 것이고, 스트레스 DSR은 여기에 스트레스 금리를 더한 심사금리로 계산합니다. 실제 내는 이자는 약정금리로 달라지지 않지만, 심사금리가 높아지면 같은 소득으로 감당할 수 있는 원금(대출 한도)이 줄어듭니다. 이 계산기는 두 한도를 나란히 보여 주고 감소액과 감소율을 표시합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "주택가격별 주담대 한도, LTV 같은 다른 규제도 함께 걸리나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. DSR은 여러 대출 규제 중 하나일 뿐입니다. 2025년 10월 15일 대책으로 수도권·규제지역에서는 시가 15억원 이하 주택은 주담대 최대 6억원, 15억원 초과 25억원 이하 4억원, 25억원 초과 2억원으로 소득·DSR과 무관한 금액 한도가 걸리고, 규제지역 무주택자 주택구입 목적 주담대 LTV는 70%에서 40%로 낮아졌습니다. 실제 한도는 DSR 한도·LTV·가격별 한도·신용평가 중 가장 작은 값이 됩니다. 이 계산기는 DSR 기준 한도만 추정합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이 계산기가 반영하지 않는 것은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이 계산기는 스트레스 DSR 3단계(지방 주담대 2단계 포함)와 DSR 한도(은행 40%·2금융권 50%)만 반영해 최대 대출 한도를 추정합니다. LTV, 수도권·규제지역 주택가격별 주담대 한도, DTI, 신용평가, 소득 인정 방식(증빙·인정·신고소득 95%·90% 할인 등), 기존 대출의 실제 심사금리 반영액, 2025년 10월 15일 이전 계약 경과규정, 정책대출(디딤돌·보금자리론)·중도금·전세자금대출 등 예외 대출은 반영하지 않습니다. 참고용 모의 계산이며 금융상품 권유나 법률·금융 자문이 아닙니다. 실제 대출 가능액은 거래 금융회사에서 확인하세요."
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+    .tool, .card { word-break: keep-all; }
+    h1, h2, h3, .hero .lead, .faq p, .card li, .card p { word-break: keep-all; overflow-wrap: break-word; }
+    [hidden] { display: none !important; }
+    .tool { background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow); margin-bottom:18px; }
+    .tool h2 { margin-top:0; }
+    .field { margin-bottom:16px; }
+    .field label.lbl { display:block; font-size:13px; font-weight:700; color:#374151; margin-bottom:6px; }
+    .hint { font-size:12px; color:var(--muted); margin-top:5px; line-height:1.55; }
+    .money { position:relative; }
+    .money input { width:100%; padding:12px 44px 12px 13px; border:1px solid #d1d5db; border-radius:11px; font-size:17px; font-weight:700; letter-spacing:-0.01em; }
+    .money .unit { position:absolute; right:13px; top:50%; transform:translateY(-50%); font-size:14px; color:var(--muted); font-weight:600; }
+    input[type="text"], input[type="number"], input[type="date"], select { width:100%; padding:11px 12px; border:1px solid #d1d5db; border-radius:11px; font-size:15px; background:#fff; color:var(--text); }
+    input:disabled, select:disabled { background:#f3f4f6; color:#6b7280; }
+    input:focus, select:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(29,78,216,.12); }
+    .chips { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+    .hero .chips span { background:#fff; border:1px solid #c7d5ee; color:#1d4ed8; font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:999px; }
+    .grid2 { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; }
+    .grid3 { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; }
+    .grid4 { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:12px; }
+    @media (max-width:720px){ .grid2, .grid3, .grid4 { grid-template-columns:1fr; } }
+    @media (max-width:620px){ .grid4 { grid-template-columns:1fr 1fr; } }
+    .subhead { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:800; color:var(--primary-dark); margin:22px 0 12px; padding-top:16px; border-top:1px dashed var(--border); }
+    .subhead:first-of-type { margin-top:4px; padding-top:0; border-top:0; }
+    .subhead .no { width:22px; height:22px; border-radius:50%; background:var(--primary); color:#fff; font-size:12px; display:inline-flex; align-items:center; justify-content:center; flex:none; }
+    .result-hero { background:linear-gradient(135deg,#1e3a8a,#2563eb); color:#fff; border-radius:16px; padding:24px; margin-bottom:16px; }
+    .result-hero .cap { font-size:13px; opacity:.85; }
+    .result-hero .big { font-size:28px; font-weight:800; letter-spacing:-0.035em; line-height:1.25; margin:2px 0 6px; word-break:keep-all; }
+    .result-hero .sub { font-size:13.5px; opacity:.92; line-height:1.6; }
+    .result-hero .mini { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-top:18px; }
+    .result-hero .mini div { background:rgba(255,255,255,.13); border-radius:11px; padding:10px 12px; }
+    .result-hero .mini .k { font-size:11.5px; opacity:.85; }
+    .result-hero .mini .v { font-size:15px; font-weight:800; margin-top:2px; }
+    @media (max-width:620px){ .result-hero .big { font-size:21px; } .result-hero .mini { grid-template-columns:1fr 1fr; } .result-hero .mini .v { font-size:13px; letter-spacing:-0.03em; } }
+    table.detail th:first-child, table.detail td:first-child { width:auto; }
+    table.detail td.num { text-align:right; font-weight:700; white-space:nowrap; }
+    table.detail { min-width:520px; }
+    .table-scroll { overflow-x:auto; }
+    @media (max-width:620px){
+      table th, table td { padding:9px 6px; font-size:12.5px; }
+      table.detail td.num { font-size:12px; }
+      .scroll-hint { display:block; }
+    }
+    .scroll-hint { display:none; font-size:12px; color:var(--muted); margin:-6px 0 10px; }
+    tr.total-row th, tr.total-row td { background:#f3f6fb; font-weight:800; }
+    .note-mini { font-size:12.5px; color:var(--muted); margin-top:12px; word-break:keep-all; }
+    .faq h3 { font-size:15.5px; margin:18px 0 5px; }
+    .faq p { font-size:14px; color:#4b5563; margin:0; }
+    .rel { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    @media (max-width:620px){ .rel { grid-template-columns:1fr; } }
+    .rel a { display:block; background:#fff; border:1px solid var(--border); border-radius:14px; padding:16px; }
+    .rel a:hover { border-color:#c7d5ee; text-decoration:none; }
+    .rel strong { display:block; font-size:15px; margin-bottom:3px; }
+    .rel span { font-size:13px; color:var(--muted); }
+    .disclaimer-box {
+      word-break: keep-all;
+      border:1px solid #f3d9a4; border-left:5px solid var(--warn); background:var(--warn-soft);
+      border-radius:0 12px 12px 0; padding:14px 16px; margin:0 0 18px; font-size:13.5px; color:#5b4a20;
+    }
+    .disclaimer-box strong { display:block; color:#8a5a06; font-size:14px; margin-bottom:3px; }
+    .disclaimer-box span { display:block; margin-top:6px; font-size:12.5px; color:#7a6a45; }
+    .badge { display:inline-block; font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:999px; background:#eef2ff; color:#3730a3; margin-left:6px; vertical-align:middle; }
+    .stat-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:16px; }
+    @media (max-width:620px){ .stat-row { grid-template-columns:1fr 1fr; } }
+    .stat { background:#fff; border:1px solid var(--border); border-radius:12px; padding:12px 14px; }
+    .stat .k { font-size:11.5px; color:var(--muted); font-weight:700; }
+    .stat .v { font-size:16.5px; font-weight:800; margin-top:3px; letter-spacing:-0.02em; }
+    .stat .v.sm { font-size:14px; }
+    .btn-reset { margin-top:6px; border:1px solid #c7d5ee; background:#fff; color:var(--primary); font-size:12.5px; font-weight:700; padding:7px 13px; border-radius:999px; cursor:pointer; }
+    .btn-reset:hover { background:var(--primary-soft); }
+    .btn-preset { margin-top:6px; border:1px solid #c7d5ee; background:#fff; color:#1e3a8a; font-size:12.5px; font-weight:700; padding:7px 13px; border-radius:999px; cursor:pointer; }
+    .btn-preset:hover { background:var(--primary-soft); }
+    .btn-act { margin:12px 8px 0 0; border:1px solid var(--primary); background:var(--primary); color:#fff; font-size:13px; font-weight:700; padding:9px 15px; border-radius:10px; cursor:pointer; }
+    .btn-act.secondary { background:#fff; color:var(--primary); }
+    .btn-act:hover { opacity:.92; }
+    a, .formula { overflow-wrap:break-word; }
+    .src-list li { margin-bottom:8px; }
+    .formula { background:#f8fafc; border:1px solid var(--border); border-radius:11px; padding:12px 14px; font-size:13px; line-height:1.8; margin:0 0 14px; }
+    .ex-box { border:1px dashed #c7d5ee; border-radius:12px; padding:14px 16px; background:#fbfcff; margin:0 0 14px; }
+    .ex-box h3 { margin:0 0 6px; font-size:15px; }
+    .ex-box ul { margin:0; padding-left:18px; font-size:13.5px; line-height:1.75; }
+    .warn { border:1px solid #c7d5ee; background:#f8fafc; border-radius:12px; padding:14px 16px; font-size:13.5px; line-height:1.65; color:#374151; word-break:keep-all; }
+    .warn strong { font-size:14px; }
+    .preset-row { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:12px; }
+    .preset-row .lbl2 { font-size:12.5px; font-weight:700; color:var(--muted); }
+    .part-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-bottom:14px; }
+    @media (max-width:720px){ .part-grid { grid-template-columns:1fr; } }
+    .part-card { border:1px solid var(--border); border-radius:14px; padding:14px 16px; background:#fff; }
+    .part-card h3 { margin:0 0 4px; font-size:14px; }
+    .part-card .v { font-size:21px; font-weight:800; letter-spacing:-0.02em; }
+    .part-card .s { font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.5; }
+    .part-card.sum { border-color:#2563eb; background:#eff6ff; }
+    .part-card.sum .v { color:#1d4ed8; }
+    .rate-table caption { text-align:left; font-weight:800; font-size:14px; padding:8px 0; color:#1e3a8a; }
+    #rateTables tr.on td, #typeTable tr.on td, #creditTable tr.on td { background:#e0ecff; color:#1d4ed8; font-weight:800; }
+    #rateTables tr.on td:first-child::before, #typeTable tr.on td:first-child::before, #creditTable tr.on td:first-child::before { content:"▶ "; font-size:11px; }
+    #rateTables td, #rateTables th, #typeTable td, #typeTable th, #creditTable td, #creditTable th { white-space:nowrap; }
+    #rateTable td, #rateTable th { white-space:normal; }
+    .cmp-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-bottom:12px; }
+    @media (max-width:720px){ .cmp-grid { grid-template-columns:1fr; } }
+    .cmp-card { border:1px solid var(--border); border-radius:14px; padding:14px 16px; background:#fff; }
+    .cmp-card h3 { margin:0 0 4px; font-size:14px; }
+    .cmp-card .v { font-size:20px; font-weight:800; letter-spacing:-0.02em; }
+    .cmp-card .s { font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.55; }
+    .cmp-card.g { border-top:4px solid #9ca3af; }
+    .cmp-card.s { border-top:4px solid #2563eb; }
+    .cmp-card.d { border-top:4px solid #0d9488; background:#f0fdfa; }
+    .bars { margin:6px 0 4px; }
+    .bar-row { display:grid; grid-template-columns:220px 1fr; gap:10px; align-items:center; margin-bottom:8px; }
+    @media (max-width:620px){ .bar-row { grid-template-columns:1fr; gap:3px; } }
+    .bar-label { font-size:12.5px; font-weight:700; color:#374151; }
+    .bar-track { background:#eef2ff; border-radius:8px; height:26px; overflow:hidden; }
+    .bar-fill { height:100%; border-radius:8px; transition:width .2s ease; }
+    .bar-fill.no { background:#9ca3af; }
+    .bar-fill.st { background:linear-gradient(90deg,#2563eb,#1d4ed8); }
+    .cmp-table td.num, .cmp-table th.num { text-align:right; white-space:nowrap; }
+    .cmp-table tr.on td { background:#e0ecff; font-weight:800; color:#1d4ed8; }
+    @media print {
+      .site-header, .site-footer, .ad-slot, .rel, .books, .affiliate-disclosure, .preset-row, #resetBtn, .btn-act { display:none !important; }
+      body { background:#fff; }
+      .wrap { max-width:none; padding:0; }
+      .tool, .card { box-shadow:none; break-inside:avoid; }
+      .result-hero { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+      .bar-fill { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>희철리서치랩</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/stress-dsr-calculator/" aria-current="page">스트레스 DSR 한도</a>
+      <a href="/loan-calculator/">대출 이자 계산기</a>
+      <a href="/housing-acquisition-tax-calculator/">주택 취득세 계산기</a>
+      <a href="/property-capital-gains-tax-calculator/">양도세 계산기</a>
+      <a href="/comprehensive-real-estate-tax-calculator/">종부세 계산기</a>
+      <a href="/housing-property-tax-calculator/">재산세 계산기</a>
+      <a href="/real-estate-brokerage-fee-calculator/">중개보수 계산기</a>
+      <a href="/inheritance-tax-calculator/">상속세 계산기</a>
+      <a href="/gift-tax-calculator/">증여세 면제한도</a>
+      <a href="/yearend-tax-calculator/">연말정산 환급액</a>
+      <a href="/salary-calculator/">연봉 실수령액</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">2026 현행 · 금융위원회 3단계 스트레스 DSR 행정지도(공고 제2025-389호·제2025-954호·제2026-362호·제2026-848호) · 은행업감독규정 별표 6 · 은행업감독업무시행세칙 별표 18 표 3 · 상호저축은행업감독규정 별표 5 · 기준일 2026-12-24 · 무료</span>
+    <h1>2026 스트레스 DSR(3단계) 주담대·신용대출 한도 계산기 — 수도권 3.0%·지방 0.75%·혼합형·주기형 적용비율·단순 DSR 대비 한도 감소</h1>
+    <p class="lead">
+      <strong>3단계 스트레스 DSR</strong>(2025.7.1. 시행)과 <strong>지방 주담대 2단계 유예</strong>(2027.6.30.까지)를 반영해
+      <strong>주택담보대출·신용대출·기타대출의 최대 대출 한도</strong>를 계산합니다.
+      <strong>수도권·규제지역 주담대 스트레스 금리 3.0%</strong>, <strong>지방 주담대 1.5% × 50% = 0.75%</strong>,
+      <strong>신용·기타대출 1.5% × 100%</strong>, <strong>혼합형·주기형 금리유형별 적용비율</strong>(80/60/40/0% 등),
+      <strong>은행 40%·2금융권 50% DSR 한도</strong>, <strong>원리금균등·원금균등·만기일시</strong> 상환방식별 한도 역산,
+      <strong>단순 DSR 대비 한도 감소액</strong>을 한눈에 보여 줍니다.
+    </p>
+    <div class="chips">
+      <span>3단계 스트레스 DSR 2025.7.1 시행</span>
+      <span>수도권·규제지역 주담대 3.0%</span>
+      <span>지방 주담대 0.75% (2단계)</span>
+      <span>신용대출 1.5% (잔액 1억 초과)</span>
+      <span>혼합형 80·60·40·0%</span>
+      <span>주기형 40·30·20·0%</span>
+      <span>은행 40% · 2금융 50%</span>
+      <span>만기일시 산정만기 10년</span>
+      <span>단순 DSR 대비 비교</span>
+    </div>
+  </section>
+
+  <div class="disclaimer-box" role="note">
+    <strong>⚠ 참고용 모의 계산입니다 · 금융상품 권유·금융 자문이 아닙니다</strong>
+    이 계산기는 <strong style="display:inline">2026년 12월 24일 기준</strong> 금융위원회 3단계 스트레스 DSR 행정지도(공고 제2025-389호·제2025-954호·제2026-362호·제2026-848호)와 보도자료(2025.5.20·2025.10.15·2025.12.10), 은행연합회 「26년 하반기 스트레스 DSR 운영방안」(2026.6.30), 은행업감독규정 별표 6(DSR 40%)·은행업감독업무시행세칙 별표 18 표 3(부채산정방식)·상호저축은행업감독규정 별표 5(DSR 50%)를 반영한 추정치입니다.
+    <strong style="display:inline">실제 대출 가능액은 LTV, 수도권·규제지역 주택가격별 주담대 한도(시가 15억 이하 6억원·15~25억 4억원·25억 초과 2억원), 신용평가, 소득 인정 방식, 금융회사 심사에 따라 더 작을 수 있습니다.</strong>
+    <span>실제 대출 전에 거래 금융회사와 금융감독원·금융위원회 최신 공고를 확인하세요.</span>
+  </div>
+
+  <div class="ad-slot">광고 영역 (상단)</div>
+
+  <div class="stat-row">
+    <div class="stat"><div class="k">수도권·규제지역 주담대 스트레스 금리 하한</div><div class="v">3.0%</div></div>
+    <div class="stat"><div class="k">지방 주담대 (2단계 유예 · 2027.6.30까지)</div><div class="v">0.75%</div></div>
+    <div class="stat"><div class="k">신용대출(총 잔액 1억 초과)·기타대출</div><div class="v">1.5%</div></div>
+    <div class="stat"><div class="k">차주단위 DSR 한도 (총대출 1억 초과)</div><div class="v sm">은행 40% · 2금융 50%</div></div>
+  </div>
+
+  <!-- ① 스트레스 DSR 한도 계산 -->
+  <section class="tool" id="tool-dsr">
+    <h2 style="margin-top:0"><span class="badge">①</span> 스트레스 DSR(3단계) 대출 한도 계산 — 소득·기존 대출 → 심사금리 → 최대 한도 → 단순 DSR 대비 감소액</h2>
+
+    <div class="preset-row">
+      <span class="lbl2">예시 불러오기:</span>
+      <button type="button" class="btn-preset" data-preset="p1">① 수도권 주담대 변동형 30년</button>
+      <button type="button" class="btn-preset" data-preset="p2">② 지방 주담대 변동형 (2단계 0.75%)</button>
+      <button type="button" class="btn-preset" data-preset="p3">③ 수도권 혼합형(고정 5년)</button>
+      <button type="button" class="btn-preset" data-preset="p4">④ 수도권 혼합형(고정 10년)</button>
+      <button type="button" class="btn-preset" data-preset="p5">⑤ 수도권 주기형(5년 주기)</button>
+      <button type="button" class="btn-preset" data-preset="p6">⑥ 완전 고정(21년 고정 · 스트레스 0%)</button>
+      <button type="button" class="btn-preset" data-preset="p7">⑦ 2금융권 (DSR 50%)</button>
+      <button type="button" class="btn-preset" data-preset="p8">⑧ 신용대출 5년 (1억원 기준)</button>
+      <button type="button" class="btn-preset" data-preset="p9">⑨ 기존 대출 + 원금균등</button>
+      <button type="button" class="btn-preset" data-preset="p10">⑩ 만기일시 (산정만기 10년)</button>
+      <button type="button" class="btn-reset" id="resetBtn">초기 예시로 되돌리기</button>
+    </div>
+
+    <div class="subhead"><span class="no">1</span> 연소득 · 기존 대출</div>
+    <div class="grid3">
+      <div class="field">
+        <label class="lbl" for="income">연소득 (세전)</label>
+        <div class="money"><input id="income" class="money-input" type="text" inputmode="numeric" value="60,000,000" /><span class="unit">원</span></div>
+        <p class="hint">DSR은 증빙소득 등 '인정 연소득' 기준입니다. 최근 2개년 소득 차이가 20%를 넘으면 두 해 평균, 추정소득(인정·신고)은 95%·90%만 인정됩니다.</p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="exMortgage">기존 주택담보대출 연간 원리금</label>
+        <div class="money"><input id="exMortgage" class="money-input" type="text" inputmode="numeric" value="" placeholder="예: 9,000,000" /><span class="unit">원</span></div>
+        <p class="hint">기존 주담대의 연간 원리금 상환액(원금+이자)을 입력하세요. 없으면 비워 두세요.</p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="exCredit">기존 신용대출 연간 원리금</label>
+        <div class="money"><input id="exCredit" class="money-input" type="text" inputmode="numeric" value="" placeholder="예: 3,000,000" /><span class="unit">원</span></div>
+        <p class="hint">신용대출은 DSR 산정 시 원금을 산정만기(분할상환 외 5년)로 나눈 값 + 이자를 연간 원리금으로 봅니다.</p>
+      </div>
+    </div>
+    <div class="grid3">
+      <div class="field">
+        <label class="lbl" for="exOther">기존 기타대출 연간 원리금</label>
+        <div class="money"><input id="exOther" class="money-input" type="text" inputmode="numeric" value="" placeholder="예: 1,200,000" /><span class="unit">원</span></div>
+        <p class="hint">카드론·자동차할부·마이너스통장 등. 기타대출은 향후 1년간 실제 상환액을 반영합니다(마이너스통장은 한도금액 기준).</p>
+      </div>
+      <div class="field" id="creditWrap" hidden>
+        <label class="lbl" for="exCreditBalance">기존 신용대출 총 잔액 (신용대출 선택 시)</label>
+        <div class="money"><input id="exCreditBalance" class="money-input" type="text" inputmode="numeric" value="" placeholder="예: 40,000,000" /><span class="unit">원</span></div>
+        <p class="hint">신용대출은 신용대출 총 잔액(기존 + 신규 한도)이 1억원을 초과할 때만 스트레스 금리가 부과됩니다. 판정에만 사용합니다.</p>
+      </div>
+      <div class="field">
+        <p class="hint" style="margin-top:30px">
+          <strong>DSR 적용 대상</strong>: 총대출액(신청금액 포함) 1억원 초과 차주에게 차주단위 DSR 한도(은행 40%·2금융권 50%)가 적용됩니다. 총대출 1억원 이하면 규제 대상이 아니고 금융회사 자체 심사 기준이 적용됩니다. 이 계산기는 1억원 초과를 가정해 한도를 계산합니다.
+        </p>
+      </div>
+    </div>
+
+    <div class="subhead"><span class="no">2</span> 신규 대출 조건</div>
+    <div class="grid3">
+      <div class="field">
+        <label class="lbl" for="loanType">대출 유형</label>
+        <select id="loanType">
+          <option value="mortgage" selected>주택담보대출 (아파트·주택 등)</option>
+          <option value="credit">신용대출</option>
+          <option value="other">기타대출 (카드론·할부 등)</option>
+        </select>
+        <p class="hint">오피스텔 담보대출은 주택담보대출 방식을 준용합니다(수도권·규제지역이면 스트레스 금리 3.0% 하한).</p>
+      </div>
+      <div class="field" id="regionWrap">
+        <label class="lbl" for="region">지역 (주담대)</label>
+        <select id="region">
+          <option value="metro" selected>수도권·규제지역 (서울·경기·인천 + 규제지역) — 3.0% 하한</option>
+          <option value="local">지방 (비수도권, 규제지역 外) — 2단계 1.5% × 50%</option>
+        </select>
+        <p class="hint">비수도권이라도 규제지역(투기지역·투기과열지구·조정대상지역)으로 지정된 지역은 수도권과 같이 3.0% 하한(3단계)이 적용됩니다.</p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="rateType">금리 유형</label>
+        <select id="rateType">
+          <option value="variable" selected>변동형 (금리 변동)</option>
+          <option value="mixed">혼합형 (일정 기간 고정 후 변동)</option>
+          <option value="periodic">주기형 (일정 주기마다 금리 변동)</option>
+        </select>
+        <p class="hint">주담대는 변동형·혼합형·주기형, 신용대출·기타대출은 변동형(그 외)·만기 3~5년 고정·만기 5년 이상 고정으로 나뉩니다.</p>
+      </div>
+      <div class="field" id="fixedWrap" hidden>
+        <label class="lbl" for="fixedYears">고정금리 기간 · 금리변동주기 (년)</label>
+        <input id="fixedYears" type="number" min="0" max="60" step="0.5" value="5" />
+        <p class="hint">혼합형은 '고정금리 기간', 주기형은 '금리변동주기'를 입력합니다. 만기 대비 비중(30/50/70%)으로 적용비율이 정해집니다.</p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="termYears">만기 (년)</label>
+        <input id="termYears" type="number" min="1" max="60" step="1" value="30" />
+        <p class="hint">주담대는 보통 20~40년, 신용대출·기타대출은 1~10년입니다. 만기일시 주담대는 산정만기 최대 10년, 신용대출은 5년이 적용됩니다.</p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="contractRate">약정 금리 (연 %)</label>
+        <input id="contractRate" type="number" min="0" max="30" step="0.01" value="4.5" />
+        <p class="hint">실제 대출금리(약정금리)입니다. 여기에 스트레스 가산금리를 더해 DSR 심사금리를 만듭니다.</p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="repay">상환 방식</label>
+        <select id="repay">
+          <option value="annuity" selected>원리금균등 (매월 같은 금액)</option>
+          <option value="equalPrincipal">원금균등 (원금을 똑같이 나눠 상환)</option>
+          <option value="bullet">만기일시 (이자만 내다 만기에 원금 상환)</option>
+        </select>
+        <p class="hint">원금균등은 1년차(가장 부담이 큰 해) 원리금 기준, 만기일시는 시행세칙 산정만기(주담대 최대 10년·신용대출 5년)로 원금을 나눠 반영합니다.</p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="sector">금융권 (DSR 한도)</label>
+        <select id="sector">
+          <option value="bank" selected>은행 (제1금융권) — DSR 40%</option>
+          <option value="nonbank">2금융권 (저축은행·여전·보험·상호금융) — DSR 50%</option>
+        </select>
+        <p class="hint">차주단위 DSR 한도는 은행 40%, 2금융권 50%입니다(총대출 1억원 초과 차주).</p>
+      </div>
+    </div>
+
+    <div class="result-hero" id="resHero">
+      <div class="cap" id="resCap">추가로 가능한 최대 대출 한도 (DSR 한도 추정)</div>
+      <div class="big" id="resBig">—</div>
+      <div class="sub" id="resSub"></div>
+      <div class="mini">
+        <div><div class="k">적용 스트레스 가산금리</div><div class="v" id="miniAdd">—</div></div>
+        <div><div class="k">DSR 심사 금리</div><div class="v" id="miniExam">—</div></div>
+        <div><div class="k">스트레스 반영 월 상환액</div><div class="v" id="miniStress">—</div></div>
+        <div><div class="k">실제 약정 월 상환액</div><div class="v" id="miniActual">—</div></div>
+      </div>
+    </div>
+
+    <div class="warn" id="resMsg" style="margin-top:6px"></div>
+
+    <h3>실제 약정 상환액 vs 스트레스 DSR 반영 상환액</h3>
+    <div class="part-grid">
+      <div class="part-card">
+        <h3>실제 약정 <span id="partALabel">월 상환액</span></h3>
+        <div class="v" id="partA_total">—</div>
+        <div class="s" id="partA_sub"></div>
+      </div>
+      <div class="part-card">
+        <h3>스트레스 DSR 반영 <span id="partBLabel">월 상환액</span></h3>
+        <div class="v" id="partB_total">—</div>
+        <div class="s" id="partB_sub"></div>
+      </div>
+      <div class="part-card sum">
+        <h3>한도 감소액 (단순 DSR 대비)</h3>
+        <div class="v" id="partC_total">—</div>
+        <div class="s" id="partC_sub"></div>
+      </div>
+    </div>
+    <p class="note-mini">※ 월 상환액은 새로 받을 수 있는 <strong>최대 대출 한도</strong>를 약정금리(실제)와 DSR 심사금리(스트레스 반영)로 각각 계산한 같은 상환방식의 금액입니다. 실제 대출금리는 약정금리 그대로이며, 스트레스 금리는 한도 심사에만 쓰입니다.</p>
+
+    <h3>계산 내역</h3>
+    <span class="scroll-hint">← 표를 좌우로 밀면 전체 열이 보입니다.</span>
+    <div class="table-scroll">
+      <table class="detail">
+        <thead><tr><th>구분</th><th style="text-align:right">금액 · 내용</th></tr></thead>
+        <tbody id="detailBody"></tbody>
+      </table>
+    </div>
+    <button type="button" class="btn-act" id="printBtn">인쇄 / PDF로 저장</button>
+    <button type="button" class="btn-act secondary" id="csvBtn">CSV 저장</button>
+    <p class="note-mini">
+      ※ 최대 대출 한도 = (연소득 × DSR 한도[40%/50%] − 기존 대출 연간 원리금)을 <strong>DSR 심사 금리(약정금리 + 스트레스 가산금리)</strong>와 만기·상환방식으로 역산한 금액(만원 미만 절사)입니다.
+      스트레스 가산금리 = 스트레스 금리 × 기본 적용비율 × 대출유형별 적용비율. 실제 한도는 LTV·주택가격별 한도·신용평가 등에 따라 더 작을 수 있습니다.
+    </p>
+  </section>
+
+  <!-- ② 단순 DSR vs 스트레스 DSR 한도 비교 -->
+  <section class="tool" id="tool-compare">
+    <h2 style="margin-top:0"><span class="badge">②</span> 단순 DSR vs 스트레스 DSR 한도 비교</h2>
+    <p class="lead" style="font-size:14px;margin-top:0">위에서 입력한 조건 그대로, <strong>스트레스 금리를 적용하지 않은 단순 DSR 한도</strong>와 <strong>스트레스 DSR 한도</strong>를 나란히 비교합니다. 막대 길이는 두 한도의 상대 크기입니다.</p>
+    <div class="cmp-grid">
+      <div class="cmp-card g">
+        <h3>단순 DSR 한도 (스트레스 미적용)</h3>
+        <div class="v" id="cmpNoTotal">—</div>
+        <div class="s" id="cmpNoSub"></div>
+      </div>
+      <div class="cmp-card s">
+        <h3>스트레스 DSR 한도 (3단계·지방 2단계)</h3>
+        <div class="v" id="cmpStTotal">—</div>
+        <div class="s" id="cmpStSub"></div>
+      </div>
+      <div class="cmp-card d">
+        <h3>한도 감소액 (단순 대비)</h3>
+        <div class="v" id="cmpDiffTotal">—</div>
+        <div class="s" id="cmpDiffSub"></div>
+      </div>
+    </div>
+    <div class="bars">
+      <div class="bar-row"><span class="bar-label" id="barNoLabel">단순 DSR 한도</span><div class="bar-track"><div class="bar-fill no" id="barNoStress" style="width:0%"></div></div></div>
+      <div class="bar-row"><span class="bar-label" id="barStressLabel">스트레스 DSR 한도</span><div class="bar-track"><div class="bar-fill st" id="barStress" style="width:0%"></div></div></div>
+    </div>
+    <div class="warn" id="cmpMsg" style="margin-top:10px"></div>
+  </section>
+
+  <div class="ad-slot">광고 영역 (중단)</div>
+
+  <h2>같은 조건 지역·금리유형별 주담대 한도 비교</h2>
+  <div class="card">
+    <p class="note-mini" style="margin-top:0" id="cmpLimitNote"></p>
+    <div class="table-scroll">
+      <table class="cmp-table">
+        <thead><tr><th>구분</th><th class="num">스트레스 가산금리</th><th class="num">DSR 심사 금리</th><th class="num">최대 대출 한도</th><th class="num">단순 DSR 대비 감소</th></tr></thead>
+        <tbody id="cmpBody"></tbody>
+      </table>
+    </div>
+    <p class="note-mini">※ 같은 소득·기존 대출·약정금리·만기·상환방식·금융권 기준으로 지역·금리유형만 바꿔 비교한 참고표입니다. 수도권·규제지역 주담대는 3.0% 하한(3단계), 지방 주담대는 1.5% × 50%(2단계)가 적용됩니다.</p>
+  </div>
+
+  <h2>스트레스 금리·적용비율 기준표 — 현재 조건 자동 강조</h2>
+  <div class="card" id="rateTables">
+    <div class="table-scroll">
+      <table class="rate-table" id="rateTable">
+        <caption>① 지역·대출별 스트레스 금리와 기본 적용비율 (2026년 하반기~현행 · 2026-12-24 기준)</caption>
+        <thead><tr><th>구분</th><th>스트레스 금리</th><th>기본 적용비율</th><th>변동형 기준 최종 가산금리</th></tr></thead>
+        <tbody>
+          <tr data-hl="metro"><td>수도권·규제지역 주택담보대출 (오피스텔 포함)</td><td>3.0% 하한 (10.15 대책, 2025.10.16~)</td><td>100% (3단계)</td><td><strong>3.0%p</strong></td></tr>
+          <tr data-hl="local"><td>지방(수도권·규제지역 外) 주택담보대출</td><td>1.5%</td><td>50% (2단계 유예, ~2027.6.30)</td><td><strong>0.75%p</strong></td></tr>
+          <tr data-hl="other"><td>신용대출(총 잔액 1억원 초과)·기타대출</td><td>1.5% 하한</td><td>100% (3단계)</td><td><strong>1.5%p</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">※ 스트레스 금리는 예금은행 가계대출 신규취급 가중평균금리(한국은행) 기준 과거 5년 최고금리(2022년 12월 5.64%)와 현재 금리의 차이로 매년 6월·12월 산정해 6개월간 적용합니다. 수도권·규제지역 주담대는 3.0% 이상, 그 밖의 대출은 1.5% 이상 3.0% 이하 범위입니다. 2027년 상반기 적용 값은 2026년 12월 말 은행연합회 고시 예정입니다.</p>
+
+    <div class="table-scroll" style="margin-top:14px">
+      <table class="rate-table" id="typeTable">
+        <caption>② 주택담보대출 금리유형별 적용비율 — 3단계(수도권·규제지역) / 2단계(지방) — 고정금리 기간 또는 금리변동주기 ÷ 만기 비중</caption>
+        <thead><tr><th>금리유형 · 비중</th><th>3단계 혼합형</th><th>2단계 혼합형</th><th>3단계 주기형</th><th>2단계 주기형</th></tr></thead>
+        <tbody>
+          <tr data-hl="b0"><td>변동형 (금리 변동)</td><td>100%</td><td>100%</td><td>100%</td><td>100%</td></tr>
+          <tr data-hl="b1"><td>5년 미만 고정 · 5년 미만 주기</td><td>100%</td><td>100%</td><td>100%</td><td>100%</td></tr>
+          <tr data-hl="b2"><td>만기 비중 30% 미만 (예: 30년 중 5~9년 고정)</td><td>80%</td><td>60%</td><td>40%</td><td>30%</td></tr>
+          <tr data-hl="b3"><td>만기 비중 30~50% (예: 30년 중 9~15년 고정)</td><td>60%</td><td>40%</td><td>30%</td><td>20%</td></tr>
+          <tr data-hl="b4"><td>만기 비중 50~70% (예: 30년 중 15~21년 고정)</td><td>40%</td><td>20%</td><td>20%</td><td>10%</td></tr>
+          <tr data-hl="b5"><td>만기 비중 70% 이상 (예: 30년 중 21년 이상 고정)</td><td>0% (미적용)</td><td>0% (미적용)</td><td>0% (미적용)</td><td>0% (미적용)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">※ 금융위원회 공고 제2025-389호·제2026-362호·제2026-848호 표. 경계값은 이 계산기에서 30% 미만 → 80%, 50% 미만 → 60%, 70% 미만 → 40%, 70% 이상 → 미적용(혼합형 3단계 기준)으로 계산합니다. 지방 주담대(2단계)는 기본 적용비율 50%와 2단계 비율을 함께 적용합니다.</p>
+
+    <div class="table-scroll" style="margin-top:14px">
+      <table class="rate-table" id="creditTable">
+        <caption>③ 신용대출·기타대출 유형별 적용비율 — 신용대출은 총 잔액 1억원 초과 시에만 스트레스 금리 부과</caption>
+        <thead><tr><th>구분</th><th>적용비율</th><th>스트레스 금리 1.5% × 100% 기준</th></tr></thead>
+        <tbody>
+          <tr data-hl="variable"><td>변동형 · 그 외 (만기 3년 미만 고정 포함)</td><td>100%</td><td>1.5%p</td></tr>
+          <tr data-hl="fixed3to5"><td>만기 3~5년 고정금리</td><td>60%</td><td>0.9%p</td></tr>
+          <tr data-hl="fixed5plus"><td>만기 5년 이상 고정금리</td><td>0% (미적용)</td><td>0%p</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">※ 기타대출 중 오피스텔 담보대출은 주택담보대출 방식을, 그 밖의 기타대출(카드론·할부 등)은 신용대출 방식을 준용합니다.</p>
+  </div>
+
+  <h2>2026년 스트레스 DSR 기준값 한눈에 보기</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>항목</th><th>2026년 12월 24일 기준</th><th>근거</th></tr></thead>
+        <tbody>
+          <tr><td>제도 시행</td><td>3단계 스트레스 DSR <strong>2025년 7월 1일</strong> 시행 — 은행권·2금융권(상호·저축·여전·보험)의 DSR 적용 모든 가계대출</td><td>금융위원회 보도자료(2025.5.20), 공고 제2025-389호</td></tr>
+          <tr><td>스트레스 금리 (기본)</td><td>1.5% (2026년 하반기~현행). <strong>수도권·규제지역 주담대(오피스텔 포함)는 3.0% 하한</strong>(2025.10.16~). 그 밖의 대출은 1.5%~3.0% 범위</td><td>금융위원회 보도자료(2025.10.15), 공고 제2026-362호·제2026-848호</td></tr>
+          <tr><td>지방 주담대 (2단계 유예)</td><td>스트레스 금리 1.5% × 기본 적용비율 <strong>50%</strong> × 2단계 유형별 비율 → 변동형 <strong>0.75%</strong>. <strong>2027년 6월 30일까지</strong> 유예</td><td>금융위원회(2025.12.10·2026.12.10), 공고 제2026-848호(2026.12.18)</td></tr>
+          <tr><td>신용대출</td><td>차주의 <strong>신용대출 총 잔액이 1억원을 초과</strong>할 때만 스트레스 금리 부과. 1.5% × 100% × 유형별 비율(5년 이상 고정 0%·3~5년 고정 60%·그 외 100%)</td><td>금융위원회 보도자료(2025.5.20), 공고 제2026-848호</td></tr>
+          <tr><td>기타대출</td><td>오피스텔 담보대출은 주담대 방식 준용, 그 외(카드론·할부 등)는 신용대출 방식 준용. 1.5% × 100%</td><td>금융위원회 공고 제2025-389호</td></tr>
+          <tr><td>기본 적용비율</td><td>3단계 <strong>100%</strong> / 지방 주담대 2단계 <strong>50%</strong></td><td>금융위원회 공고 제2026-848호</td></tr>
+          <tr><td>대출유형별 적용비율 (주담대)</td><td>변동형 100% · 5년 미만 100% · 3단계 혼합형 80/60/40/0% · 3단계 주기형 40/30/20/0% (2단계 지방은 혼합형 60/40/20/0% · 주기형 30/20/10/0%)</td><td>금융위원회 공고 제2025-389호·제2026-362호</td></tr>
+          <tr><td>차주단위 DSR 한도</td><td>은행(제1금융권) <strong>40%</strong> · 제2금융권(저축은행·여전·보험·상호금융) <strong>50%</strong> — 총대출액(신청금액 포함, 한도대출은 한도금액) <strong>1억원 초과</strong> 차주</td><td>은행업감독규정 별표 6, 상호저축은행업감독규정 별표 5 등</td></tr>
+          <tr><td>DSR 부채산정방식</td><td>주담대 원리금균등·원금균등 실제 상환액 · 원금 일시상환 = 대출총액 ÷ 대출기간(<strong>최대 10년</strong>) + 이자 · 신용대출 분할상환 외 <strong>5년</strong>, 분할상환 약정만기(5~10년) · 기타대출 향후 1년 실제 상환액</td><td>은행업감독업무시행세칙 별표 18 표 3</td></tr>
+          <tr><td>긴급 생활안정자금 예외</td><td>여신심사위원회 승인 시 <strong>1억 5천만원 한도 내</strong> DSR 초과 주담대 취급 가능</td><td>은행업감독규정 별표 6, 상호저축은행업감독규정 별표 5</td></tr>
+          <tr><td>주택가격별 주담대 한도 (수도권·규제지역)</td><td>시가 15억원 이하 <strong>6억원</strong> · 15~25억원 이하 <strong>4억원</strong> · 25억원 초과 <strong>2억원</strong> (이주비대출은 6억원) — 2025.10.16~</td><td>금융위원회 보도자료(2025.10.15)</td></tr>
+          <tr><td>LTV (규제지역·무주택자 주택구입 목적)</td><td>70% → <strong>40%</strong> (규제지역 지정 즉시 적용, 2025.10.15 대책)</td><td>금융위원회 보도자료(2025.10.15)</td></tr>
+          <tr><td>1주택자 전세대출 DSR</td><td>수도권·규제지역 전세대출은 <strong>이자상환분</strong>만 DSR에 반영 (2025.10.29~)</td><td>금융위원회 보도자료(2025.10.15) 관련 FAQ</td></tr>
+          <tr><td>스트레스 금리 산정</td><td>과거 5년 최고금리(2022년 12월 5.64%)와 현재 금리(매년 5월·11월) 차이, 매년 6월·12월 발표 — 2027년 상반기 값은 2026년 12월 말 은행연합회 고시 예정</td><td>금융위원회 공고 제2026-848호, 은행연합회(2026.6.30)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2>스트레스 DSR 단계별 시행 연혁</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>단계 · 시기</th><th>적용 대상</th><th>스트레스 금리</th></tr></thead>
+        <tbody>
+          <tr><td>1단계 · 2024.2.26 ~ 8.31</td><td>은행권 주택담보대출</td><td>0.38% (하한 1.5%의 25%)</td></tr>
+          <tr><td>2단계 · 2024.9.1 ~ 2025.6.30</td><td>은행권 주담대+신용대출, 2금융권 주담대</td><td>0.75% (수도권 은행 주담대 1.20%)</td></tr>
+          <tr><td>3단계 · 2025.7.1 ~</td><td>은행권·2금융권의 주담대+신용대출+기타대출 (모든 가계대출)</td><td>1.5% (수도권 은행 주담대 등은 3.0% 하한, 2025.10.16~). 지방 주담대는 2단계(0.75%) 유예 → 2027.6.30.까지</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">※ 2025년 12월 10일·2026년 6월 18일·2026년 12월 10일 금융위원회 결정으로 지방 주담대의 3단계 적용 유예가 반복 연장되었습니다(6개월씩). 2027년 7월 이후 지방 주담대 방침은 아직 발표되지 않았습니다.</p>
+  </div>
+
+  <h2>스트레스 DSR 계산식 · 예시</h2>
+  <div class="card">
+    <div class="formula">
+      최종 스트레스 가산금리 = 스트레스 금리 × 기본 적용비율(3단계 100% · 지방 주담대 2단계 50%) × 대출유형별 적용비율(변동형 100%, 혼합형·주기형은 비중별 차등)<br>
+      DSR 심사 금리 = 약정금리 + 스트레스 가산금리 &nbsp;·&nbsp; 연간 원리금 여력 = 연소득 × DSR 한도(은행 40% · 2금융권 50%) − 기존 대출 연간 원리금<br>
+      최대 대출 한도 = 위 여력을 DSR 심사 금리·만기·상환방식으로 역산(원리금균등 = 연금현가, 원금균등 = 1년차 원리금, 만기일시 = 산정만기[주담대 최대 10년·신용대출 5년] 기준)<br>
+      한도 감소액 = 단순 DSR 한도(약정금리 기준) − 스트레스 DSR 한도
+    </div>
+
+    <div class="ex-box">
+      <h3>예시 1 — 연소득 6,000만원 · 수도권 주담대 변동형 · 30년 · 4.5% · 원리금균등 · 은행 (기본 예시)</h3>
+      <ul>
+        <li>스트레스 가산금리 = 3.0% × 100% × 100% = <strong>3.0%p</strong> → DSR 심사 금리 <strong>7.5%</strong></li>
+        <li>연간 원리금 여력 = 6,000만원 × 40% = <strong>2,400만원</strong> → 최대 대출 한도 <strong>286,030,000원</strong></li>
+        <li>단순 DSR 한도 394,720,000원 → 스트레스 DSR 한도 286,030,000원, <strong>108,690,000원(27.5%) 감소</strong></li>
+        <li>최대 한도 기준 월 상환액: 실제 약정 4.5% <strong>1,449,272원</strong> vs 스트레스 반영 7.5% <strong>1,999,963원</strong></li>
+      </ul>
+    </div>
+
+    <div class="ex-box">
+      <h3>예시 2 — 지방 주담대 변동형 (2단계 유예, 0.75%)</h3>
+      <ul>
+        <li>스트레스 가산금리 = 1.5% × 50% × 100% = <strong>0.75%p</strong> → 심사금리 <strong>5.25%</strong></li>
+        <li>최대 대출 한도 <strong>362,180,000원</strong> · 단순 DSR 394,720,000원 대비 <strong>32,540,000원(8.2%) 감소</strong></li>
+        <li>최대 한도 기준 월 상환액: 약정 4.5% 1,835,113원 → 심사 5.25% <strong>1,999,971원</strong></li>
+      </ul>
+    </div>
+
+    <div class="ex-box">
+      <h3>예시 3 — 수도권 혼합형 · 고정 5년 / 30년 만기 (비중 16.7% → 30% 미만)</h3>
+      <ul>
+        <li>고정기간이 5년 이상이고 비중이 30% 미만 → 혼합형 적용비율 <strong>80%</strong> → 가산금리 3.0% × 80% = <strong>2.4%p</strong> → 심사금리 6.9%</li>
+        <li>최대 대출 한도 <strong>303,670,000원</strong> (단순 DSR 대비 91,050,000원 · 23.1% 감소)</li>
+        <li>고정기간이 5년 미만(예: 3년 고정)이면 100%가 적용되어 변동형과 같은 3.0%p가 됩니다.</li>
+      </ul>
+    </div>
+
+    <div class="ex-box">
+      <h3>예시 4 — 수도권 혼합형 · 고정 10년 / 30년 만기 (비중 33.3% → 30~50%)</h3>
+      <ul>
+        <li>혼합형 적용비율 <strong>60%</strong> → 가산금리 3.0% × 60% = <strong>1.8%p</strong> → 심사금리 6.3%</li>
+        <li>최대 대출 한도 <strong>323,110,000원</strong> (단순 DSR 대비 71,610,000원 · 18.1% 감소)</li>
+      </ul>
+    </div>
+
+    <div class="ex-box">
+      <h3>예시 5 — 수도권 주기형 · 변동주기 5년 / 30년 만기 (비중 16.7% → 30% 미만)</h3>
+      <ul>
+        <li>주기형 적용비율 <strong>40%</strong> → 가산금리 3.0% × 40% = <strong>1.2%p</strong> → 심사금리 5.7%</li>
+        <li>최대 대출 한도 <strong>344,580,000원</strong> (단순 DSR 대비 50,140,000원 · 12.7% 감소)</li>
+      </ul>
+    </div>
+
+    <div class="ex-box">
+      <h3>예시 6 — 수도권 혼합형 · 고정 21년 / 30년 만기 (비중 70% → 스트레스 금리 미적용)</h3>
+      <ul>
+        <li>비중 70% 이상 → 적용비율 <strong>0%</strong> → 가산금리 0%p → 심사금리 4.5% = 약정금리</li>
+        <li>최대 대출 한도 <strong>394,720,000원</strong> (단순 DSR 한도와 동일 · 감소 0원)</li>
+      </ul>
+    </div>
+
+    <div class="ex-box">
+      <h3>예시 7 — 2금융권(DSR 50%) · 수도권 주담대 변동형 30년 4.5%</h3>
+      <ul>
+        <li>연간 원리금 여력 6,000만원 × 50% = 3,000만원 → 최대 대출 한도 <strong>357,540,000원</strong></li>
+        <li>단순 DSR 한도 493,400,000원 대비 <strong>135,860,000원(27.5%) 감소</strong> · 월 상환액 약정 1,811,603원 → 심사 2,499,972원</li>
+      </ul>
+    </div>
+
+    <div class="ex-box">
+      <h3>예시 8 — 신용대출 5년 · 6.5% · 원리금균등 · 은행 · 연소득 8,000만원</h3>
+      <ul>
+        <li>스트레스 미적용 한도 120,750,000원 → 신용대출 총 잔액(0 + 120,750,000원)이 <strong>1억원 초과</strong> → 스트레스 금리 1.5% 적용</li>
+        <li>심사금리 8.0% → 최대 대출 한도 <strong>114,280,000원</strong> (단순 DSR 대비 6,470,000원 · 5.4% 감소)</li>
+        <li>신용대출 DSR 부채 = 대출총액 ÷ 약정만기(5~10년) + 이자(연 심사금리) → 연간 31,998,400원 = 소득의 40%</li>
+      </ul>
+    </div>
+
+    <div class="ex-box">
+      <h3>예시 9 — 기존 대출이 있는 경우 · 연소득 8,000만원 · 원금균등</h3>
+      <ul>
+        <li>기존 대출 연간 원리금 1,320만원(주담대 900만 + 신용 300만 + 기타 120만) → 여력 3,200만 − 1,320만 = <strong>1,880만원</strong></li>
+        <li>수도권 주담대 변동형 30년 4.8% 원금균등 → 가산 3.0%p, 심사금리 7.8% → 최대 한도 <strong>170,680,000원</strong> (단순 DSR 233,250,000원 대비 62,570,000원 · 26.8% 감소)</li>
+        <li>원금균등은 1년차 원리금이 가장 크므로 1회차 월 상환액은 약정 1,156,831원 vs 심사 1,583,531원입니다.</li>
+      </ul>
+    </div>
+
+    <div class="ex-box">
+      <h3>예시 10 — 만기일시(산정만기 10년) · 수도권 주담대 변동형 30년 4.5%</h3>
+      <ul>
+        <li>실제로는 이자만 내지만 DSR 산정 시 대출총액 ÷ 대출기간(최대 10년)으로 원금을 나눠 반영 → 심사금리 7.5% 기준 한도 <strong>137,140,000원</strong></li>
+        <li>단순 DSR 한도 165,510,000원 대비 28,370,000원(17.1%) 감소 · 월 이자 약정 514,275원 → 심사 857,125원</li>
+      </ul>
+    </div>
+    <p class="note-mini">※ 모든 예시는 위 계산기 프리셋과 같은 값입니다. 원 단위는 반올림·만원 미만 절사 차이가 ±1원 있을 수 있습니다.</p>
+  </div>
+
+  <h2>2026년에 꼭 알아둘 점과 놓치기 쉬운 주의</h2>
+  <div class="card">
+    <ul>
+      <li><strong>3단계는 2025년 7월 1일부터</strong> — 은행권·2금융권의 DSR 적용 모든 가계대출이 대상입니다. 주택담보대출뿐 아니라 신용대출·기타대출(카드론·할부 등)에도 스트레스 금리가 붙습니다.</li>
+      <li><strong>수도권·규제지역 주담대 스트레스 금리 하한은 3.0%</strong> — 2025년 10월 16일부터 10.15 대책으로 1.5%에서 3.0%로 올랐습니다. 오피스텔 담보대출도 같은 기준입니다.</li>
+      <li><strong>지방 주담대는 2단계(0.75%) 유예가 2027년 6월 30일까지</strong> — 2025년 7월부터 6개월씩 세 차례 연장되었습니다(2026.12.10 결정, 공고 제2026-848호 2026.12.18 예고). 2027년 7월 이후는 미정입니다.</li>
+      <li><strong>혼합형·주기형은 '비중'으로 적용비율이 달라짐</strong> — 고정금리 기간(또는 금리변동주기)이 5년 미만이면 100%, 그 이상은 만기 대비 비중에 따라 혼합형 80/60/40/0%, 주기형 40/30/20/0%(3단계)입니다. 완전 고정형에 가까울수록 스트레스 금리를 덜 받습니다.</li>
+      <li><strong>신용대출은 총 잔액 1억원을 초과할 때만</strong> — 기존 신용대출과 신규 신청금액을 합쳐 1억원을 넘으면 스트레스 금리 1.5%가 붙습니다. 만기 5년 이상 고정금리는 미적용(0%), 3~5년 고정은 60%입니다.</li>
+      <li><strong>DSR 한도는 은행 40%·2금융권 50%</strong> — 총대출액(신청금액 포함) 1억원을 초과하는 차주에게 적용합니다. 총대출 1억원 이하면 차주단위 DSR 규제 대상이 아닙니다.</li>
+      <li><strong>만기일시는 실제 상환액이 아니라 '산정만기'로 계산</strong> — 주담대 원금 일시상환은 대출총액 ÷ 대출기간(최대 10년), 신용대출 분할상환 외는 5년으로 원금을 나눠 DSR에 반영합니다. 그래서 만기일시 한도가 크게 낮습니다.</li>
+      <li><strong>마이너스통장은 한도금액 전액이 부채</strong> — 한 푼도 쓰지 않았어도 한도 전액이 DSR 대출총액에 잡히고, 원금은 5년 분할로 계산됩니다.</li>
+      <li><strong>DSR은 한도 규제 중 하나</strong> — LTV(규제지역 40%), 수도권·규제지역 주택가격별 주담대 한도(15억 이하 6억원·15~25억 4억원·25억 초과 2억원), DTI·신용평가 등이 함께 걸려 실제 한도는 가장 작은 값이 됩니다.</li>
+      <li><strong>스트레스 금리는 반기마다 바뀜</strong> — 매년 6월·12월에 과거 5년 최고금리(2022년 12월 5.64%)와 현재 금리 차이로 다시 정해 6개월간 적용합니다. 2027년 상반기 값은 2026년 12월 말 고시 예정입니다.</li>
+      <li><strong>계약 시점 경과규정</strong> — 2025년 10월 15일까지 매매계약을 체결하고 계약금 납부를 증명했거나 그날까지 입주자모집공고가 난 사업장의 잔금대출은 종전 기준(하한 상향 전)이 적용됩니다.</li>
+      <li><strong>전세대출은 원칙적으로 DSR에서 원금 제외</strong> — 다만 1주택자가 수도권·규제지역에서 받는 전세대출은 2025년 10월 29일부터 이자상환분이 DSR에 반영됩니다.</li>
+    </ul>
+  </div>
+
+  <h2>자주 틀리는 계산 8가지</h2>
+  <div class="card">
+    <ul>
+      <li><strong>스트레스 금리를 실제 대출금리에 더함</strong> — 스트레스 금리는 DSR 한도 심사에만 가산됩니다. 실제 내는 이자는 약정금리 그대로입니다.</li>
+      <li><strong>지방 주담대에도 3.0%를 적용</strong> — 수도권·규제지역이 아닌 지방 주담대는 2단계(1.5% × 50% = 0.75%)가 적용됩니다(2027.6.30까지). 비수도권이라도 규제지역이면 3.0%입니다.</li>
+      <li><strong>혼합형이면 무조건 가산금리를 100% 반영</strong> — 고정금리 기간과 만기 비중에 따라 80/60/40/0%로 줄어듭니다. 예: 30년 만기 10년 고정(33%)은 60%입니다.</li>
+      <li><strong>신용대출도 무조건 스트레스 금리 적용</strong> — 차주의 신용대출 총 잔액이 1억원을 초과할 때만 적용됩니다. 1억원 이하라면 0%입니다.</li>
+      <li><strong>DSR 40%를 연봉의 40%로 오해</strong> — 연간 갚는 모든 가계대출의 원리금 합계가 연소득의 40%를 넘지 않는다는 뜻이고, 기존 대출의 연간 원리금을 먼저 뺀 나머지가 신규 대출 여력입니다.</li>
+      <li><strong>만기일시·마이너스통장을 실제 상환액으로만 계산</strong> — DSR 산정 시 만기일시는 산정만기(주담대 최대 10년·신용대출 5년)로 원금을 나누고, 마이너스통장은 한도금액 전액을 부채로 잡습니다.</li>
+      <li><strong>총대출 1억원 기준을 무시함</strong> — 차주단위 DSR 40/50%는 총대출액(신청액 포함) 1억원 초과 차주에게 적용됩니다. 1억원 이하면 규제 대상이 아닙니다.</li>
+      <li><strong>DSR 한도만 보고 실제 한도로 착각</strong> — LTV(규제지역 40%), 주택가격별 주담대 한도(6억/4억/2억원), 신용평가 등이 함께 걸려 실제 한도는 더 작을 수 있습니다.</li>
+    </ul>
+  </div>
+
+  <h2>근거 자료 (1차 출처)</h2>
+  <div class="card">
+    <ul class="src-list">
+      <li><a href="https://www.fsc.go.kr/po010101/84617" target="_blank" rel="noopener">금융위원회 보도자료 「3단계 스트레스 DSR 시행방안 확정·발표 — 5월 가계부채 점검회의 개최」 (2025. 5. 20.)</a> — 3단계 2025.7.1. 시행, 스트레스 금리 1.50%, 지방 주담대 0.75% 적용, 신용대출은 잔액 1억원 초과 시에만, 혼합형·주기형 적용비율표</li>
+      <li><a href="https://www.fsc.go.kr/no010101/85432" target="_blank" rel="noopener">금융위원회 보도자료 「「주택시장 안정화 대책」 관련 「긴급 가계부채 점검회의」 개최 — 주택시장 안정화를 위한 대출수요 관리 방안 발표」 (2025. 10. 15.)</a> — 수도권·규제지역 주담대(오피스텔 포함) 스트레스 금리 하한 3.0% 상향(10.16.), 주택가격별 주담대 한도 6억·4억·2억원, LTV 40%, 1주택자 전세대출 DSR</li>
+      <li><a href="https://www.fsc.go.kr/po020201/85518" target="_blank" rel="noopener">금융위원회 「대출수요 관리 방안 FAQ」 (2025. 10. 15.)</a> — 스트레스 금리 상향 대상(수도권·규제지역 주담대, 오피스텔 포함), 경과규정·기존 대출 적용 방식</li>
+      <li><a href="https://www.fsc.go.kr/no010101/85824" target="_blank" rel="noopener">금융위원회 보도자료 「2025년 11월중 가계대출 동향(잠정) 및 「가계부채 점검회의」 개최」 (2025. 12. 10.)</a> — 2026년도 상반기 지방 주담대 2단계 스트레스 DSR 적용, 스트레스 금리 상·하한(수도권·규제지역 3.0% 하한, 그 외 1.5~3.0%), 신용대출 1억원 기준, 유형별 적용비율표</li>
+      <li><a href="https://better.fsc.go.kr/fsc_new/status/adminMap/PrvntcDetail.do?muNo=144&amp;postNo=5563&amp;stNo=11" target="_blank" rel="noopener">금융위원회 금융규제민원 「3단계 스트레스 DSR 행정지도 변경시행 예고 — 금융위원회 공고 제2026-848호」 (2026. 12. 18., 예고기간 2026.12.18~12.28)</a> — 지방(수도권·규제지역 外) 주담대 2단계 유예 <strong>2027.6.30.까지 연장</strong>, 신용대출 총 잔액 1억원 초과, 연 2회(6·12월) 스트레스 금리 산정, 단계별 경과규정</li>
+      <li><a href="https://m.kfb.or.kr/news/info_news_view.php?BankAll=&amp;SearchOffice=&amp;SearchOpinion=&amp;cate_idx=&amp;code=&amp;col=&amp;data_year=&amp;gubun=&amp;idx=1989&amp;orderby=" target="_blank" rel="noopener">전국은행연합회 「26년 하반기 스트레스 DSR 운영방안」 (2026. 6. 30.)</a> — 2026.7.1.~12.31. 지방 주담대 2단계 유지(수도권·규제지역 3.0%·3단계 100%, 신용·기타 1.5%·100%)</li>
+      <li><a href="https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000276094" target="_blank" rel="noopener">국가법령정보센터 「은행업감독규정」 [시행 2026. 4. 1.] [금융위원회고시 제2026-10호]</a> — 제29조의2, 별표 6(주택관련 담보대출 등에 대한 리스크관리기준: 총대출액 1억원 초과 차주 DSR 40%, 긴급 생활안정자금 1억 5천만원 예외)</li>
+      <li><a href="https://www.law.go.kr/admRulInfoP.do?admRulSeq=2200000108789" target="_blank" rel="noopener">국가법령정보센터 「은행업감독업무시행세칙」 [시행 2026. 6. 30.] [금융감독원세칙, 2026. 6. 26. 일부개정]</a> — 별표 18 제12-2호 표 3(총부채원리금상환비율 부채산정방식: 주담대 원금 일시상환 ÷ 대출기간[최대 10년], 신용대출 ÷ 5년, 분할상환 약정만기 5~10년, 기타대출 향후 1년 실제 상환액, 한도대출은 한도금액)</li>
+      <li><a href="https://www.law.go.kr/%ED%96%89%EC%A0%95%EA%B7%9C%EC%B9%99/%EC%83%81%ED%98%B8%EC%A0%80%EC%B6%95%EC%9D%80%ED%96%89%EC%97%85%EA%B0%90%EB%8F%85%EA%B7%9C%EC%A0%95" target="_blank" rel="noopener">국가법령정보센터 「상호저축은행업감독규정」 [시행 2026. 10. 2.] [금융위원회고시 제2026-40호]</a> — 별표 5(총대출액 1억원 초과 차주 DSR 50%, 긴급 생활안정자금 1억 5천만원 예외)</li>
+      <li><a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156723682" target="_blank" rel="noopener">대한민국 정책브리핑 「토지거래허가구역·규제지역 지정, 대출규제 보완 등 「주택시장 안정화 대책」 마련」 (2025. 10. 15.)</a> — 서울 전역·경기 12개 지역 규제지역 지정, 스트레스 금리 1.5%→3.0% 상향, 주담대 한도 차등화</li>
+      <li><a href="https://better.fsc.go.kr/fsc_new/status/adminMap/PrvntcDetail.do?muNo=144&amp;postNo=5097&amp;stNo=11" target="_blank" rel="noopener">금융위원회 금융규제민원 「3단계 스트레스 DSR 행정지도 변경시행 예고 — 금융위원회 공고 제2025-954호」 (2025. 12. 12.)</a> — 2026년도 상반기 스트레스 DSR 운영방안(지방 주담대 2단계, ~2026.6.30.)</li>
+      <li><a href="https://www.fsc.go.kr/no010107/84625" target="_blank" rel="noopener">금융위원회 정책영상 「3단계 DSR 시행···가계대출 스트레스 금리 1.5%」 (2025. 5. 21.)</a> — 3단계 시행 취지·스트레스 금리 1.5%, 지방 주담대 0.75% 유예</li>
+      <li><a href="https://www.yna.co.kr/view/AKR20251210076700002" target="_blank" rel="noopener">연합뉴스 「지방 주담대 '3단계 스트레스 DSR' 내년 상반기까지 유예키로」 (2025. 12. 10.)</a> — 지방 주담대 2단계 유예 연장 보도(2026년 상반기까지)</li>
+      <li><a href="https://www.mt.co.kr/finance/2026/06/30/2026063015534556565" target="_blank" rel="noopener">머니투데이 「지방 주담대 3단계 스트레스 DSR 적용 연말까지 유예」 (2026. 6. 30.)</a> — 2026년 하반기 지방 주담대 2단계 유지(스트레스 금리 1.5% × 50% = 0.75%)</li>
+      <li><a href="https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000276094" target="_blank" rel="noopener">국가법령정보센터 「은행업감독규정 별표 6」 조문</a> — 차주단위 DSR 40%, DSR 부채산정 시 한도대출은 한도금액 기준</li>
+    </ul>
+    <p style="margin-bottom:0;font-size:13px;color:var(--muted)">
+      ※ 행정지도·고시는 수시로 변경될 수 있습니다. 실제 대출 전에 금융위원회 공고·은행연합회 고시와 거래 금융회사의 최신 안내를 확인하세요.
+    </p>
+  </div>
+
+  <h2>함께 보면 좋은 계산기</h2>
+  <div class="rel">
+    <a href="/housing-property-tax-calculator/"><strong>2026 주택 재산세 계산기 — 1세대 1주택 특례세율·공정시장가액비율·도시지역분·지방교육세</strong><span>공정시장가액비율 일반 60%·1주택 43/44/45% · 일반세율 0.1~0.4% · 특례세율 0.05~0.35%(공시가격 9억 이하) · 도시지역분 0.14% · 지방교육세 20% · 세부담상한 105/110/130%</span></a>
+    <a href="/housing-acquisition-tax-calculator/"><strong>2026 아파트·주택 취득세 &amp; 생애최초 감면·지방교육세·농특세 계산기</strong><span>6억 이하 1%·6~9억 1~3%·9억 초과 3%·다주택 8%/12% · 생애최초 감면 200만/300만원 · 85㎡ 초과 농특세 0.2%</span></a>
+    <a href="/comprehensive-real-estate-tax-calculator/"><strong>2026 종합부동산세(종부세) &amp; 1세대 1주택·고령자·장기보유 세액공제 계산기</strong><span>기본공제 1세대 1주택 12억원·일반 9억원 · 공정시장가액비율 60% · 재산세 중복분 공제 · 세부담 상한 150% · 농어촌특별세 20%</span></a>
+    <a href="/property-capital-gains-tax-calculator/"><strong>2026 아파트·주택 양도소득세 &amp; 1세대 1주택 비과세·장기보유특별공제 계산기</strong><span>12억원 초과 고가주택 안분 · 장특공 최대 80% · 다주택 중과 +20/+30%p · 지방소득세 10%</span></a>
+    <a href="/real-estate-brokerage-fee-calculator/"><strong>2026 부동산 중개보수(복비) 계산기 — 주택·오피스텔·상가 상한요율 &amp; 부가세</strong><span>주택 매매 0.6~0.7%·임대차 0.5~0.6% · 한도 25·80·20·30만원 · 월세 ×100(5천만원 미만 ×70)</span></a>
+    <a href="/loan-calculator/"><strong>대출 이자 계산기 — 원리금균등·원금균등·만기일시 상환과 총 이자 비교</strong><span>대출 원금·금리·만기별 월 상환액과 총 이자 — 스트레스 DSR 한도와 함께 상환 계획에</span></a>
+    <a href="/jeonse-wolse-conversion-calculator/"><strong>2026 전월세 전환율 계산기</strong><span>전세보증금·월세 전환과 법정 전환율 상한(기준금리+2%, 연 10%)</span></a>
+    <a href="/salary-calculator/"><strong>연봉 실수령액 계산기</strong><span>4대보험·소득세 차감 후 실수령액 — DSR 연소득 추정에</span></a>
+  </div>
+
+  <h2>함께 보면 좋은 것 — 직접 만든 디지털 상품</h2>
+  <div class="rel">
+    <a href="https://kmong.com/gig/914716" target="_blank" rel="noopener"><strong>미국주식 포트폴리오 양도세 자동계산 엑셀 템플릿 (크몽 19,000원)</strong><span>해외주식 양도세 250만원 공제·환율·물타기 — 이 사이트 운영자 직접 제작(제휴 링크 아님).</span></a>
+    <a href="https://kmong.com/gig/915895" target="_blank" rel="noopener"><strong>2026 자동화 가계부 월말결산 엑셀 템플릿 (크몽 19,000원)</strong><span>주거비·현금흐름 정리 — 이 사이트 운영자 직접 제작(제휴 링크 아님).</span></a>
+    <a href="https://bunkerfree2.gumroad.com/l/2026-yearend-tax-planner-kr" target="_blank" rel="noopener"><strong>2026 연말정산 절세 플래너 — 체크리스트 + 자동 계산 엑셀 ($7)</strong><span>이 사이트 운영자 직접 제작(검로드).</span></a>
+    <a href="https://bunkerfree2.gumroad.com/l/loan-repayment-tracker-extension" target="_blank" rel="noopener"><strong>Loan, Mortgage &amp; Prepayment Fee Tracker — 대출·주담대·전세대출 상환 D-day 트래커 (크롬 확장 · $5)</strong><span>월 상환액·총 이자·DSR 40/50% 게이지·중도상환수수료 — 이 사이트 운영자 직접 제작(검로드).</span></a>
+    <a href="https://bunkerfree2.gumroad.com/l/2027-rental-property-landlord-kit" target="_blank" rel="noopener"><strong>2027 Rental Property, Landlord &amp; Cash Flow Planner Kit ($9)</strong><span>임대 물건·세입자·현금흐름 관리 — 이 사이트 운영자 직접 제작(검로드).</span></a>
+    <a href="/"><strong>희철리서치랩 생활·재테크 계산기 허브</strong><span>주택 취득세·양도세·종부세·재산세·중개보수·대출·연말정산·상속·증여 등 계산기 38종을 한곳에서.</span></a>
+  </div>
+  <p class="affiliate-disclosure" style="margin-top:10px">
+    위 검로드·크몽 상품은 이 사이트 운영자가 직접 제작·판매하는 상품이며 제휴 링크가 아닙니다. 가격·구성·환불 조건은 각 판매 페이지의 최신 안내를 확인하세요.
+  </p>
+
+  <h2>함께 많이 찾는 책</h2>
+  <div class="books">
+    <a class="book-card" href="https://link.coupang.com/a/jwFhJ48H1O" target="_blank" rel="noopener sponsored">
+      <span class="tag">대출·DSR</span>
+      <h3>대출 한도·DSR·주택담보대출 안내 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>DSR·스트레스 DSR, LTV, 주택담보대출 한도와 상환 계획을 사례 중심으로 이해할 때 참고할 책을 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+    <a class="book-card" href="https://link.coupang.com/a/jwNBtv7N12" target="_blank" rel="noopener sponsored">
+      <span class="tag">부동산 세금</span>
+      <h3>부동산 세금·보유세·양도세 가이드 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>취득세·재산세·종부세·양도세를 한 권으로 정리한 책을 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+  </div>
+  <p class="affiliate-disclosure">
+    이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    위 링크는 특정 상품이 아닌 쿠팡 검색 결과로 연결되며, 가격·재고·배송 조건은 쿠팡에서 확인하세요.
+  </p>
+
+  <div class="ad-slot">광고 영역 (하단)</div>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="card faq" id="faq">
+    <h3>스트레스 DSR(3단계)은 무엇이고 2026년 현재 어떻게 적용되나요?</h3>
+    <p>스트레스 DSR은 변동금리 대출 등의 차주가 대출 기간 중 금리 상승으로 원리금 부담이 늘어날 가능성을 감안해, DSR(총부채원리금상환비율)을 산정할 때만 일정 수준의 가산금리(스트레스 금리)를 얹어 대출 한도를 산출하는 제도입니다(실제 대출금리에는 붙지 않습니다). 단계적으로 확대되어 3단계는 2025년 7월 1일부터 시행 중이며, 은행권과 2금융권(상호·저축·여전·보험)의 DSR이 적용되는 사실상 모든 가계대출이 대상입니다. 최종 적용되는 스트레스 가산금리 = 스트레스 금리 × 기본 적용비율(3단계 100%, 지방 주담대 2단계 50%) × 대출유형별 적용비율(변동형 100%, 혼합형·주기형은 고정기간·변동주기 비중에 따라 차등)입니다.</p>
+    <h3>수도권·규제지역 주택담보대출의 스트레스 금리는 얼마인가요?</h3>
+    <p>2025년 10월 15일 「주택시장 안정화 대책」에 따라 2025년 10월 16일부터 수도권·규제지역 주택담보대출(오피스텔 담보대출 포함)의 스트레스 금리 하한이 1.5%에서 3.0%로 상향되었습니다. 3단계 기본 적용비율 100%와 변동형의 유형별 적용비율 100%를 곱해, 변동형 기준 최종 가산금리는 3.0%p입니다. 이 계산기는 2026년 하반기~2027년 상반기(현행) 기준 하한값 3.0%를 적용합니다.</p>
+    <h3>지방(비수도권) 주택담보대출은 왜 0.75%인가요? 언제까지인가요?</h3>
+    <p>지방(서울·경기·인천 외, 규제지역 外) 소재 주택을 담보로 하는 주택담보대출은 3단계 스트레스 DSR 적용이 유예되어 2단계 기준(스트레스 금리 1.5% × 기본 적용비율 50%)이 적용됩니다. 유예 기간은 2025년 7월 1일부터 6개월씩 연장되어 2026년 상반기, 2026년 하반기를 거쳐 2026년 12월 10일 금융위원회 가계부채 점검회의에서 2027년 6월 30일까지 한 번 더 연장되었습니다(금융위원회 공고 제2026-848호, 2026년 12월 18일 예고). 따라서 변동형 기준 최종 가산금리는 1.5% × 50% × 100% = 0.75%p입니다.</p>
+    <h3>지역은 어떻게 구분하나요? 비수도권에 규제지역이 있으면요?</h3>
+    <p>이 계산기의 &#x27;수도권·규제지역&#x27;은 서울·경기·인천과 그 밖에 규제지역(투기지역·투기과열지구·조정대상지역)으로 지정된 지역입니다. 지역 공통 기준은 &#x27;수도권·규제지역 주담대 3.0% 하한, 그 밖의 주담대(지방) 1.5% × 50%&#x27;이므로, 비수도권에 있더라도 규제지역으로 지정된 곳은 수도권과 같은 3단계(3.0% 하한)가 적용됩니다. 2025년 10월 15일 대책으로 서울 전역과 경기 12개 지역(과천, 광명, 성남 분당·수정·중원, 수원 영통·장안·팔달, 안양 동안, 용인 수지, 의왕, 하남)이 조정대상지역·투기과열지구로 지정되었습니다.</p>
+    <h3>혼합형·주기형 주택담보대출은 스트레스 금리를 얼마나 반영하나요?</h3>
+    <p>3단계 기준으로 변동형은 100%, 고정금리 기간 또는 금리변동주기가 5년 미만이면 100%를 반영합니다. 그 외에는 만기 대비 비중에 따라 혼합형은 30% 미만 80%·30~50% 60%·50~70% 40%·70% 이상 0%(미적용), 주기형은 30% 미만 40%·30~50% 30%·50~70% 20%·70% 이상 0%입니다. 지방 주담대(2단계)는 혼합형 30% 미만 60%·30~50% 40%·50~70% 20%·70% 이상 0%, 주기형 30% 미만 30%·30~50% 20%·50~70% 10%·70% 이상 0%입니다. 경계값은 30% 미만 → 80%, 50% 미만 → 60%, 70% 미만 → 40%, 70% 이상 → 미적용(혼합형 3단계 기준)으로 계산합니다.</p>
+    <h3>신용대출은 스트레스 금리가 언제 붙나요?</h3>
+    <p>신용대출은 차주의 신용대출 총 잔액(기존 잔액 + 신규 신청금액)이 1억원을 초과하는 경우에만 스트레스 금리가 부과됩니다. 적용 방식은 스트레스 금리 1.5% × 기본 적용비율 100% × 유형별 적용비율이며, 유형별 적용비율은 만기 5년 이상 고정금리 0%(미적용), 만기 3~5년 고정금리 60%, 그 외(변동형 등) 100%입니다. 이 계산기는 스트레스 미적용 DSR 한도와 기존 신용대출 잔액의 합이 1억원을 넘으면 스트레스 금리를 적용합니다.</p>
+    <h3>기타대출(카드론·할부 등)과 오피스텔 담보대출은 어떻게 적용되나요?</h3>
+    <p>3단계 스트레스 DSR은 DSR이 적용되는 모든 가계대출이 대상입니다. 비주택담보대출 중 오피스텔 담보대출은 주택담보대출의 금리 적용 방식을 준용하므로 수도권·규제지역이면 스트레스 금리 3.0% 하한과 금리유형별 비율(변동형 100% 등)이 적용됩니다. 그 밖의 기타대출(카드론·할부·리스 등)은 신용대출 방식을 준용해 스트레스 금리 1.5% × 100%가 적용되며, 신용대출에만 있는 &#x27;총 잔액 1억원 초과&#x27; 기준은 적용되지 않습니다.</p>
+    <h3>DSR 한도는 40%인가요, 50%인가요?</h3>
+    <p>차주단위 DSR 한도는 은행(제1금융권) 40%, 제2금융권(저축은행·여신전문금융회사·보험회사·상호금융조합) 50%입니다(은행업감독규정 별표 6, 상호저축은행업감독규정 별표 5 등). 이 한도는 총대출액(대출 신청금액 포함, 마이너스통장 같은 한도대출은 한도금액 기준)이 1억원을 초과하는 차주에게 적용됩니다. 총대출액이 1억원 이하이면 차주단위 DSR 규제 대상이 아니고 금융회사 자체 심사 기준이 적용됩니다. 긴급한 생활안정자금 목적은 여신심사위원회 승인 시 1억 5천만원 한도 내에서 DSR을 초과해 주택담보대출을 취급할 수 있습니다.</p>
+    <h3>DSR 계산에서 연간 원리금은 어떻게 산정하나요?</h3>
+    <p>은행업감독업무시행세칙 별표 18 표 3(부채산정방식)에 따라 상품별로 원금을 나누는 기간(산정만기)이 정해져 있습니다. 주택담보대출은 원금 전액·일부 분할상환은 실제 상환액, 원금 일시상환은 대출총액 ÷ 대출기간(최대 10년)에 이자를 더합니다. 신용대출은 분할상환 외(만기일시 등)이면 대출총액 ÷ 5년, 분할상환이면 대출총액 ÷ 약정만기(5년 이상 10년 이내)에 이자를 더하고, 기타대출은 향후 1년간 실제 상환액을 반영합니다. 마이너스통장은 사용액이 아니라 한도금액 전액이 대출총액으로 잡힙니다. 이 계산기는 이자 부분을 연 심사금리 기준 단순 이자(원금 × 금리)로 근사합니다.</p>
+    <h3>이 계산기의 최대 대출 한도는 어떻게 계산되나요?</h3>
+    <p>① 연간 원리금 여력 = 연소득 × DSR 한도(40% 또는 50%) − 기존 대출 연간 원리금을 구하고, ② 그 여력 안에서 DSR 심사 금리(약정금리 + 스트레스 가산금리)와 약정 만기·상환방식을 기준으로 원금을 역산합니다(만원 미만 절사). 원리금균등은 연금현가 공식으로, 원금균등은 1년차(가장 부담이 큰 해) 원리금 기준으로, 만기일시는 시행세칙 산정만기(주담대 최대 10년, 신용대출 5년)를 적용해 역산합니다. 실제 한도는 여기에 LTV(담보인정비율), 수도권·규제지역 주택가격별 주담대 한도(시가 15억원 이하 6억원·15억 초과 25억원 이하 4억원·25억원 초과 2억원), 신용평가, 기존 대출의 실제 DSR 반영액 등이 추가로 걸려 더 작을 수 있습니다.</p>
+    <h3>스트레스 DSR을 적용하면 한도가 얼마나 줄어드나요?</h3>
+    <p>연소득 6,000만원, 기존 대출 없음, 수도권·규제지역 주택담보대출, 약정금리 연 4.5%, 만기 30년, 원리금균등, 은행(DSR 40%) 기준으로 단순 DSR(스트레스 미적용) 한도는 394,720,000원이지만, 스트레스 DSR 3단계(스트레스 금리 3.0% → 심사금리 7.5%)를 적용하면 286,030,000원으로 108,690,000원(27.5%) 줄어듭니다. 같은 조건에서 지방 주담대(2단계, 0.75% → 심사금리 5.25%)는 362,180,000원으로 감소폭이 32,540,000원(8.2%)에 그칩니다.</p>
+    <h3>2026년에 달라진 점이 있나요?</h3>
+    <p>2026년 상반기(1월 1일~6월 30일)와 하반기(7월 1일~12월 31일) 모두 지방 주택담보대출에는 종전과 같이 2단계 스트레스 DSR이 적용되었습니다(2025년 12월 10일·2026년 6월 18일 금융위원회 행정지도). 2026년 12월 10일 금융위원회 가계부채 점검회의는 2027년 상반기(1월 1일~6월 30일)에도 지방 주담대에 2단계를 유지하기로 결정했고, 2026년 12월 18일 금융위원회 공고 제2026-848호로 행정지도 변경을 예고했습니다. 수도권·규제지역 주담대의 스트레스 금리 하한 3.0%와 신용·기타대출의 3단계(1.5% × 100%)는 그대로 유지됩니다. 스트레스 금리 수치는 매년 6월과 12월에 다시 산정되며, 2027년 상반기에 적용할 값은 2026년 12월 말 은행연합회 고시 예정입니다.</p>
+    <h3>스트레스 금리 1.5%·3.0%는 어떻게 정해지나요?</h3>
+    <p>스트레스 금리는 한국은행이 발표하는 예금은행 가계대출 신규취급 가중평균금리를 기준으로 과거 5년간 최고 금리(2022년 12월 5.64%)와 현재 금리(매년 5월·11월)의 차이를 바탕으로 정하고, 매년 6월과 12월에 발표해 6개월간 적용합니다. 그 밖의 대출은 1.5% 이상 3.0% 이하, 수도권·규제지역 주담대(오피스텔 포함)는 3.0% 이상의 범위에서 운용됩니다. 2026년 하반기~현행 기준으로 수도권·규제지역 주담대 3.0%, 지방 주담대 1.5%, 신용·기타대출 1.5%가 적용됩니다.</p>
+    <h3>전세자금대출이나 중도금대출도 DSR에 포함되나요?</h3>
+    <p>전세자금대출, 예·적금담보대출, 보험계약대출은 DSR 산정 시 원금을 포함하지 않고 이자만 반영합니다. 분양 주택 중도금대출, 재건축·재개발 이주비대출, 디딤돌·보금자리론 등 정책대출, 300만원 이하 소액대출 등은 DSR 적용이 제외되는 대출입니다. 다만 2025년 10월 29일부터 1주택자가 수도권·규제지역에서 받는 전세대출은 이자상환분이 차주의 DSR에 반영됩니다. 또 다른 대출을 새로 받을 때 기존 대출 중 DSR 적용 제외 대출도 부채로 포함되는 경우가 있으므로 거래 금융회사에서 확인하세요.</p>
+    <h3>상환방식과 만기를 바꾸면 한도가 어떻게 달라지나요?</h3>
+    <p>같은 소득 6,000만원·수도권 변동형·약정금리 4.5%·만기 30년·은행 기준으로 원리금균등 한도는 286,030,000원이지만, 원금균등은 1년차 원리금이 가장 커서 한도가 달라지고, 만기일시는 실제로는 이자만 내더라도 DSR 산정 시 주담대는 대출총액을 대출기간(최대 10년)으로 나눠 원금을 반영하므로 한도가 137,140,000원으로 크게 줄어듭니다. 만기를 늘리면 월 상환액이 줄어 한도가 커지지만 총 이자 부담은 늘어납니다. 같은 조건에서 2금융권(DSR 50%)은 한도가 357,540,000원으로 커지는 대신 금리가 높아 실제 이자 부담이 커집니다.</p>
+    <h3>스트레스 DSR과 단순 DSR의 차이는 무엇인가요?</h3>
+    <p>단순 DSR은 약정금리(실제 대출금리)로 연간 원리금을 계산해 소득 대비 비율(40%·50%)을 재는 것이고, 스트레스 DSR은 여기에 스트레스 금리를 더한 심사금리로 계산합니다. 실제 내는 이자는 약정금리로 달라지지 않지만, 심사금리가 높아지면 같은 소득으로 감당할 수 있는 원금(대출 한도)이 줄어듭니다. 이 계산기는 두 한도를 나란히 보여 주고 감소액과 감소율을 표시합니다.</p>
+    <h3>주택가격별 주담대 한도, LTV 같은 다른 규제도 함께 걸리나요?</h3>
+    <p>네. DSR은 여러 대출 규제 중 하나일 뿐입니다. 2025년 10월 15일 대책으로 수도권·규제지역에서는 시가 15억원 이하 주택은 주담대 최대 6억원, 15억원 초과 25억원 이하 4억원, 25억원 초과 2억원으로 소득·DSR과 무관한 금액 한도가 걸리고, 규제지역 무주택자 주택구입 목적 주담대 LTV는 70%에서 40%로 낮아졌습니다. 실제 한도는 DSR 한도·LTV·가격별 한도·신용평가 중 가장 작은 값이 됩니다. 이 계산기는 DSR 기준 한도만 추정합니다.</p>
+    <h3>이 계산기가 반영하지 않는 것은 무엇인가요?</h3>
+    <p>이 계산기는 스트레스 DSR 3단계(지방 주담대 2단계 포함)와 DSR 한도(은행 40%·2금융권 50%)만 반영해 최대 대출 한도를 추정합니다. LTV, 수도권·규제지역 주택가격별 주담대 한도, DTI, 신용평가, 소득 인정 방식(증빙·인정·신고소득 95%·90% 할인 등), 기존 대출의 실제 심사금리 반영액, 2025년 10월 15일 이전 계약 경과규정, 정책대출(디딤돌·보금자리론)·중도금·전세자금대출 등 예외 대출은 반영하지 않습니다. 참고용 모의 계산이며 금융상품 권유나 법률·금융 자문이 아닙니다. 실제 대출 가능액은 거래 금융회사에서 확인하세요.</p>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="푸터 메뉴">
+      <a href="/">홈</a>
+      <a href="/stress-dsr-calculator/">2026 스트레스 DSR(3단계) 주담대·신용대출 한도 계산기</a>
+      <a href="/housing-property-tax-calculator/">2026 주택 재산세·1세대 1주택 특례세율·공정시장가액비율·도시지역분·지방교육세 계산기</a>
+      <a href="/comprehensive-real-estate-tax-calculator/">2026 종합부동산세(종부세)·1세대 1주택 세액공제 계산기</a>
+      <a href="/property-capital-gains-tax-calculator/">주택 양도소득세·1세대 1주택 비과세·장특공 계산기</a>
+      <a href="/housing-acquisition-tax-calculator/">주택 취득세·생애최초 감면 계산기</a>
+      <a href="/real-estate-brokerage-fee-calculator/">2026 부동산 중개보수(복비)·상한요율·부가세 계산기</a>
+      <a href="/loan-calculator/">대출 이자 계산기</a>
+      <a href="/inheritance-tax-calculator/">상속세 면제한도·일괄공제·배우자상속공제 계산기</a>
+      <a href="/gift-tax-calculator/">증여세 면제한도·혼인·출산 공제 계산기</a>
+      <a href="/yearend-tax-calculator/">연말정산 환급액 계산기</a>
+      <a href="/salary-calculator/">연봉 실수령액</a>
+      <a href="/about.html">사이트 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </nav>
+    <p>© 2026 희철리서치랩 · 생활·재테크 계산기 허브</p>
+    <p class="disclaimer">
+      이 페이지의 계산 결과는 일반적인 정보 제공을 위한 참고용 모의 계산이며, 금융상품 권유나 법률·금융 자문이 아닙니다.
+      실제 대출 한도는 LTV·주택가격별 한도·신용평가·금융회사 심사에 따라 달라질 수 있습니다.
+      최종 확인은 거래 금융회사와 금융위원회·금융감독원 공고에서 하세요.
+    </p>
+    <p class="disclaimer">
+      이 사이트의 글·계산기·화면은 100% 직접 작성·제작한 것이며, 다른 사이트의 코드나 문구를 복제하지 않았습니다.
+      입력값은 브라우저 안에서만 계산되며 서버로 전송·저장되지 않습니다.
+    </p>
+    <p class="disclaimer">기준일 2026-12-24 · 금융위원회 3단계 스트레스 DSR 행정지도(공고 제2025-389호·제2025-954호·제2026-362호·제2026-848호) · 은행연합회 2026년 하반기 운영방안 · 은행업감독규정 별표 6(DSR 40%) · 은행업감독업무시행세칙 별표 18 표 3 · 상호저축은행업감독규정 별표 5(DSR 50%) · 수도권·규제지역 주담대 3.0% 하한 · 지방 주담대 2단계 0.75%(~2027.6.30) · 신용·기타대출 1.5% · 혼합형 80/60/40/0% · 주기형 40/30/20/0%</p>
+  </div>
+</footer>
+
+<script src="/stress-dsr-calculator/calc.js"></script>
+</body>
+</html>
