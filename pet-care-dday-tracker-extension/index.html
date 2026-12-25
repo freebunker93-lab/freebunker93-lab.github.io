@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>반려동물 예방접종·정기검진·심장사상충/구충·사료 &amp; 보험 D-day 트래커 — 크롬 확장프로그램 (반려동물 프로필 · 기초 케어 체크리스트 · 툴바 D-day 배지 · EUC-KR·UTF-8 CSV 가져오기/내보내기)</title>
+  <meta name="description" content="반려동물 예방접종·정기검진·심장사상충/구충·미용·사료·모래·보험 예정일을 반려동물별로 기록하고 D-day를 자동 계산합니다. 강아지·고양이·기타 프로필, 종별 기초 케어 체크리스트, 9종 빠른 추가, 툴바 D-day 배지, 한국어/영어, EUC-KR·UTF-8 BOM CSV 가져오기/내보내기(18열), JSON 백업을 제공합니다. 권한 storage 하나, 외부 네트워크 0건. 비수의학적 개인 일정·기록 보조 도구입니다." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/pet-care-dday-tracker-extension/" />
+  <meta property="og:title" content="반려동물 예방접종·정기검진·심장사상충/구충·사료 &amp; 보험 D-day 트래커 — 크롬 확장프로그램" />
+  <meta property="og:description" content="반려동물 예방접종·정기검진·심장사상충/구충·미용·사료·모래·보험 일정 D-day · 강아지·고양이 프로필 · 기초 케어 체크리스트 · 툴바 D-day 배지. 100% 로컬, 권한 storage 하나." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freebunker93-lab.github.io/pet-care-dday-tracker-extension/" />
+  <meta property="og:image" content="https://freebunker93-lab.github.io/pet-care-dday-tracker-extension/img/cover-1280x720.png" />
+  <meta property="og:site_name" content="희철리서치랩 생활·재테크 계산기" />
+  <link rel="icon" href="/pet-care-dday-tracker-extension/img/icon128.png" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6977259248859342" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "반려동물 예방접종·정기검진·심장사상충/구충·사료 & 보험 D-day 트래커 (Pet Care, Vaccination & Vet D-Day Tracker)",
+  "url": "https://freebunker93-lab.github.io/pet-care-dday-tracker-extension/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Chrome, Edge, Brave, Whale (Chromium)",
+  "softwareVersion": "1.0.0",
+  "inLanguage": [
+    "ko",
+    "en"
+  ],
+  "description": "반려동물 예방접종·정기검진·심장사상충/구충·미용·사료·모래·보험 예정일을 반려동물별로 기록하고 D-day를 자동 계산합니다. 강아지·고양이·기타 프로필, 종별 기초 케어 체크리스트, 9종 빠른 추가, 툴바 D-day 배지, 한국어/영어, EUC-KR·UTF-8 BOM CSV 가져오기/내보내기(18열), JSON 백업을 제공합니다. 권한 storage 하나, 외부 네트워크 0건. 비수의학적 개인 일정·기록 보조 도구입니다.",
+  "featureList": "동물보호법·시행령(2개월령 이상 개 등록 의무, 30일·10일 신고 기한), 농림축산식품부·정부24·국가동물보호정보시스템(수수료·등록대행), 국가가축방역통합시스템(KAHIS)·질병관리청(광견병 3개월령 이상 매년), WSAVA 2024·AAHA 2022·AAHA/AAFP 2020(기초·추가 접종), 미국심장사상충학회(AHS) 2024(연중 매월 예방·연 1회 검사), ESCCAP GL1 2026(구충), 국립축산과학원(국내 일정)을 대조한 19행 참고 기준표 포함.",
+  "offers": {
+    "@type": "Offer",
+    "price": "5",
+    "priceCurrency": "USD",
+    "url": "https://bunkerfree2.gumroad.com/l/pet-care-dday-tracker-extension"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "희철리서치랩"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "D-day는 어떻게 계산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "확장은 오늘 날짜(기기 시간 기준)와 입력한 예정일의 차이를 일 단위로 계산합니다. 미래는 D-N, 당일은 D-DAY, 지난 날짜는 D+N(지남)으로 표시합니다. 예: 기준일 2026-12-26에 초코 심장사상충 예방 2026-12-27 → D-1, 몽이 종합백신(DHPP) 3차 2026-12-28 → D-2, 초코 광견병 예방접종 2026-12-31 → D-5, 초코 펫보험 갱신 2027-02-16 → D-52. 배지 색은 7일 이내(앰버)·30일 이내(오렌지)·90일 이내(틸)·D-DAY(코랄)로 나뉘고, 대시보드 임박 목록은 90일 이내 예정 항목만 날짜순으로 보여 줍니다. 예정(planned) 상태이고 예정일이 오늘 이후인 항목만 기한으로 잡습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "5개 탭은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "① D-day 대시보드 — 다음 접종·검진, 다음 심장사상충·구충, 7일 이내 임박, 이번 달 예상 비용 카드와 90일 이내 임박 목록, 다가오는 일정 표, 반려동물별 다음 일정. ② 반려동물 프로필 — 강아지·고양이·기타 필터, 이름·품종·생년월일(나이 자동)·성별·중성화·체중·마이크로칩 메모. ③ 접종·검진 일정 — 6개 카테고리 일정 등록·수정·삭제, 빠른 추가 9종, 완료·다음, 필터·정렬·검색, 19행 참고 기준표. ④ 기초 케어 체크리스트 — 종별 체크리스트(강아지 13·고양이 12·기타 4항목), 진행률, 완료 날짜, 생애 단계별 안내표. ⑤ 백업·설정 — EUC-KR·UTF-8 BOM CSV 다운로드, CSV 가져오기, JSON 백업·복원, 2단계 전체 지우기, 한국어/영어 전환."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "어떤 카테고리를 다루나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "예방접종(vaccine) · 정기검진(checkup) · 심장사상충·구충(parasite) · 미용(grooming) · 사료·모래(supply) · 보험(insurance) 6가지입니다. 빠른 추가 칩 9종(광견병, 종합백신, 심장사상충, 구충, 정기검진, 미용, 사료, 모래, 보험 갱신)을 누르면 항목명·카테고리·반복 주기가 자동으로 채워지고, 예정일만 골라 저장하면 됩니다. 반복 주기는 없음·매월·2·3·6·12·18·24·36·48·60개월 중에서 고릅니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "반려동물 프로필에는 무엇을 넣나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이름(필수), 종(강아지·고양이·기타), 품종, 생년월일(모르면 비워 둠 — 나이를 '7세 2개월'처럼 자동 계산), 성별(수컷·암컷·미상), 중성화(예·아니오·미상), 체중(kg), 마이크로칩·등록 메모, 메모입니다. 종 필터로 한 종만 볼 수 있고, 카드마다 그 아이의 가장 가까운 일정과 D-day, 지난 일정 수가 표시됩니다. 반려동물을 삭제하면 그 아이의 일정과 체크 기록도 함께 지워집니다. 동물등록번호 전체·주민등록번호·보험증 번호는 요구하지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "기초 케어 체크리스트는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "종에 맞는 핵심 케어 항목을 '했다/안 했다'와 마지막으로 체크한 날짜로 기록하는 목록입니다. 강아지는 13항목(동물등록, 광견병, 기초 종합백신, 기초접종 후 첫 보강, 렙토스피라, 켄넬코프 등, 심장사상충 예방, 구충, 연 1회 정기검진, 중성화 상담, 치아·구강, 목욕·빗질·발톱·귀, 체중 기록), 고양이는 12항목(광견병, 기초 종합백신, 보강, FeLV, 심장사상충, 구충, 정기검진, 중성화 상담, 치아, 빗질·발톱·귀, 체중, 화장실·모래), 기타 동물은 4항목입니다. 그룹은 법정·등록 / 예방접종 / 기생충·구충 / 일상 케어로 나뉘고, 반려동물별 진행률과 완료 날짜가 표시됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "'완료·다음' 버튼은 어떻게 동작하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "예정 상태인 일정에서 버튼을 누르면 오늘 날짜가 '마지막 완료일'로 기록됩니다. 반복 주기(매월·2·3·6·12·18·24·36·48·60개월)를 골라 두었으면 예정일이 그 주기만큼 넘어가고 상태는 예정으로 유지됩니다. 예: 초코 심장사상충 예방 2026-12-27 · 매월 → 2027-01-27. 주기가 '없음'이면 상태가 완료로 바뀌고 D-day 목록에서 빠집니다. 메시지에 새 예정일이 표시되고 변경 내용은 즉시 이 브라우저 저장소에 저장됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이번 달 예상 비용은 어떻게 계산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이번 달(YYYY-MM) 예정일을 가진 일정 가운데 건너뜀을 뺀 모든 항목(예정·완료 포함)의 비용 합계이고, 카테고리별 소계(접종·검진·구충·미용·사료·모래·보험)를 함께 보여 줍니다. 예시 데이터(기준일 2026-12-26)에서는 이번 달 합계 102,000원 = 접종 55,000원 + 구충 32,000원 + 사료·모래 15,000원입니다. 지난 예정일도 같은 달이면 이번 달 예상 비용에 들어가니 '완료·다음'으로 정리하면 다음 달로 옮겨집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "동물등록 의무와 신고 기한은 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "동물보호법 제2조·시행령 제4조·제10조 기준: 주택·준주택에서 기르거나 반려 목적으로 기르는 월령 2개월 이상인 개는 등록 대상입니다. 소유권을 취득한 날 또는 2개월령이 된 날부터 30일 이내에 시·군·구청에 신청해야 하고, 소유자·성명·주소·전화번호 변경, 사망, 분실 후 회수, 소유자 변경 등은 발생일부터 30일 이내에, 잃어버린 경우는 잃어버린 날부터 10일 이내에 신고해야 합니다. 미등록은 100만원 이하, 변경 미신고는 50만원 이하 과태료입니다(동물보호법 제101조). 등록은 내장형 무선식별장치 체내삽입 10,000원 또는 외장형 3,000원이고 처리기간은 10일이며, 등록대행 동물병원은 국가동물보호정보시스템(animal.go.kr)에서 확인합니다. 2026년에는 5. 1.~6. 30. 자진신고(과태료 면제), 7. 1.~7. 31. 집중단속, 9월 2차 운영이 예고되어 있습니다(농림축산식품부 2026. 4. 29. 보도자료)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "광견병 예방접종은 언제 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "국가가축방역통합시스템(KAHIS) 기준: 광견병 예방주사는 3개월령 이상 된 동물에게 접종하고 매년 1회 보강합니다. 3개월령 미만에 접종했다면 예방접종 후 12개월이 지났을 때 반드시 2차 접종을 하고 그 후 매년 1회 보강합니다. 고양이도 근육 또는 피하 1ml로 접종하고 매년 보강합니다. 질병관리청 국가건강정보포털도 동물 예방접종 대상을 3개월령 이상으로 안내합니다. 지자체마다 광견병 예방접종 지원사업의 대상·시기·비용이 다르므로 거주지 시·군·구 또는 동물병원에 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "강아지 기초 접종 일정은 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "WSAVA 2024 가이드라인: 개 코어 백신은 CDV(디스템퍼)·CAV(아데노바이러스)·CPV(파보바이러스)이고 6~8주령에 시작해 2~4주 간격으로 접종하며 마지막 접종은 16주령 이후여야 합니다. 이후 26주령 이후(또는 생후 6개월)에 재접종하고, 성견은 3년마다 접종합니다. AAHA 2022: 16주 이하라면 6~16주 사이 2~4주 간격 최소 3회, 16주 초과라면 2회(2~4주 간격), 마지막 접종 후 1년 이내 1차 보강 후 3년마다입니다. 렙토스피라(비코어)는 12주령부터 2회(2~4주 간격) 후 매년, 켄넬코프·인플루엔자·라임은 노출 위험에 따라 수의사와 상담합니다. 국내 동물병원에서는 DHPP를 6~8주에 시작해 2주 간격으로 14~16주까지 5~6회 접종하고 광견병은 16주경에 접종하는 일정이 흔합니다(국립축산과학원·Song et al. 2014)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "고양이 기초 접종 일정은 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "AAHA/AAFP 2020 고양이 예방접종 가이드라인: FPV(범백)·FHV-1(헤르페스)·FCV(칼리시)는 6주령 이전에 시작하지 않고 6~8주에 시작해 3~4주 간격으로 16~20주까지 접종합니다. 이후 생후 6개월(또는 1년)에 보강하고, 위험도가 낮으면 3년마다·높으면 매년 접종합니다. FeLV(고양이백혈병) 백신은 8주령부터 3~4주 간격으로 2회 접종하고 1세 미만 고양이에게 권장하며, 마지막 접종 12개월 후 재접종(고위험은 매년)합니다. 백신 접종 간 최소 2주, 권장 3~4주이며 20주 이후 항체가 검사로 면역을 확인할 수 있습니다(WSAVA 2024)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "심장사상충 예방과 구충은 어떻게 챙기나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "미국심장사상충학회(AHS) 2024 가이드라인: 심장사상충 예방약은 8주령부터 연중 매월 투여하고, 7개월 이상 모든 개는 연 1회 항원·미세사상충 검사를 받습니다. 실내 고양이도 모기로 감염될 수 있어 연중 매월 예방하고 연 1회 검사합니다. ESCCAP GL1(2026): 강아지는 생후 2주부터, 고양이는 3주부터 2주 간격으로 구충하고 이유 후 2주까지 이어간 뒤 6개월까지 월 1회, 성견·성묘는 연 4회 이상(실내 위주는 연 1~2회) 구충합니다. 예방약과 구충약의 종류·용량·주기는 반드시 동물병원 수의사와 상담해 정하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "CSV 가져오기·내보내기와 JSON 백업은 어떤 형식인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "CSV는 18열(구분, 반려동물, 종, 품종, 생년월일, 성별, 중성화, 체중(kg), 마이크로칩, 카테고리, 항목, 상태, 예정일, 주기(개월), 장소·병원, 비용(원), 마지막 완료일, 메모)입니다. 예시 데이터 기준 헤더 1행 + 반려동물 3행 + 일정 21행 = 25줄입니다. UTF-8 BOM(한글 엑셀·구글 스프레드시트)과 EUC-KR(CP949, 한국 엑셀용) 두 가지로 내려받고, 가져오기는 두 인코딩을 자동으로 구분해 읽습니다. 이 확장이 내보낸 헤더(한국어·영어)만 받고, 이름이 같은 반려동물은 건너뛰며 일정은 기존 목록에 추가합니다. JSON 백업은 앱 이름·버전·저장소 전체를 담으며, 복원은 기존 데이터를 백업 내용으로 바꿉니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "툴바 배지와 7·30·90일 기준은 어떻게 동작하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "확장은 남아 있는 모든 예정 일정(예방접종·정기검진·심장사상충/구충·미용·사료·모래·보험) 가운데 가장 가까운 날까지의 D-day를 툴바 아이콘에 표시합니다. D-DAY는 코랄(#e4572e), D-7 이내는 앰버(#f0be46), D-30 이내는 오렌지(#e98a3c), D-90 이내는 틸(#0e9f93)이고, 91일 이상 남았거나 기한이 없으면 배지를 비웁니다. 예시 데이터 기준 가장 가까운 일정은 2026-12-27 초코 심장사상충 예방(D-1)이라 배지는 D-1(앰버)입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "개인정보와 민감한 정보는 어떻게 보호되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "요청 권한은 storage 하나뿐이고 host 권한·tabs·콘텐츠 스크립트·쿠키·북마크·파일 접근이 없습니다. 외부 네트워크 요청 0건이며 주소·서버·계정이 없습니다. 입력한 반려동물 프로필·일정·체크 기록·메모는 이 브라우저의 chrome.storage.local(키 pet-care-tracker-v1)에만 저장되고 기기 밖으로 전송되지 않습니다. 동물등록번호 전체·주민등록번호·보험증 번호는 요구하지 않으며, 허브 링크 4종은 클릭할 때만 새 탭에서 열립니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이 확장이 반영하지 않는 것은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "개별 아이의 건강 상태·접종 이력·면역 상태·나이에 따른 세부 판단, 지역별 전염병 위험과 백신 종류·제조사별 허가 사항, 심장사상충·구충약의 종류·용량·투약 일정, 지자체 광견병 지원사업의 대상·시기, 펫보험 약관·보장 범위·자기부담금·청구 결과, 병원 예약 가능 여부와 실제 진료비는 반영하지 않습니다. 이 확장은 비수의학적 개인 일정·기록 보조 도구이며 수의학적 진단·치료·처방·투약 지시가 아닙니다. 접종·구충·심장사상충 예방 계획은 동물병원 수의사와 상담하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "예시 데이터와 숫자는 실제인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 예시 데이터는 가상의 반려동물 샘플(초코·보리·몽이, 일정 21건, 기준일 2026-12-26)로 기능을 보여 주기 위한 값입니다. 예시 기준 다음 접종·검진 D-2(몽이 종합백신 3차 2026-12-28), 다음 심장사상충·구충 D-1(초코 2026-12-27), 7일 이내 5건, 이번 달 예상 비용 102,000원, 90일 이내 18건, 툴바 배지 D-1(앰버)입니다. 병원명·금액·생년월일은 모두 가상입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "환불과 라이선스는 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "한 번 구매하면 계속 쓰는 일회성 상품($5)이며 구독·계정·로그인이 없습니다. 구매 후 30일 안에 Gumroad 영수증에 회신하면 환불합니다. 확장은 구매자 한 사람이 자신의 기기에서 사용하도록 허락되며 재판매·재배포는 허용되지 않습니다. 자세한 조건은 ZIP 안의 LICENSE.txt와 PRIVACY.md를 확인하세요."
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+    .hero h1 { margin-bottom: 6px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 20px; }
+    .chips span { font-size: 13px; font-weight: 700; color: var(--text); background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 6px 13px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0 8px; }
+    .cta-row .small { font-size: 12.5px; color: var(--muted); }
+    .shot { margin: 0; }
+    .shot img { width: 100%; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 8px 24px rgba(16, 26, 60, .10); }
+    .shot.wide { margin: 18px 0 6px; }
+    .shot.wide img { max-width: 780px; }
+    .shot figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
+    .tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 700px) { .tool-grid { grid-template-columns: 1fr; } }
+    .tool-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px 17px; box-shadow: var(--shadow); }
+    .tool-card h3 { margin: 4px 0 8px; font-size: 16px; }
+    .tool-card p { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+    .tool-card .tagline { display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: .02em; color: #0a544d; background: #dff5f1; border-radius: 999px; padding: 3px 9px; }
+    .tool-card .meta { font-size: 12.5px; color: #7d879d; margin: 0; }
+    .steps { counter-reset: s; list-style: none; padding: 0; }
+    .steps li { counter-increment: s; position: relative; padding-left: 44px; margin-bottom: 14px; }
+    .steps li::before { content: counter(s); position: absolute; left: 0; top: -2px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: #e8edff; color: #1b2559; font-weight: 800; font-size: 13px; }
+    code.f { background: #f2f3f7; border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; font-size: 13px; }
+    table.calc { width: 100%; border-collapse: collapse; }
+    table.calc th, table.calc td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; font-size: 14px; vertical-align: top; }
+    table.calc th { color: var(--muted); font-size: 12.5px; }
+    table.calc td.num, table.calc th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .table-scroll { overflow-x: auto; }
+    .privacy-list { padding-left: 20px; }
+    .privacy-list li { font-size: 14.5px; }
+    .faq details { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 9px; }
+    .faq summary { cursor: pointer; font-weight: 800; font-size: 14.5px; }
+    .faq details p { margin: 9px 0 0; }
+    .rel { display: grid; gap: 10px; }
+    .rel a { display: block; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 13px 15px; }
+    .rel a strong { display: block; font-size: 14.8px; color: var(--primary); }
+    .rel a span { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+    pre.sample { background: #101a30; color: #dfe7ff; border-radius: 12px; padding: 14px 16px; font-size: 13px; overflow-x: auto; line-height: 1.55; }
+    pre.sample b { color: #6fe3c0; font-weight: 700; }
+    pre.sample i { color: #f2b73d; font-style: normal; }
+    main, p, li, td, th { word-break: keep-all; }
+    .ad-slot { margin: 18px 0; }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>희철리서치랩</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/health-checkup-dday-tracker-extension/">건강검진·복약 D-day 확장</a>
+      <a href="/subscription-tracker-extension/">구독·갱신 D-day 확장</a>
+      <a href="/travel-prep-dday-tracker-extension/">여행 준비 D-day 확장</a>
+      <a href="/pet-care-dday-tracker-extension/" aria-current="page">반려동물 D-day 확장</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">Chrome 확장프로그램 · v1.0.0 · Manifest V3 · $5</span>
+    <h1>반려동물 예방접종·정기검진·심장사상충·사료·보험, 한 화면에 D-day로</h1>
+    <p class="lead">
+      <strong>예방접종</strong>, <strong>정기검진</strong>, <strong>심장사상충·구충</strong>, <strong>미용</strong>, <strong>사료·모래 리필</strong>, <strong>펫보험 갱신</strong> 예정일을
+      강아지·고양이·기타 반려동물별로 기록하면 D-day를 자동으로 계산합니다. <strong>반려동물 프로필</strong>, <strong>종별 기초 케어 체크리스트</strong>,
+      <strong>9종 빠른 추가</strong>, <strong>툴바 D-day 배지</strong>, <strong>한국어·영어</strong>, <strong>EUC-KR·UTF-8 BOM CSV 18열 가져오기/내보내기</strong>, <strong>JSON 백업</strong>까지 지원하는
+      <strong>반려동물 예방접종·검진·심장사상충·사료 &amp; 보험 D-day 트래커</strong>입니다.
+      요청 권한은 <strong>storage 하나</strong>, 네트워크 요청은 <strong>0건</strong>입니다.
+    </p>
+    <div class="chips">
+      <span>예방접종·정기검진 D-day</span>
+      <span>심장사상충·구충 D-day</span>
+      <span>사료·모래 리필 · 미용 · 펫보험</span>
+      <span>반려동물 프로필 (강아지·고양이·기타)</span>
+      <span>종별 기초 케어 체크리스트</span>
+      <span>참고 기준 19행 · 생애 단계 안내표</span>
+      <span>툴바 D-day 배지 · 한국어·영어</span>
+      <span>EUC-KR·UTF-8 CSV 가져오기/내보내기 · JSON 백업 · 100% 로컬</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn" href="https://bunkerfree2.gumroad.com/l/pet-care-dday-tracker-extension" target="_blank" rel="noopener">Gumroad에서 내려받기 ($5)</a>
+      <a class="btn secondary" href="#install">설치 방법 보기</a>
+      <span class="small">ZIP 13파일 · 한국어/영어 UI · 설치 후 계정 로그인 없음 · 비수의학적 개인 일정·기록 보조 도구</span>
+    </div>
+  </section>
+
+  <div class="note" role="note">
+    <strong>비수의학적 개인 일정·기록 보조 도구이며 수의학적 진단·치료·처방·투약 지시를 대체하지 않습니다.</strong>
+    동물보호법 제2조·제101조와 시행령 제4조·제10조(2개월령 이상 개 등록 의무, 30일·10일 신고 기한, 과태료), 농림축산식품부 2026. 4. 29. 보도자료, 정부24 「동물등록 신청·변경신고」,
+    국가동물보호정보시스템(animal.go.kr), 국가가축방역통합시스템(KAHIS) 광견병 안내, 질병관리청 국가건강정보포털, WSAVA 2024·AAHA 2022·AAHA/AAFP 2020 예방접종 가이드라인,
+    미국심장사상충학회(AHS) 2024, ESCCAP GL1 2026, 국립축산과학원 반려견 건강상식을 2026-12-26 기준으로 확인해 반영했습니다.
+    실제 동물등록·접종·구충·심장사상충 예방 계획은 거주지 시·군·구, 국가동물보호정보시스템, 동물병원 수의사 안내를 확인하세요. 확인일은 2026-12-26입니다.
+  </div>
+
+  <div class="ad-slot">광고 영역 (상단)</div>
+
+  <h2>화면 미리보기</h2>
+  <figure class="shot wide">
+    <img src="/pet-care-dday-tracker-extension/img/cover-1280x720.png" width="1280" height="720" alt="반려동물 예방접종·검진·심장사상충·사료 &amp; 보험 D-day 트래커 표지 — 다음 접종·검진 D-2, 다음 심장사상충·구충 D-1, 7일 이내 5건, 이번 달 예상 비용 102,000원" />
+    <figcaption><strong>표지</strong> — 다음 접종·검진 D-2(몽이 종합백신 3차 2026-12-28) · 다음 심장사상충·구충 D-1(초코 2026-12-27) · 7일 이내 5건 · 이번 달 예상 비용 102,000원 · 툴바 배지 D-1.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/pet-care-dday-tracker-extension/img/popup-dashboard.png" width="780" height="600" loading="lazy" alt="D-day 대시보드 — 다음 접종·검진 D-2, 다음 심장사상충·구충 D-1, 7일 이내 5건, 이번 달 예상 비용 102,000원" />
+    <figcaption><strong>① D-day 대시보드</strong> — 다음 접종·검진 · 다음 심장사상충·구충 · 7일 이내 임박 · 이번 달 예상 비용 카드와 90일 이내 임박 D-day 목록.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/pet-care-dday-tracker-extension/img/popup-upcoming.png" width="780" height="600" loading="lazy" alt="다가오는 일정 — 날짜순 일정 표와 D-day, 장소·병원" />
+    <figcaption><strong>② 다가오는 일정</strong> — 90일 이내 일정을 날짜순으로 최대 12건까지 보여 주고 카테고리·반려동물·장소·D-day를 함께 표시합니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/pet-care-dday-tracker-extension/img/popup-petnext.png" width="780" height="600" loading="lazy" alt="반려동물별 다음 일정 — 초코 D-1, 보리 D-3(지남 1건), 몽이 D-2" />
+    <figcaption><strong>③ 반려동물별 다음 일정</strong> — 반려동물마다 가장 가까운 예정 일정과 지난 일정 수를 한 줄로 보여 줍니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/pet-care-dday-tracker-extension/img/popup-pets.png" width="780" height="600" loading="lazy" alt="반려동물 프로필 — 이름·종·생년월일·품종·성별·중성화·체중·마이크로칩 메모" />
+    <figcaption><strong>④ 반려동물 등록 양식</strong> — 이름과 종을 넣으면 프로필이 만들어지고 종에 맞는 기초 케어 체크리스트가 준비됩니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/pet-care-dday-tracker-extension/img/popup-pet-list.png" width="780" height="600" loading="lazy" alt="반려동물 목록 — 초코(강아지)·보리(고양이)·몽이(강아지), 종별 인원 2/1/0" />
+    <figcaption><strong>⑤ 반려동물 목록</strong> — 종 필터, 나이 자동 계산, 카드별 다음 일정 D-day와 수정·삭제 버튼을 보여 줍니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/pet-care-dday-tracker-extension/img/popup-event-form.png" width="780" height="600" loading="lazy" alt="일정 등록 양식 — 빠른 추가 9종, 반려동물·카테고리·예정일·반복 주기·상태·장소·비용·메모" />
+    <figcaption><strong>⑥ 일정 등록 양식</strong> — 빠른 추가 칩으로 광견병·심장사상충·구충·사료·보험 갱신 등을 채우고 예정일만 고르면 됩니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/pet-care-dday-tracker-extension/img/popup-events.png" width="780" height="600" loading="lazy" alt="일정 목록 — 21건, 카테고리 태그·D-day·주기·장소·비용·상태 변경·완료·다음" />
+    <figcaption><strong>⑦ 일정 목록</strong> — 검색·반려동물·카테고리·상태 필터와 정렬, 완료·다음, 상태 변경, 수정·삭제, 예정/7일 이내/지남 합계를 보여 줍니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/pet-care-dday-tracker-extension/img/popup-rules.png" width="780" height="600" loading="lazy" alt="반려동물 예방접종·구충·동물등록 참고 기준 19행 — 동물보호법·KAHIS·WSAVA 2024·AAHA·AHS·ESCCAP" />
+    <figcaption><strong>⑧ 참고 기준 19행</strong> — 동물보호법·농림축산식품부·정부24·KAHIS·WSAVA 2024·AAHA 2022·AAHA/AAFP 2020·AHS 2024·ESCCAP 2026을 대조한 참고 표입니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/pet-care-dday-tracker-extension/img/popup-checklist.png" width="780" height="600" loading="lazy" alt="기초 케어 체크리스트 — 초코 5/13·38%, 법정·등록/예방접종/기생충/일상 케어 그룹, 완료 날짜" />
+    <figcaption><strong>⑨ 기초 케어 체크리스트</strong> — 종별 체크리스트(강아지 13·고양이 12·기타 4항목)와 진행률, 항목별 안내와 완료 날짜를 보여 줍니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/pet-care-dday-tracker-extension/img/popup-guide.png" width="780" height="600" loading="lazy" alt="강아지·고양이 기초 케어 한눈에 보기 — 생애 단계별 접종·심장사상충·구충·등록" />
+    <figcaption><strong>⑩ 생애 단계별 안내표</strong> — 생애 첫 접종부터 성견·성묘, 매월, 매년, 법정·등록까지 강아지와 고양이를 나란히 비교합니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/pet-care-dday-tracker-extension/img/popup-settings.png" width="780" height="600" loading="lazy" alt="백업·설정 — EUC-KR·UTF-8 BOM CSV 18열 다운로드, CSV 가져오기, JSON 백업·복원, 2단계 전체 지우기" />
+    <figcaption><strong>⑪ 백업·설정</strong> — CSV 두 인코딩 다운로드와 가져오기, JSON 백업·복원, 두 번 눌러 적용하는 전체 지우기를 제공합니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/pet-care-dday-tracker-extension/img/popup-en.png" width="780" height="600" loading="lazy" alt="한국어·영어 전환 — 버튼 하나로 화면·표·CSV 헤더까지 영어로 바뀌고 선택 언어 저장" />
+    <figcaption><strong>⑫ 한국어·영어 전환</strong> — 버튼 하나로 화면·표·CSV 헤더까지 영어로 바뀌고, 선택한 언어는 다음에 열 때도 유지됩니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/pet-care-dday-tracker-extension/img/inside-1280x720.png" width="1280" height="720" loading="lazy" alt="한눈에 보기 — D-day 대시보드와 기초 케어 체크리스트" />
+    <figcaption><strong>한눈에 보기</strong> — 예시 데이터로 대시보드와 기초 케어 체크리스트 화면을 나란히 봅니다.</figcaption>
+  </figure>
+
+  <h2>왜 만들었나 — 접종·구충·사료·보험은 주기가 제각각이고, 아이마다 따로 흩어져 있습니다</h2>
+  <pre class="sample">예시 데이터 · 가상의 샘플 (기준일 2026-12-26)
+
+<b>다음 접종·검진</b>  몽이 종합백신(DHPP) 3차  2026-12-28  → <i>D-2</i>   ·  초코 광견병 예방접종 2026-12-31 → <i>D-5</i>  ·  보리 FeLV 2차 2027-01-04 → <i>D-9</i>
+<b>다음 구충</b>      초코 심장사상충 예방  2026-12-27  → <i>D-1</i>   ·  보리 심장사상충 예방 2026-12-29 → <i>D-3</i>  ·  몽이 구충 2027-01-15 → <i>D-20</i>
+<b>검진·미용</b>      몽이 심장사상충 검사 2027-01-22 → <i>D-27</i> ·  초코 정기검진 2027-02-04 → <i>D-40</i> ·  초코 미용 2027-01-11 → <i>D-16</i>
+<b>사료·모래</b>      보리 두부모래 리필 2026-12-30 → <i>D-4</i> ·  초코 사료 리필 2027-01-03 → <i>D-8</i> ·  보리 사료 리필 2027-01-18 → <i>D-23</i>
+<b>보험</b>           초코 펫보험 갱신 2027-02-16 → <i>D-52</i>  (연 보험료 420,000원 예시)
+<b>이번 달 비용</b>   접종 55,000원 + 구충 32,000원 + 사료·모래 15,000원 = <b>102,000원</b>  (2026-12)
+<b>반려동물별 다음</b>  초코 D-1 심장사상충 예방 · 몽이 D-2 종합백신 3차 · 보리 D-3 심장사상충 예방 (지남 1건: 보리 구충 D+2)
+<b>임박 D-day</b>     90일 이내 <b>18건</b> · 7일 이내 <b>5건</b> · 툴바 배지 <i>D-1</i>(앰버)
+
+날짜·경계 예
+  2026-12-27 − 2026-12-26 = <b>1일</b>(D-1) · 2026-12-26 − 2026-12-26 = <b>D-DAY</b> · 2026-12-25 − 2026-12-26 = <b>D+1</b>
+  D-7 → 7일 이내(앰버) · D-8~30 → 오렌지 · D-31~90 → 틸 · D-91 → 배지 없음
+  초코 심장사상충 예방 2026-12-27 + 1개월 = <b>2027-01-27</b> → 완료·다음 후 예정일이 한 달 뒤로 이동
+</pre>
+
+  <h2>무엇을 할 수 있나</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>탭</th><th>기능</th><th>근거·기준</th></tr></thead>
+    <tbody>
+      <tr><td><strong>① D-day 대시보드</strong></td><td>다음 접종·검진 D-day · 다음 심장사상충·구충 · 7일 이내 임박 · 이번 달 예상 비용 카드, 반려동물 필터, 90일 이내 임박 D-day 목록(6개 카테고리), 다가오는 일정 표(최대 12건), 반려동물별 다음 일정. 툴바 배지는 가장 가까운 기한을 D-DAY(코랄)·D-7 이내(앰버)·D-30 이내(오렌지)·D-90 이내(틸)로 표시.</td><td>7·30·90일 기준 · 기기 시간 기준 오늘 날짜</td></tr>
+      <tr><td><strong>② 반려동물 프로필</strong></td><td>이름(필수)·종(강아지/고양이/기타)·품종·생년월일(나이 자동 계산)·성별(수컷/암컷/미상)·중성화(예/아니오/미상)·체중(kg)·마이크로칩·등록 메모·메모를 등록·수정·삭제. 종 필터, 카드별 다음 일정 D-day와 지난 일정 수, 종별 인원 합계. 삭제 시 연결 일정·체크 기록도 함께 삭제.</td><td>동물등록 의무는 2개월령 이상 개 — 동물보호법 · 고양이·기타는 지자체 권고 사업 확인</td></tr>
+      <tr><td><strong>③ 접종·검진 일정</strong></td><td>항목(필수)·반려동물(공통 포함)·카테고리(예방접종/정기검진/심장사상충·구충/미용/사료·모래/보험)·예정일(필수)·반복 주기(없음·매월·2·3·6·12·18·24·36·48·60개월)·상태(예정/완료/건너뜀)·장소·병원·비용·메모를 등록·수정·삭제. 빠른 추가 9종, '완료·다음'은 오늘을 마지막 완료일로 기록하고 예정일을 주기만큼 이동(주기 없음은 완료). 검색·반려동물·카테고리·상태 필터·정렬, 예정/7일 이내/지남 합계, 참고 기준 19행.</td><td>동물보호법 · KAHIS · WSAVA 2024 · AAHA 2022 · AAHA/AAFP 2020 · AHS 2024 · ESCCAP GL1 2026</td></tr>
+      <tr><td><strong>④ 기초 케어 체크리스트</strong></td><td>종별 체크리스트(강아지 13항목·고양이 12항목·기타 4항목)를 법정·등록 / 예방접종 / 기생충·구충 / 일상 케어 그룹으로 보여 주고, 항목별 안내·완료 날짜·반려동물별 진행률을 기록. 반려동물 필터, 체크 초기화, 생애 단계별 강아지·고양이 안내표 7행.</td><td>접종 여부·약 종류·용량은 수의사 상담 — 체크는 개인 기록</td></tr>
+      <tr><td><strong>⑤ 백업·설정</strong></td><td>CSV 18열(EUC-KR·UTF-8 BOM) 다운로드, CSV 가져오기(UTF-8 BOM·EUC-KR 자동 판별, 18열·한국어/영어 헤더), JSON 백업·복원, 2단계 전체 지우기, 허브 링크 4종, 한국어/영어 전환.</td><td>권한 storage 하나 · 외부 네트워크 0건 · 100% 로컬</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>반려동물별 필터 — 강아지 · 고양이 · 기타</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>반려동물 (예시)</th><th>기준 다음 일정</th><th>기초 케어 체크리스트</th></tr></thead>
+    <tbody>
+      <tr><td><strong>초코</strong> · 강아지 · 말티즈 · 4.2 kg</td><td>심장사상충 예방 D-1 · 광견병 예방접종 D-5 · 사료 리필 D-8 · 미용 D-16 · 정기검진 D-40 · 구충 D-44 · 펫보험 갱신 D-52 · 종합백신 보강 D-75</td><td>강아지 13항목 중 5항목 완료 (38%) — 동물등록·기초 종합백신·첫 보강·중성화·치아</td></tr>
+      <tr><td><strong>보리</strong> · 고양이 · 코리안 숏헤어 · 3.6 kg</td><td>심장사상충 예방 D-3 · 두부모래 리필 D-4 · FeLV 2차 D-9 · 광견병 D-19 · 사료 리필 D-23 · 정기검진 D-62 · 구충 지남 1건</td><td>고양이 12항목 중 4항목 완료 (33%) — 기초 종합백신·FeLV·중성화·빗질</td></tr>
+      <tr><td><strong>몽이</strong> · 강아지 · 포메라니안 · 5.8 kg</td><td>종합백신(DHPP) 3차 D-2 · 구충 D-20 · 심장사상충 검사 D-27 · 미용 D-33</td><td>강아지 13항목 중 1항목 완료 (8%) — 기초 종합백신 진행 중</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small" style="color:var(--muted)">대시보드의 '반려동물' 선택과 각 목록 탭의 반려동물 필터로 한 아이 것만 볼 수 있습니다. 예시 금액·이름은 기능을 보여 주기 위한 가상의 값입니다.</p>
+
+  <h2>강아지 · 고양이 기초 케어 한눈에 보기 (참고)</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>생애 단계</th><th>강아지</th><th>고양이</th></tr></thead>
+    <tbody>
+      <tr><td><strong>생애 첫 접종 (6~16주)</strong></td><td>종합백신(DHPP) 6~8주 시작 · 2~4주 간격 · 16주령 이후까지 · 광견병 3개월령 이상(국내 병원은 16주경 많은 편)</td><td>종합백신(FVRCP) 6~8주 시작 · 3~4주 간격 · 16~20주까지 · 광견병 3개월령 이상</td></tr>
+      <tr><td><strong>생후 6개월 전후</strong></td><td>기초접종 후 첫 보강(6개월 또는 1년 이내) · 렙토스피라 12주부터 2회(2~4주 간격)</td><td>기초접종 후 보강(6개월 또는 1년) · FeLV 8주부터 2회(3~4주 간격)</td></tr>
+      <tr><td><strong>성견·성묘 (1세 이후)</strong></td><td>코어 백신 3년마다(AAHA: 1년 이내 보강 후 3년) · 광견병 매년 · 렙토스피라 매년 · 연 1회 검진</td><td>코어 백신 3년마다(위험도 높으면 매년) · 광견병 매년 · 연 1회 검진</td></tr>
+      <tr><td><strong>매월</strong></td><td>심장사상충 예방 (8주령부터 연중 매월)</td><td>심장사상충 예방 (실내 고양이도 연중 매월)</td></tr>
+      <tr><td><strong>구충 (내부기생충)</strong></td><td>생후 2주부터 2주 간격 → 6개월까지 월 1회 → 성견 연 4회 이상</td><td>3주부터 2주 간격 → 6개월까지 월 1회 → 성묘 연 1~4회(외출 여부)</td></tr>
+      <tr><td><strong>매년</strong></td><td>광견병 보강 · 심장사상충 검사(7개월 이상) · 건강검진 · 등록 정보 변경 여부 확인</td><td>광견병 보강 · 심장사상충 검사 · 건강검진</td></tr>
+      <tr><td><strong>법정·등록</strong></td><td>2개월령 이상 등록 의무 · 변경 30일 이내 · 분실 10일 이내 · 미등록 과태료 100만원 이하</td><td>동물등록 의무 대상은 아님(지자체 권고 사업은 확인)</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small" style="color:var(--muted)">WSAVA 2024·AAHA 2022·AAHA/AAFP 2020·AHS 2024·ESCCAP GL1 2026과 국내 동물병원 일반 일정을 대조한 참고 표입니다. 개별 아이의 접종·구충 계획은 수의사와 상담하세요.</p>
+
+  <div class="ad-slot">광고 영역 (중단)</div>
+
+  <h2>반려동물 예방접종 · 구충 · 동물등록 참고 기준 19행 — 1차 출처 대조 (2026-12-26 확인)</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>구분</th><th>기준</th></tr></thead>
+    <tbody>
+      <tr><td><strong>동물등록 대상</strong></td><td>월령 2개월 이상인 개(주택·준주택, 반려 목적) — 동물보호법 제2조 · 시행령 제4조</td></tr>
+      <tr><td><strong>동물등록 기한</strong></td><td>소유권 취득일 또는 2개월령이 된 날부터 30일 이내 신청 — 동물보호법 시행령 제10조</td></tr>
+      <tr><td><strong>변경신고</strong></td><td>소유자·성명·주소·전화번호 변경, 사망, 분실 후 회수, 소유자 변경 등 발생일부터 30일 이내 — 동물보호법 시행령 · 국가동물보호정보시스템</td></tr>
+      <tr><td><strong>분실신고</strong></td><td>잃어버린 날부터 10일 이내 — 국가동물보호정보시스템</td></tr>
+      <tr><td><strong>과태료</strong></td><td>미등록 100만원 이하 · 변경 미신고 50만원 이하 — 동물보호법 제101조</td></tr>
+      <tr><td><strong>등록 방법·수수료</strong></td><td>내장형 무선식별장치 체내삽입 10,000원 또는 외장형 3,000원 · 처리기간 10일 · 등록대행 동물병원은 animal.go.kr 확인 — 정부24 · 국가동물보호정보시스템</td></tr>
+      <tr><td><strong>2026년 자진신고</strong></td><td>2026. 5. 1.~6. 30. 자진신고(과태료 면제) · 7. 1.~7. 31. 집중단속 · 9월 2차 운영 — 농림축산식품부 2026. 4. 29. 보도자료</td></tr>
+      <tr><td><strong>광견병 예방접종</strong></td><td>3개월령 이상 접종, 매년 1회 보강 · 고양이도 근육·피하 1ml 매년 — 국가가축방역통합시스템(KAHIS)</td></tr>
+      <tr><td><strong>광견병 (3개월령 미만 접종 시)</strong></td><td>접종 후 12개월 경과 때 반드시 2차 접종, 이후 매년 1회 — KAHIS</td></tr>
+      <tr><td><strong>반려견 기초 종합백신</strong></td><td>CDV·CAV-2·CPV: 6~8주령 시작, 2~4주 간격, 마지막 접종은 16주령 이후 — WSAVA 2024</td></tr>
+      <tr><td><strong>반려견 기초접종 보강</strong></td><td>26주령 이후(또는 6개월) 1차 보강 권장 · AAHA: 마지막 접종 1년 이내 1차 보강 후 3년마다 — WSAVA 2024 · AAHA 2022</td></tr>
+      <tr><td><strong>렙토스피라·켄넬코프 등</strong></td><td>렙토스피라: 12주령부터 2회(2~4주 간격) 후 매년 · 켄넬코프·인플루엔자·라임은 노출 위험에 따라 수의사 상담 — AAHA 2022</td></tr>
+      <tr><td><strong>반려묘 기초 종합백신</strong></td><td>FPV·FHV-1·FCV: 6주 이전 시작하지 않고 3~4주 간격, 16~20주까지 — AAHA/AAFP 2020 · WSAVA 2024</td></tr>
+      <tr><td><strong>고양이 FeLV</strong></td><td>8주령부터 3~4주 간격 2회 · 마지막 접종 12개월 후 재접종(고위험은 매년) — AAHA/AAFP 2020</td></tr>
+      <tr><td><strong>국내 동물병원 일반 일정</strong></td><td>DHPP 6~8주 시작 2주 간격 14~16주까지(5~6회), 광견병 16주경, 성견 매년 보강 — 국립축산과학원 · Song et al. 2014</td></tr>
+      <tr><td><strong>심장사상충 예방·검사</strong></td><td>8주령부터 연중 매월(실내 고양이도) · 7개월 이상 모든 개 연 1회 항원·미세사상충 검사 — 미국심장사상충학회(AHS) 2024</td></tr>
+      <tr><td><strong>구충(내부기생충)</strong></td><td>강아지 생후 2주·고양이 3주부터 2주 간격(이유 후 2주까지) → 6개월까지 월 1회 → 성견·성묘 연 4회 이상(실내 위주 연 1~2회) — ESCCAP GL1 2026</td></tr>
+      <tr><td><strong>접종 간격·항체가</strong></td><td>백신 접종 간 최소 2주 · 20주 이후 CDV·CAV·CPV·FPV 항체가 검사로 면역 확인 가능 — AAHA/AAFP 2020 · WSAVA 2024</td></tr>
+      <tr><td><strong>건강검진·면책</strong></td><td>모든 반려동물 연 1회 이상 건강검진 권장 · 이 확장은 비수의학적 참고용이며 접종·약 종류·용량·주기는 수의사 상담(동물의약품은 수의사 처방 원칙, 동물약국 예외) — WSAVA 2024 · 수의사법</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small" style="color:var(--muted)">법령·학회 가이드라인은 바뀔 수 있고, 개별 아이의 나이·건강 상태·접종 이력·사는 지역에 따라 일정이 달라집니다. 이 표는 참고용이며 실제 접종·구충·심장사상충 예방 계획은 동물병원 수의사와 상담해 정하세요.</p>
+
+  <h2>D-day 배지 기준 — 7 · 30 · 90일</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>남은 일수</th><th>툴바 배지 색</th><th>표시</th></tr></thead>
+    <tbody>
+      <tr><td>D-DAY</td><td>코랄 #e4572e</td><td>D-DAY</td></tr>
+      <tr><td>D-7 ~ D-1 (7일 이내)</td><td>앰버 #f0be46</td><td>D-N · 임박</td></tr>
+      <tr><td>D-30 ~ D-8 (30일 이내)</td><td>오렌지 #e98a3c</td><td>D-N · 한 달 이내</td></tr>
+      <tr><td>D-90 ~ D-31 (90일 이내)</td><td>틸 #0e9f93</td><td>D-N · 90일 이내</td></tr>
+      <tr><td>91일 이상 · 기한 없음</td><td>배지 없음</td><td>—</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small" style="color:var(--muted)">툴바 배지는 예정 상태인 모든 일정(예방접종·정기검진·심장사상충/구충·미용·사료·모래·보험) 가운데 가장 가까운 기한을 보여 줍니다. 대시보드 임박 목록은 90일 이내 기한만, 다가오는 일정은 모든 예정 항목을 날짜순으로 보여 줍니다.</p>
+
+  <h2>예시 숫자 (검증된 값, 가상의 샘플)</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>사례</th><th>계산</th><th class="num">결과</th></tr></thead>
+    <tbody>
+      <tr><td>초코 심장사상충 예방 · 예정일 2026-12-27 · 12,000원 · 매월</td><td>2026-12-27 − 2026-12-26</td><td class="num">예정일 <strong>D-1</strong></td></tr>
+      <tr><td>몽이 종합백신(DHPP) 3차 · 2026-12-28 · 주기 없음</td><td>2026-12-28 − 2026-12-26</td><td class="num"><strong>D-2</strong> · 완료·다음 → 완료 처리</td></tr>
+      <tr><td>초코 광견병 예방접종 · 2026-12-31 · 12개월</td><td>2026-12-31 − 2026-12-26 · +12개월</td><td class="num"><strong>D-5</strong> · 완료·다음 → 다음 해 같은 날</td></tr>
+      <tr><td>보리 구충 · 2026-12-24 · 예정 상태</td><td>2026-12-24 − 2026-12-26</td><td class="num"><strong>D+2</strong> (지남 1건)</td></tr>
+      <tr><td>이번 달(2026-12) 예상 비용</td><td>접종 55,000 + 구충 32,000 + 사료·모래 15,000</td><td class="num"><strong>102,000원</strong></td></tr>
+      <tr><td>7일 이내 임박 · 90일 이내 · 툴바 배지</td><td>D-1~D-5 / 90일 이내 18건 / 가장 가까운 기한 2026-12-27</td><td class="num"><strong>5건</strong> · <strong>18건</strong> · 배지 <strong>D-1</strong>(앰버)</td></tr>
+      <tr><td>초코 사료 리필 (+1개월) · 완료·다음</td><td>2027-01-03 + 1개월</td><td class="num"><strong>2027-02-03</strong></td></tr>
+      <tr><td>반려동물 나이 · 초코 생년월일 2019-10-19</td><td>2026-12-26 − 2019-10-19</td><td class="num">7세 2개월</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small" style="color:var(--muted)">확장의 D-day 엔진과 독립 파이썬 모델이 같은 값을 냅니다. 확인일 2026-12-26.</p>
+
+  <h2>설치 방법 (2분)</h2>
+  <ol class="steps" id="install">
+    <li>Gumroad에서 ZIP을 내려받아 압축을 풀면 <code class="f">pet-care-tracker</code> 폴더가 나옵니다.</li>
+    <li>크롬(엣지·브레이브·웨일 포함) 주소창에 <code class="f">chrome://extensions</code>를 입력합니다.</li>
+    <li>오른쪽 위 <strong>개발자 모드</strong>를 켭니다.</li>
+    <li><strong>압축해제된 확장 프로그램을 로드</strong>(Load unpacked)를 누르고 <code class="f">manifest.json</code>이 들어 있는 <code class="f">pet-care-tracker</code> 폴더를 고릅니다.</li>
+    <li>툴바 퍼즐 아이콘에서 압정을 눌러 고정한 뒤 아이콘을 클릭합니다. <strong>D-day 대시보드</strong>의 <strong>예시 데이터</strong>로 가상의 샘플(초코·보리·몽이)을 불러와 먼저 확인해 볼 수 있고, <strong>백업·설정</strong> 탭에서 CSV·JSON을 내려받거나 가져올 수 있습니다.</li>
+  </ol>
+
+  <h2>개인정보·보안</h2>
+  <ul class="privacy-list">
+    <li><strong>권한 storage 하나</strong> — host 권한·tabs·콘텐츠 스크립트·쿠키·북마크·파일 접근이 없습니다.</li>
+    <li><strong>외부 네트워크 요청 0건</strong> — 어떤 데이터도 업로드·동기화하지 않습니다. 주소·서버·계정이 없습니다. 허브 링크 4종은 클릭할 때만 새 탭에서 열립니다.</li>
+    <li><strong>저장 위치</strong> — 이 브라우저의 <code class="f">chrome.storage.local</code>(키 <code class="f">pet-care-tracker-v1</code>)에만 저장됩니다. 반려동물 프로필·일정·체크 기록은 이 기기 밖으로 전송되지 않습니다.</li>
+    <li><strong>식별번호</strong> — 동물등록번호 전체·주민등록번호·보험증 번호는 요구하지 않습니다. 마이크로칩 칸은 자유 메모(예: '내장형 등록')입니다.</li>
+    <li><strong>툴바 배지</strong> — 백그라운드 서비스 워커가 같은 로컬 저장소만 읽어 가장 가까운 기한의 D-day를 아이콘에 표시합니다(D-DAY 코랄 · 7일 이내 앰버 · 30일 이내 오렌지 · 90일 이내 틸).</li>
+    <li><strong>삭제</strong> — 백업·설정 탭의 <strong>전체 지우기</strong>(두 번 누르면 적용) 또는 반려동물 삭제(연결 일정·체크 함께 삭제). 확장을 삭제하면 저장된 데이터도 함께 사라집니다.</li>
+  </ul>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="faq">
+    <details><summary>D-day는 어떻게 계산되나요?</summary><p>확장은 오늘 날짜(기기 시간 기준)와 입력한 예정일의 차이를 일 단위로 계산합니다. 미래는 D-N, 당일은 D-DAY, 지난 날짜는 D+N(지남)으로 표시합니다. 예: 기준일 2026-12-26에 초코 심장사상충 예방 2026-12-27 → D-1, 몽이 종합백신(DHPP) 3차 2026-12-28 → D-2, 초코 광견병 예방접종 2026-12-31 → D-5, 초코 펫보험 갱신 2027-02-16 → D-52. 배지 색은 7일 이내(앰버)·30일 이내(오렌지)·90일 이내(틸)·D-DAY(코랄)로 나뉘고, 대시보드 임박 목록은 90일 이내 예정 항목만 날짜순으로 보여 줍니다. 예정(planned) 상태이고 예정일이 오늘 이후인 항목만 기한으로 잡습니다.</p></details>
+    <details><summary>5개 탭은 무엇인가요?</summary><p>① D-day 대시보드 — 다음 접종·검진, 다음 심장사상충·구충, 7일 이내 임박, 이번 달 예상 비용 카드와 90일 이내 임박 목록, 다가오는 일정 표, 반려동물별 다음 일정. ② 반려동물 프로필 — 강아지·고양이·기타 필터, 이름·품종·생년월일(나이 자동)·성별·중성화·체중·마이크로칩 메모. ③ 접종·검진 일정 — 6개 카테고리 일정 등록·수정·삭제, 빠른 추가 9종, 완료·다음, 필터·정렬·검색, 19행 참고 기준표. ④ 기초 케어 체크리스트 — 종별 체크리스트(강아지 13·고양이 12·기타 4항목), 진행률, 완료 날짜, 생애 단계별 안내표. ⑤ 백업·설정 — EUC-KR·UTF-8 BOM CSV 다운로드, CSV 가져오기, JSON 백업·복원, 2단계 전체 지우기, 한국어/영어 전환.</p></details>
+    <details><summary>어떤 카테고리를 다루나요?</summary><p>예방접종(vaccine) · 정기검진(checkup) · 심장사상충·구충(parasite) · 미용(grooming) · 사료·모래(supply) · 보험(insurance) 6가지입니다. 빠른 추가 칩 9종(광견병, 종합백신, 심장사상충, 구충, 정기검진, 미용, 사료, 모래, 보험 갱신)을 누르면 항목명·카테고리·반복 주기가 자동으로 채워지고, 예정일만 골라 저장하면 됩니다. 반복 주기는 없음·매월·2·3·6·12·18·24·36·48·60개월 중에서 고릅니다.</p></details>
+    <details><summary>반려동물 프로필에는 무엇을 넣나요?</summary><p>이름(필수), 종(강아지·고양이·기타), 품종, 생년월일(모르면 비워 둠 — 나이를 '7세 2개월'처럼 자동 계산), 성별(수컷·암컷·미상), 중성화(예·아니오·미상), 체중(kg), 마이크로칩·등록 메모, 메모입니다. 종 필터로 한 종만 볼 수 있고, 카드마다 그 아이의 가장 가까운 일정과 D-day, 지난 일정 수가 표시됩니다. 반려동물을 삭제하면 그 아이의 일정과 체크 기록도 함께 지워집니다. 동물등록번호 전체·주민등록번호·보험증 번호는 요구하지 않습니다.</p></details>
+    <details><summary>기초 케어 체크리스트는 무엇인가요?</summary><p>종에 맞는 핵심 케어 항목을 '했다/안 했다'와 마지막으로 체크한 날짜로 기록하는 목록입니다. 강아지는 13항목(동물등록, 광견병, 기초 종합백신, 기초접종 후 첫 보강, 렙토스피라, 켄넬코프 등, 심장사상충 예방, 구충, 연 1회 정기검진, 중성화 상담, 치아·구강, 목욕·빗질·발톱·귀, 체중 기록), 고양이는 12항목(광견병, 기초 종합백신, 보강, FeLV, 심장사상충, 구충, 정기검진, 중성화 상담, 치아, 빗질·발톱·귀, 체중, 화장실·모래), 기타 동물은 4항목입니다. 그룹은 법정·등록 / 예방접종 / 기생충·구충 / 일상 케어로 나뉘고, 반려동물별 진행률과 완료 날짜가 표시됩니다.</p></details>
+    <details><summary>'완료·다음' 버튼은 어떻게 동작하나요?</summary><p>예정 상태인 일정에서 버튼을 누르면 오늘 날짜가 '마지막 완료일'로 기록됩니다. 반복 주기(매월·2·3·6·12·18·24·36·48·60개월)를 골라 두었으면 예정일이 그 주기만큼 넘어가고 상태는 예정으로 유지됩니다. 예: 초코 심장사상충 예방 2026-12-27 · 매월 → 2027-01-27. 주기가 '없음'이면 상태가 완료로 바뀌고 D-day 목록에서 빠집니다. 메시지에 새 예정일이 표시되고 변경 내용은 즉시 이 브라우저 저장소에 저장됩니다.</p></details>
+    <details><summary>이번 달 예상 비용은 어떻게 계산되나요?</summary><p>이번 달(YYYY-MM) 예정일을 가진 일정 가운데 건너뜀을 뺀 모든 항목(예정·완료 포함)의 비용 합계이고, 카테고리별 소계(접종·검진·구충·미용·사료·모래·보험)를 함께 보여 줍니다. 예시 데이터(기준일 2026-12-26)에서는 이번 달 합계 102,000원 = 접종 55,000원 + 구충 32,000원 + 사료·모래 15,000원입니다. 지난 예정일도 같은 달이면 이번 달 예상 비용에 들어가니 '완료·다음'으로 정리하면 다음 달로 옮겨집니다.</p></details>
+    <details><summary>동물등록 의무와 신고 기한은 어떻게 되나요?</summary><p>동물보호법 제2조·시행령 제4조·제10조 기준: 주택·준주택에서 기르거나 반려 목적으로 기르는 월령 2개월 이상인 개는 등록 대상입니다. 소유권을 취득한 날 또는 2개월령이 된 날부터 30일 이내에 시·군·구청에 신청해야 하고, 소유자·성명·주소·전화번호 변경, 사망, 분실 후 회수, 소유자 변경 등은 발생일부터 30일 이내에, 잃어버린 경우는 잃어버린 날부터 10일 이내에 신고해야 합니다. 미등록은 100만원 이하, 변경 미신고는 50만원 이하 과태료입니다(동물보호법 제101조). 등록은 내장형 무선식별장치 체내삽입 10,000원 또는 외장형 3,000원이고 처리기간은 10일이며, 등록대행 동물병원은 국가동물보호정보시스템(animal.go.kr)에서 확인합니다. 2026년에는 5. 1.~6. 30. 자진신고(과태료 면제), 7. 1.~7. 31. 집중단속, 9월 2차 운영이 예고되어 있습니다(농림축산식품부 2026. 4. 29. 보도자료).</p></details>
+    <details><summary>광견병 예방접종은 언제 하나요?</summary><p>국가가축방역통합시스템(KAHIS) 기준: 광견병 예방주사는 3개월령 이상 된 동물에게 접종하고 매년 1회 보강합니다. 3개월령 미만에 접종했다면 예방접종 후 12개월이 지났을 때 반드시 2차 접종을 하고 그 후 매년 1회 보강합니다. 고양이도 근육 또는 피하 1ml로 접종하고 매년 보강합니다. 질병관리청 국가건강정보포털도 동물 예방접종 대상을 3개월령 이상으로 안내합니다. 지자체마다 광견병 예방접종 지원사업의 대상·시기·비용이 다르므로 거주지 시·군·구 또는 동물병원에 확인하세요.</p></details>
+    <details><summary>강아지 기초 접종 일정은 어떻게 되나요?</summary><p>WSAVA 2024 가이드라인: 개 코어 백신은 CDV(디스템퍼)·CAV(아데노바이러스)·CPV(파보바이러스)이고 6~8주령에 시작해 2~4주 간격으로 접종하며 마지막 접종은 16주령 이후여야 합니다. 이후 26주령 이후(또는 생후 6개월)에 재접종하고, 성견은 3년마다 접종합니다. AAHA 2022: 16주 이하라면 6~16주 사이 2~4주 간격 최소 3회, 16주 초과라면 2회(2~4주 간격), 마지막 접종 후 1년 이내 1차 보강 후 3년마다입니다. 렙토스피라(비코어)는 12주령부터 2회(2~4주 간격) 후 매년, 켄넬코프·인플루엔자·라임은 노출 위험에 따라 수의사와 상담합니다. 국내 동물병원에서는 DHPP를 6~8주에 시작해 2주 간격으로 14~16주까지 5~6회 접종하고 광견병은 16주경에 접종하는 일정이 흔합니다(국립축산과학원·Song et al. 2014).</p></details>
+    <details><summary>고양이 기초 접종 일정은 어떻게 되나요?</summary><p>AAHA/AAFP 2020 고양이 예방접종 가이드라인: FPV(범백)·FHV-1(헤르페스)·FCV(칼리시)는 6주령 이전에 시작하지 않고 6~8주에 시작해 3~4주 간격으로 16~20주까지 접종합니다. 이후 생후 6개월(또는 1년)에 보강하고, 위험도가 낮으면 3년마다·높으면 매년 접종합니다. FeLV(고양이백혈병) 백신은 8주령부터 3~4주 간격으로 2회 접종하고 1세 미만 고양이에게 권장하며, 마지막 접종 12개월 후 재접종(고위험은 매년)합니다. 백신 접종 간 최소 2주, 권장 3~4주이며 20주 이후 항체가 검사로 면역을 확인할 수 있습니다(WSAVA 2024).</p></details>
+    <details><summary>심장사상충 예방과 구충은 어떻게 챙기나요?</summary><p>미국심장사상충학회(AHS) 2024 가이드라인: 심장사상충 예방약은 8주령부터 연중 매월 투여하고, 7개월 이상 모든 개는 연 1회 항원·미세사상충 검사를 받습니다. 실내 고양이도 모기로 감염될 수 있어 연중 매월 예방하고 연 1회 검사합니다. ESCCAP GL1(2026): 강아지는 생후 2주부터, 고양이는 3주부터 2주 간격으로 구충하고 이유 후 2주까지 이어간 뒤 6개월까지 월 1회, 성견·성묘는 연 4회 이상(실내 위주는 연 1~2회) 구충합니다. 예방약과 구충약의 종류·용량·주기는 반드시 동물병원 수의사와 상담해 정하세요.</p></details>
+    <details><summary>CSV 가져오기·내보내기와 JSON 백업은 어떤 형식인가요?</summary><p>CSV는 18열(구분, 반려동물, 종, 품종, 생년월일, 성별, 중성화, 체중(kg), 마이크로칩, 카테고리, 항목, 상태, 예정일, 주기(개월), 장소·병원, 비용(원), 마지막 완료일, 메모)입니다. 예시 데이터 기준 헤더 1행 + 반려동물 3행 + 일정 21행 = 25줄입니다. UTF-8 BOM(한글 엑셀·구글 스프레드시트)과 EUC-KR(CP949, 한국 엑셀용) 두 가지로 내려받고, 가져오기는 두 인코딩을 자동으로 구분해 읽습니다. 이 확장이 내보낸 헤더(한국어·영어)만 받고, 이름이 같은 반려동물은 건너뛰며 일정은 기존 목록에 추가합니다. JSON 백업은 앱 이름·버전·저장소 전체를 담으며, 복원은 기존 데이터를 백업 내용으로 바꿉니다.</p></details>
+    <details><summary>툴바 배지와 7·30·90일 기준은 어떻게 동작하나요?</summary><p>확장은 남아 있는 모든 예정 일정(예방접종·정기검진·심장사상충/구충·미용·사료·모래·보험) 가운데 가장 가까운 날까지의 D-day를 툴바 아이콘에 표시합니다. D-DAY는 코랄(#e4572e), D-7 이내는 앰버(#f0be46), D-30 이내는 오렌지(#e98a3c), D-90 이내는 틸(#0e9f93)이고, 91일 이상 남았거나 기한이 없으면 배지를 비웁니다. 예시 데이터 기준 가장 가까운 일정은 2026-12-27 초코 심장사상충 예방(D-1)이라 배지는 D-1(앰버)입니다.</p></details>
+    <details><summary>개인정보와 민감한 정보는 어떻게 보호되나요?</summary><p>요청 권한은 storage 하나뿐이고 host 권한·tabs·콘텐츠 스크립트·쿠키·북마크·파일 접근이 없습니다. 외부 네트워크 요청 0건이며 주소·서버·계정이 없습니다. 입력한 반려동물 프로필·일정·체크 기록·메모는 이 브라우저의 chrome.storage.local(키 pet-care-tracker-v1)에만 저장되고 기기 밖으로 전송되지 않습니다. 동물등록번호 전체·주민등록번호·보험증 번호는 요구하지 않으며, 허브 링크 4종은 클릭할 때만 새 탭에서 열립니다.</p></details>
+    <details><summary>이 확장이 반영하지 않는 것은 무엇인가요?</summary><p>개별 아이의 건강 상태·접종 이력·면역 상태·나이에 따른 세부 판단, 지역별 전염병 위험과 백신 종류·제조사별 허가 사항, 심장사상충·구충약의 종류·용량·투약 일정, 지자체 광견병 지원사업의 대상·시기, 펫보험 약관·보장 범위·자기부담금·청구 결과, 병원 예약 가능 여부와 실제 진료비는 반영하지 않습니다. 이 확장은 비수의학적 개인 일정·기록 보조 도구이며 수의학적 진단·치료·처방·투약 지시가 아닙니다. 접종·구충·심장사상충 예방 계획은 동물병원 수의사와 상담하세요.</p></details>
+    <details><summary>예시 데이터와 숫자는 실제인가요?</summary><p>아니요. 예시 데이터는 가상의 반려동물 샘플(초코·보리·몽이, 일정 21건, 기준일 2026-12-26)로 기능을 보여 주기 위한 값입니다. 예시 기준 다음 접종·검진 D-2(몽이 종합백신 3차 2026-12-28), 다음 심장사상충·구충 D-1(초코 2026-12-27), 7일 이내 5건, 이번 달 예상 비용 102,000원, 90일 이내 18건, 툴바 배지 D-1(앰버)입니다. 병원명·금액·생년월일은 모두 가상입니다.</p></details>
+    <details><summary>환불과 라이선스는 어떻게 되나요?</summary><p>한 번 구매하면 계속 쓰는 일회성 상품($5)이며 구독·계정·로그인이 없습니다. 구매 후 30일 안에 Gumroad 영수증에 회신하면 환불합니다. 확장은 구매자 한 사람이 자신의 기기에서 사용하도록 허락되며 재판매·재배포는 허용되지 않습니다. 자세한 조건은 ZIP 안의 LICENSE.txt와 PRIVACY.md를 확인하세요.</p></details>
+  </div>
+
+  <h2>함께 보면 좋은 것</h2>
+  <div class="rel">
+    <a href="/health-checkup-dday-tracker-extension/"><strong>건강검진·예방접종·병원 예약 &amp; 복약 D-day 트래커 확장 ($5)</strong><span>사람의 국가건강검진·예방접종·병원 예약·복약 리필을 가족별로 챙기는 자매 확장프로그램.</span></a>
+    <a href="/medical-claim-tracker-extension/"><strong>가족·개인 의료비·실손보험 청구 &amp; 연말정산 세액공제 트래커 확장 ($5)</strong><span>진료·약국 영수증과 실손보험 청구 상태, 연말정산 의료비 세액공제를 챙기는 자매 확장프로그램.</span></a>
+    <a href="/subscription-tracker-extension/"><strong>구독·정기결제 갱신·누수 리포트 D-day 트래커 확장 ($5)</strong><span>정기결제 갱신일과 연간 지출을 점검하는 자매 확장프로그램.</span></a>
+    <a href="/travel-prep-dday-tracker-extension/"><strong>여행 준비물·무료취소 마감·여권 만료 D-day 트래커 확장 ($5)</strong><span>여행 준비 기한을 D-day로 챙기는 자매 확장프로그램.</span></a>
+    <a href="/warranty-receipt-tracker-extension/"><strong>가전·기기 보증·반품 기한·영수증 D-day 트래커 확장 ($5)</strong><span>보증·반품 기한과 영수증을 챙기는 자매 확장프로그램.</span></a>
+    <a href="/car-maintenance-tracker-extension/"><strong>자동차 유지비·연비·자동차세·정비 D-day 트래커 확장 ($5)</strong><span>차량 정비·세금·검사 일정을 챙기는 자매 확장프로그램.</span></a>
+    <a href="https://bunkerfree2.gumroad.com/l/2027-pet-care-vet-expense-tracker-kit" target="_blank" rel="noopener"><strong>2027 Pet Care, Vet Visit, Vaccine &amp; Expense Tracker Kit ($9 · PDF 10쪽 + 자동 엑셀)</strong><span>동물병원 진료비·접종 기록·예방 일정을 인쇄용 PDF와 자동 계산 엑셀로 관리하는 자매 키트(영문) — 이 사이트 운영자가 직접 제작·판매합니다.</span></a>
+    <a href="https://kmong.com/gig/915895" target="_blank" rel="noopener"><strong>2026 자동화 가계부 월말결산 엑셀 템플릿 (크몽 19,000원)</strong><span>이 사이트 운영자가 직접 제작·판매하는 상품입니다 — 제휴 링크가 아닙니다.</span></a>
+  </div>
+  <p class="small" style="color:var(--muted)">위 크몽 상품과 다른 확장프로그램·계산기·검로드 링크는 이 사이트 운영자가 직접 제작·판매하는 자체 상품이며 제휴 링크가 아닙니다. 가격·구성·환불 조건은 각 판매 페이지의 최신 안내를 확인하세요.</p>
+
+  <h2>함께 많이 찾는 책</h2>
+  <div class="books">
+    <a class="book-card" href="https://link.coupang.com/a/jwFhJ48H1O" target="_blank" rel="noopener sponsored">
+      <span class="tag">반려동물 건강·접종</span>
+      <h3>반려동물 건강·케어 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>반려견·반려묘의 예방접종과 건강 관리를 이해할 때 참고할 책을 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+    <a class="book-card" href="https://link.coupang.com/a/jwNBtv7N12" target="_blank" rel="noopener sponsored">
+      <span class="tag">가계부·고정비</span>
+      <h3>가계부·고정비 관리 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>사료·병원비·보험료 같은 반려동물 고정비를 가계부에 함께 정리할 때 참고할 책을 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+  </div>
+  <p class="affiliate-disclosure">
+    이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    위 링크는 특정 상품이 아닌 쿠팡 검색 결과로 연결되며, 가격·재고·배송 조건은 쿠팡에서 확인하세요.
+  </p>
+
+  <section class="tool-grid" style="margin-top:18px">
+    <div class="tool-card">
+      <span class="tagline">v1.0.0 · 2026-12-26</span>
+      <h3>이 버전에서 확인한 것</h3>
+      <p>실제 크로미움에 확장을 로드해 팝업 자동 검사 400개 항목 + ZIP 패키지 34개 항목을 통과했습니다.
+      D-day 계산·경계값(0·7·8·30·31·90·91일, D-DAY/D+N)·예정/완료/건너뜀·카테고리별 이벤트 순서·이번 달 비용 합계 기대값은 이 페이지와 별도로 작성한 파이썬 모델에서 가져와 대조했고,
+      예시 데이터·경계값 저장소·종별 체크리스트·EUC-KR/UTF-8 CSV 18열(25줄)·CSV 가져오기 왕복·JSON 복원·툴바 배지를 실제 팝업에서 확인했습니다.</p>
+      <p class="meta">외부 요청 0건, 콘솔 오류 0건, 780px·390px 가로 넘침 0건, 저장 후 새로고침 유지까지 확인했습니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">만든 방식</span>
+      <h3>100% 자체 제작</h3>
+      <p>화면·D-day 계산 엔진·종별 체크리스트·참고 기준표·CSV 변환기·EUC-KR 변환기·아이콘·커버를 모두 직접 만들었습니다. 외부 이미지·아이콘 세트·타사 코드·생성형 AI 이미지가 들어 있지 않고, 예시 데이터 외에는 어떤 정보도 수집하지 않습니다.</p>
+      <p class="meta">수록된 예시 반려동물·병원·금액은 기능을 보여 주기 위한 가상의 샘플이며 실제 접종 일정·진료비 기준이 아닙니다.</p>
+    </div>
+  </section>
+
+  <div class="ad-slot">광고 영역 (하단)</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><strong>희철리서치랩</strong> · 생활·재테크 계산기와 직접 만든 디지털 상품</p>
+    <p><a href="/">홈</a> · <a href="/about.html">소개</a> · <a href="/privacy.html">개인정보처리방침</a> · <a href="https://bunkerfree2.gumroad.com/l/pet-care-dday-tracker-extension" target="_blank" rel="noopener">Gumroad 상품 페이지</a></p>
+    <p class="small">반려동물 예방접종·정기검진·심장사상충/구충·사료 &amp; 보험 D-day 트래커 v1.0.0 · 2026-12-26 · 비수의학적 개인 일정·기록 보조 도구 · 수의학적 진단·치료·처방 아님</p>
+  </div>
+</footer>
+
+</body>
+</html>
