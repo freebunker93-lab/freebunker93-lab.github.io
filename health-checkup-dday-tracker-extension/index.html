@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>건강검진·예방접종·병원 예약 &amp; 복약 D-day 트래커 — 크롬 확장프로그램 (건강검진·암검진·예방접종 예정일 · 병원 예약일·시간 · 복약·영양제 리필 · 가족별 필터 · 국가건강검진 짝수/홀수년 대상 판별 도우미 · EUC-KR·UTF-8 CSV 가져오기/내보내기)</title>
+  <meta name="description" content="건강검진·암검진·예방접종 예정일, 병원 예약일·시간, 복약·영양제 리필일을 가족 구성원별로 기록하고 D-day를 자동 계산합니다. 국가건강검진 짝수/홀수년 대상 판별 도우미(2026 짝수년생·2027 홀수년생, 비사무직 매년, 6대 암검진), 툴바 D-day 배지, 한국어/영어, EUC-KR·UTF-8 BOM CSV 가져오기/내보내기(14열), JSON 백업을 제공합니다. 권한 storage 하나, 외부 네트워크 0건. 비의료 개인 일정·기록 보조 도구입니다." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/health-checkup-dday-tracker-extension/" />
+  <meta property="og:title" content="건강검진·예방접종·병원 예약 &amp; 복약 D-day 트래커 — 크롬 확장프로그램" />
+  <meta property="og:description" content="건강검진·암검진·예방접종 예정일 · 병원 예약일·시간 · 복약·영양제 리필 · 가족별 필터 · 국가건강검진 짝수/홀수년 대상 판별 도우미 · 툴바 D-day 배지. 100% 로컬, 권한 storage 하나." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freebunker93-lab.github.io/health-checkup-dday-tracker-extension/" />
+  <meta property="og:image" content="https://freebunker93-lab.github.io/health-checkup-dday-tracker-extension/img/cover-1280x720.png" />
+  <meta property="og:site_name" content="희철리서치랩 생활·재테크 계산기" />
+  <link rel="icon" href="/health-checkup-dday-tracker-extension/img/icon128.png" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6977259248859342" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "건강검진·예방접종·병원 예약 & 복약 D-day 트래커 (Health Checkup & Vaccine D-day Tracker)",
+  "url": "https://freebunker93-lab.github.io/health-checkup-dday-tracker-extension/",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Chrome, Edge, Brave, Whale (Chromium)",
+  "softwareVersion": "1.0.0",
+  "inLanguage": [
+    "ko",
+    "en"
+  ],
+  "description": "건강검진·암검진·예방접종 예정일, 병원 예약일·시간, 복약·영양제 리필일을 가족 구성원별로 기록하고 D-day를 자동 계산합니다. 국가건강검진 짝수/홀수년 대상 판별 도우미(2026 짝수년생·2027 홀수년생, 비사무직 매년, 6대 암검진), 툴바 D-day 배지, 한국어/영어, EUC-KR·UTF-8 BOM CSV 가져오기/내보내기(14열), JSON 백업을 제공합니다. 권한 storage 하나, 외부 네트워크 0건. 비의료 개인 일정·기록 보조 도구입니다.",
+  "featureList": "국가건강보험법 시행령 제25조·국민건강보험공단 「일반건강검진」·「암검진」(2026 짝수년생·2027 홀수년생, 비사무직 매년, 위암 40세 이상 2년·유방암 40세 이상 여성 2년·대장암 50세 이상 1년·자궁경부암 20세 이상 여성 2년·간암 40세 이상 고위험군 6개월·폐암 54~74세 고위험군 2년), 질병관리청 예방접종도우미(2026-2027절기 인플루엔자, 어르신 폐렴구균 PPSV23, 대상포진, HPV, 어린이 국가예방접종) 참고. 검진·접종 등록(가족·종류·예정일·반복 주기·상태·기관·비용·메모)과 완료·다음 회차, 국가건강검진 대상 판별 도우미, 병원 예약 등록(의료기관·진료과·의사·날짜·시간·상태·비용·메모), 복약·영양제 등록(종류·용법·리필일·상태·약국·비용), 가족 구성원별(본인·배우자·아이·부모님) 필터와 가족별 다음 일정, 툴바 D-day 배지(7·30·90일), 한국어·영어, EUC-KR·UTF-8 BOM CSV 14열 가져오기/내보내기, JSON 백업·복원, 예시 데이터. 비의료 개인 일정·기록 보조 도구.",
+  "offers": {
+    "@type": "Offer",
+    "price": "5",
+    "priceCurrency": "USD",
+    "url": "https://bunkerfree2.gumroad.com/l/health-checkup-dday-tracker-extension"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "희철리서치랩"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "D-day는 어떻게 계산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "확장은 오늘 날짜(기기 시간 기준)와 입력한 예정일·예약일·리필일의 차이를 일 단위로 계산합니다. 미래는 D-N, 당일은 D-DAY, 지난 날짜는 D+N(지남)으로 표시합니다. 예: 기준일 2026-12-25에 독감 예방접종 2026-12-28 → D-3, 내과 정기 진료 2026-12-29 → D-4, 암로디핀 리필 2026-12-27 → D-2, 국가 일반건강검진 2026-12-31 → D-6. 배지 색은 7일 이내(앰버)·30일 이내(오렌지)·90일 이내(틸)·D-DAY(코랄)로 나뉘고, 대시보드 임박 목록은 90일 이내 기한만 날짜순으로 보여 줍니다. 예정(planned) 상태이고 날짜가 오늘 이후인 항목만 기한으로 잡습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "5개 탭은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "① D-day 대시보드 — 다음 검진·접종, 다음 병원 예약, 리필 임박(7일), 이번 달 예상 의료비 카드와 90일 이내 임박 목록, 다가오는 일정, 가족별 다음 일정. ② 검진·접종 일정 — 검진·암검진·예방접종 등록·수정·삭제, 완료·다음 회차, 필터·정렬, 국가건강검진 대상 판별 도우미, 참고 기준 20행. ③ 병원 예약·메모 — 예약명·의료기관·진료과·의사·날짜·시간·상태·비용·준비물 메모. ④ 복약·영양제 리필 — 처방약·영양제·일반약, 용법·용량, 다음 리필·구매일, 상태, 약국, 비용. ⑤ 설정·CSV·JSON 백업 — CSV 두 인코딩 다운로드, CSV 가져오기, JSON 백업·복원, 2단계 전체 지우기, 한국어/영어 전환."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "국가건강검진 짝수/홀수년 대상은 어떻게 정해지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "일반건강검진은 2년마다 1회, 출생연도 끝자리의 짝·홀수와 검진 연도가 같으면 대상입니다(국민건강보험법 시행령 제25조, 국민건강보험공단). 2026년은 짝수년도 출생자, 2027년은 홀수년도 출생자 차례입니다. 예: 1980년생 → 2026년 대상·2027년 미대상(다음 2028년), 1981년생 → 2026년 미대상·2027년 대상. 비사무직 직장가입자는 출생연도와 관계없이 해마다 대상이고, 지역 세대원·직장 피부양자는 20세 이상, 의료급여 수급권자는 20~64세가 2년 주기 대상입니다(65세 이상은 지자체 노인 건강진단, 66세 이상은 의료급여 생애전환기검진 안내 확인). 2007년생은 2027년에 20세가 되어 첫 2년 주기 대상이 됩니다. 도우미는 출생연도·성별·가입 유형·검진 연도를 넣으면 이 판정과 다음 대상 연도를 바로 보여 줍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "가입 유형별 일반건강검진 대상과 주기는 어떻게 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "국민건강보험공단 「일반건강검진」 제도소개 기준: 직장가입자 사무직은 2년에 1회(출생연도 짝·홀 격년 대상자), 직장가입자 비사무직은 1년에 1회, 지역가입자 세대주는 2년에 1회, 지역 세대원과 20세 이상 직장 피부양자는 2년에 1회, 의료급여 수급권자는 20~64세 2년에 1회입니다. 건강보험가입자와 피부양자의 검진 비용은 공단이 부담하고, 정해진 항목이 아닌 검사는 본인이 부담합니다. 검진은 대상이 된 그해 12월 31일까지 받습니다(건강검진 실시기준 제8조). 직장가입자의 대상 통보는 회사로 가므로 우편이 없다고 대상이 아닌 것은 아니며, 실제 대상은 공단 누리집·The건강보험 앱(건강모아 → 나의건강 → 건강검진 실시안내)이나 1577-1000에서 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "국가암검진 대상 연령과 주기는 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "국민건강보험공단 「암검진」·국가암정보센터 기준: 위암은 40세 이상 남녀 2년(위내시경, 어려우면 위장조영촬영), 유방암은 40세 이상 여성 2년(유방촬영술), 대장암은 50세 이상 남녀 1년(분변잠혈검사, 이상 소견 시 대장내시경), 자궁경부암은 20세 이상 여성 2년(자궁경부세포검사), 간암은 40세 이상 간 고위험군 6개월(복부초음파 + 혈청 알파태아단백), 폐암은 54~74세 폐암 고위험군(30갑년 이상 흡연력) 2년(저선량 흉부 CT)입니다. 도우미에 나이·성별·두 위험 요인을 넣으면 6종 각각의 대상 여부를 표로 보여 줍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "도우미의 '30갑년 이상 흡연력'과 '간 고위험군'은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "폐암 고위험군은 하루 평균 담배소비량(갑) × 흡연기간(년)이 30갑년 이상인 사람입니다(예: 하루 1갑 30년, 하루 2갑 15년). 국가폐암검진은 54~74세 고위험군을 대상으로 2년마다 시행합니다. 간암 고위험군은 간경변증, B형 간염항원 양성, C형 간염항체 양성, B형·C형 간염 바이러스에 의한 만성 간질환 환자입니다. 두 항목은 도우미의 체크박스로 직접 표시하며, 질환이나 면역 상태에 따른 최종 판단은 의료진과 상담하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2026-2027절기 인플루엔자와 어르신 폐렴구균 국가예방접종은 언제 누가 받나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "질병관리청 예방접종도우미(2026-12-25 확인): 어린이 인플루엔자는 생후 6개월~14세(2012.1.1.~2026.8.31. 출생)가 2026-09-21~2027-04-30 사이 무료 접종입니다(1회, 생후 6개월~9세 미만 일부 2회). 어르신은 65세 이상(1961.12.31. 이전 출생)으로 75세 이상 2026-10-06, 70~74세 2026-10-12, 65~69세 2026-10-15에 시작해 2027-04-30까지이며 이전 접종력과 관계없이 매년 1회입니다. 임신부는 2026-09-21~2027-04-30 무료 1회입니다. 어르신 폐렴구균은 65세 이상(1961.12.31. 이전 출생) 중 65세 이후 PPSV23 접종 이력이 없으면 연중 1회 무료입니다. 접종 기관·백신 잔량·당일 가능 여부는 방문 전에 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "대상포진 예방접종은 무료인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아닙니다. 2026년 현재 대상포진 백신은 국가예방접종사업에 포함되어 있지 않아 비급여가 원칙입니다(질병관리청 예방접종도우미). 접종 대상은 생백신·재조합백신 모두 50세 이상 성인이며, 생백신은 1회, 재조합백신(싱그릭스)은 2~6개월 간격 2회입니다. 상당수 지방자치단체가 자체 예산으로 일부를 지원하지만 연령·소득·거주기간·백신 종류·본인부담금이 지역마다 다르므로 거주지 보건소에 확인하세요. 예시 데이터의 '싱그릭스 1차 180,000원 · 지자체 지원 확인'은 가상의 예시 금액입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "'완료 · 다음 회차' 버튼은 어떻게 동작하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "예정 상태인 검진·접종에서 버튼을 누르면 오늘 날짜가 '마지막 완료일'로 기록됩니다. 반복 주기(1·3·6·12·24·36·60개월)를 골라 두었으면 예정일이 그 주기만큼 넘어가고 상태는 예정으로 유지됩니다. 예: 국가 일반건강검진 2026-12-31 · 24개월 → 2028-12-31. 주기가 '없음'이면 상태가 완료로 바뀌고 D-day 목록에서 빠집니다. 메시지에 새 예정일이 표시되고, 변경 내용은 즉시 이 브라우저의 저장소에 저장됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "가족 구성원별 필터와 라벨은 어떻게 쓰나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "모든 검진·접종·병원 예약·복약 항목에는 본인·배우자·아이·부모님 가운데 하나의 가족 라벨이 붙습니다. 대시보드의 '가족' 선택으로 임박 D-day와 다가오는 일정을 한 사람 것만 볼 수 있고, 각 목록 탭의 가족 필터·검색·종류/상태 필터·정렬을 함께 쓸 수 있습니다. 대시보드 아래 '가족별 다음 일정'은 네 사람 각각의 가장 가까운 기한을 보여 줍니다(예시: 본인 D-2 암로디핀 · 배우자 D-21 철분제 · 아이 D-5 DTaP 5차 · 부모님 D-14 대상포진)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "복약·영양제 리필 D-day와 이번 달 예상 의료비는 어떻게 계산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "복약·영양제는 상태가 '복용 중'이고 리필일이 오늘 이후일 때만 D-day 기한으로 들어갑니다. 7일 이내 리필은 대시보드 카드·목록 합계·알림 문구에 표시하고, 리필일이 지난 복용 중 항목은 '지남'으로 셉니다. 이번 달 예상 의료비는 이번 달(YYYY-MM) 날짜의 ① 검진·접종(건너뜀 제외) ② 병원 예약(취소 제외, 완료 포함) ③ 복용 중 복약·영양제 리필 비용의 합계입니다. 예시(기준일 2026-12-25)에서는 검진·접종 30,000원 + 예약 42,000원(12월 예약 12,000 + 완료 30,000) + 복약 18,000원 = 90,000원입니다. 이 확장은 복용량·복용 시기·중단 여부를 지시하지 않으며, 처방한 의료진·약사의 안내를 따르세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "CSV 가져오기·내보내기와 JSON 백업은 어떤 형식인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "CSV는 14열(구분, 가족, 이름·항목, 유형, 상태, 기관·병원, 예정일·리필일, 시간, 주기·용법, 진료과·의사, D-day, 마지막 완료일, 비용(원), 메모)입니다. 예시 데이터 기준 헤더 1행 + 검진·접종 7행 + 병원 예약 4행 + 복약 5행 + 메모 1행 = 18행입니다. UTF-8 BOM(한글 엑셀·구글 스프레드시트)과 EUC-KR(CP949, 한국 엑셀용) 두 가지로 내려받고, 가져오기는 두 인코딩을 자동으로 구분해 읽습니다. 가져온 행은 기존 목록에 추가되고, 열이 맞지 않는 행은 건너뜁니다. JSON 백업은 앱 이름·버전·저장소 전체를 담으며, 복원은 기존 데이터를 백업 내용으로 바꿉니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "툴바 배지와 7·30·90일 기준은 어떻게 동작하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "확장은 남아 있는 모든 기한(검진·암검진·예방접종 예정일, 병원 예약일, 복용 중 복약 리필일) 가운데 가장 가까운 날까지의 D-day를 툴바 아이콘에 표시합니다. D-DAY는 코랄(#e4572e), D-7 이내는 앰버(#f0be46), D-30 이내는 오렌지(#e98a3c), D-90 이내는 틸(#0e9f93)이고, 91일 이상 남았거나 기한이 없으면 배지를 비웁니다. 예시 데이터 기준 가장 가까운 기한은 2026-12-27 암로디핀 리필(D-2)이라 배지는 D-2(앰버)입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "개인정보와 민감한 건강정보는 어떻게 보호되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "요청 권한은 storage 하나뿐이고 host 권한·tabs·콘텐츠 스크립트·쿠키·북마크·파일 접근이 없습니다. 외부 네트워크 요청 0건이며 주소·서버·계정이 없습니다. 입력한 검진·예방접종·병원 예약·복약 일정과 메모는 이 브라우저의 chrome.storage.local(키 health-checkup-tracker-v1)에만 저장되고 기기 밖으로 전송되지 않습니다. 대상 판별 도우미에 입력한 출생연도·성별·가입 유형·위험 요인 체크는 화면 계산에만 쓰고 저장하지 않습니다. 주민등록번호·처방전 번호·보험증 번호는 요구하지 않으며, 허브 링크 4종은 클릭할 때만 새 탭에서 열립니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이 확장이 반영하지 않는 것은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "공단의 개인별 대상 조회 결과, 접종 기관의 백신 잔량·당일 접종 가능 여부, 지자체별 대상포진 지원 조건, 개별 질환·면역 상태·임신·수유에 따른 접종·복약 판단, 병원 예약 변경·취소 결과, 실제 진료비·비급여 금액은 반영하지 않습니다. 도우미의 판정은 법령·고시 기준을 단순화한 참고용이며, 실제 대상과 항목은 국민건강보험공단·질병관리청·보건소·의료진 안내를 확인하세요. 이 확장은 비의료 개인 일정·기록 보조 도구이며 진단·처방·복약 지시·의료 자문이 아닙니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "예시 데이터와 숫자는 실제인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 예시 데이터는 가상의 가족 샘플(검진·접종 7건 · 병원 예약 4건 · 복약 5건, 기준일 2026-12-25)로 기능을 보여 주기 위한 값입니다. 예시 기준 다음 검진·접종 D-3(인플루엔자 2026-12-28), 다음 병원 예약 D-4(내과 정기 진료 2026-12-29 09:30), 리필 임박 2건(암로디핀 D-2 · 비타민D D-6), 이번 달 예상 의료비 90,000원, 임박 D-day 14건, 툴바 배지 D-2(앰버), 기본 판별 예시 1980년생 남성 사무직 2026년 → 대상입니다. 병원명·의사명·금액은 모두 가상입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "환불과 라이선스는 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "한 번 구매하면 계속 쓰는 일회성 상품($5)이며 구독·계정·로그인이 없습니다. 구매 후 30일 안에 Gumroad 영수증에 회신하면 환불합니다. 확장은 구매자 한 사람이 자신의 기기에서 사용하도록 허락되며, 재판매·재배포는 허용되지 않습니다. 자세한 조건은 ZIP 안의 LICENSE.txt와 PRIVACY.md를 확인하세요."
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+    .hero h1 { margin-bottom: 6px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 20px; }
+    .chips span { font-size: 13px; font-weight: 700; color: var(--text); background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 6px 13px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0 8px; }
+    .cta-row .small { font-size: 12.5px; color: var(--muted); }
+    .shot { margin: 0; }
+    .shot img { width: 100%; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 8px 24px rgba(16, 26, 60, .10); }
+    .shot.wide { margin: 18px 0 6px; }
+    .shot.wide img { max-width: 780px; }
+    .shot figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
+    .tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 700px) { .tool-grid { grid-template-columns: 1fr; } }
+    .tool-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px 17px; box-shadow: var(--shadow); }
+    .tool-card h3 { margin: 4px 0 8px; font-size: 16px; }
+    .tool-card p { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+    .tool-card .tagline { display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: .02em; color: #0a544d; background: #dff5f1; border-radius: 999px; padding: 3px 9px; }
+    .tool-card .meta { font-size: 12.5px; color: #7d879d; margin: 0; }
+    .steps { counter-reset: s; list-style: none; padding: 0; }
+    .steps li { counter-increment: s; position: relative; padding-left: 44px; margin-bottom: 14px; }
+    .steps li::before { content: counter(s); position: absolute; left: 0; top: -2px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: #e8edff; color: #1b2559; font-weight: 800; font-size: 13px; }
+    code.f { background: #f2f3f7; border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; font-size: 13px; }
+    table.calc { width: 100%; border-collapse: collapse; }
+    table.calc th, table.calc td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; font-size: 14px; vertical-align: top; }
+    table.calc th { color: var(--muted); font-size: 12.5px; }
+    table.calc td.num, table.calc th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .table-scroll { overflow-x: auto; }
+    .privacy-list { padding-left: 20px; }
+    .privacy-list li { font-size: 14.5px; }
+    .faq details { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 9px; }
+    .faq summary { cursor: pointer; font-weight: 800; font-size: 14.5px; }
+    .faq details p { margin: 9px 0 0; }
+    .rel { display: grid; gap: 10px; }
+    .rel a { display: block; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 13px 15px; }
+    .rel a strong { display: block; font-size: 14.8px; color: var(--primary); }
+    .rel a span { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+    pre.sample { background: #101a30; color: #dfe7ff; border-radius: 12px; padding: 14px 16px; font-size: 13px; overflow-x: auto; line-height: 1.55; }
+    pre.sample b { color: #6fe3c0; font-weight: 700; }
+    pre.sample i { color: #f2b73d; font-style: normal; }
+    main, p, li, td, th { word-break: keep-all; }
+    .ad-slot { margin: 18px 0; }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>희철리서치랩</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/medical-claim-tracker-extension/">의료비·실손 청구 확장</a>
+      <a href="/health-insurance-calculator/">건강보험료 계산기</a>
+      <a href="/exam-license-dday-tracker-extension/">시험·자격 D-day 확장</a>
+      <a href="/health-checkup-dday-tracker-extension/" aria-current="page">건강검진·복약 D-day 확장</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">Chrome 확장프로그램 · v1.0.0 · Manifest V3 · $5</span>
+    <h1>건강검진·예방접종·병원 예약·복약 리필, 가족별 D-day로 한 화면에</h1>
+    <p class="lead">
+      <strong>검진·암검진·예방접종 예정일</strong>, <strong>병원 예약일·시간</strong>, <strong>복약·영양제 리필일</strong>을 본인·배우자·아이·부모님별로 기록하면
+      D-day를 자동으로 계산합니다. <strong>국가건강검진 짝수/홀수년 대상 판별 도우미</strong>, <strong>가족별 필터</strong>, <strong>툴바 D-day 배지</strong>,
+      <strong>한국어·영어</strong>, <strong>EUC-KR·UTF-8 BOM CSV 14열 가져오기/내보내기</strong>, <strong>JSON 백업</strong>까지 지원하는
+      <strong>건강검진·예방접종·병원 예약 &amp; 복약 D-day 트래커</strong>입니다.
+      요청 권한은 <strong>storage 하나</strong>, 네트워크 요청은 <strong>0건</strong>입니다.
+    </p>
+    <div class="chips">
+      <span>건강검진·암검진·예방접종 예정일 D-day</span>
+      <span>병원 예약일·시간 D-day</span>
+      <span>복약·영양제 리필 D-day</span>
+      <span>가족별 필터 (본인·배우자·아이·부모님)</span>
+      <span>국가검진 짝수/홀수년 대상 판별 도우미</span>
+      <span>참고 기준 20행 · 6대 암검진</span>
+      <span>툴바 D-day 배지 · 한국어·영어</span>
+      <span>EUC-KR·UTF-8 CSV 가져오기/내보내기 · JSON 백업 · 100% 로컬</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn" href="https://bunkerfree2.gumroad.com/l/health-checkup-dday-tracker-extension" target="_blank" rel="noopener">Gumroad에서 내려받기 ($5)</a>
+      <a class="btn secondary" href="#install">설치 방법 보기</a>
+      <span class="small">ZIP 13파일 · 한국어/영어 UI · 설치 후 계정 로그인 없음 · 비의료 개인 일정·기록 보조 도구</span>
+    </div>
+  </section>
+
+  <div class="note" role="note">
+    <strong>비의료 개인 일정·기록 보조 도구이며 진단·처방·복약 지시를 대체하지 않습니다.</strong>
+    국민건강보험법 시행령 제25조(일반건강검진 2년마다 1회, 비사무직 1년에 1회), 국민건강보험공단 「일반건강검진」·「암검진」, 국가암정보센터,
+    건강검진 실시기준 제8조(대상 연도 12월 31일까지), 질병관리청 예방접종도우미(2026-2027절기 인플루엔자·어르신 폐렴구균·대상포진·HPV·어린이 국가예방접종)를
+    2026-12-25 기준으로 확인해 반영했습니다. 실제 대상·일정·접종 가능 여부·복용 방법은 국민건강보험공단(1577-1000)·질병관리청(1339)·보건소·의료기관·의료진 안내를 확인하세요.
+    확인일은 2026-12-25입니다.
+  </div>
+
+  <div class="ad-slot">광고 영역 (상단)</div>
+
+  <h2>화면 미리보기</h2>
+  <figure class="shot wide">
+    <img src="/health-checkup-dday-tracker-extension/img/cover-1280x720.png" width="1280" height="720" alt="건강검진·예방접종·병원 예약 &amp; 복약 D-day 트래커 표지 — 다음 검진·접종 D-3, 다음 병원 예약 D-4, 리필 임박 2건, 이번 달 예상 의료비 90,000원" />
+    <figcaption><strong>표지</strong> — 검진·접종 D-3(독감 2026-12-28) · 병원 예약 D-4(내과 2026-12-29 09:30) · 리필 임박 2건 · 이번 달 예상 의료비 90,000원 · 툴바 배지 D-2.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/health-checkup-dday-tracker-extension/img/popup-dashboard.png" width="780" height="600" loading="lazy" alt="① D-day 대시보드 — 다음 검진·접종 D-3, 다음 병원 예약 D-4, 리필 임박 2, 이번 달 예상 의료비 90,000원, 임박 D-day 14건" />
+    <figcaption><strong>① D-day 대시보드</strong> — 다음 검진·접종 D-day · 다음 병원 예약 · 리필 임박(7일) · 이번 달 예상 의료비 카드와 90일 이내 임박 D-day 목록.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/health-checkup-dday-tracker-extension/img/popup-upcoming.png" width="780" height="600" loading="lazy" alt="② 다가오는 일정 — 내과 정기 진료 D-4 09:30, 소아과 예방접종 확인 D-5, 국가 일반건강검진 D-6, 비타민D 드롭 D-6" />
+    <figcaption><strong>② 다가오는 일정</strong> — 90일 이내 일정을 날짜·시간 순으로 보여 주고 가족·종류·기관·시간을 함께 표시합니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/health-checkup-dday-tracker-extension/img/popup-family.png" width="780" height="600" loading="lazy" alt="③ 가족별 다음 일정 — 본인 D-2 암로디핀, 배우자 D-21 철분제, 아이 D-5 DTaP 5차, 부모님 D-14 대상포진" />
+    <figcaption><strong>③ 가족별 다음 일정</strong> — 본인·배우자·아이·부모님 각각의 가장 가까운 기한을 한 줄로 보여 줍니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/health-checkup-dday-tracker-extension/img/popup-checkup-form.png" width="780" height="600" loading="lazy" alt="④ 검진·접종 등록 양식 — 가족·종류(검진/암검진/예방접종)·예정일·반복 주기·상태·기관·비용·메모" />
+    <figcaption><strong>④ 검진·접종 등록 양식</strong> — 이름과 예정일을 넣으면 D-day를 계산하고, 반복 주기를 고르면 '완료·다음 회차' 때 다음 예정일을 채워 줍니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/health-checkup-dday-tracker-extension/img/popup-checkups.png" width="780" height="600" loading="lazy" alt="⑤ 검진·접종 목록 — 7건, 인플루엔자 D-3, DTaP D-5, 국가 일반건강검진 D-6, 싱그릭스 D-14, 유방암 검진 D-26" />
+    <figcaption><strong>⑤ 검진·접종 목록</strong> — 검색·가족·종류·상태 필터와 정렬, 완료·다음 회차, 수정·삭제와 예정/7일 이내/지남 합계를 보여 줍니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/health-checkup-dday-tracker-extension/img/popup-eligibility.png" width="780" height="600" loading="lazy" alt="⑥ 국가건강검진 대상 판별 도우미 — 1980년생 남성 사무직 2026년 → 대상(만 46세 · 2년 주기), 6대 암검진 대상 여부 표" />
+    <figcaption><strong>⑥ 국가건강검진 대상 판별 도우미</strong> — 출생연도·성별·가입 유형·검진 연도와 두 위험 요인 체크로 일반건강검진과 6대 암검진 대상 여부를 계산합니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/health-checkup-dday-tracker-extension/img/popup-rules.png" width="780" height="600" loading="lazy" alt="⑦ 건강검진·암검진·예방접종 참고 기준 20행 — 시행령 제25조, 짝·홀 대상, 암검진 6종, 인플루엔자·폐렴구균·대상포진·HPV" />
+    <figcaption><strong>⑦ 참고 기준 20행</strong> — 국민건강보험공단·국가암정보센터·질병관리청 예방접종도우미를 2026-12-25 기준으로 대조한 참고 표입니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/health-checkup-dday-tracker-extension/img/popup-appointment-form.png" width="780" height="600" loading="lazy" alt="⑧ 병원 예약 등록 양식 — 예약명·가족·상태·의료기관·진료과·담당 의사·예약일·시간·비용·메모" />
+    <figcaption><strong>⑧ 병원 예약 등록 양식</strong> — 예약명과 예약일을 넣으면 D-day를 계산하고, 준비물·질문을 메모로 함께 적어 둡니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/health-checkup-dday-tracker-extension/img/popup-appointments.png" width="780" height="600" loading="lazy" alt="⑨ 병원 예약 목록 — 4건, 내과 정기 진료 D-4 09:30, 소아과 D-5 14:00, 유방외과 D-26 10:30, 예정 3 · 이번 달 42,000원" />
+    <figcaption><strong>⑨ 병원 예약 목록</strong> — 행별 상태 변경(예정/완료/취소), 검색·가족·상태 필터, 예정/7일 이내/이번 달 비용 합계를 보여 줍니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/health-checkup-dday-tracker-extension/img/popup-med-form.png" width="780" height="600" loading="lazy" alt="⑩ 복약·영양제 등록 양식 — 약 이름·가족·종류(처방약/영양제/일반약)·용법·리필일·상태·약국·비용" />
+    <figcaption><strong>⑩ 복약·영양제 등록 양식</strong> — 약 이름과 다음 리필·구매일을 넣으면 D-day를 계산합니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/health-checkup-dday-tracker-extension/img/popup-meds.png" width="780" height="600" loading="lazy" alt="⑪ 복약·영양제 목록 — 5건, 암로디핀 5mg D-2, 비타민D 드롭 D-6, 오메가3 D-10, 철분제 D-21, 아스피린 D-28" />
+    <figcaption><strong>⑪ 복약·영양제 목록</strong> — 복용 중 항목만 D-day에 들어가고, 종류·상태 필터와 복용 중/7일 이내/이번 달 비용 합계를 보여 줍니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/health-checkup-dday-tracker-extension/img/popup-settings.png" width="780" height="600" loading="lazy" alt="⑫ 설정·CSV·JSON 백업 — EUC-KR·UTF-8 BOM CSV 14열 다운로드, CSV 가져오기, JSON 백업·복원, 2단계 전체 지우기" />
+    <figcaption><strong>⑫ 설정·CSV·JSON 백업</strong> — CSV 두 인코딩 다운로드와 가져오기, JSON 백업·복원, 두 번 눌러 적용하는 전체 지우기를 제공합니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/health-checkup-dday-tracker-extension/img/popup-en.png" width="780" height="600" loading="lazy" alt="⑬ 한국어·영어 전환 — 버튼 하나로 화면·표·CSV 헤더까지 영어로 바뀌고 선택 언어 저장" />
+    <figcaption><strong>⑬ 한국어·영어 전환</strong> — 버튼 하나로 화면·표·CSV 헤더까지 영어로 바뀌고, 선택한 언어는 다음에 열 때도 유지됩니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/health-checkup-dday-tracker-extension/img/inside-1280x720.png" width="1280" height="720" loading="lazy" alt="한눈에 보기 — D-day 대시보드와 검진·접종 목록" />
+    <figcaption><strong>한눈에 보기</strong> — 예시 데이터로 대시보드와 검진·접종 목록 화면을 나란히 봅니다.</figcaption>
+  </figure>
+
+  <h2>왜 만들었나 — 검진은 해마다 차례가 바뀌고, 예약·리필은 가족마다 흩어져 있습니다</h2>
+  <pre class="sample">예시 데이터 · 가상의 샘플 (기준일 2026-12-25)
+
+<b>다음 검진·접종</b>  인플루엔자(독감) 예방접종  2026-12-28  → <i>D-3</i>   ·  국가 일반건강검진 2026-12-31  → <i>D-6</i>
+                DTaP 5차 2026-12-30 → <i>D-5</i>  ·  대상포진(싱그릭스 1차) 2027-01-08 → <i>D-14</i>  ·  유방암 검진 2027-01-20 → <i>D-26</i>
+<b>다음 병원 예약</b>  내과 정기 진료  2026-12-29 09:30  → <i>D-4</i>  ·  소아과 예방접종 확인 2026-12-30 14:00 → <i>D-5</i>
+                유방외과 검진 결과 상담 2027-01-20 10:30 → <i>D-26</i>   (치과 스케일링 2026-12-10 → 완료)
+<b>복약 리필</b>      암로디핀 5mg  2026-12-27  → <i>D-2</i>  ·  비타민D 드롭 2026-12-31 → <i>D-6</i>   (7일 이내 2건)
+                오메가3 2027-01-04 → <i>D-10</i> · 철분제 2027-01-15 → <i>D-21</i> · 아스피린 100mg 2027-01-22 → <i>D-28</i>
+<b>이번 달 의료비</b>  검진·접종 30,000원 + 예약 42,000원 + 복약 18,000원 = <b>90,000원</b>  (2026-12)
+<b>가족별 다음</b>    본인 D-2 암로디핀 · 배우자 D-21 철분제 · 아이 D-5 DTaP 5차 · 부모님 D-14 대상포진
+<b>국가검진 도우미</b>  1980년생 · 남성 · 직장 사무직 · 2026년 → <b>대상</b>(만 46세) · 2027년 → 미대상(다음 2028년)
+                위암 대상(2년) · 대장암 대상 아님(50세 미만) · 유방암·자궁경부암 대상 아님(남성)
+<b>임박 D-day</b>     90일 이내 <b>14건</b> · 툴바 배지 <i>D-2</i>(앰버)
+
+날짜·경계 예
+  2026-12-28 − 2026-12-25 = <b>3일</b>(D-3) · 2026-12-25 − 2026-12-25 = <b>D-DAY</b> · 2026-12-24 − 2026-12-25 = <b>D+1</b>
+  D-7 → 7일 이내(앰버) · D-8~30 → 오렌지 · D-31~90 → 틸 · D-91 → 배지 없음
+  국가검진 2026-12-31 + 24개월 = <b>2028-12-31</b> · 2026-12-31 + 12개월 = 2027-12-31
+</pre>
+
+  <h2>무엇을 할 수 있나</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>탭</th><th>기능</th><th>근거·기준</th></tr></thead>
+    <tbody>
+      <tr><td><strong>① D-day 대시보드</strong></td><td>다음 검진·접종 D-day · 다음 병원 예약 · 리필 임박(7일) · 이번 달 예상 의료비 카드, 가족 필터, 90일 이내 임박 D-day 목록(검진·암검진·예방접종·병원 예약·복약 리필), 다가오는 일정 표, 가족별 다음 일정. 툴바 배지는 가장 가까운 기한을 D-DAY(코랄)·D-7 이내(앰버)·D-30 이내(오렌지)·D-90 이내(틸)로 표시.</td><td>7·30·90일 기준 · 기기 시간 기준 오늘 날짜</td></tr>
+      <tr><td><strong>② 검진·접종 일정</strong></td><td>검진·접종명(필수)·가족(본인/배우자/아이/부모님)·종류(검진/암검진/예방접종)·예정일(필수)·반복 주기(없음·1·3·6·12·24·36·60개월)·상태(예정/완료/건너뜀)·기관·비용·메모를 등록·수정·삭제. '완료·다음'은 오늘을 마지막 완료일로 기록하고 예정일을 주기만큼 이동(주기 없음은 완료). 검색·가족·종류·상태 필터·정렬, 예정/7일 이내/지남 합계, 참고 기준 20행.</td><td>국민건강보험법 시행령 제25조 · 국민건강보험공단 · 국가암정보센터 · 질병관리청</td></tr>
+      <tr><td><strong>② 국가검진 대상 판별 도우미</strong></td><td>출생연도·성별·가입 유형(직장 사무직/직장 비사무직/지역 세대주/지역 세대원·직장 피부양자/의료급여)·검진 연도(2026/2027)·두 위험 요인 체크 → 일반건강검진 대상 여부와 다음 대상 연도, 6대 암검진(위·유방·대장·자궁경부·간·폐) 대상 여부·주기·기준 표시. 입력값은 저장하지 않음.</td><td>국민건강보험공단 「일반건강검진」·「암검진」 · 건강검진 실시기준 제8조</td></tr>
+      <tr><td><strong>③ 병원 예약·메모</strong></td><td>예약명(필수)·가족·상태(예정/완료/취소)·의료기관·진료과·담당 의사·예약일(필수)·시간(HH:MM)·비용·메모(준비물·질문)를 등록·수정·삭제. 행별 상태 변경, 검색·가족·상태 필터·정렬, 예정/7일 이내/이번 달 예약 비용 합계.</td><td>예약 확인 문자·접수 안내에 적힌 날짜·시간을 그대로 기록</td></tr>
+      <tr><td><strong>④ 복약·영양제 리필</strong></td><td>약·영양제 이름(필수)·가족·종류(처방약/영양제/일반약)·용법·용량·다음 리필·구매일(필수)·상태(복용 중/중단/종료)·약국·구입처·비용·메모. 복용 중 항목만 D-day에 들어가며, 복용 중/7일 이내 리필/이번 달 비용 합계.</td><td>복약 지시·알림음 없음 — 처방한 의료진·약사 안내를 따름</td></tr>
+      <tr><td><strong>⑤ 설정·CSV·JSON 백업</strong></td><td>CSV 14열(EUC-KR·UTF-8 BOM) 다운로드, CSV 가져오기(UTF-8 BOM·EUC-KR 자동 판별, 14열 형식), JSON 백업·복원, 2단계 전체 지우기, 허브 링크 4종, 한국어/영어 전환.</td><td>권한 storage 하나 · 외부 네트워크 0건 · 100% 로컬</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>가족 구성원별 필터 — 본인 · 배우자 · 아이 · 부모님</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>가족</th><th>예시 기준 다음 일정</th><th>이번 달 예상 의료비 예시</th></tr></thead>
+    <tbody>
+      <tr><td><strong>본인</strong></td><td>암로디핀 5mg 리필 D-2 · 독감 예방접종 D-3 · 내과 정기 진료 D-4 · 국가 일반건강검진 D-6 · 오메가3 D-10</td><td>검진·접종 30,000원 + 예약 42,000원 + 복약 3,000원</td></tr>
+      <tr><td><strong>배우자</strong></td><td>철분제 D-21 · 유방암 검진 D-26 · 유방외과 상담 D-26</td><td>복약 12,000원</td></tr>
+      <tr><td><strong>아이</strong></td><td>DTaP 5차 D-5 · 소아과 예방접종 확인 D-5 · 비타민D 드롭 D-6 · 치과 정기검진 D-47</td><td>복약 15,000원 (국가예방접종·소아과 비용 0원)</td></tr>
+      <tr><td><strong>부모님</strong></td><td>대상포진(싱그릭스 1차) D-14 · 아스피린 100mg D-28 · 어르신 폐렴구균 완료(2026-11-20)</td><td>복약 4,000원 (싱그릭스는 2027-01 예정)</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small" style="color:var(--muted)">대시보드의 '가족' 선택으로 임박 D-day 목록과 다가오는 일정을 한 사람 것만 볼 수 있고, 각 목록 탭의 가족 필터는 검색·종류·상태 필터와 함께 적용됩니다. 예시 금액은 기능을 보여 주기 위한 가상의 값입니다.</p>
+
+  <h2>국가건강검진 대상 판별 도우미 — 예시 8가지 (기준일 2026-12-25)</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>입력 (출생연도·성별·가입 유형·검진 연도)</th><th>연령·짝/홀</th><th class="num">일반건강검진 판정</th><th>암검진 참고</th></tr></thead>
+    <tbody>
+      <tr><td>1980 · 남 · 직장 사무직 · 2026</td><td>짝수년생 / 짝수 해</td><td><strong>대상 (만 46세)</strong></td><td>위암 대상(40세 이상) · 대장암 미대상(50세 미만) · 유방암·자궁경부암 대상 아님(남성)</td></tr>
+      <tr><td>1981 · 여 · 직장 사무직 · 2027</td><td>홀수년생 / 홀수 해</td><td><strong>대상 (만 46세)</strong></td><td>위암·유방암·자궁경부암 대상</td></tr>
+      <tr><td>1981 · 여 · 직장 사무직 · 2026</td><td>홀수년생 / 짝수 해</td><td><strong>미대상 · 다음 2027</strong></td><td>암검진 대상 여부는 나이 기준으로 별도 표시</td></tr>
+      <tr><td>1980 · 남 · 직장 비사무직 · 2027</td><td>출생연도 무관</td><td><strong>대상 (매년)</strong></td><td>비사무직은 해마다 대상</td></tr>
+      <tr><td>2007 · 남 · 지역 세대원 · 2027</td><td>만 20세 / 홀수 해</td><td><strong>대상 (첫 검진)</strong></td><td>20세가 되는 해부터 2년 주기</td></tr>
+      <tr><td>2010 · 남 · 지역 세대원 · 2026</td><td>만 16세</td><td><strong>미대상</strong></td><td>20세 이상부터 대상</td></tr>
+      <tr><td>1962 · 남 · 의료급여 · 2026</td><td>만 64세 / 짝수 해</td><td><strong>대상</strong></td><td>20~64세 의료급여 2년 주기</td></tr>
+      <tr><td>1961 · 여 · 의료급여 · 2026</td><td>만 65세</td><td><strong>일반검진 제외</strong></td><td>지자체 노인 건강진단·66세 이상 생애전환기검진 안내 확인</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small" style="color:var(--muted)">2년 주기는 출생연도 끝자리의 짝·홀수와 검진 연도가 같으면 대상입니다(2026년 짝수년생 · 2027년 홀수년생). 비사무직 직장가입자는 매년 대상, 20세 미만 지역 세대원·피부양자는 대상 아님, 의료급여 65세 이상은 일반건강검진에서 제외(지자체 노인 건강진단·66세 이상 생애전환기검진 안내 확인). 개인별 실제 대상은 국민건강보험공단 누리집·The건강보험 앱(건강모아 → 나의건강 → 건강검진 실시안내) 또는 1577-1000에서 확인하세요.</p>
+
+  <h2>건강검진 · 암검진 · 예방접종 참고 기준 20행 — 1차 출처 대조 (2026-12-25 확인)</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>구분</th><th>기준</th></tr></thead>
+    <tbody>
+      <tr><td><strong>일반건강검진 주기</strong></td><td>2년마다 1회(출생연도 짝·홀수 기준) · 사무직 아닌 직장가입자(비사무직)는 1년에 1회 — 국민건강보험법 시행령 제25조</td></tr>
+      <tr><td><strong>2026년 대상</strong></td><td>짝수년도 출생자 (비사무직은 출생연도와 관계없이 매년) — 국민건강보험공단</td></tr>
+      <tr><td><strong>2027년 대상</strong></td><td>홀수년도 출생자 (2007년생은 2027년 20세로 첫 대상) — 국민건강보험공단</td></tr>
+      <tr><td><strong>지역가입자</strong></td><td>세대주 및 20세 이상 세대원 · 2년에 1회 — 국민건강보험공단</td></tr>
+      <tr><td><strong>직장 피부양자</strong></td><td>20세 이상 피부양자 · 2년에 1회 — 국민건강보험공단</td></tr>
+      <tr><td><strong>의료급여 수급권자</strong></td><td>20~64세 2년에 1회(65세 이상 지자체 노인 건강진단, 66세 이상 생애전환기검진) — 국민건강보험공단</td></tr>
+      <tr><td><strong>검진 기간</strong></td><td>대상이 된 그해 12월 31일까지 — 건강검진 실시기준 제8조</td></tr>
+      <tr><td><strong>위암 검진</strong></td><td>40세 이상 남녀 · 2년 · 위내시경(어려우면 위장조영촬영) — 국민건강보험공단 · 국가암정보센터</td></tr>
+      <tr><td><strong>유방암 검진</strong></td><td>40세 이상 여성 · 2년 · 유방촬영술 — 국민건강보험공단 · 국가암정보센터</td></tr>
+      <tr><td><strong>대장암 검진</strong></td><td>50세 이상 남녀 · 1년 · 분변잠혈검사(이상 소견 시 대장내시경) — 국민건강보험공단 · 국가암정보센터</td></tr>
+      <tr><td><strong>자궁경부암 검진</strong></td><td>20세 이상 여성 · 2년 · 자궁경부세포검사 — 국민건강보험공단 · 국가암정보센터</td></tr>
+      <tr><td><strong>간암 검진</strong></td><td>40세 이상 간 고위험군(간경변증·B형 간염항원 양성·C형 간염항체 양성·만성 간질환) · 6개월 · 복부초음파 + 혈청 알파태아단백 — 국민건강보험공단</td></tr>
+      <tr><td><strong>폐암 검진</strong></td><td>54~74세 폐암 고위험군(30갑년 이상 흡연력) · 2년 · 저선량 흉부 CT — 국민건강보험공단</td></tr>
+      <tr><td><strong>어르신 인플루엔자 (2026-2027절기)</strong></td><td>65세 이상(1961.12.31. 이전 출생) 매년 1회 · 75세 이상 2026-10-06, 70~74세 2026-10-12, 65~69세 2026-10-15 시작 ~ 2027-04-30 · 무료 — 질병관리청</td></tr>
+      <tr><td><strong>어린이 인플루엔자 (2026-2027절기)</strong></td><td>생후 6개월~14세(2012.1.1.~2026.8.31. 출생) · 2026-09-21~2027-04-30 · 1회(6개월~9세 미만 일부 2회) · 무료 — 질병관리청</td></tr>
+      <tr><td><strong>임신부 인플루엔자 (2026-2027절기)</strong></td><td>임신이 확인된 임신부 · 2026-09-21~2027-04-30 · 1회 · 무료 — 질병관리청</td></tr>
+      <tr><td><strong>어르신 폐렴구균</strong></td><td>65세 이상(1961.12.31. 이전 출생) · PPSV23 1회 무료 · 연중 — 질병관리청</td></tr>
+      <tr><td><strong>대상포진</strong></td><td>생백신 50세 이상 1회 · 재조합백신 50세 이상 2회(2~6개월) · 국가예방접종 아님(비급여) · 지자체 지원은 거주지 보건소 확인 — 질병관리청</td></tr>
+      <tr><td><strong>사람유두종바이러스(HPV)</strong></td><td>12~26세 여성(18~26세 저소득층) · 12~14세 0·6개월 2회 · 15~26세 0·2·6개월 3회 — 질병관리청</td></tr>
+      <tr><td><strong>어린이 국가예방접종</strong></td><td>BCG · B형간염 · DTaP · 폴리오 · Hib · 폐렴구균 · 로타바이러스 · MMR · 수두 · A형간염 · 일본뇌염 · HPV · 인플루엔자 표준 일정 — 질병관리청 예방접종도우미</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small" style="color:var(--muted)">주기·연령·접종 기간은 법령·고시·사업 안내에 따라 바뀔 수 있으니 검진·접종 전에 국민건강보험공단·질병관리청·보건소·의료진 안내로 확인하세요. 이 표는 참고용이며 개별 질환·백신·면역 상태에 따른 세부 기준은 반영하지 않습니다.</p>
+
+  <h2>D-day 배지 기준 — 7 · 30 · 90일</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>남은 일수</th><th>툴바 배지 색</th><th>표시</th></tr></thead>
+    <tbody>
+      <tr><td>D-DAY</td><td>코랄 #e4572e</td><td>D-DAY</td></tr>
+      <tr><td>D-7 ~ D-1 (7일 이내)</td><td>앰버 #f0be46</td><td>D-N · 임박</td></tr>
+      <tr><td>D-30 ~ D-8 (30일 이내)</td><td>오렌지 #e98a3c</td><td>D-N · 한 달 이내</td></tr>
+      <tr><td>D-90 ~ D-31 (90일 이내)</td><td>틸 #0e9f93</td><td>D-N · 90일 이내</td></tr>
+      <tr><td>91일 이상 · 기한 없음</td><td>배지 없음</td><td>—</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small" style="color:var(--muted)">툴바 배지는 검진·암검진·예방접종 예정일, 병원 예약일, 복용 중 복약 리필일 가운데 가장 가까운 기한을 보여 줍니다. 대시보드 임박 D-day 목록은 90일 이내 기한만, 다가오는 일정은 모든 예정 항목을 날짜순으로 보여 줍니다.</p>
+
+  <h2>예시 숫자 (검증된 값, 가상의 샘플)</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>사례</th><th>계산</th><th class="num">결과</th></tr></thead>
+    <tbody>
+      <tr><td>인플루엔자 예방접종 · 예정일 2026-12-28 · 30,000원 · 예정</td><td>2026-12-28 − 2026-12-25</td><td class="num">예정일 <strong>D-3</strong></td></tr>
+      <tr><td>국가 일반건강검진 · 2026-12-31 · 24개월 주기</td><td>2026-12-31 − 2026-12-25 · +24개월</td><td class="num"><strong>D-6</strong> · 완료·다음 → 2028-12-31</td></tr>
+      <tr><td>내과 정기 진료 · 2026-12-29 09:30 · 12,000원 · 예정</td><td>2026-12-29 − 2026-12-25</td><td class="num"><strong>D-4</strong></td></tr>
+      <tr><td>암로디핀 5mg 리필 · 2026-12-27 · 복용 중</td><td>2026-12-27 − 2026-12-25</td><td class="num"><strong>D-2</strong></td></tr>
+      <tr><td>이번 달(2026-12) 예상 의료비</td><td>검진·접종 30,000 + 예약 42,000 + 복약 18,000</td><td class="num"><strong>90,000원</strong></td></tr>
+      <tr><td>리필 임박(7일) · 임박 D-day 14건 · 툴바 배지</td><td>암로디핀 D-2 · 비타민D D-6 / 90일 이내 14건 / 가장 가까운 기한 2026-12-27</td><td class="num"><strong>2건</strong> · <strong>14건</strong> · 배지 <strong>D-2</strong>(앰버)</td></tr>
+      <tr><td>유방암 검진 · 유방외과 상담 (배우자) · 2027-01-20</td><td>2027-01-20 − 2026-12-25</td><td class="num"><strong>D-26</strong></td></tr>
+      <tr><td>국가검진 대상 도우미 · 1980 남 사무직 2026 / 1981 여 사무직 2027</td><td>(출생연도 % 2) == (검진 연도 % 2)</td><td class="num"><strong>대상</strong> / <strong>대상</strong></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small" style="color:var(--muted)">확장의 D-day 엔진과 독립 파이썬 모델이 같은 값을 냅니다. 확인일 2026-12-25.</p>
+
+  <div class="ad-slot">광고 영역 (중단)</div>
+
+  <h2>설치 방법 (2분)</h2>
+  <ol class="steps" id="install">
+    <li>Gumroad에서 ZIP을 내려받아 압축을 풀면 <code class="f">health-checkup-tracker</code> 폴더가 나옵니다.</li>
+    <li>크롬(엣지·브레이브·웨일 포함) 주소창에 <code class="f">chrome://extensions</code>를 입력합니다.</li>
+    <li>오른쪽 위 <strong>개발자 모드</strong>를 켭니다.</li>
+    <li><strong>압축해제된 확장 프로그램을 로드</strong>(Load unpacked)를 누르고 <code class="f">manifest.json</code>이 들어 있는 <code class="f">health-checkup-tracker</code> 폴더를 고릅니다.</li>
+    <li>툴바 퍼즐 아이콘에서 압정을 눌러 고정한 뒤 아이콘을 클릭합니다. <strong>D-day 대시보드</strong>의 <strong>예시 데이터</strong>로 가상의 샘플을 불러와 먼저 확인해 볼 수 있고, <strong>설정·CSV·JSON 백업</strong> 탭에서 CSV·JSON을 내려받거나 가져올 수 있습니다.</li>
+  </ol>
+
+  <h2>개인정보·보안</h2>
+  <ul class="privacy-list">
+    <li><strong>권한 storage 하나</strong> — host 권한·tabs·콘텐츠 스크립트·쿠키·북마크·파일 접근이 없습니다.</li>
+    <li><strong>외부 네트워크 요청 0건</strong> — 어떤 데이터도 업로드·동기화하지 않습니다. 주소·서버·계정이 없습니다. 허브 링크 4종은 클릭할 때만 새 탭에서 열립니다.</li>
+    <li><strong>저장 위치</strong> — 이 브라우저의 <code class="f">chrome.storage.local</code>(키 <code class="f">health-checkup-tracker-v1</code>)에만 저장됩니다. 민감한 건강정보는 이 기기 밖으로 전송되지 않습니다.</li>
+    <li><strong>식별번호</strong> — 주민등록번호·처방전 번호·보험증 번호는 요구하지 않습니다. 대상 판별 도우미 입력(출생연도·성별·가입 유형·위험 요인)은 화면 계산에만 쓰고 저장하지 않습니다.</li>
+    <li><strong>툴바 배지</strong> — 백그라운드 서비스 워커가 같은 로컬 저장소만 읽어 가장 가까운 기한의 D-day를 아이콘에 표시합니다(D-DAY 코랄 · 7일 이내 앰버 · 30일 이내 오렌지 · 90일 이내 틸).</li>
+    <li><strong>삭제</strong> — 설정 탭의 <strong>전체 지우기</strong>(두 번 누르면 적용) 또는 확장 삭제. 삭제하면 저장된 검진·예약·복약·메모가 함께 사라집니다.</li>
+  </ul>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="faq">
+    <details><summary>D-day는 어떻게 계산되나요?</summary><p>확장은 오늘 날짜(기기 시간 기준)와 입력한 예정일·예약일·리필일의 차이를 일 단위로 계산합니다. 미래는 D-N, 당일은 D-DAY, 지난 날짜는 D+N(지남)으로 표시합니다. 예: 기준일 2026-12-25에 독감 예방접종 2026-12-28 → D-3, 내과 정기 진료 2026-12-29 → D-4, 암로디핀 리필 2026-12-27 → D-2, 국가 일반건강검진 2026-12-31 → D-6. 배지 색은 7일 이내(앰버)·30일 이내(오렌지)·90일 이내(틸)·D-DAY(코랄)로 나뉘고, 대시보드 임박 목록은 90일 이내 기한만 날짜순으로 보여 줍니다. 예정(planned) 상태이고 날짜가 오늘 이후인 항목만 기한으로 잡습니다.</p></details>
+    <details><summary>5개 탭은 무엇인가요?</summary><p>① D-day 대시보드 — 다음 검진·접종, 다음 병원 예약, 리필 임박(7일), 이번 달 예상 의료비 카드와 90일 이내 임박 목록, 다가오는 일정, 가족별 다음 일정. ② 검진·접종 일정 — 검진·암검진·예방접종 등록·수정·삭제, 완료·다음 회차, 필터·정렬, 국가건강검진 대상 판별 도우미, 참고 기준 20행. ③ 병원 예약·메모 — 예약명·의료기관·진료과·의사·날짜·시간·상태·비용·준비물 메모. ④ 복약·영양제 리필 — 처방약·영양제·일반약, 용법·용량, 다음 리필·구매일, 상태, 약국, 비용. ⑤ 설정·CSV·JSON 백업 — CSV 두 인코딩 다운로드, CSV 가져오기, JSON 백업·복원, 2단계 전체 지우기, 한국어/영어 전환.</p></details>
+    <details><summary>국가건강검진 짝수/홀수년 대상은 어떻게 정해지나요?</summary><p>일반건강검진은 2년마다 1회, 출생연도 끝자리의 짝·홀수와 검진 연도가 같으면 대상입니다(국민건강보험법 시행령 제25조, 국민건강보험공단). 2026년은 짝수년도 출생자, 2027년은 홀수년도 출생자 차례입니다. 예: 1980년생 → 2026년 대상·2027년 미대상(다음 2028년), 1981년생 → 2026년 미대상·2027년 대상. 비사무직 직장가입자는 출생연도와 관계없이 해마다 대상이고, 지역 세대원·직장 피부양자는 20세 이상, 의료급여 수급권자는 20~64세가 2년 주기 대상입니다(65세 이상은 지자체 노인 건강진단, 66세 이상은 의료급여 생애전환기검진 안내 확인). 2007년생은 2027년에 20세가 되어 첫 2년 주기 대상이 됩니다. 도우미는 출생연도·성별·가입 유형·검진 연도를 넣으면 이 판정과 다음 대상 연도를 바로 보여 줍니다.</p></details>
+    <details><summary>가입 유형별 일반건강검진 대상과 주기는 어떻게 다른가요?</summary><p>국민건강보험공단 「일반건강검진」 제도소개 기준: 직장가입자 사무직은 2년에 1회(출생연도 짝·홀 격년 대상자), 직장가입자 비사무직은 1년에 1회, 지역가입자 세대주는 2년에 1회, 지역 세대원과 20세 이상 직장 피부양자는 2년에 1회, 의료급여 수급권자는 20~64세 2년에 1회입니다. 건강보험가입자와 피부양자의 검진 비용은 공단이 부담하고, 정해진 항목이 아닌 검사는 본인이 부담합니다. 검진은 대상이 된 그해 12월 31일까지 받습니다(건강검진 실시기준 제8조). 직장가입자의 대상 통보는 회사로 가므로 우편이 없다고 대상이 아닌 것은 아니며, 실제 대상은 공단 누리집·The건강보험 앱(건강모아 → 나의건강 → 건강검진 실시안내)이나 1577-1000에서 확인하세요.</p></details>
+    <details><summary>국가암검진 대상 연령과 주기는 어떻게 되나요?</summary><p>국민건강보험공단 「암검진」·국가암정보센터 기준: 위암은 40세 이상 남녀 2년(위내시경, 어려우면 위장조영촬영), 유방암은 40세 이상 여성 2년(유방촬영술), 대장암은 50세 이상 남녀 1년(분변잠혈검사, 이상 소견 시 대장내시경), 자궁경부암은 20세 이상 여성 2년(자궁경부세포검사), 간암은 40세 이상 간 고위험군 6개월(복부초음파 + 혈청 알파태아단백), 폐암은 54~74세 폐암 고위험군(30갑년 이상 흡연력) 2년(저선량 흉부 CT)입니다. 도우미에 나이·성별·두 위험 요인을 넣으면 6종 각각의 대상 여부를 표로 보여 줍니다.</p></details>
+    <details><summary>도우미의 '30갑년 이상 흡연력'과 '간 고위험군'은 무엇인가요?</summary><p>폐암 고위험군은 하루 평균 담배소비량(갑) × 흡연기간(년)이 30갑년 이상인 사람입니다(예: 하루 1갑 30년, 하루 2갑 15년). 국가폐암검진은 54~74세 고위험군을 대상으로 2년마다 시행합니다. 간암 고위험군은 간경변증, B형 간염항원 양성, C형 간염항체 양성, B형·C형 간염 바이러스에 의한 만성 간질환 환자입니다. 두 항목은 도우미의 체크박스로 직접 표시하며, 질환이나 면역 상태에 따른 최종 판단은 의료진과 상담하세요.</p></details>
+    <details><summary>2026-2027절기 인플루엔자와 어르신 폐렴구균 국가예방접종은 언제 누가 받나요?</summary><p>질병관리청 예방접종도우미(2026-12-25 확인): 어린이 인플루엔자는 생후 6개월~14세(2012.1.1.~2026.8.31. 출생)가 2026-09-21~2027-04-30 사이 무료 접종입니다(1회, 생후 6개월~9세 미만 일부 2회). 어르신은 65세 이상(1961.12.31. 이전 출생)으로 75세 이상 2026-10-06, 70~74세 2026-10-12, 65~69세 2026-10-15에 시작해 2027-04-30까지이며 이전 접종력과 관계없이 매년 1회입니다. 임신부는 2026-09-21~2027-04-30 무료 1회입니다. 어르신 폐렴구균은 65세 이상(1961.12.31. 이전 출생) 중 65세 이후 PPSV23 접종 이력이 없으면 연중 1회 무료입니다. 접종 기관·백신 잔량·당일 가능 여부는 방문 전에 확인하세요.</p></details>
+    <details><summary>대상포진 예방접종은 무료인가요?</summary><p>아닙니다. 2026년 현재 대상포진 백신은 국가예방접종사업에 포함되어 있지 않아 비급여가 원칙입니다(질병관리청 예방접종도우미). 접종 대상은 생백신·재조합백신 모두 50세 이상 성인이며, 생백신은 1회, 재조합백신(싱그릭스)은 2~6개월 간격 2회입니다. 상당수 지방자치단체가 자체 예산으로 일부를 지원하지만 연령·소득·거주기간·백신 종류·본인부담금이 지역마다 다르므로 거주지 보건소에 확인하세요. 예시 데이터의 '싱그릭스 1차 180,000원 · 지자체 지원 확인'은 가상의 예시 금액입니다.</p></details>
+    <details><summary>'완료 · 다음 회차' 버튼은 어떻게 동작하나요?</summary><p>예정 상태인 검진·접종에서 버튼을 누르면 오늘 날짜가 '마지막 완료일'로 기록됩니다. 반복 주기(1·3·6·12·24·36·60개월)를 골라 두었으면 예정일이 그 주기만큼 넘어가고 상태는 예정으로 유지됩니다. 예: 국가 일반건강검진 2026-12-31 · 24개월 → 2028-12-31. 주기가 '없음'이면 상태가 완료로 바뀌고 D-day 목록에서 빠집니다. 메시지에 새 예정일이 표시되고, 변경 내용은 즉시 이 브라우저의 저장소에 저장됩니다.</p></details>
+    <details><summary>가족 구성원별 필터와 라벨은 어떻게 쓰나요?</summary><p>모든 검진·접종·병원 예약·복약 항목에는 본인·배우자·아이·부모님 가운데 하나의 가족 라벨이 붙습니다. 대시보드의 '가족' 선택으로 임박 D-day와 다가오는 일정을 한 사람 것만 볼 수 있고, 각 목록 탭의 가족 필터·검색·종류/상태 필터·정렬을 함께 쓸 수 있습니다. 대시보드 아래 '가족별 다음 일정'은 네 사람 각각의 가장 가까운 기한을 보여 줍니다(예시: 본인 D-2 암로디핀 · 배우자 D-21 철분제 · 아이 D-5 DTaP 5차 · 부모님 D-14 대상포진).</p></details>
+    <details><summary>복약·영양제 리필 D-day와 이번 달 예상 의료비는 어떻게 계산되나요?</summary><p>복약·영양제는 상태가 '복용 중'이고 리필일이 오늘 이후일 때만 D-day 기한으로 들어갑니다. 7일 이내 리필은 대시보드 카드·목록 합계·알림 문구에 표시하고, 리필일이 지난 복용 중 항목은 '지남'으로 셉니다. 이번 달 예상 의료비는 이번 달(YYYY-MM) 날짜의 ① 검진·접종(건너뜀 제외) ② 병원 예약(취소 제외, 완료 포함) ③ 복용 중 복약·영양제 리필 비용의 합계입니다. 예시(기준일 2026-12-25)에서는 검진·접종 30,000원 + 예약 42,000원(12월 예약 12,000 + 완료 30,000) + 복약 18,000원 = 90,000원입니다. 이 확장은 복용량·복용 시기·중단 여부를 지시하지 않으며, 처방한 의료진·약사의 안내를 따르세요.</p></details>
+    <details><summary>CSV 가져오기·내보내기와 JSON 백업은 어떤 형식인가요?</summary><p>CSV는 14열(구분, 가족, 이름·항목, 유형, 상태, 기관·병원, 예정일·리필일, 시간, 주기·용법, 진료과·의사, D-day, 마지막 완료일, 비용(원), 메모)입니다. 예시 데이터 기준 헤더 1행 + 검진·접종 7행 + 병원 예약 4행 + 복약 5행 + 메모 1행 = 18행입니다. UTF-8 BOM(한글 엑셀·구글 스프레드시트)과 EUC-KR(CP949, 한국 엑셀용) 두 가지로 내려받고, 가져오기는 두 인코딩을 자동으로 구분해 읽습니다. 가져온 행은 기존 목록에 추가되고, 열이 맞지 않는 행은 건너뜁니다. JSON 백업은 앱 이름·버전·저장소 전체를 담으며, 복원은 기존 데이터를 백업 내용으로 바꿉니다.</p></details>
+    <details><summary>툴바 배지와 7·30·90일 기준은 어떻게 동작하나요?</summary><p>확장은 남아 있는 모든 기한(검진·암검진·예방접종 예정일, 병원 예약일, 복용 중 복약 리필일) 가운데 가장 가까운 날까지의 D-day를 툴바 아이콘에 표시합니다. D-DAY는 코랄(#e4572e), D-7 이내는 앰버(#f0be46), D-30 이내는 오렌지(#e98a3c), D-90 이내는 틸(#0e9f93)이고, 91일 이상 남았거나 기한이 없으면 배지를 비웁니다. 예시 데이터 기준 가장 가까운 기한은 2026-12-27 암로디핀 리필(D-2)이라 배지는 D-2(앰버)입니다.</p></details>
+    <details><summary>개인정보와 민감한 건강정보는 어떻게 보호되나요?</summary><p>요청 권한은 storage 하나뿐이고 host 권한·tabs·콘텐츠 스크립트·쿠키·북마크·파일 접근이 없습니다. 외부 네트워크 요청 0건이며 주소·서버·계정이 없습니다. 입력한 검진·예방접종·병원 예약·복약 일정과 메모는 이 브라우저의 chrome.storage.local(키 health-checkup-tracker-v1)에만 저장되고 기기 밖으로 전송되지 않습니다. 대상 판별 도우미에 입력한 출생연도·성별·가입 유형·위험 요인 체크는 화면 계산에만 쓰고 저장하지 않습니다. 주민등록번호·처방전 번호·보험증 번호는 요구하지 않으며, 허브 링크 4종은 클릭할 때만 새 탭에서 열립니다.</p></details>
+    <details><summary>이 확장이 반영하지 않는 것은 무엇인가요?</summary><p>공단의 개인별 대상 조회 결과, 접종 기관의 백신 잔량·당일 접종 가능 여부, 지자체별 대상포진 지원 조건, 개별 질환·면역 상태·임신·수유에 따른 접종·복약 판단, 병원 예약 변경·취소 결과, 실제 진료비·비급여 금액은 반영하지 않습니다. 도우미의 판정은 법령·고시 기준을 단순화한 참고용이며, 실제 대상과 항목은 국민건강보험공단·질병관리청·보건소·의료진 안내를 확인하세요. 이 확장은 비의료 개인 일정·기록 보조 도구이며 진단·처방·복약 지시·의료 자문이 아닙니다.</p></details>
+    <details><summary>예시 데이터와 숫자는 실제인가요?</summary><p>아니요. 예시 데이터는 가상의 가족 샘플(검진·접종 7건 · 병원 예약 4건 · 복약 5건, 기준일 2026-12-25)로 기능을 보여 주기 위한 값입니다. 예시 기준 다음 검진·접종 D-3(인플루엔자 2026-12-28), 다음 병원 예약 D-4(내과 정기 진료 2026-12-29 09:30), 리필 임박 2건(암로디핀 D-2 · 비타민D D-6), 이번 달 예상 의료비 90,000원, 임박 D-day 14건, 툴바 배지 D-2(앰버), 기본 판별 예시 1980년생 남성 사무직 2026년 → 대상입니다. 병원명·의사명·금액은 모두 가상입니다.</p></details>
+    <details><summary>환불과 라이선스는 어떻게 되나요?</summary><p>한 번 구매하면 계속 쓰는 일회성 상품($5)이며 구독·계정·로그인이 없습니다. 구매 후 30일 안에 Gumroad 영수증에 회신하면 환불합니다. 확장은 구매자 한 사람이 자신의 기기에서 사용하도록 허락되며, 재판매·재배포는 허용되지 않습니다. 자세한 조건은 ZIP 안의 LICENSE.txt와 PRIVACY.md를 확인하세요.</p></details>
+  </div>
+
+  <h2>함께 보면 좋은 것</h2>
+  <div class="rel">
+    <a href="/medical-claim-tracker-extension/"><strong>가족·개인 의료비·실손보험 청구 &amp; 연말정산 세액공제 트래커 확장 ($5)</strong><span>진료·약국 영수증과 실손보험 청구 상태, 연말정산 의료비 세액공제를 챙기는 자매 확장프로그램.</span></a>
+    <a href="/health-insurance-calculator/"><strong>2026 건강보험료 계산기</strong><span>직장·지역가입자 건강보험료와 피부양자 요건을 확인하는 무료 계산기.</span></a>
+    <a href="/yearend-medical-edu-calculator/"><strong>연말정산 의료비·교육비 세액공제 계산기</strong><span>총급여 3% 문턱과 의료비·교육비 세액공제를 계산하는 무료 계산기.</span></a>
+    <a href="/exam-license-dday-tracker-extension/"><strong>자격증·어학시험 원서접수·유효기간·보수교육 D-day 트래커 확장 ($5)</strong><span>원서접수·시험일·자격 유효기간·보수교육을 D-day로 챙기는 자매 확장프로그램.</span></a>
+    <a href="/travel-prep-dday-tracker-extension/"><strong>여행 준비물·무료취소 마감·여권 만료 D-day 트래커 확장 ($5)</strong><span>건강검진·접종 일정과 함께 여행 준비를 챙기는 자매 확장프로그램.</span></a>
+    <a href="/subscription-tracker-extension/"><strong>구독·정기결제 갱신·누수 리포트 D-day 트래커 확장 ($5)</strong><span>정기결제 갱신일과 연간 지출을 점검하는 자매 확장프로그램.</span></a>
+    <a href="https://kmong.com/gig/914716" target="_blank" rel="noopener"><strong>미국주식 포트폴리오 양도세 자동계산 엑셀 템플릿 (크몽 19,000원)</strong><span>이 사이트 운영자가 직접 제작·판매하는 상품입니다 — 제휴 링크가 아닙니다.</span></a>
+    <a href="https://kmong.com/gig/915895" target="_blank" rel="noopener"><strong>2026 자동화 가계부 월말결산 엑셀 템플릿 (크몽 19,000원)</strong><span>이 사이트 운영자가 직접 제작·판매하는 상품입니다 — 제휴 링크가 아닙니다.</span></a>
+  </div>
+  <p class="small" style="color:var(--muted)">위 크몽 상품 2종과 다른 확장프로그램·계산기·검로드 링크는 이 사이트 운영자가 직접 제작·판매하는 자체 상품이며 제휴 링크가 아닙니다. 가격·구성·환불 조건은 각 판매 페이지의 최신 안내를 확인하세요.</p>
+
+  <h2>함께 많이 찾는 책</h2>
+  <div class="books">
+    <a class="book-card" href="https://link.coupang.com/a/jwFhJ48H1O" target="_blank" rel="noopener sponsored">
+      <span class="tag">건강검진·가족 건강</span>
+      <h3>건강검진·가족 건강 관리 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>건강검진 결과를 이해하고 가족 건강을 관리할 때 참고할 책을 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+    <a class="book-card" href="https://link.coupang.com/a/jwNBtv7N12" target="_blank" rel="noopener sponsored">
+      <span class="tag">가계부·실손보험</span>
+      <h3>가계부·실손보험 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>가족 의료비와 실손보험 청구를 정리하고 가계 지출을 관리할 때 참고할 책을 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+  </div>
+  <p class="affiliate-disclosure">
+    이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    위 링크는 특정 상품이 아닌 쿠팡 검색 결과로 연결되며, 가격·재고·배송 조건은 쿠팡에서 확인하세요.
+  </p>
+
+  <section class="tool-grid" style="margin-top:18px">
+    <div class="tool-card">
+      <span class="tagline">v1.0.0 · 2026-12-25</span>
+      <h3>이 버전에서 확인한 것</h3>
+      <p>실제 크로미움에 확장을 로드해 461개 팝업 항목 + 26개 ZIP 항목 = 487개 자동 검사를 통과했습니다.
+      D-day 계산·경계값(0·7·8·30·31·90·91일, D-DAY/D+N)·예정/완료/건너뜀·취소·중단 상태·가족별 이벤트 순서·비용 합계 기대값은 이 페이지와 별도로 작성한 파이썬 모델에서 가져와 대조했고,
+      예시 데이터·경계값·국가건강검진 대상 판별 20조합·EUC-KR/UTF-8 CSV 14열(18행)·CSV 가져오기 왕복·JSON 복원·툴바 배지를 실제 팝업에서 확인했습니다.</p>
+      <p class="meta">외부 요청 0건, 콘솔 오류 0건, 780px·390px 가로 넘침 0건, 저장 후 새로고침 유지까지 확인했습니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">만든 방식</span>
+      <h3>100% 자체 제작</h3>
+      <p>화면·D-day 계산 엔진·대상 판별 로직·참고 기준표·CSV 변환기·EUC-KR 변환기·아이콘·커버를 모두 직접 만들었습니다. 외부 이미지·아이콘 세트·타사 코드·생성형 AI 이미지가 들어 있지 않고, 예시 데이터 외에는 어떤 건강 정보도 수집하지 않습니다.</p>
+      <p class="meta">수록된 예시 가족·병원·숫자는 기능을 보여 주기 위한 가상의 샘플이며 실제 검진 일정·진료비·접종 기준이 아닙니다.</p>
+    </div>
+  </section>
+
+  <div class="ad-slot">광고 영역 (하단)</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><strong>희철리서치랩</strong> · 생활·재테크 계산기와 직접 만든 디지털 상품</p>
+    <p><a href="/">홈</a> · <a href="/about.html">소개</a> · <a href="/privacy.html">개인정보처리방침</a> · <a href="https://bunkerfree2.gumroad.com/l/health-checkup-dday-tracker-extension" target="_blank" rel="noopener">Gumroad 상품 페이지</a></p>
+    <p class="small">건강검진·예방접종·병원 예약 &amp; 복약 D-day 트래커 v1.0.0 · 2026-12-25 · 비의료 개인 일정·기록 보조 도구 · 진단·처방·복약 지시 아님</p>
+  </div>
+</footer>
+
+</body>
+</html>
