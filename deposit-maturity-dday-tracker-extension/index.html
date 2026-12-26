@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>정기예금·적금 만기·예금자보호 1억 한도 &amp; 금융소득 2,000만 원 D-day 트래커 — 크롬 확장프로그램 (예금자보호 1억 분산 · 금융소득 게이지 · 만기 체크리스트 · 툴바 D-day 배지)</title>
+  <meta name="description" content="정기예금·적금의 만기일을 D-day로 추적하고 예상 세전/세후 이자(단리·월복리·연복리·분기복리, 일반 15.4%·비과세 0%·조합등예탁금 5.9%/9.5%/1.4%·세금우대 9.5%), 금융기관별 예금자보호 1억 원 한도, 연간 금융소득 2,000만 원 합산 게이지, 비과세종합저축 5,000만 원·조합등예탁금 3,000만 원 한도 사용률, 만기 체크리스트 16항목, 1차 출처 법령표 15행, 툴바 D-day 배지, 한국어/영어, EUC-KR·UTF-8 CSV 16열, JSON 백업을 제공합니다. 권한 storage 하나, 외부 네트워크 0건. 개인 기록·모의 계산 보조 도구이며 금융·세무·투자 자문이 아닙니다." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/deposit-maturity-dday-tracker-extension/" />
+  <meta property="og:title" content="정기예금·적금 만기·예금자보호 1억 한도 &amp; 금융소득 2,000만 원 D-day 트래커 — 크롬 확장프로그램" />
+  <meta property="og:description" content="만기 D-day · 예상 세전/세후 이자 · 예금자보호 1억 원 한도 · 금융소득 2,000만 원 게이지 · 만기 체크리스트 16항목 · 툴바 D-day 배지. 100% 로컬, 권한 storage 하나." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freebunker93-lab.github.io/deposit-maturity-dday-tracker-extension/" />
+  <meta property="og:image" content="https://freebunker93-lab.github.io/deposit-maturity-dday-tracker-extension/img/cover-1280x720.png" />
+  <meta property="og:site_name" content="희철리서치랩 생활·재테크 계산기" />
+  <link rel="icon" href="/deposit-maturity-dday-tracker-extension/img/icon128.png" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6977259248859342" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "정기예금·적금 만기·예금자보호 1억 한도 & 금융소득 2,000만 원 D-day 트래커 (Deposit Maturity, 100M Protection & 20M Interest Tax D-Day Tracker)",
+  "url": "https://freebunker93-lab.github.io/deposit-maturity-dday-tracker-extension/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Chrome, Edge, Brave, Whale (Chromium)",
+  "softwareVersion": "1.0.0",
+  "inLanguage": [
+    "ko",
+    "en"
+  ],
+  "description": "정기예금·적금의 만기일을 D-day로 추적하고 예상 세전/세후 이자(단리·월복리·연복리·분기복리, 일반 15.4%·비과세 0%·조합등예탁금 5.9%/9.5%/1.4%·세금우대 9.5%), 금융기관별 예금자보호 1억 원 한도, 연간 금융소득 2,000만 원 합산 게이지, 비과세종합저축 5,000만 원·조합등예탁금 3,000만 원 한도 사용률, 만기 체크리스트 16항목, 1차 출처 법령표 15행, 툴바 D-day 배지, 한국어/영어, EUC-KR·UTF-8 CSV 16열, JSON 백업을 제공합니다. 권한 storage 하나, 외부 네트워크 0건. 개인 기록·모의 계산 보조 도구이며 금융·세무·투자 자문이 아닙니다.",
+  "featureList": "소득세법 제129조①1호 라목·제14조③6호·제86조, 지방세법 제103조의13①, 조세특례제한법 제88조의2·제89조·제89조의3·제88조의5②, 농어촌특별세법 제5조④, 예금자보호법 시행령 제18조⑦, 국고금 관리법 제47조①을 2026-12-27 기준으로 대조한 15행 참고 기준표와 과세유형별 세율표(7종)를 포함합니다.",
+  "offers": {
+    "@type": "Offer",
+    "price": "5",
+    "priceCurrency": "USD",
+    "url": "https://bunkerfree2.gumroad.com/l/deposit-maturity-dday-tracker-extension"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "희철리서치랩"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "D-day는 어떻게 계산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "확장은 오늘 날짜(기기 시간 기준)와 만기일의 차이를 일 단위로 계산합니다. 미래는 D-N, 당일은 D-DAY, 지난 날짜는 D+N(만기 지남)으로 표시합니다. 예: 기준일 2026-12-27에 정기적금 1년 2026-12-29 → D-2, 주거래 정기예금 2027-01-01 → D-5, 조합등예탁금 2027-01-06 → D-10, 비과세 노후 저축 2027-01-16 → D-20, 만기 지난 정기예금 2026-12-24 → D+3. 대시보드의 '곧 만기는 예금·적금' 목록에는 90일 이내 만기와 만기 지남 유지 건이 날짜순으로 나오고, 툴바 배지는 설정한 배지 기간(7·14·30일) 안에서 가장 가까운 만기만 표시합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "5개 탭은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "① 만기 대시보드 — 총 원금 · 예상 세전 이자 · 예상 세후 이자 · 예상 세금 카드, 곧 만기(D-7·D-30·만기 지남) · 예금자보호 1억 초과 기관 경고, 연간 금융소득 2,000만 원 합산 게이지, 비과세 5,000만 · 조합등예탁금 3,000만 · 세금우대 1,000만 원 한도 사용률 게이지, 90일 이내 만기 목록, 다가오는 만기 표. ② 예금·적금 목록 — 등록·수정·삭제, 빠른 추가 칩 8종, 만기 처리/되돌리기, 검색·기관·유형·과세·상태 필터와 정렬. ③ 예보·금융소득 — 기관별 1억 원 한도 막대와 초과 경고, 연도별 만기 이자 집계(2,000만 원 대비). ④ 만기 체크리스트·법령 — 16항목 체크리스트, 1차 출처 법령표 15행, 과세유형별 세율표. ⑤ 백업·설정 — EUC-KR·UTF-8 BOM CSV 16열, CSV 가져오기, JSON 백업·복원, 2단계 전체 지우기, 배지 기간(7·14·30일), 한국어/영어."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "예금·적금 등록에는 무엇을 넣나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "별칭(필수), 금융기관명(필수 · 같은 이름을 그대로 적으면 예금자보호 1억 원 한도가 기관별로 합산), 상품유형(정기예금·정기적금·자유적금·파킹·CMA 참고), 가입일·만기일(필수), 원금(필수), 연이율(%), 이자 방식(단리·월복리·연복리·분기복리), 과세유형(일반 15.4% · 비과세종합저축 0% · 조합등예탁금 2026년 가입 5.9% / 2027년 이후 가입 9.5% / 소득기준 충족 1.4% · 세금우대 9.5% · 직접입력), 직접 입력 세율, 자동재예치(예/아니오), 상태(유지/만기 처리), 메모입니다. 계좌번호·주민등록번호·인증번호는 받지 않습니다. 정기·자유적금은 원금을 총 납입 원금(월 납입액 × 개월 수)으로 적습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "예상 이자는 어떻게 계산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "무료 「2026~2027 예금·적금 이자 계산기」(웹도구 43호)와 같은 공식을 씁니다. 가입일과 만기일의 달력 개월 수를 기간으로 봅니다(예: 2026-12-27 → 2027-12-27 = 12개월, 일자가 어긋나면 개월에서 1을 뺌). 정기예금·파킹은 단리 원금×금리×개월/12, 연복리 원금×((1+r)^(개월/12)−1), 분기복리 원금×((1+r/4)^(개월/3)−1), 월복리 원금×((1+r/12)^개월−1)입니다. 정기·자유적금은 총 납입 원금을 매월 균등 납입(월초 기수불)으로 보고 단리 월납입×r/12×n(n+1)/2, 월복리 PMT×(1+i)×((1+i)^n−1)/i − PMT×n으로 계산합니다(연복리·분기복리를 골라도 적금은 월복리로 반영). 이자는 원 단위로 절사합니다(국고금 관리법 제47조①)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "세금은 어떻게 계산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "과세유형별로 소득세·지방소득세·농어촌특별세를 각각 10원 미만 절사해 합산합니다. 일반과세는 소득세 14%(소득세법 제129조①1호 라목) + 지방소득세 소득세의 10%=1.4%(지방세법 제103조의13①)로 합계 15.4%입니다. 비과세종합저축은 0%입니다. 조합등예탁금은 2026년 가입 5.9%(소득세 5% + 농어촌특별세 0.9%), 2027년 이후 가입 9.5%(9% + 0.5%), 소득기준 충족(2026~2028년 가입) 1.4%(소득세 0 + 농어촌특별세 1.4%)이고 지방소득세가 없습니다. 세금우대종합저축은 9.5%(9% + 0.5%, 2014.12.31 이전 가입분만)입니다. 농어촌특별세는 (이자×14% − 실제 낸 소득세)×10%로 계산합니다(농어촌특별세법 제5조④). 직접 입력 세율은 입력한 세율만 이자에 곱합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "조합등예탁금 세율은 왜 2026년과 2027년이 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "조세특례제한법 제89조의3이 2025년 12월 23일 전문개정되어 2026년 1월 1일부터 시행됐고, 세율은 이자 발생 연도가 아니라 '가입한 해'를 기준으로 정해집니다. 2025년까지 가입분은 비과세, 2026년 가입분은 소득세 5% + 농어촌특별세 0.9% = 5.9%, 2027년 1월 1일 이후 가입분(소득기준 초과)은 소득세 9% + 농어촌특별세 0.5% = 9.5%입니다. 농협·수협·산림조합 조합원이거나 직전 과세기간 총급여 7,000만 원 이하·종합소득금액 6,000만 원 이하이면 소득확인증명서를 제출해 2026~2028년 가입분 비과세(소득세 0 + 농어촌특별세 1.4%)를 받을 수 있고, 2029년 가입 5.9%, 2030년 이후 9.5%로 올라갑니다. 1인당 3,000만 원 한도가 모든 조합에 합산됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "비과세종합저축 한도와 가입기한은 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "조세특례제한법 제88조의2① 기준: 1명당 원금 5,000만 원이 전 금융회사 합산으로 적용되고 세금우대 잔액은 차감됩니다. 2025년 12월 23일 개정으로 가입기한이 2028년 12월 31일까지 연장됐습니다. 대상은 65세 이상 기초연금 수급자, 장애인, 독립유공자, 국가유공 상이자, 기초생활수급자, 고엽제후유의증환자, 5·18민주화운동부상자 7가지입니다. 원금 전입 이자는 한도에 산입하지 않고 만기 후 이자는 과세됩니다. 확장은 유지 중인 비과세종합저축의 원금 합계를 5,000만 원 한도와 비교해 사용률을 게이지로 보여 줍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "예금자보호 1억 원 한도는 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "예금자보호법 시행령 제18조⑦(대통령령 제35687호)이 2025년 9월 1일 시행되어 보험금 지급한도가 5,000만 원에서 1억 원으로 올랐습니다. 6개 법령 일괄개정으로 농협·수협·산림조합·신협·새마을금고도 포함되고, 퇴직연금·연금저축·보험은 별도 한도입니다. 확장은 금융기관명이 같은 유지 중인 예금의 원금과 예상 세전 이자를 합쳐 기관별 막대를 그리고, 1억 원을 넘으면 '1억 초과'와 초과 금액(보호 불가)을 경고합니다. 예시 데이터에서는 큰길은행 두 건 합계 102,860,000원으로 2,860,000원이 초과됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "금융소득 2,000만 원은 어떻게 보나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "소득세법 제14조③6호는 이자소득과 배당소득의 합계가 2,000만 원을 넘으면 다른 소득과 합산해 종합과세합니다. 판정은 이자·배당을 지급받은 연도의 합계로 하며, 확장의 '연도별 만기 이자 집계'는 유지 중인 예금을 만기 연도별로 묶어 예상 세전 이자를 합산하고 2,000만 원 대비 비율을 보여 줍니다. 다른 이자·배당 소득은 포함하지 않는 참고값입니다. 예시 데이터 기준 가장 큰 해는 2027년 11,657,619원(2,000만 원의 58.3%)입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "만기 체크리스트 16항목에는 무엇이 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "만기 전 10항목(만기일·금리·세전 이자 대조, 중도해지 손실 확인, 자동재예치·만기 해지 안내, 재예치 금리 비교, 비과세 5,000만 원 한도, 조합등예탁금 3,000만 원·가입 연도 세율, 금융소득 2,000만 원 초과 여부, 예금자보호 1억 원 기관별 분산, 타행 이체 한도·이체 가능 시간, 만기일 주말·공휴일 여부), 만기 당일 4항목(지급액·세금 대조, 이자 원 단위·세액 10원 미만 절사, 자동해지·재예치 결과, 비과세·세금우대·조합등예탁금 계좌 잔액), 만기 직후 2항목(재투자 상품 배분, 거래명세서·이자 계산 근거·소득확인증명서 보관)입니다. 체크와 체크한 날짜는 이 브라우저에만 저장하고 '체크 초기화'로 지울 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "'만기 처리'와 '되돌리기'는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "만기 처리 버튼을 누르면 그 예금이 '만기 처리' 상태가 되어 유지 중 합계·기관별 1억 원 계산·연도별 집계·곧 만기 목록에서 빠지고 D-day 자리에 '만기 처리' 표시가 붙습니다. 목록의 '되돌리기'로 다시 유지 상태로 되돌릴 수 있습니다. 예시 데이터의 '작년 만기 정기예금'은 이미 만기 처리된 샘플이고, '만기 지난 정기예금'은 만기일이 3일 지났는데 유지 상태라 D+3과 '만기 지남 1건'으로 표시됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "툴바 배지는 어떻게 동작하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "유지 중인 예금·적금 가운데 오늘 이후 가장 가까운 만기까지 남은 일수를 툴바 아이콘에 표시합니다. 설정에서 배지 기간을 7일·14일·30일 중에 고르고, 그 기간 안에 드는 만기만 표시합니다. 색은 D-DAY 코랄(#e4572e), D-1~7 앰버(#f0be46), 배지 기간 이내(8일 이상) 오렌지(#e98a3c)이고, 기간 밖이거나 만기가 없으면 배지를 비웁니다. 예시 데이터 기준 가장 가까운 만기는 2026-12-29 정기적금 1년(D-2)이라 배지는 D-2(앰버)입니다. 만기일이 지난 유지 상태의 예금은 배지 대신 대시보드 '만기 지남'으로 알려 줍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "CSV 가져오기·내보내기와 JSON 백업은 어떤 형식인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "CSV는 16열(별칭, 금융기관, 상품유형, 가입일, 만기일, 원금(원), 금리(%), 이자방식, 과세유형, 직접입력 세율(%), 자동재예치, 상태, 메모, 예상 세전 이자(원), 예상 세금(원), 예상 세후 이자(원))입니다. 예시 데이터 기준 헤더 1행 + 예금 12행 = 13줄입니다. UTF-8 BOM(한글 엑셀·구글 스프레드시트)과 EUC-KR(CP949, 한국 엑셀용) 두 가지로 내려받고, 가져오기는 두 인코딩을 자동으로 구분해 읽습니다. 이 확장이 내보낸 헤더(한국어·영어)만 받고, 가져온 예금은 기존 목록에 추가하며 예상 이자·세금 열은 다시 계산합니다. JSON 백업은 앱 이름·버전·저장소 전체를 담고, 복원은 기존 데이터를 백업 내용으로 바꿉니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "개인정보와 민감한 정보는 어떻게 보호되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "요청 권한은 storage 하나뿐이고 host 권한·tabs·콘텐츠 스크립트·쿠키·북마크·파일 접근이 없습니다. 외부 네트워크 요청 0건이며 주소·서버·계정이 없습니다. 입력한 별칭·기관명·원금·금리·만기일·체크 기록·메모는 이 브라우저의 chrome.storage.local(키 deposit-maturity-tracker-v1)에만 저장되고 기기 밖으로 전송되지 않습니다. 계좌번호·주민등록번호·인증번호·카드번호는 요구하지 않으며, 허브 링크 4종은 클릭할 때만 새 탭에서 열립니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이 확장이 반영하지 않는 것은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "예금·적금 상품별 우대금리 조건과 실제 적용 금리, 중도해지 이율·추징 세액, 금융회사별 이자 계산·절사 방식의 차이, 실제 원천징수·지급 시점, 다른 이자·배당·사업소득과 합산한 종합소득세, 건강보험 피부양자·보험료, 세금우대·비과세 가입 자격 해당 여부, 예금자보호 대상 여부(퇴직연금·연금저축·보험 등 별도 한도 상품)는 반영하지 않습니다. 이 확장은 개인 기록·모의 계산 보조 도구이며 금융·세무·투자 자문이 아닙니다. 실제 세율·한도·예금자보호 여부는 거래 금융회사·국세청·금융감독원 안내를 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "예시 데이터와 숫자는 실제인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 예시 데이터는 가상의 샘플(기관 6곳, 예금·적금 12건, 기준일 2026-12-27)로 기능을 보여 주기 위한 값입니다. 기준일 예시: 유지 11건 · 만기 처리 1건, 총 원금 266,000,000원, 예상 세전 이자 11,926,119원, 예상 세금 1,083,120원(소득세 981,780 + 지방소득세 83,860 + 농어촌특별세 17,480), 예상 세후 이자 10,842,999원, 곧 만기 D-7 2건 · D-30 4건 · 만기 지남 1건, 예금자보호 1억 원 초과 1곳(큰길은행 102,860,000원), 툴바 배지 D-2입니다. 기관명·금리·금액은 모두 가상입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "무료 「예금·적금 이자 계산기」와 무엇이 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "두 도구는 같은 세율·한도·공식(소득세법 제129조·제14조, 지방세법 제103조의13, 조특법 제88조의2·제89조·제89조의3, 농어촌특별세법 제5조, 예금자보호법 시행령 제18조⑦, 국고금 관리법 제47조, 2026-12-27 확인)을 씁니다. 무료 웹 계산기(https://freebunker93-lab.github.io/deposit-savings-interest-calculator/)는 한 상품의 이자·세금·목표 역산·금리 비교를 모의 계산하는 도구이고, 이 확장은 여러 예금·적금의 만기 D-day, 기관별 예금자보호 1억 원 한도, 연도별 금융소득 2,000만 원, 한도 사용률을 계속 추적하는 기록 도구입니다. 확장의 설정 탭과 이 페이지에서 서로 이동할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "환불과 라이선스는 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "한 번 구매하면 계속 쓰는 일회성 상품($5)이며 구독·계정·로그인이 없습니다. 구매 후 30일 안에 Gumroad 영수증에 회신하면 환불합니다. 확장은 구매자 한 사람이 자신의 기기에서 사용하도록 허락되며 재판매·재배포는 허용되지 않습니다. 자세한 조건은 ZIP 안의 LICENSE.txt와 PRIVACY.md를 확인하세요."
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+    .hero h1 { margin-bottom: 6px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 20px; }
+    .chips span { font-size: 13px; font-weight: 700; color: var(--text); background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 6px 13px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0 8px; }
+    .cta-row .small { font-size: 12.5px; color: var(--muted); }
+    .shot { margin: 0; }
+    .shot img { width: 100%; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 8px 24px rgba(16, 26, 60, .10); }
+    .shot.wide { margin: 18px 0 6px; }
+    .shot.wide img { max-width: 780px; }
+    .shot figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
+    .tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 700px) { .tool-grid { grid-template-columns: 1fr; } }
+    .tool-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px 17px; box-shadow: var(--shadow); }
+    .tool-card h3 { margin: 4px 0 8px; font-size: 16px; }
+    .tool-card p { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+    .tool-card .tagline { display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: .02em; color: #0a544d; background: #dff5f1; border-radius: 999px; padding: 3px 9px; }
+    .tool-card .meta { font-size: 12.5px; color: #7d879d; margin: 0; }
+    .steps { counter-reset: s; list-style: none; padding: 0; }
+    .steps li { counter-increment: s; position: relative; padding-left: 44px; margin-bottom: 14px; }
+    .steps li::before { content: counter(s); position: absolute; left: 0; top: -2px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: #e8edff; color: #1b2559; font-weight: 800; font-size: 13px; }
+    code.f { background: #f2f3f7; border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; font-size: 13px; }
+    table.calc { width: 100%; border-collapse: collapse; }
+    table.calc th, table.calc td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; font-size: 14px; vertical-align: top; }
+    table.calc th { color: var(--muted); font-size: 12.5px; }
+    table.calc td.num, table.calc th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .table-scroll { overflow-x: auto; }
+    .privacy-list { padding-left: 20px; }
+    .privacy-list li { font-size: 14.5px; }
+    .faq details { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 9px; }
+    .faq summary { cursor: pointer; font-weight: 800; font-size: 14.5px; }
+    .faq details p { margin: 9px 0 0; }
+    .rel { display: grid; gap: 10px; }
+    .rel a { display: block; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 13px 15px; }
+    .rel a strong { display: block; font-size: 14.8px; color: var(--primary); }
+    .rel a span { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+    pre.sample { background: #101a30; color: #dfe7ff; border-radius: 12px; padding: 14px 16px; font-size: 13px; overflow-x: auto; line-height: 1.55; }
+    pre.sample b { color: #6fe3c0; font-weight: 700; }
+    pre.sample i { color: #f2b73d; font-style: normal; }
+    main, p, li, td, th { word-break: keep-all; }
+    .ad-slot { margin: 18px 0; }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>희철리서치랩</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/deposit-savings-interest-calculator/">예금·적금 이자 계산기</a>
+      <a href="/financial-income-tax-calculator/">금융소득종합과세</a>
+      <a href="/dividend-tax-tracker-extension/">배당·2,000만 확장</a>
+      <a href="/deposit-maturity-dday-tracker-extension/" aria-current="page">예금 만기 D-day 확장</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">Chrome 확장프로그램 · v1.0.0 · Manifest V3 · $5</span>
+    <h1>정기예금·적금 만기와 예금자보호 1억, 금융소득 2,000만 원을 한 화면에 D-day로</h1>
+    <p class="lead">
+      <strong>정기예금</strong>·<strong>정기적금</strong>·<strong>자유적금</strong>을 등록하면 <strong>만기 D-day</strong>와 <strong>예상 세전/세후 이자</strong>(단리·월복리·연복리·분기복리, 일반 15.4%·비과세 0%·조합등예탁금 5.9%/9.5%/1.4%·세금우대 9.5%)를
+      자동으로 계산합니다. <strong>금융기관별 예금자보호 1억 원 한도</strong> 분산 점검, <strong>연간 금융소득 2,000만 원</strong> 합산 게이지,
+      <strong>비과세종합저축 5,000만 원·조합등예탁금 3,000만 원</strong> 한도 사용률, <strong>만기 체크리스트 16항목</strong>, <strong>1차 출처 법령표 15행</strong>,
+      <strong>툴바 D-day 배지</strong>, <strong>한국어·영어</strong>, <strong>EUC-KR·UTF-8 BOM CSV 16열 가져오기/내보내기</strong>, <strong>JSON 백업</strong>까지 지원하는
+      <strong>정기예금·적금 만기·예금자보호 1억 한도 &amp; 금융소득 2,000만 원 D-day 트래커</strong>입니다.
+      요청 권한은 <strong>storage 하나</strong>, 네트워크 요청은 <strong>0건</strong>입니다.
+    </p>
+    <div class="chips">
+      <span>만기 D-day · 곧 만기 D-7/D-30 알림</span>
+      <span>예상 세전/세후 이자 · 단리·월복리·연복리·분기복리</span>
+      <span>예금자보호 1억 원 기관별 분산 점검</span>
+      <span>금융소득 2,000만 원 합산 게이지</span>
+      <span>비과세 5,000만 · 조합등예탁금 3,000만 한도 게이지</span>
+      <span>만기 체크리스트 16항목 · 법령표 15행</span>
+      <span>툴바 D-day 배지 (7·14·30일) · 한국어·영어</span>
+      <span>EUC-KR·UTF-8 CSV 16열 가져오기/내보내기 · JSON 백업 · 100% 로컬</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn" href="https://bunkerfree2.gumroad.com/l/deposit-maturity-dday-tracker-extension" target="_blank" rel="noopener">Gumroad에서 내려받기 ($5)</a>
+      <a class="btn secondary" href="#install">설치 방법 보기</a>
+      <span class="small">ZIP 13파일 · 한국어/영어 UI · 설치 후 계정 로그인 없음 · 개인 기록·모의 계산 보조 도구</span>
+    </div>
+  </section>
+
+  <div class="note" role="note">
+    <strong>개인 기록·모의 계산 보조 도구이며 금융·세무·투자 자문이 아닙니다.</strong>
+    소득세법 제129조·제14조·제86조, 지방세법 제103조의13, 조세특례제한법 제88조의2·제89조·제89조의3·제88조의5②, 농어촌특별세법 제5조④,
+    예금자보호법 시행령 제18조⑦(2025.9.1 시행, 대통령령 제35687호), 국고금 관리법 제47조①을 2026-12-27 기준으로 확인해 반영했습니다.
+    실제 세율·한도·예금자보호 여부·상품 조건은 거래 금융회사·국세청·금융감독원 안내를 확인하세요. 확인일은 2026-12-27입니다.
+  </div>
+
+  <div class="ad-slot">광고 영역 (상단)</div>
+
+  <h2>화면 미리보기</h2>
+  <figure class="shot wide">
+    <img src="/deposit-maturity-dday-tracker-extension/img/cover-1280x720.png" width="1280" height="720" alt="정기예금·적금 만기·예보 1억·금융소득 2,000만 D-day 트래커 표지 — 총 원금 266,000,000원, 세전 11,926,119원, 세후 10,842,999원, 곧 만기 D-2" />
+    <figcaption><strong>표지</strong> — 다음 만기 D-2(정기적금 1년 2026-12-29) · 곧 만기 D-30 4건 · 예보 1억 초과 1곳(큰길은행) · 세전 11,926,119원 → 세후 10,842,999원 · 툴바 배지 D-2.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/deposit-maturity-dday-tracker-extension/img/popup-dashboard.png" width="780" height="600" loading="lazy" alt="만기 대시보드 — 총 원금 266,000,000원, 예상 세전 이자 11,926,119원, 세후 10,842,999원, 곧 만기 D-2 · D-5" />
+    <figcaption><strong>① 만기 대시보드</strong> — 총 원금·세전/세후 이자·세금 카드, 곧 만기 경고, 예금자보호 1억 초과 기관, 90일 이내 만기 목록.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/deposit-maturity-dday-tracker-extension/img/popup-upcoming.png" width="780" height="600" loading="lazy" alt="다가오는 만기 일정 — 정기적금 1년 D-2, 주거래 정기예금 D-5, 조합등예탁금 D-10" />
+    <figcaption><strong>② 다가오는 만기 일정</strong> — 유지 중인 예금을 만기일 순으로 보여 주고 원금·예상 세후 이자·D-day를 표시합니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/deposit-maturity-dday-tracker-extension/img/popup-deposit-form.png" width="780" height="600" loading="lazy" alt="예금·적금 등록 양식 — 빠른 추가 칩 8종, 상품유형·기관명·가입일·만기일·원금·금리·이자방식·과세유형" />
+    <figcaption><strong>③ 예금·적금 등록</strong> — 빠른 추가 칩으로 정기예금·비과세·조합등예탁금·세금우대 조건을 채우고 기관명·원금만 적으면 됩니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/deposit-maturity-dday-tracker-extension/img/popup-deposits.png" width="780" height="600" loading="lazy" alt="예금·적금 목록 — 12건, 만기 처리·수정·삭제, D-day, 과세유형 태그, 필터·정렬" />
+    <figcaption><strong>④ 예금·적금 목록</strong> — 검색·기관·유형·과세·상태 필터와 정렬, 만기 처리/되돌리기, 유지·세전·세후 합계를 보여 줍니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/deposit-maturity-dday-tracker-extension/img/popup-inst.png" width="780" height="600" loading="lazy" alt="기관별 예금자보호 1억 원 한도 — 큰길은행 102,860,000원 1억 초과(2,860,000원 보호 불가), 6개 기관 막대" />
+    <figcaption><strong>⑤ 예금자보호 1억 원 분산</strong> — 기관별 원금+예상이자 막대와 1억 초과·여유 금액, 예금자보호법 시행령 제18조⑦ 안내.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/deposit-maturity-dday-tracker-extension/img/popup-year.png" width="780" height="600" loading="lazy" alt="연도별 만기 이자 집계 — 2026년 268,500원, 2027년 11,657,619원(2,000만 원의 58.3%)" />
+    <figcaption><strong>⑥ 연도별 금융소득 집계</strong> — 만기 연도별 예상 세전 이자 합계와 2,000만 원 대비 비율, 초과 시 경고.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/deposit-maturity-dday-tracker-extension/img/popup-checklist.png" width="780" height="600" loading="lazy" alt="만기 체크리스트 16항목 — 만기 전 3/10 · 만기 당일 0/4 · 만기 직후 1/2, 완료 날짜 저장" />
+    <figcaption><strong>⑦ 만기 체크리스트</strong> — 만기 전 10·당일 4·직후 2항목과 완료 날짜, 체크 초기화.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/deposit-maturity-dday-tracker-extension/img/popup-rules.png" width="780" height="600" loading="lazy" alt="예금 세금·예금자보호 참고 기준 15행 — 소득세법·지방세법·조특법·예금자보호법 시행령·국고금 관리법" />
+    <figcaption><strong>⑧ 1차 출처 법령표 15행</strong> — 소득세법 제129조·제14조, 지방세법 제103조의13, 조특법 제88조의2·제89조·제89조의3, 농특세법 제5조, 예금자보호법 시행령 제18조⑦, 국고금 관리법 제47조.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/deposit-maturity-dday-tracker-extension/img/popup-tax.png" width="780" height="600" loading="lazy" alt="과세유형별 세율표 — 일반 15.4% · 비과세 0% · 조합등예탁금 5.9%/9.5%/1.4% · 세금우대 9.5% · 직접 입력" />
+    <figcaption><strong>⑨ 과세유형별 세율표</strong> — 이자 100만 원 예시로 소득세·지방소득세·농어촌특별세·합계를 표시.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/deposit-maturity-dday-tracker-extension/img/popup-settings.png" width="780" height="600" loading="lazy" alt="백업·설정 — EUC-KR·UTF-8 BOM CSV 16열 다운로드, CSV 가져오기, JSON 백업·복원, 2단계 전체 지우기" />
+    <figcaption><strong>⑩ 백업·설정</strong> — CSV 두 인코딩 다운로드와 가져오기, JSON 백업·복원, 두 번 눌러 적용하는 전체 지우기.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/deposit-maturity-dday-tracker-extension/img/popup-en.png" width="780" height="600" loading="lazy" alt="한국어·영어 전환 — 버튼 하나로 화면·표·CSV 헤더까지 영어로 바뀌고 선택 언어 저장" />
+    <figcaption><strong>⑪ 한국어·영어 전환</strong> — 버튼 하나로 화면·표·CSV 헤더까지 영어로 바뀌고, 선택한 언어는 다음에 열 때도 유지됩니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/deposit-maturity-dday-tracker-extension/img/inside-1280x720.png" width="1280" height="720" loading="lazy" alt="한눈에 보기 — 만기 대시보드와 만기 체크리스트" />
+    <figcaption><strong>한눈에 보기</strong> — 예시 데이터로 만기 대시보드와 만기 체크리스트 화면을 나란히 봅니다.</figcaption>
+  </figure>
+
+  <h2>왜 만들었나 — 만기·세금·보호 한도는 따로 흩어져 있고, 헷갈리는 건 날짜와 한도입니다</h2>
+  <pre class="sample">예시 데이터 · 가상의 샘플 (기준일 2026-12-27)
+
+<b>곧 만기</b>   정기적금 1년 2026-12-29 → <i>D-2</i>  ·  주거래 정기예금 2027-01-01 → <i>D-5</i>  ·  조합등예탁금 2027-01-06 → <i>D-10</i>  ·  비과세 노후 저축 2027-01-16 → <i>D-20</i>
+<b>만기 지남</b>  만기 지난 정기예금 2026-12-24 → <i>D+3</i>  (만기 처리 또는 재예치 확인)
+<b>이자 총계</b>  세전 11,926,119원 − 세금 1,083,120원(소득세 981,780 · 지방 83,860 · 농특세 17,480) = <b>세후 10,842,999원</b>
+<b>예보 한도</b>  큰길은행 원금 100,000,000 + 이자 2,860,000 = <b>102,860,000원</b> → 1억 초과 <i>2,860,000원</i> 보호 불가
+<b>한도 게이지</b> 금융소득 2,000만 대비 <i>58.3%</i> · 비과세 5,000만 <i>100%</i> · 조합등예탁금 3,000만 <i>100%</i> · 세금우대 1,000만 <i>100%</i>
+<b>임박 D-day</b> D-7 2건 · D-30 4건 · 90일 이내 7건 · 만기 지남 1건 · 툴바 배지 <i>D-2</i>(앰버)
+
+날짜·경계 예
+  2026-12-29 − 2026-12-27 = <b>2일</b> (D-2) · 2026-12-27 − 2026-12-27 = <b>D-DAY</b> · 2026-12-24 − 2026-12-27 = <b>D+3</b>
+  배지: D-DAY 코랄 · D-1~7 앰버 · D-8~30(배지 기간 14·30일 설정 시) 오렌지 · 기간 밖이면 배지 없음
+  30,000,000원 @3.30% 12개월 단리 일반과세 = 이자 <b>990,000원</b> − 세금 <b>152,460원</b> = 세후 <b>837,540원</b>
+</pre>
+
+  <h2>무엇을 할 수 있나</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>탭</th><th>기능</th><th>근거·기준</th></tr></thead>
+    <tbody>
+      <tr><td><strong>① 만기 대시보드</strong></td><td>총 원금(유지) · 예상 세전 이자 · 예상 세후 이자 · 예상 세금 카드, 곧 만기 D-7/D-30·만기 지남 경고, 예금자보호 1억 초과 기관 경고, 연간 금융소득 2,000만 원 합산 게이지, 비과세종합저축 5,000만 원·조합등예탁금 3,000만 원·세금우대 1,000만 원 한도 사용률 게이지, 90일 이내 만기 목록, 다가오는 만기 표(최대 12건). 툴바 배지는 배지 기간(7·14·30일) 안의 가장 가까운 만기를 D-DAY(코랄)·D-1~7(앰버)·기간 이내(오렌지)로 표시.</td><td>소득세법 제129조·제14조③6호, 조특법 제88조의2·제89조·제89조의3, 예금자보호법 시행령 제18조⑦</td></tr>
+      <tr><td><strong>② 예금·적금 목록</strong></td><td>별칭(필수)·금융기관명(필수)·상품유형(정기예금/정기적금/자유적금/파킹·CMA 참고)·가입일·만기일·원금·연이율·이자 방식(단리/월복리/연복리/분기복리)·과세유형(일반 15.4%/비과세 0%/조합등예탁금 2026년 5.9%·2027년 이후 9.5%·소득기준 충족 1.4%/세금우대 9.5%/직접입력)·직접 입력 세율·자동재예치·상태·메모를 등록·수정·삭제. 빠른 추가 칩 8종, 만기 처리/되돌리기, 검색·기관·유형·과세·상태 필터, 정렬(다가오는 만기순/만기일순/원금/이자/이름).</td><td>같은 금융기관명은 예금자보호 1억 원 한도에 합산 · 계좌번호·주민등록번호 미수집</td></tr>
+      <tr><td><strong>③ 예보·금융소득</strong></td><td>금융기관별 원금+예상 세전 이자 합산 막대, 1억 원 초과 시 초과 금액(보호 불가)·80% 이상 '한도 임박' 표시. 연도별 만기 이자 집계 표(건수·원금·세전 이자·세금·세후 이자·2,000만 원 대비 %), 2,000만 원 초과 연도 경고.</td><td>예금자보호법 시행령 제18조⑦(2025.9.1 시행 · 6개 법령 · 별도 한도) · 소득세법 제14조③6호</td></tr>
+      <tr><td><strong>④ 만기 체크리스트·법령</strong></td><td>만기 전 10항목·만기 당일 4항목·만기 직후 2항목 체크리스트(체크한 날짜 저장, 체크 초기화), 1차 출처 법령표 15행, 과세유형별 세율표 7종(이자 100만 원 예시).</td><td>소득세법·지방세법·조특법·농특세법·예금자보호법 시행령·국고금 관리법</td></tr>
+      <tr><td><strong>⑤ 백업·설정</strong></td><td>CSV 16열(EUC-KR·UTF-8 BOM) 다운로드, CSV 가져오기(UTF-8 BOM·EUC-KR 자동 판별, 한국어/영어 헤더), JSON 백업·복원, 2단계 전체 지우기, 툴바 배지 기간(7·14·30일), 허브 링크 4종, 한국어/영어 전환.</td><td>권한 storage 하나 · 외부 네트워크 0건 · 100% 로컬</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>과세유형별 세율표 — 이자 100만 원 예시 (2026-12-27 확인)</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>과세유형</th><th class="num">소득세</th><th class="num">지방소득세</th><th class="num">농어촌특별세</th><th class="num">합계</th></tr></thead>
+    <tbody>
+      <tr><td><strong>일반과세 15.4%</strong></td><td class="num">140,000원</td><td class="num">14,000원</td><td class="num">0원</td><td class="num">154,000원 (15.4%)</td></tr>
+      <tr><td><strong>비과세종합저축 0%</strong></td><td class="num">0원</td><td class="num">0원</td><td class="num">0원</td><td class="num">0원 (0%)</td></tr>
+      <tr><td><strong>조합등예탁금 5.9% (2026년 가입)</strong></td><td class="num">50,000원</td><td class="num">0원</td><td class="num">9,000원</td><td class="num">59,000원 (5.9%)</td></tr>
+      <tr><td><strong>조합등예탁금 9.5% (2027년 이후 가입)</strong></td><td class="num">90,000원</td><td class="num">0원</td><td class="num">5,000원</td><td class="num">95,000원 (9.5%)</td></tr>
+      <tr><td><strong>조합등예탁금 1.4% (소득기준 충족)</strong></td><td class="num">0원</td><td class="num">0원</td><td class="num">14,000원</td><td class="num">14,000원 (1.4%)</td></tr>
+      <tr><td><strong>세금우대 9.5% (2014.12.31 이전 가입분)</strong></td><td class="num">90,000원</td><td class="num">0원</td><td class="num">5,000원</td><td class="num">95,000원 (9.5%)</td></tr>
+      <tr><td><strong>직접 입력 (예: 15.4%)</strong></td><td class="num">154,000원</td><td class="num">0원</td><td class="num">0원</td><td class="num">154,000원 (15.4%)</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small" style="color:var(--muted)">소득세 14%(소득세법 제129조①1호 라목) · 지방소득세는 원천징수 소득세의 10%(지방세법 제103조의13①) · 농어촌특별세는 (이자×14% − 실제 낸 소득세)×10%(농어촌특별세법 제5조④) · 이자는 원 단위, 세액은 10원 미만 절사(국고금 관리법 제47조①).</p>
+
+  <div class="ad-slot">광고 영역 (중단)</div>
+
+  <h2>예금 세금·예금자보호 참고 기준 15행 — 1차 출처 대조 (2026-12-27 확인)</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>구분</th><th>기준</th></tr></thead>
+    <tbody>
+      <tr><td><strong>일반과세 소득세</strong></td><td>이자소득 원천징수세율 14% — 소득세법 제129조①1호 라목(시행 2026.7.1., 법률 제21221호)</td></tr>
+      <tr><td><strong>지방소득세 · 합계 15.4%</strong></td><td>원천징수하는 소득세의 10% = 1.4% → 이자소득 일반과세 합계 15.4% — 지방세법 제103조의13①</td></tr>
+      <tr><td><strong>금융소득종합과세</strong></td><td>이자소득·배당소득 합계 2,000만원 초과 시 다른 소득과 합산 종합과세 — 소득세법 제14조③6호</td></tr>
+      <tr><td><strong>부징수 (1천원 미만)</strong></td><td>원천징수세액이 1천원 미만이면 징수하지 않음(이자소득은 제외) — 소득세법 제86조1호</td></tr>
+      <tr><td><strong>비과세종합저축 한도 5,000만원</strong></td><td>1명당 원금 5,000만원, 전 금융회사 합산(세금우대 잔액 차감) · 원금전입 이자 미산입 · 만기 후 이자 과세 — 조특법 제88조의2①, 시행령 제82조의2</td></tr>
+      <tr><td><strong>비과세종합저축 가입기한</strong></td><td>2028년 12월 31일까지 가입분(2025.12.23. 개정으로 연장) · 대상 7가지(65세 이상 기초연금 수급자, 장애인, 독립유공자, 국가유공 상이자, 기초생활수급자, 고엽제후유의증환자, 5·18민주화운동부상자) — 조특법 제88조의2①</td></tr>
+      <tr><td><strong>조합등예탁금 2026년 가입 5.9%</strong></td><td>소득세 5% + 농어촌특별세 0.9%, 지방소득세 없음·종합과세 제외 · 19세 이상, 1인 3,000만원 모든 조합 합산 — 조특법 제89조의3①1호</td></tr>
+      <tr><td><strong>조합등예탁금 2027년 이후 가입 9.5%</strong></td><td>소득세 9% + 농어촌특별세 0.5% · 세율은 가입한 해 기준(2025년까지 가입분은 비과세) — 조특법 제89조의3①2호</td></tr>
+      <tr><td><strong>조합등예탁금 소득기준 충족 1.4%</strong></td><td>농협·수협·산림조합 조합원 또는 직전 총급여 7,000만원 이하·종합소득금액 6,000만원 이하 · 2026~2028년 가입분 소득세 0 + 농특세 1.4% · 소득확인증명서 제출 — 조특법 제89조의3②, 제88조의5②1호, 시행령 제83조의3</td></tr>
+      <tr><td><strong>세금우대종합저축 9.5%</strong></td><td>2014년 12월 31일 이전 가입분만 해당(신규 가입 불가) · 소득세 9% + 농특세 0.5%, 지방소득세 없음 · 1인 1,000만원(비과세 대상 3,000만원) · 1년 내 해지 시 추징 — 조특법 제89조</td></tr>
+      <tr><td><strong>농어촌특별세</strong></td><td>(이자×14% − 실제 낸 소득세)×10% → 비과세 1.4% / 2026년 가입 0.9% / 2027년 이후 가입 0.5% — 농어촌특별세법 제5조④</td></tr>
+      <tr><td><strong>예금자보호 한도 1억원</strong></td><td>2025년 9월 1일 시행 — 1금융권·상호금융 모두 1인당 원금과 소정의 이자 합계 1억원(대통령령 제35687호) · 6개 법령 일괄개정으로 농협·수협·산림조합·신협·새마을금고 포함 — 예금자보호법 시행령 제18조⑦</td></tr>
+      <tr><td><strong>별도 한도 상품</strong></td><td>퇴직연금·연금저축·보험은 예금자보호 한도와 별도로 보호 — 예금자보호법</td></tr>
+      <tr><td><strong>10원 미만 절사</strong></td><td>국고금 수입·지출은 10원 미만 끝수를 계산하지 않음 → 이자 원 단위·세액 10원 미만 절사 반영 — 국고금 관리법 제47조①</td></tr>
+      <tr><td><strong>면책·확인 안내</strong></td><td>이 확장은 개인 기록·모의 계산 보조 도구이며 금융·세무·투자 자문이 아닙니다. 실제 적용 세율·한도·예금자보호 여부·상품 조건은 거래 금융회사·국세청·금융감독원 안내를 확인하세요.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small" style="color:var(--muted)">법령은 바뀔 수 있고, 실제 적용 세율·한도·예금자보호 여부는 상품·가입 시기·금융회사에 따라 달라집니다. 이 표는 참고용이며 금융·세무 자문이 아닙니다. 국세청·금융감독원·거래 금융회사 안내를 확인하세요.</p>
+
+  <h2>만기 체크리스트 16항목 — 만기 전 10 · 만기 당일 4 · 만기 직후 2</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>단계</th><th>항목</th><th>확인할 것</th></tr></thead>
+    <tbody>
+      <tr><td><strong>만기 전</strong></td><td>만기일·적용금리·세전 이자 대조</td><td>은행 앱·거래명세서·상품설명서와 입력값 확인</td></tr>
+      <tr><td><strong>만기 전</strong></td><td>중도해지 시 손실 확인</td><td>중도해지율 적용·세제 혜택 추징</td></tr>
+      <tr><td><strong>만기 전</strong></td><td>자동재예치·만기 해지 안내 확인</td><td>재예치 금리·만기 안내 문자/앱 알림</td></tr>
+      <tr><td><strong>만기 전</strong></td><td>재예치 금리 비교</td><td>시중은행·저축은행·인터넷은행</td></tr>
+      <tr><td><strong>만기 전</strong></td><td>비과세종합저축 5,000만원 한도 확인</td><td>전 금융회사 합산 · 2028.12.31까지 가입</td></tr>
+      <tr><td><strong>만기 전</strong></td><td>조합등예탁금 3,000만원·가입 연도 세율 확인</td><td>2026년 5.9% / 2027년 9.5% / 소득기준 1.4%</td></tr>
+      <tr><td><strong>만기 전</strong></td><td>금융소득 2,000만원 초과 여부 확인</td><td>다른 이자·배당 합산</td></tr>
+      <tr><td><strong>만기 전</strong></td><td>예금자보호 1억원 한도 기관별 분산 점검</td><td>2025.9.1 시행 · 상호금융 포함</td></tr>
+      <tr><td><strong>만기 전</strong></td><td>타행 이체 한도·이체 가능 시간 확인</td><td>만기일 당일 이체 계획</td></tr>
+      <tr><td><strong>만기 전</strong></td><td>만기일 주말·공휴일 여부 확인</td><td>실제 지급일이 다음 영업일이 될 수 있음</td></tr>
+      <tr><td><strong>만기 당일</strong></td><td>만기 지급액·세금 대조</td><td>소득세 14%·지방소득세 1.4%·농특세</td></tr>
+      <tr><td><strong>만기 당일</strong></td><td>이자 원 단위·세액 10원 미만 절사 확인</td><td>국고금 관리법 제47조①</td></tr>
+      <tr><td><strong>만기 당일</strong></td><td>만기 자동해지·재예치 결과 확인</td><td>잔액·거래내역 확인</td></tr>
+      <tr><td><strong>만기 당일</strong></td><td>비과세·세금우대·조합등예탁금 계좌 잔액 확인</td><td>남은 한도 확인</td></tr>
+      <tr><td><strong>만기 직후</strong></td><td>재투자 상품 배분</td><td>예금·적금·파킹·CMA</td></tr>
+      <tr><td><strong>만기 직후</strong></td><td>거래명세서·이자 계산 근거·서류 보관</td><td>소득확인증명서·세금우대 증빙</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>D-day 배지 기준 — 7 · 14 · 30일 설정</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>남은 일수</th><th>툴바 배지 색</th><th>표시</th></tr></thead>
+    <tbody>
+      <tr><td>D-DAY</td><td>코랄 #e4572e</td><td>D-DAY</td></tr>
+      <tr><td>D-7 ~ D-1 (7일 이내)</td><td>앰버 #f0be46</td><td>D-N · 임박</td></tr>
+      <tr><td>D-8 ~ 배지 기간 (14·30일 설정 시)</td><td>오렌지 #e98a3c</td><td>D-N · 기간 이내</td></tr>
+      <tr><td>배지 기간 밖 · 만기 없음</td><td>배지 없음</td><td>—</td></tr>
+      <tr><td>만기일이 지난 유지 상태</td><td>배지 대신 대시보드 '만기 지남'</td><td>D+N</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small" style="color:var(--muted)">툴바 배지는 유지 중인 예금·적금 가운데 오늘 이후 가장 가까운 만기를 보여 줍니다. 배지 기간은 설정 탭에서 7일·14일·30일 중에 고릅니다.</p>
+
+  <h2>예시 숫자 (검증된 값, 가상의 샘플)</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>사례</th><th>계산</th><th class="num">결과</th></tr></thead>
+    <tbody>
+      <tr><td>정기적금 1년 · 만기 2026-12-29 · 총 6,000,000원(월 50만) 3.80% 단리 일반과세</td><td>2026-12-29 − 2026-12-27 · 500,000×0.038/12×78</td><td class="num">이자 <strong>123,500원</strong> · 세금 19,010원 · <strong>D-2</strong></td></tr>
+      <tr><td>주거래 정기예금 · 만기 2027-01-01 · 30,000,000원 3.30% 단리</td><td>30,000,000×3.30%×12/12</td><td class="num">이자 <strong>990,000원</strong> · 세금 152,460원 · <strong>D-5</strong></td></tr>
+      <tr><td>비과세 노후 저축 · 만기 2027-01-16 · 50,000,000원 3.60% 연복리 24개월</td><td>50,000,000×((1.036)^2−1)</td><td class="num">이자 <strong>3,664,800원</strong> · 세금 0원 · <strong>D-20</strong></td></tr>
+      <tr><td>조합등예탁금 2026년 가입 · 20,000,000원 3.50% 단리</td><td>이자 700,000 · 소득세 5% + 농특세 0.9%</td><td class="num">세금 <strong>41,300원</strong> · 세후 658,700원</td></tr>
+      <tr><td>세금우대 9.5% · 10,000,000원 4.00% 단리 36개월</td><td>이자 1,200,000 · 소득세 9% + 농특세 0.5%</td><td class="num">세금 <strong>114,000원</strong> · 세후 1,086,000원</td></tr>
+      <tr><td>큰길은행 두 건 합계 · 원금 100,000,000 + 이자 2,860,000</td><td>102,860,000 − 100,000,000</td><td class="num"><strong>1억 초과</strong> · 초과 <strong>2,860,000원</strong></td></tr>
+      <tr><td>한 해 만기 예상 세전 이자 최대 연도</td><td>2027년 11,657,619원 ÷ 20,000,000</td><td class="num"><strong>58.3%</strong> (2,000만 원 이하)</td></tr>
+      <tr><td>만기 지난 정기예금 · 2026-12-24 · 유지 상태</td><td>2026-12-24 − 2026-12-27</td><td class="num"><strong>D+3</strong> (만기 지남 1건)</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small" style="color:var(--muted)">확장의 이자·세금 엔진과 독립 파이썬 모델이 같은 값을 냅니다. 확인일 2026-12-27.</p>
+
+  <h2>설치 방법 (2분)</h2>
+  <ol class="steps" id="install">
+    <li>Gumroad에서 ZIP을 내려받아 압축을 풀면 <code class="f">deposit-maturity-tracker</code> 폴더가 나옵니다.</li>
+    <li>크롬(엣지·브레이브·웨일 포함) 주소창에 <code class="f">chrome://extensions</code>를 입력합니다.</li>
+    <li>오른쪽 위 <strong>개발자 모드</strong>를 켭니다.</li>
+    <li><strong>압축해제된 확장 프로그램을 로드</strong>(Load unpacked)를 누르고 <code class="f">manifest.json</code>이 들어 있는 <code class="f">deposit-maturity-tracker</code> 폴더를 고릅니다.</li>
+    <li>툴바 퍼즐 아이콘에서 압정을 눌러 고정한 뒤 아이콘을 클릭합니다. <strong>만기 대시보드</strong>의 <strong>예시 데이터</strong>로 가상의 샘플(기관 6곳·예금 12건)을 불러와 먼저 확인해 볼 수 있고, <strong>백업·설정</strong> 탭에서 CSV·JSON을 내려받거나 가져올 수 있습니다.</li>
+  </ol>
+
+  <h2>개인정보·보안</h2>
+  <ul class="privacy-list">
+    <li><strong>권한 storage 하나</strong> — host 권한·tabs·콘텐츠 스크립트·쿠키·북마크·파일 접근이 없습니다.</li>
+    <li><strong>외부 네트워크 요청 0건</strong> — 어떤 데이터도 업로드·동기화하지 않습니다. 주소·서버·계정이 없습니다. 허브 링크 4종은 클릭할 때만 새 탭에서 열립니다.</li>
+    <li><strong>저장 위치</strong> — 이 브라우저의 <code class="f">chrome.storage.local</code>(키 <code class="f">deposit-maturity-tracker-v1</code>)에만 저장됩니다. 별칭·기관명·원금·금리·만기일·체크 기록·메모는 이 기기 밖으로 전송되지 않습니다.</li>
+    <li><strong>식별번호</strong> — 계좌번호·주민등록번호·인증번호·카드번호는 요구하지 않습니다. 금융기관 칸은 사용자가 직접 적는 기관 이름입니다.</li>
+    <li><strong>툴바 배지</strong> — 백그라운드 서비스 워커가 같은 로컬 저장소만 읽어 배지 기간 안의 가장 가까운 만기 D-day를 아이콘에 표시합니다(D-DAY 코랄 · 7일 이내 앰버 · 기간 이내 오렌지).</li>
+    <li><strong>삭제</strong> — 백업·설정 탭의 <strong>전체 지우기</strong>(두 번 누르면 적용) 또는 예금·적금 삭제. 확장을 삭제하면 저장된 데이터도 함께 사라집니다.</li>
+  </ul>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="faq">
+    <details><summary>D-day는 어떻게 계산되나요?</summary><p>확장은 오늘 날짜(기기 시간 기준)와 만기일의 차이를 일 단위로 계산합니다. 미래는 D-N, 당일은 D-DAY, 지난 날짜는 D+N(만기 지남)으로 표시합니다. 예: 기준일 2026-12-27에 정기적금 1년 2026-12-29 → D-2, 주거래 정기예금 2027-01-01 → D-5, 조합등예탁금 2027-01-06 → D-10, 비과세 노후 저축 2027-01-16 → D-20, 만기 지난 정기예금 2026-12-24 → D+3. 대시보드의 '곧 만기는 예금·적금' 목록에는 90일 이내 만기와 만기 지남 유지 건이 날짜순으로 나오고, 툴바 배지는 설정한 배지 기간(7·14·30일) 안에서 가장 가까운 만기만 표시합니다.</p></details>
+    <details><summary>5개 탭은 무엇인가요?</summary><p>① 만기 대시보드 — 총 원금 · 예상 세전 이자 · 예상 세후 이자 · 예상 세금 카드, 곧 만기(D-7·D-30·만기 지남) · 예금자보호 1억 초과 기관 경고, 연간 금융소득 2,000만 원 합산 게이지, 비과세 5,000만 · 조합등예탁금 3,000만 · 세금우대 1,000만 원 한도 사용률 게이지, 90일 이내 만기 목록, 다가오는 만기 표. ② 예금·적금 목록 — 등록·수정·삭제, 빠른 추가 칩 8종, 만기 처리/되돌리기, 검색·기관·유형·과세·상태 필터와 정렬. ③ 예보·금융소득 — 기관별 1억 원 한도 막대와 초과 경고, 연도별 만기 이자 집계(2,000만 원 대비). ④ 만기 체크리스트·법령 — 16항목 체크리스트, 1차 출처 법령표 15행, 과세유형별 세율표. ⑤ 백업·설정 — EUC-KR·UTF-8 BOM CSV 16열, CSV 가져오기, JSON 백업·복원, 2단계 전체 지우기, 배지 기간(7·14·30일), 한국어/영어.</p></details>
+    <details><summary>예금·적금 등록에는 무엇을 넣나요?</summary><p>별칭(필수), 금융기관명(필수 · 같은 이름을 그대로 적으면 예금자보호 1억 원 한도가 기관별로 합산), 상품유형(정기예금·정기적금·자유적금·파킹·CMA 참고), 가입일·만기일(필수), 원금(필수), 연이율(%), 이자 방식(단리·월복리·연복리·분기복리), 과세유형(일반 15.4% · 비과세종합저축 0% · 조합등예탁금 2026년 가입 5.9% / 2027년 이후 가입 9.5% / 소득기준 충족 1.4% · 세금우대 9.5% · 직접입력), 직접 입력 세율, 자동재예치(예/아니오), 상태(유지/만기 처리), 메모입니다. 계좌번호·주민등록번호·인증번호는 받지 않습니다. 정기·자유적금은 원금을 총 납입 원금(월 납입액 × 개월 수)으로 적습니다.</p></details>
+    <details><summary>예상 이자는 어떻게 계산되나요?</summary><p>무료 「2026~2027 예금·적금 이자 계산기」(웹도구 43호)와 같은 공식을 씁니다. 가입일과 만기일의 달력 개월 수를 기간으로 봅니다(예: 2026-12-27 → 2027-12-27 = 12개월, 일자가 어긋나면 개월에서 1을 뺌). 정기예금·파킹은 단리 원금×금리×개월/12, 연복리 원금×((1+r)^(개월/12)−1), 분기복리 원금×((1+r/4)^(개월/3)−1), 월복리 원금×((1+r/12)^개월−1)입니다. 정기·자유적금은 총 납입 원금을 매월 균등 납입(월초 기수불)으로 보고 단리 월납입×r/12×n(n+1)/2, 월복리 PMT×(1+i)×((1+i)^n−1)/i − PMT×n으로 계산합니다(연복리·분기복리를 골라도 적금은 월복리로 반영). 이자는 원 단위로 절사합니다(국고금 관리법 제47조①).</p></details>
+    <details><summary>세금은 어떻게 계산되나요?</summary><p>과세유형별로 소득세·지방소득세·농어촌특별세를 각각 10원 미만 절사해 합산합니다. 일반과세는 소득세 14%(소득세법 제129조①1호 라목) + 지방소득세 소득세의 10%=1.4%(지방세법 제103조의13①)로 합계 15.4%입니다. 비과세종합저축은 0%입니다. 조합등예탁금은 2026년 가입 5.9%(소득세 5% + 농어촌특별세 0.9%), 2027년 이후 가입 9.5%(9% + 0.5%), 소득기준 충족(2026~2028년 가입) 1.4%(소득세 0 + 농어촌특별세 1.4%)이고 지방소득세가 없습니다. 세금우대종합저축은 9.5%(9% + 0.5%, 2014.12.31 이전 가입분만)입니다. 농어촌특별세는 (이자×14% − 실제 낸 소득세)×10%로 계산합니다(농어촌특별세법 제5조④). 직접 입력 세율은 입력한 세율만 이자에 곱합니다.</p></details>
+    <details><summary>조합등예탁금 세율은 왜 2026년과 2027년이 다른가요?</summary><p>조세특례제한법 제89조의3이 2025년 12월 23일 전문개정되어 2026년 1월 1일부터 시행됐고, 세율은 이자 발생 연도가 아니라 '가입한 해'를 기준으로 정해집니다. 2025년까지 가입분은 비과세, 2026년 가입분은 소득세 5% + 농어촌특별세 0.9% = 5.9%, 2027년 1월 1일 이후 가입분(소득기준 초과)은 소득세 9% + 농어촌특별세 0.5% = 9.5%입니다. 농협·수협·산림조합 조합원이거나 직전 과세기간 총급여 7,000만 원 이하·종합소득금액 6,000만 원 이하이면 소득확인증명서를 제출해 2026~2028년 가입분 비과세(소득세 0 + 농어촌특별세 1.4%)를 받을 수 있고, 2029년 가입 5.9%, 2030년 이후 9.5%로 올라갑니다. 1인당 3,000만 원 한도가 모든 조합에 합산됩니다.</p></details>
+    <details><summary>비과세종합저축 한도와 가입기한은 어떻게 되나요?</summary><p>조세특례제한법 제88조의2① 기준: 1명당 원금 5,000만 원이 전 금융회사 합산으로 적용되고 세금우대 잔액은 차감됩니다. 2025년 12월 23일 개정으로 가입기한이 2028년 12월 31일까지 연장됐습니다. 대상은 65세 이상 기초연금 수급자, 장애인, 독립유공자, 국가유공 상이자, 기초생활수급자, 고엽제후유의증환자, 5·18민주화운동부상자 7가지입니다. 원금 전입 이자는 한도에 산입하지 않고 만기 후 이자는 과세됩니다. 확장은 유지 중인 비과세종합저축의 원금 합계를 5,000만 원 한도와 비교해 사용률을 게이지로 보여 줍니다.</p></details>
+    <details><summary>예금자보호 1억 원 한도는 어떻게 계산하나요?</summary><p>예금자보호법 시행령 제18조⑦(대통령령 제35687호)이 2025년 9월 1일 시행되어 보험금 지급한도가 5,000만 원에서 1억 원으로 올랐습니다. 6개 법령 일괄개정으로 농협·수협·산림조합·신협·새마을금고도 포함되고, 퇴직연금·연금저축·보험은 별도 한도입니다. 확장은 금융기관명이 같은 유지 중인 예금의 원금과 예상 세전 이자를 합쳐 기관별 막대를 그리고, 1억 원을 넘으면 '1억 초과'와 초과 금액(보호 불가)을 경고합니다. 예시 데이터에서는 큰길은행 두 건 합계 102,860,000원으로 2,860,000원이 초과됩니다.</p></details>
+    <details><summary>금융소득 2,000만 원은 어떻게 보나요?</summary><p>소득세법 제14조③6호는 이자소득과 배당소득의 합계가 2,000만 원을 넘으면 다른 소득과 합산해 종합과세합니다. 판정은 이자·배당을 지급받은 연도의 합계로 하며, 확장의 '연도별 만기 이자 집계'는 유지 중인 예금을 만기 연도별로 묶어 예상 세전 이자를 합산하고 2,000만 원 대비 비율을 보여 줍니다. 다른 이자·배당 소득은 포함하지 않는 참고값입니다. 예시 데이터 기준 가장 큰 해는 2027년 11,657,619원(2,000만 원의 58.3%)입니다.</p></details>
+    <details><summary>만기 체크리스트 16항목에는 무엇이 있나요?</summary><p>만기 전 10항목(만기일·금리·세전 이자 대조, 중도해지 손실 확인, 자동재예치·만기 해지 안내, 재예치 금리 비교, 비과세 5,000만 원 한도, 조합등예탁금 3,000만 원·가입 연도 세율, 금융소득 2,000만 원 초과 여부, 예금자보호 1억 원 기관별 분산, 타행 이체 한도·이체 가능 시간, 만기일 주말·공휴일 여부), 만기 당일 4항목(지급액·세금 대조, 이자 원 단위·세액 10원 미만 절사, 자동해지·재예치 결과, 비과세·세금우대·조합등예탁금 계좌 잔액), 만기 직후 2항목(재투자 상품 배분, 거래명세서·이자 계산 근거·소득확인증명서 보관)입니다. 체크와 체크한 날짜는 이 브라우저에만 저장하고 '체크 초기화'로 지울 수 있습니다.</p></details>
+    <details><summary>'만기 처리'와 '되돌리기'는 무엇인가요?</summary><p>만기 처리 버튼을 누르면 그 예금이 '만기 처리' 상태가 되어 유지 중 합계·기관별 1억 원 계산·연도별 집계·곧 만기 목록에서 빠지고 D-day 자리에 '만기 처리' 표시가 붙습니다. 목록의 '되돌리기'로 다시 유지 상태로 되돌릴 수 있습니다. 예시 데이터의 '작년 만기 정기예금'은 이미 만기 처리된 샘플이고, '만기 지난 정기예금'은 만기일이 3일 지났는데 유지 상태라 D+3과 '만기 지남 1건'으로 표시됩니다.</p></details>
+    <details><summary>툴바 배지는 어떻게 동작하나요?</summary><p>유지 중인 예금·적금 가운데 오늘 이후 가장 가까운 만기까지 남은 일수를 툴바 아이콘에 표시합니다. 설정에서 배지 기간을 7일·14일·30일 중에 고르고, 그 기간 안에 드는 만기만 표시합니다. 색은 D-DAY 코랄(#e4572e), D-1~7 앰버(#f0be46), 배지 기간 이내(8일 이상) 오렌지(#e98a3c)이고, 기간 밖이거나 만기가 없으면 배지를 비웁니다. 예시 데이터 기준 가장 가까운 만기는 2026-12-29 정기적금 1년(D-2)이라 배지는 D-2(앰버)입니다. 만기일이 지난 유지 상태의 예금은 배지 대신 대시보드 '만기 지남'으로 알려 줍니다.</p></details>
+    <details><summary>CSV 가져오기·내보내기와 JSON 백업은 어떤 형식인가요?</summary><p>CSV는 16열(별칭, 금융기관, 상품유형, 가입일, 만기일, 원금(원), 금리(%), 이자방식, 과세유형, 직접입력 세율(%), 자동재예치, 상태, 메모, 예상 세전 이자(원), 예상 세금(원), 예상 세후 이자(원))입니다. 예시 데이터 기준 헤더 1행 + 예금 12행 = 13줄입니다. UTF-8 BOM(한글 엑셀·구글 스프레드시트)과 EUC-KR(CP949, 한국 엑셀용) 두 가지로 내려받고, 가져오기는 두 인코딩을 자동으로 구분해 읽습니다. 이 확장이 내보낸 헤더(한국어·영어)만 받고, 가져온 예금은 기존 목록에 추가하며 예상 이자·세금 열은 다시 계산합니다. JSON 백업은 앱 이름·버전·저장소 전체를 담고, 복원은 기존 데이터를 백업 내용으로 바꿉니다.</p></details>
+    <details><summary>개인정보와 민감한 정보는 어떻게 보호되나요?</summary><p>요청 권한은 storage 하나뿐이고 host 권한·tabs·콘텐츠 스크립트·쿠키·북마크·파일 접근이 없습니다. 외부 네트워크 요청 0건이며 주소·서버·계정이 없습니다. 입력한 별칭·기관명·원금·금리·만기일·체크 기록·메모는 이 브라우저의 chrome.storage.local(키 deposit-maturity-tracker-v1)에만 저장되고 기기 밖으로 전송되지 않습니다. 계좌번호·주민등록번호·인증번호·카드번호는 요구하지 않으며, 허브 링크 4종은 클릭할 때만 새 탭에서 열립니다.</p></details>
+    <details><summary>이 확장이 반영하지 않는 것은 무엇인가요?</summary><p>예금·적금 상품별 우대금리 조건과 실제 적용 금리, 중도해지 이율·추징 세액, 금융회사별 이자 계산·절사 방식의 차이, 실제 원천징수·지급 시점, 다른 이자·배당·사업소득과 합산한 종합소득세, 건강보험 피부양자·보험료, 세금우대·비과세 가입 자격 해당 여부, 예금자보호 대상 여부(퇴직연금·연금저축·보험 등 별도 한도 상품)는 반영하지 않습니다. 이 확장은 개인 기록·모의 계산 보조 도구이며 금융·세무·투자 자문이 아닙니다. 실제 세율·한도·예금자보호 여부는 거래 금융회사·국세청·금융감독원 안내를 확인하세요.</p></details>
+    <details><summary>예시 데이터와 숫자는 실제인가요?</summary><p>아니요. 예시 데이터는 가상의 샘플(기관 6곳, 예금·적금 12건, 기준일 2026-12-27)로 기능을 보여 주기 위한 값입니다. 기준일 예시: 유지 11건 · 만기 처리 1건, 총 원금 266,000,000원, 예상 세전 이자 11,926,119원, 예상 세금 1,083,120원(소득세 981,780 + 지방소득세 83,860 + 농어촌특별세 17,480), 예상 세후 이자 10,842,999원, 곧 만기 D-7 2건 · D-30 4건 · 만기 지남 1건, 예금자보호 1억 원 초과 1곳(큰길은행 102,860,000원), 툴바 배지 D-2입니다. 기관명·금리·금액은 모두 가상입니다.</p></details>
+    <details><summary>무료 「예금·적금 이자 계산기」와 무엇이 다른가요?</summary><p>두 도구는 같은 세율·한도·공식(소득세법 제129조·제14조, 지방세법 제103조의13, 조특법 제88조의2·제89조·제89조의3, 농어촌특별세법 제5조, 예금자보호법 시행령 제18조⑦, 국고금 관리법 제47조, 2026-12-27 확인)을 씁니다. 무료 웹 계산기(https://freebunker93-lab.github.io/deposit-savings-interest-calculator/)는 한 상품의 이자·세금·목표 역산·금리 비교를 모의 계산하는 도구이고, 이 확장은 여러 예금·적금의 만기 D-day, 기관별 예금자보호 1억 원 한도, 연도별 금융소득 2,000만 원, 한도 사용률을 계속 추적하는 기록 도구입니다. 확장의 설정 탭과 이 페이지에서 서로 이동할 수 있습니다.</p></details>
+    <details><summary>환불과 라이선스는 어떻게 되나요?</summary><p>한 번 구매하면 계속 쓰는 일회성 상품($5)이며 구독·계정·로그인이 없습니다. 구매 후 30일 안에 Gumroad 영수증에 회신하면 환불합니다. 확장은 구매자 한 사람이 자신의 기기에서 사용하도록 허락되며 재판매·재배포는 허용되지 않습니다. 자세한 조건은 ZIP 안의 LICENSE.txt와 PRIVACY.md를 확인하세요.</p></details>
+  </div>
+
+  <h2>함께 보면 좋은 것</h2>
+  <div class="rel">
+    <a href="/deposit-savings-interest-calculator/"><strong>2026~2027 예금·적금 이자 계산기 (무료 웹도구)</strong><span>단리·월복리·연복리·분기복리 · 세전/세후 15.4% · 비과세종합저축 · 조합등예탁금 · 목표 역산 — 같은 공식·세율의 자매 도구.</span></a>
+    <a href="/financial-income-tax-calculator/"><strong>2026 금융소득종합과세 계산기 (무료 웹도구)</strong><span>이자·배당 2,000만 원 초과 시 추가 납부 예상세액·한계세율.</span></a>
+    <a href="/dividend-tax-tracker-extension/"><strong>배당·2,000만 원 금융소득 트래커 확장 ($5)</strong><span>국내·미국 배당과 금융소득 2,000만 원을 챙기는 자매 확장프로그램.</span></a>
+    <a href="/pension-cap-tracker-extension/"><strong>연금저축·IRP·ISA 납입 한도 트래커 확장 ($5)</strong><span>연금계좌·ISA 납입 한도와 세액공제를 챙기는 자매 확장프로그램.</span></a>
+    <a href="/subscription-tracker-extension/"><strong>구독·정기결제 갱신·누수 리포트 D-day 트래커 확장 ($5)</strong><span>정기결제 갱신일과 연간 지출을 점검하는 자매 확장프로그램.</span></a>
+    <a href="/loan-repayment-tracker-extension/"><strong>대출·주담대·전세대출 원리금 &amp; 중도상환수수료 트래커 확장 ($5)</strong><span>월 상환액·총 이자·DSR 40%·중도상환수수료를 챙기는 자매 확장프로그램.</span></a>
+    <a href="https://bunkerfree2.gumroad.com/l/2027-net-worth-tracker" target="_blank" rel="noopener"><strong>2027 Net Worth &amp; Savings Goal Tracker — 순자산·저축 목표 스프레드시트 ($9)</strong><span>예금·적금·투자·부채를 한 장에서 관리하는 자매 키트(영문) — 이 사이트 운영자가 직접 제작·판매합니다.</span></a>
+    <a href="https://kmong.com/gig/915895" target="_blank" rel="noopener"><strong>2026 자동화 가계부 월말결산 엑셀 템플릿 (크몽 19,000원)</strong><span>이 사이트 운영자가 직접 제작·판매하는 상품입니다 — 제휴 링크가 아닙니다.</span></a>
+  </div>
+  <p class="small" style="color:var(--muted)">위 크몽 상품과 다른 확장프로그램·계산기·검로드 링크는 이 사이트 운영자가 직접 제작·판매하는 자체 상품이며 제휴 링크가 아닙니다. 가격·구성·환불 조건은 각 판매 페이지의 최신 안내를 확인하세요.</p>
+
+  <h2>함께 많이 찾는 책</h2>
+  <div class="books">
+    <a class="book-card" href="https://link.coupang.com/a/jwNBtv7N12" target="_blank" rel="noopener sponsored">
+      <span class="tag">재테크·예금·목돈</span>
+      <h3>재테크·목돈 관리 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>예금·적금 만기 관리와 목돈 운용을 공부할 때 참고할 책을 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+    <a class="book-card" href="https://link.coupang.com/a/jwFhJ48H1O" target="_blank" rel="noopener sponsored">
+      <span class="tag">가계부·고정비</span>
+      <h3>가계부·고정비 관리 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>예금·적금과 고정비를 가계부에 함께 정리할 때 참고할 책을 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+  </div>
+  <p class="affiliate-disclosure">
+    이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    위 링크는 특정 상품이 아닌 쿠팡 검색 결과로 연결되며, 가격·재고·배송 조건은 쿠팡에서 확인하세요.
+  </p>
+
+  <section class="tool-grid" style="margin-top:18px">
+    <div class="tool-card">
+      <span class="tagline">v1.0.0 · 2026-12-27</span>
+      <h3>이 버전에서 확인한 것</h3>
+      <p>실제 크로미움에 확장을 로드해 팝업 자동 검사 479개 항목 + ZIP 패키지 35개 항목을 통과했습니다.
+      이자·세금 공식(단리·월복리·연복리·분기복리, 적금 기수불, 과세유형 7종, 10원 미만 절사)·예금자보호 1억 원 합산·연도별 금융소득·한도 게이지 기대값은 이 페이지와 별도로 작성한 파이썬 모델에서 가져와 대조했고,
+      예시 데이터·경계값 저장소·배지 7/14/30일 경계·체크리스트 16항목·EUC-KR/UTF-8 CSV 16열(13줄)·CSV 가져오기 왕복·JSON 복원을 실제 팝업에서 확인했습니다.</p>
+      <p class="meta">외부 요청 0건, 콘솔 오류 0건, 780px·390px 가로 넘침 0건, 저장 후 새로고침 유지까지 확인했습니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">만든 방식</span>
+      <h3>100% 자체 제작</h3>
+      <p>화면·이자/세금 엔진·체크리스트·법령 기준표·CSV 변환기·EUC-KR 변환기·아이콘·커버를 모두 직접 만들었습니다. 외부 이미지·아이콘 세트·타사 코드·생성형 AI 이미지가 들어 있지 않고, 예시 데이터 외에는 어떤 정보도 수집하지 않습니다.</p>
+      <p class="meta">수록된 예시 기관·금리·금액은 기능을 보여 주기 위한 가상의 샘플이며 실제 금리·세금 기준이 아닙니다.</p>
+    </div>
+  </section>
+
+  <div class="ad-slot">광고 영역 (하단)</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><strong>희철리서치랩</strong> · 생활·재테크 계산기와 직접 만든 디지털 상품</p>
+    <p><a href="/">홈</a> · <a href="/about.html">소개</a> · <a href="/privacy.html">개인정보처리방침</a> · <a href="https://bunkerfree2.gumroad.com/l/deposit-maturity-dday-tracker-extension" target="_blank" rel="noopener">Gumroad 상품 페이지</a></p>
+    <p class="small">정기예금·적금 만기·예금자보호 1억 한도 &amp; 금융소득 2,000만 원 D-day 트래커 v1.0.0 · 2026-12-27 · 개인 기록·모의 계산 보조 도구 · 금융·세무·투자 자문 아님</p>
+  </div>
+</footer>
+
+</body>
+</html>
