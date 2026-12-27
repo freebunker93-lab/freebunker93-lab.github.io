@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>종합소득세·부가세·원천세·지급명세서 신고·납부 D-day 트래커 — 크롬 확장프로그램 (종합소득세 5/31·성실신고 6/30 · 부가세 1/25·4/25·7/25·10/25 · 원천세 매월 10일 · 지급명세서 3/10 · 간이지급명세서 2027 매월 · 법인세 3/31 · 국세기본법 제5조① 익일 연장 · 툴바 D-day 배지)</title>
+  <meta name="description" content="사업자 유형(개인·법인, 일반·간이·면세, 원천세 매월·반기, 지급명세서 5종)을 고르면 종합소득세 확정신고(5.1~5.31·성실신고 6.30), 중간예납(11.30), 부가가치세 예정·확정신고(4.25·7.25·10.25·1.25·간이 7.25·1.25), 원천세(매월 10일·반기 1.10·7.10), 지급명세서(3.10·2월 말), 간이지급명세서(2027년 1월 지급분부터 근로소득 매월), 법인세(3.31·중간예납 8.31), 개인·법인지방소득세, 사업장현황신고(2.10)의 2027~2028년 법정 기한을 자동 계산하고 국세기본법 제5조①(토·일·공휴일·노동절이면 다음 날)로 기한을 조정해 D-day·툴바 배지로 보여 줍니다. 5탭(D-day 대시보드 / 일정·납부 관리 / 체크리스트 20항목 / 기한·법령·가산세 / 설정·백업), 가산세 간이 계산, 한국어·영어, EUC-KR·UTF-8 BOM CSV 12열, JSON 백업을 제공합니다. 권한 storage 하나, 외부 네트워크 0건. 참고용 일정 관리 보조 도구이며 세무·법률 자문이 아닙니다." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/korean-tax-filing-dday-tracker-extension/" />
+  <meta property="og:title" content="종합소득세·부가세·원천세·지급명세서 신고·납부 D-day 트래커 — 크롬 확장프로그램" />
+  <meta property="og:description" content="사업자 유형 6종 프리셋으로 2027~2028년 법정 신고·납부 기한 자동 계산 · 국세기본법 제5조① 토·일·공휴일 익일 연장 · 종합소득세 5/31(성실신고 6/30) · 부가세 1/25·4/25·7/25·10/25 · 원천세 매월 10일 · 지급명세서 3/10 · 간이지급명세서 2027 매월 · 법인세 3/31 · 가산세 간이 계산 · 체크리스트 20항목 · 툴바 D-day 배지. 100% 로컬, 권한 storage 하나." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freebunker93-lab.github.io/korean-tax-filing-dday-tracker-extension/" />
+  <meta property="og:image" content="https://freebunker93-lab.github.io/korean-tax-filing-dday-tracker-extension/img/cover-1280x720.png" />
+  <meta property="og:site_name" content="희철리서치랩 생활·재테크 계산기" />
+  <link rel="icon" href="/korean-tax-filing-dday-tracker-extension/img/icon128.png" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6977259248859342" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "종합소득세·부가세·원천세·지급명세서 신고·납부 D-day 트래커 (Korean Tax Filing D-Day Tracker)",
+  "url": "https://freebunker93-lab.github.io/korean-tax-filing-dday-tracker-extension/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Chrome, Edge, Brave, Whale (Chromium)",
+  "softwareVersion": "1.0.0",
+  "inLanguage": [
+    "ko",
+    "en"
+  ],
+  "description": "사업자 유형(개인·법인, 일반·간이·면세, 원천세 매월·반기, 지급명세서 5종)을 고르면 종합소득세 확정신고(5.1~5.31·성실신고 6.30), 중간예납(11.30), 부가가치세 예정·확정신고(4.25·7.25·10.25·1.25·간이 7.25·1.25), 원천세(매월 10일·반기 1.10·7.10), 지급명세서(3.10·2월 말), 간이지급명세서(2027년 1월 지급분부터 근로소득 매월), 법인세(3.31·중간예납 8.31), 개인·법인지방소득세, 사업장현황신고(2.10)의 2027~2028년 법정 기한을 자동 계산하고 국세기본법 제5조①(토·일·공휴일·노동절이면 다음 날)로 기한을 조정해 D-day·툴바 배지로 보여 줍니다. 5탭(D-day 대시보드 / 일정·납부 관리 / 체크리스트 20항목 / 기한·법령·가산세 / 설정·백업), 가산세 간이 계산, 한국어·영어, EUC-KR·UTF-8 BOM CSV 12열, JSON 백업을 제공합니다. 권한 storage 하나, 외부 네트워크 0건. 참고용 일정 관리 보조 도구이며 세무·법률 자문이 아닙니다.",
+  "featureList": "국세기본법 제5조①(토·일·공휴일·노동절 익일 연장)·제47조의2~제47조의4(무신고 20%·과소신고 10%·납부지연 0.022%/일), 소득세법 제65조(중간예납 11.30)·제70조(5.1~5.31)·제70조의2(성실신고 6.30)·제77조(분납)·제78조(사업장현황신고 2.10)·제128조(원천세 매월 10일·반기 1.10·7.10)·제164조(지급명세서 3.10·2월 말)·제164조의3(간이지급명세서)·제81조의11(가산세), 부가가치세법 제48조·제49조·제66조·제67조, 법인세법 제60조·제63조·제64조, 지방세법 제95조·제103조의23",
+  "offers": {
+    "@type": "Offer",
+    "price": "5",
+    "priceCurrency": "USD",
+    "url": "https://bunkerfree2.gumroad.com/l/korean-tax-filing-dday-tracker-extension"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "희철리서치랩"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "D-day는 어떻게 계산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "확장은 오늘 날짜(기기 시간 기준)와 법정 기한을 국세기본법 제5조①에 따라 조정한 '적용기한'의 차이를 일 단위로 계산합니다. 미래는 D-N, 당일은 D-DAY, 지난 날짜는 D+N(지남)으로 표시합니다. 기준일 2026-12-28에 개인사업자(일반과세) 프리셋이면 다음 기한은 원천세 2026년 12월분 2027-01-11(D-14), 부가세 2026년 2기 확정 2027-01-25(D-28), 간이지급명세서(근로) 2026년 하반기 2027-02-01(D-35), 원천세 2027년 1월분 2027-02-10(D-44) 순입니다. 대시보드의 '다가오는 기한' 목록에는 60일 이내 일정과 지난 미처리 일정이 함께 나옵니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "기한이 토요일·일요일·공휴일이면 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "국세기본법 제5조①은 신고·신청·청구·서류 제출·납부 기한이 ① 토요일·일요일 ② 「공휴일·대체공휴일」에 관한 법률에 따른 공휴일·대체공휴일 ③ 노동절(5월 1일)이면 그 다음 날을 기한으로 합니다. 확장은 우주항공청 2026·2027년 월력요항(2027년 6월 29일 발표)과 한국천문연구원 2028년 달력자료(잠정)의 공휴일 목록으로 이 규칙을 자동으로 적용합니다. 예: 2027-01-10(일) → 2027-01-11, 2027-02-28(일) → 03-01 삼일절 → 2027-03-02, 2027-04-25(일) → 2027-04-26, 2027-07-10(토) → 2027-07-12, 2027-10-10(일) → 10-11 대체공휴일(한글날) → 2027-10-12, 2028-04-30(일) → 05-01 노동절 → 05-02 부처님오신날 → 2028-05-03."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "종합소득세 확정신고와 성실신고확인 기한은?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "소득세법 제70조①은 종합소득이 있는 거주자의 종합소득세를 다음 연도 5월 1일부터 5월 31일까지 신고·납부하도록 합니다. 성실신고확인대상사업자(제70조의2①)는 5월 1일부터 6월 30일까지 세무대리인의 성실신고확인서를 첨부해 신고합니다. 개인지방소득세(지방세법 제95조①)도 같은 기한에 별도로 신고·납부합니다. 확장은 2026년 귀속이면 2027-05-31, 성실신고는 2027-06-30으로 일정을 만들고 6월 30일 성실신고확인 기한을 따로 표시합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "종합소득세 중간예납은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "소득세법 제65조①은 1월 1일부터 6월 30일까지의 영업소득·기타소득 등에 대해 11월 1일부터 11월 15일까지 고지한 중간예납세액을 11월 30일까지 납부하도록 합니다. 직전 연도 납부세액이 일정 금액 이하이거나 휴업·사업 부진 등의 경우에는 빠지며, 납부세액이 1천만 원을 초과하면 2개월 이내에 분납할 수 있습니다(제77조). 토글로 중간예납 대상 여부를 끄고 켤 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "부가가치세 예정·확정신고 기한은 과세유형마다 어떻게 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "일반과세자는 예정신고기간 종료 후 25일 이내(4.25·10.25, 부가가치세법 제48조①)와 과세기간 종료 후 25일 이내(1.25·7.25, 제49조①)에 신고합니다. 다만 1기 예정(4월)과 2기 예정(10월)은 직전 과세기간 납부세액이 30만 원 이상이면 예정고지 대상이라 고지서로 납부합니다. 간이과세자는 예정부과기간 종료 후 25일(7.25, 제66조①)에 예정부과고지서로 내고, 과세기간 종료 후 25일(다음 해 1.25, 제67조①)에 확정신고합니다. 면세사업자는 부가가치세 신고 대신 다음 연도 2월 10일까지 사업장현황신고(소득세법 제78조①)를 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "원천세 신고·납부는 언제 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "소득세법 제128조①은 원천징수한 원천세를 매월 다음 달 10일까지 신고·납부하도록 합니다. 제128조②·시행령 제186조에 따라 직전 연도 상시고용 인원 20명 이하(금융·보험업 영위 사업자 제외) 등으로 승인받은 반기별 납부자는 1월 10일과 7월 10일에 납부합니다. 확장은 원천세 납부 주기를 '매월 / 반기별 / 없음' 중 고르게 하고, 매월 10일이 토·일·공휴일이면 익일로 조정합니다(예: 2027-01-10(일) → 2027-01-11, 2027-10-10(일) → 2027-10-12)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "지급명세서와 간이지급명세서 기한은? — 2027년에 바뀌는 점",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "소득세법 제164조①의 연간 지급명세서는 다음 연도 2월 말(이자·배당·기타소득 등) 또는 3월 10일(근로·퇴직·사업·종교인·봉사료)까지 제출합니다. 일용근로소득 지급명세서는 다음 달 말일까지입니다. 제164조의3①의 간이지급명세서(근로·사업·기타·일용)는 지급일이 속하는 달의 다음 달 말일이 기한입니다. 근로소득(상용) 간이지급명세서는 2026년 지급분까지 반기 제출이었으나 2027년 1월 1일부터 매월 제출해야 합니다. 그래서 2026년 하반기분은 2027-02-01(1월 31일 일요일 연장), 2027년 1월 지급분은 2027-03-02(2월 28일 일요일 → 3월 1일 삼일절 → 3월 2일)이 첫 매월 기한입니다. 2027년 지급분은 반기 기한까지 제출하면 미제출·지연 가산세가 면제됩니다(제81조의11③1, 반기납부자는 2028-12-31까지)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "법인세와 법인지방소득세 기한은?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "법인세법 제60조①은 사업연도 종료일이 속하는 달의 말일부터 3개월 이내(성실신고확인 법인은 4개월)에 신고·납부하도록 합니다. 12월 결산이면 3월 31일(성실신고 4월 30일)입니다. 중간예납은 사업연도 개시일부터 6개월간의 영업연도 말일(6월 30일)부터 2개월 이내인 8월 31일까지이며(제63조③), 1천만 원을 초과하면 중소기업은 2개월, 그 밖은 1개월 이내 분납할 수 있습니다(제64조②). 법인지방소득세는 법인세 신고기한까지(4월 30일, 성실신고 5월 31일)이며 2028년은 4월 30일이 일요일이고 5월 1일 노동절·5월 2일 부처님오신날이어서 5월 3일로 연장됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "개인지방소득세는 언제 내나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "지방세법 제95조①은 종합소득세·양도소득세·연금소득세 과세표준을 신고한 거주자가 지방자치단체에 같은 기한까지 개인지방소득세를 신고·납부하도록 합니다. 종합소득세와 같은 5월 1일~5월 31일(성실신고 6월 30일)이며 위택스에서 별도로 신고합니다. 납부세액이 100만 원을 초과하면 2개월 이내에 분납할 수 있습니다. 개인지방소득세에는 종합소득세와 달리 중간예납 제도가 없습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "가산세율은 얼마나 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "국세기본법 제47조의2의 무신고가산세는 무신고납부세액의 20%(부정행위 40%, 역외거래 60%), 제47조의3의 과소신고가산세는 10%(부정행위 40%)입니다. 제47조의4의 납부지연가산세는 미납세액 × 1일 10만분의 22(0.022%) × 경과일수이고(시행령 제27조의4①), 2026년 12월 22일 개정 법률 제22143호로 2027년 1월 1일 이후 도래하는 기한을 고지 전에 자진납부하면 납부일까지의 일수를 산입합니다. 지급명세서 미제출 가산세는 1%(기한 후 3개월 내 0.5%), 간이·일용 지급명세서는 0.25%(1개월 내 0.125%), 사업장현황신고(의료·수의·약국)는 0.5%입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "가산세 간이 계산은 어떻게 동작하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "기한·법령·가산세 탭의 간이 계산기에 금액·법정납부기한·납부(제출)일·유형을 넣으면 경과일수, 신고 관련 가산세, 납부지연가산세, 합계를 보여 줍니다. 예: 10,000,000원을 법정기한 2027-01-25(부가세 2기 확정)에서 2027-02-10에 납부하면 경과일수 16일 × 0.022% = 35,200원입니다. 같은 10,000,000원을 2027-05-31 기한인 종합소득세로 2027-06-15에 무신고 납부하면 무신고가산세 20% 2,000,000원 + 납부지연 15일 33,000원 = 2,033,000원입니다. 지급명세서는 기한 후 3개월 내 0.5%, 간이·일용은 1개월 내 0.125%로 계산합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "사업자 유형 프리셋 6종은 어떤 일정을 만드나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "① 개인사업자 · 일반과세 · 직원 있음 — 2027년 32건(2027~2028년 64건): 부가세 4회, 종합소득세·개인지방소득세·중간예납, 원천세 매월 12회, 지급명세서(근로) 1회, 간이지급명세서(근로) 매월 12회. ② 프리랜서 · 간이과세 · 직원 없음 — 2027년 5건: 부가세 2회(1.25·7.25), 종합소득세·개인지방소득세·중간예납. ③ 성실신고확인 대상 개인사업자 — 2027년 45건: 종합소득세·개인지방소득세가 6월 30일로 옮겨지고 성실신고확인 기한이 추가되며 사업소득 간이지급명세서가 붙습니다. ④ 법인(12월 결산) — 2027년 44건: 법인세 3.31·중간예납 8.31·법인지방소득세 4.30, 종합소득세 없음. ⑤ 면세사업자 — 2027년 42건: 사업장현황신고 2.10, 부가세 없음, 기타소득 지급명세서(2월 말) 포함. ⑥ 인력·대행 사업자 — 2027년 57건: 지급명세서 5종(근로·사업·기타·일용·이자·배당)의 간이·연간 지급명세서를 모두 만듭니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "툴바 배지는 어떻게 동작하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "백그라운드 서비스 워커가 같은 로컬 저장소만 읽어, 아직 처리하지 않은(예정) 기한 가운데 오늘 이후 가장 가까운 일정 하나를 아이콘에 표시합니다. D-DAY는 코랄 #e4572e, D-1~D-7은 앰버 #f0be46, D-8~배지 기간(설정 탭의 7·14·30일)은 오렌지 #e98a3c입니다. 배지 기간 안에 없으면 배지는 비어 있고, 기한이 지난 미처리 일정이 있으면 빨강 #c2384a로 D+n을 보여 줍니다. 완료·제외한 일정은 배지에서 빠집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "완료·제외 처리와 납부 기록은 어떻게 남기나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "일정 목록의 [완료]를 누르면 처리일(기본 오늘)·납부액(원)·메모를 적는 창이 열리고, 저장하면 상태가 '완료'로 바뀌며 납부 기록 표에 쌓입니다. [제외]는 이번 연도에 해당하지 않는 일정을 건너뛰는 표시이고, [되돌리기]로 언제든 지울 수 있습니다. 처리 기록은 일정 ID별로 보관되므로 프로필을 바꿔 일정을 다시 계산해도 같은 ID의 일정에는 그대로 이어집니다. 세무서 제출 서류·상담 예약처럼 법정 기한이 아닌 할 일은 사용자 지정 일정으로 직접 추가합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "CSV·JSON 백업은 어떻게 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "설정·백업 탭에서 일정 12열을 EUC-KR(CP949 · 한국 엑셀용)과 UTF-8 BOM 두 가지 인코딩으로 CSV 다운로드하고, CSV 가져오기(두 인코딩 자동 판별, 한국어/영어 헤더)와 JSON 백업·복원을 할 수 있습니다. 12열은 ID·세목·항목·대상기간·법정기한·적용기한·기한조정·상태·처리일·납부액(원)·메모·근거법령입니다. 사용자 지정 일정(custom:)은 새로 추가되고, 이 브라우저에 없는 일정 ID는 건너뜁니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "개인정보는 어떻게 보호되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "요청 권한은 storage 하나뿐이고 host 권한·tabs·콘텐츠 스크립트·쿠키·북마크·파일 접근이 없습니다. 외부 네트워크 요청은 0건이며 계정·서버·광고·분석이 없습니다. 사업자 유형(프로필), 일정 처리일·납부액·메모, 사용자 지정 일정, 체크 기록, 메모만 이 브라우저의 chrome.storage.local(키 korean-tax-filing-dday-tracker-v1)에 저장됩니다. 사업자등록번호·주민등록번호·계좌 비밀번호는 받지 않습니다. 설정 탭의 '전체 지우기'를 두 번 누르거나 확장을 삭제하면 저장된 데이터도 함께 사라집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "무료 계산기와 무엇이 다른가요? — 그리고 이 확장은 세무 자문인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "허브의 무료 「종합소득세 계산기」·「부가가치세·간이과세 계산기」·「프리랜서 3.3% 종합소득세 환급 계산기」는 세액을 계산하는 페이지이고, 이 크롬 확장은 사업자 유형에 맞는 2027~2028년 신고·납부 기한을 자동으로 만들어 D-day·툴바 배지·체크리스트·가산세 간이 계산·CSV/JSON 백업까지 한 곳에서 챙기는 확장프로그램($5)입니다. 세액 계산은 무료 계산기를 그대로 쓰시면 됩니다. 이 확장은 참고용 일정 관리 보조 도구이며 세무·법률 자문이 아닙니다. 실제 신고·납부 기한과 세액은 국세청(홈택스·손택스)·지방자치단체(위택스) 안내와 법령 원문으로 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "어떤 1차 출처를 확인했나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "국가법령정보센터(law.go.kr)에서 국세기본법(제5조①·제47조의2~제47조의4, 2026.10.2. 시행 법률 제21987호와 2026.12.22. 개정 법률 제22143호), 소득세법(2027.1.1. 시행 법률 제22151호 — 제65조·제70조·제70조의2·제77조·제78조·제128조·제164조·제164조의3·제81조의11), 부가가치세법(제48조·제49조·제66조·제67조, 법률 제22149호), 법인세법(제60조·제63조·제64조), 지방세법(제95조·제103조의23)을 확인했고, 공휴일은 우주항공청 월력요항과 한국천문연구원 달력자료를 대조했습니다. 확인일은 2026-12-28입니다."
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+    .hero h1 { margin-bottom: 6px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 20px; }
+    .chips span { font-size: 13px; font-weight: 700; color: var(--text); background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 6px 13px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0 8px; }
+    .cta-row .small { font-size: 12.5px; color: var(--muted); }
+    .shot { margin: 0; }
+    .shot img { width: 100%; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 8px 24px rgba(16, 26, 60, .10); }
+    .shot.wide { margin: 18px 0 6px; }
+    .shot.wide img { max-width: 780px; }
+    .shot figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
+    .tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 700px) { .tool-grid { grid-template-columns: 1fr; } }
+    .tool-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px 17px; box-shadow: var(--shadow); }
+    .tool-card h3 { margin: 4px 0 8px; font-size: 16px; }
+    .tool-card p { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+    .tool-card .tagline { display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: .02em; color: #0a544d; background: #dff5f1; border-radius: 999px; padding: 3px 9px; }
+    .tool-card .meta { font-size: 12.5px; color: #7d879d; margin: 0; }
+    .steps { counter-reset: s; list-style: none; padding: 0; }
+    .steps li { counter-increment: s; position: relative; padding-left: 44px; margin-bottom: 14px; }
+    .steps li::before { content: counter(s); position: absolute; left: 0; top: -2px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: #e8edff; color: #1b2559; font-weight: 800; font-size: 13px; }
+    code.f { background: #f2f3f7; border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; font-size: 13px; }
+    table.calc { width: 100%; border-collapse: collapse; }
+    table.calc th, table.calc td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; font-size: 14px; vertical-align: top; }
+    table.calc th { color: var(--muted); font-size: 12.5px; }
+    table.calc td.num, table.calc th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .table-scroll { overflow-x: auto; }
+    .privacy-list { padding-left: 20px; }
+    .privacy-list li { font-size: 14.5px; }
+    .faq details { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 9px; }
+    .faq summary { cursor: pointer; font-weight: 800; font-size: 14.5px; }
+    .faq details p { margin: 9px 0 0; }
+    .rel { display: grid; gap: 10px; }
+    .rel a { display: block; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 13px 15px; }
+    .rel a strong { display: block; font-size: 14.8px; color: var(--primary); }
+    .rel a span { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+    pre.sample { background: #101a30; color: #dfe7ff; border-radius: 12px; padding: 14px 16px; font-size: 13px; overflow-x: auto; line-height: 1.55; }
+    pre.sample b { color: #6fe3c0; font-weight: 700; }
+    pre.sample i { color: #f2b73d; font-style: normal; }
+    main, p, li, td, th { word-break: keep-all; }
+    .ad-slot { margin: 18px 0; }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>희철리서치랩</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/comprehensive-income-tax-calculator/">종합소득세 계산기</a>
+      <a href="/overseas-customs-dday-tracker-extension/">해외직구 관부가세 D-day 확장</a>
+      <a href="/deposit-maturity-dday-tracker-extension/">예금 만기 D-day 확장</a>
+      <a href="/korean-tax-filing-dday-tracker-extension/" aria-current="page">세금 신고 D-day 확장</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">Chrome 확장프로그램 · v1.0.0 · Manifest V3 · $5</span>
+    <h1>종합소득세·부가세·원천세·지급명세서 신고·납부 기한을 사업자 유형에 맞춰 D-day로</h1>
+    <p class="lead">
+      사업자 유형(개인·법인, 일반·간이·면세, 원천세 매월·반기, 지급명세서 5종)을 고르면
+      <strong>종합소득세 확정신고(5.1~5.31 · 성실신고 6.30)</strong>, <strong>중간예납(11.30)</strong>,
+      <strong>부가가치세(1.25·4.25·7.25·10.25 · 간이 7.25·1.25)</strong>, <strong>원천세(매월 10일 · 반기 1.10·7.10)</strong>,
+      <strong>지급명세서(3.10 · 2월 말)</strong>와 <strong>간이지급명세서(2027년 1월 지급분부터 근로소득 매월)</strong>,
+      <strong>법인세(3.31 · 중간예납 8.31)</strong>, <strong>개인·법인지방소득세</strong>, <strong>사업장현황신고(2.10)</strong>의
+      2027~2028년 법정 기한을 자동으로 만들고, <strong>국세기본법 제5조①(토·일·공휴일·노동절이면 다음 날)</strong>로 조정해
+      <strong>D-day</strong>와 <strong>툴바 배지</strong>로 보여 줍니다. <strong>체크리스트 20항목</strong>, <strong>법정 기한표 17행</strong>,
+      <strong>1차 출처 대조표 20행</strong>, <strong>가산세 간이 계산</strong>, <strong>한국어·영어</strong>, <strong>EUC-KR·UTF-8 BOM CSV 12열</strong>,
+      <strong>JSON 백업</strong>까지 지원합니다. 요청 권한은 <strong>storage 하나</strong>, 네트워크 요청은 <strong>0건</strong>입니다.
+    </p>
+    <div class="chips">
+      <span>사업자 유형 프리셋 6종 → 2027~2028년 일정 자동 계산</span>
+      <span>국세기본법 제5조① 토·일·공휴일·노동절 익일 연장</span>
+      <span>2027년 1월 지급분부터 간이지급명세서(근로) 매월</span>
+      <span>툴바 D-day 배지 (7·14·30일 · 지난 미처리 D+n)</span>
+      <span>체크리스트 20항목 · 법정 기한표 17행 · 법령 20행</span>
+      <span>가산세 간이 계산 (무신고·과소·납부지연·지급명세서)</span>
+      <span>EUC-KR·UTF-8 CSV 12열 · JSON 백업 · 한국어·영어</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn" href="https://bunkerfree2.gumroad.com/l/korean-tax-filing-dday-tracker-extension" target="_blank" rel="noopener">Gumroad에서 내려받기 ($5)</a>
+      <a class="btn secondary" href="#install">설치 방법 보기</a>
+      <span class="small">ZIP 13파일 · 한국어/영어 UI · 설치 후 계정 로그인 없음 · 참고용 일정 관리 보조 도구</span>
+    </div>
+  </section>
+
+  <div class="note" role="note">
+    <strong>참고용 일정 관리 보조 도구이며 세무·법률 자문이 아닙니다.</strong>
+    국세기본법 제5조①·제47조의2~제47조의4, 소득세법 제65조·제70조·제70조의2·제77조·제78조·제128조·제164조·제164조의3·제81조의11,
+    부가가치세법 제48조·제49조·제66조·제67조, 법인세법 제60조·제63조·제64조, 지방세법 제95조·제103조의23과
+    우주항공청 2026·2027년 월력요항·한국천문연구원 2028년 달력자료(잠정)를 2026-12-28 기준으로 확인해 반영했습니다.
+    실제 신고·납부 기한과 세액은 국세청(홈택스·손택스)·지방자치단체(위택스) 안내와 법령 원문을 확인하세요. 확인일은 2026-12-28입니다.
+  </div>
+
+  <div class="ad-slot">광고 영역 (상단)</div>
+
+  <h2>화면 미리보기</h2>
+  <figure class="shot wide">
+    <img src="/korean-tax-filing-dday-tracker-extension/img/cover-1280x720.png" width="1280" height="720" alt="종합소득세·부가세·원천세·지급명세서 신고·납부 D-day 트래커 표지 — 다음 기한 D-14 원천세, 2027~2028년 64건" />
+    <figcaption><strong>표지</strong> — 다음 기한 D-14 원천세(2027-01-11) · 부가세 2027-01-25 · 간이지급명세서 2027-02-01 · 64건(개인사업자 기준) · 기준일 2026-12-28</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/korean-tax-filing-dday-tracker-extension/img/popup-dashboard.png" width="780" height="600" loading="lazy" alt="D-day 대시보드 — 다음 기한 D-14 원천세(2027-01-11), 30일 이내 2건, 지난 미처리 0건, 66건(예시)" />
+    <figcaption><strong>① D-day 대시보드</strong> — 다음 기한·30일 이내·지난 미처리·완료 카드, 다가오는 기한(60일 이내·지남), 세목별 다음 기한 표.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/korean-tax-filing-dday-tracker-extension/img/popup-cat.png" width="780" height="600" loading="lazy" alt="세목별 다음 기한 표 — 종합소득세 2027-05-31 D-154, 부가세 2027-01-25 D-28, 원천세 2027-01-11 D-14" />
+    <figcaption><strong>② 세목별 다음 기한</strong> — 종합소득세·지방소득세·부가가치세·원천세·지급명세서·법인세·사업장현황신고·사용자 지정 세목별 다음 일정과 지난 기한 수.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/korean-tax-filing-dday-tracker-extension/img/popup-schedule.png" width="780" height="600" loading="lazy" alt="신고자 유형(프로필) — 프리셋 6종, 사업자 형태·부가세 과세유형·원천세 납부 주기, 체크 7종" />
+    <figcaption><strong>③ 신고자 유형(프로필)</strong> — 프리셋을 누르면 아래 항목이 한 번에 채워지고 [프로필 적용]으로 2027~2028년 일정을 다시 계산합니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/korean-tax-filing-dday-tracker-extension/img/popup-schedule-list.png" width="780" height="600" loading="lazy" alt="일정 목록 — D-14 원천세(2027-01-10 → 2027-01-11 익일 연장), 검색·연도·세목·상태·정렬 필터, 완료·제외 버튼" />
+    <figcaption><strong>④ 일정 목록</strong> — 항목·기간·근거 검색, 연도(2027·2028)·세목·상태 필터, 완료·제외 처리와 처리일·납부액·메모 기록.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/korean-tax-filing-dday-tracker-extension/img/popup-custom.png" width="780" height="600" loading="lazy" alt="사용자 지정 일정 — 세무사 상담·매입세금계산서 마감, 납부 기록 표" />
+    <figcaption><strong>⑤ 사용자 지정 일정·납부 기록</strong> — 법정 기한이 아닌 할 일을 직접 추가하고, 완료 처리한 일정과 납부액 합계를 기록합니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/korean-tax-filing-dday-tracker-extension/img/popup-checklist.png" width="780" height="600" loading="lazy" alt="신고·납부 체크리스트 20항목 — 신고 전 준비 5 · 부가가치세 4 · 원천세·지급명세서 5 · 납부·마무리 6" />
+    <figcaption><strong>⑥ 체크리스트 20항목</strong> — 체크한 날짜를 저장하고 진행률(7/20 완료 · 35%)을 보여 줍니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/korean-tax-filing-dday-tracker-extension/img/popup-statutes.png" width="780" height="600" loading="lazy" alt="법정 기한표 17행 — 종합소득세 확정신고 5.1~5.31, 성실신고확인 5.1~6.30, 중간예납 11.30, 부가세 4.25·7.25·10.25·1.25, 원천세 매월 10일" />
+    <figcaption><strong>⑦ 법정 기한표 17행</strong> — 세목별 대상·법정기한·근거 조문을 한 표로 정리했습니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/korean-tax-filing-dday-tracker-extension/img/popup-holidays.png" width="780" height="600" loading="lazy" alt="공휴일·기한 연장 규칙 — 국세기본법 제5조①, 2026·2027·2028 공휴일 표(2027년 24일)" />
+    <figcaption><strong>⑧ 공휴일·기한 연장 규칙</strong> — 토·일·공휴일·대체공휴일·노동절이면 다음 날. 기한 조정에 쓰는 공휴일 목록과 출처.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/korean-tax-filing-dday-tracker-extension/img/popup-penalty.png" width="780" height="600" loading="lazy" alt="가산세율 참고 7행 — 무신고 20%(부정 40%) · 과소신고 10%(부정 40%) · 납부지연 0.022%/일 · 지급명세서 1%/0.5%" />
+    <figcaption><strong>⑨ 가산세율 참고 7행</strong> — 국세기본법 제47조의2~제47조의4와 제81조의11, 2027년 개정(법률 제22143호) 안내 4건.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/korean-tax-filing-dday-tracker-extension/img/popup-penalty-calc.png" width="780" height="600" loading="lazy" alt="가산세 간이 계산 — 10,000,000원 · 2027-01-25 → 2027-02-10 · 16일 → 총 가산세 35,200원" />
+    <figcaption><strong>⑩ 가산세 간이 계산</strong> — 무신고·과소신고·납부지연·지급명세서·간이·일용·사업장현황신고 7유형, 부정행위 40% 토글.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/korean-tax-filing-dday-tracker-extension/img/popup-laws.png" width="780" height="600" loading="lazy" alt="1차 출처 대조표 20행 — 국세기본법 제5조①·제47조의2~4, 소득세법 제65조·제70조·제70조의2·제164조의3·제81조의11③1, 부가세법·법인세법·지방세법" />
+    <figcaption><strong>⑪ 1차 출처 대조표 20행</strong> — 국가법령정보센터·국세청·우주항공청 자료를 2026-12-28 기준으로 대조한 표.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/korean-tax-filing-dday-tracker-extension/img/popup-settings.png" width="780" height="600" loading="lazy" alt="설정·백업 — 툴바 배지 기간 7·14·30일, EUC-KR·UTF-8 BOM CSV 12열, CSV 가져오기, JSON 백업·복원, 2단계 전체 지우기" />
+    <figcaption><strong>⑫ 설정·백업</strong> — 두 인코딩 CSV 다운로드와 가져오기, JSON 백업·복원, 두 번 눌러 적용하는 전체 지우기.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/korean-tax-filing-dday-tracker-extension/img/popup-en.png" width="780" height="600" loading="lazy" alt="한국어·영어 전환 — 버튼 하나로 화면·표·CSV 헤더까지 영어로 바뀌고 선택 언어 저장" />
+    <figcaption><strong>⑬ 한국어·영어 전환</strong> — 버튼 하나로 화면·표·CSV 헤더까지 영어로 바뀌고, 선택한 언어는 다음에 열 때도 유지됩니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/korean-tax-filing-dday-tracker-extension/img/inside-1280x720.png" width="1280" height="720" loading="lazy" alt="한눈에 보기 — D-day 대시보드와 체크리스트 20항목" />
+    <figcaption><strong>한눈에 보기</strong> — 예시 데이터로 D-day 대시보드와 체크리스트 화면을 나란히 봅니다.</figcaption>
+  </figure>
+
+  <h2>왜 만들었나 — 세금 신고 기한은 세목마다 다르고, 토·일·공휴일 보정까지 직접 하기 번거롭습니다</h2>
+  <pre class="sample">예시 데이터 · 가상의 샘플 (기준일 2026-12-28 · 개인사업자 · 일반과세 · 직원 있음)
+
+<b>다음 기한</b>      원천세 2026년 12월분 → <i>2027-01-11</i> → <i>D-14</i>  (법정 1/10 일요일 → 익일)
+<b>30일 이내</b>      부가세 2026년 2기 확정 2027-01-25 → <i>D-28</i>
+<b>60일 이내</b>      간이지급명세서(근로) 2026년 하반기 2027-02-01 (<i>D-35</i>) · 원천세 2027년 1월분 2027-02-10 (<i>D-44</i>)
+<b>익일 연장 예</b>   2027-02-28(일) → 3/1 삼일절 → <b>2027-03-02</b> · 2027-04-25(일) → <b>2027-04-26</b> · 2027-07-10(토) → <b>2027-07-12</b>
+<b>공휴일 2단</b>    2027-10-10(일) → 10/11 대체공휴일(한글날) → <b>2027-10-12</b>  ·  2028-04-30(일) → 5/1 노동절 → 5/2 부처님오신날 → <b>2028-05-03</b>
+<b>연간 일정</b>      2027년 32건 · 2027~2028년 <b>64건</b> (부가세 4 · 종합소득세 1 · 지방소득세 1 · 중간예납 1 · 원천세 12 · 지급명세서 1 · 간이지급명세서 12)
+<b>가산세 예</b>      10,000,000원 · 2027-01-25 → 2027-02-10 (16일) → 납부지연 <b>35,200원</b>
+<b>무신고 예</b>      10,000,000원 · 2027-05-31 → 2027-06-15 → 20% 2,000,000 + 지연 33,000 = <b>2,033,000원</b>
+<b>툴바 배지</b>      <i>D-14</i>(오렌지) · 7일 이내면 앰버 · 당일 코랄 · 지난 미처리 D+n 빨강
+
+기한 경계 예
+  국세기본법 제5조①: 토요일 · 일요일 · 「공휴일·대체공휴일」 · 노동절(5.1) → 다음 날
+  2027년 공휴일 24일 (대체공휴일 7일: 2/9 설날, 5/3 노동절, 7/19 제헌절, 8/16 광복절, 10/4 개천절, 10/11 한글날, 12/27 기독탄신일)
+</pre>
+
+  <h2>무엇을 할 수 있나</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>탭</th><th>기능</th><th>근거·기준</th></tr></thead>
+    <tbody>
+      <tr><td><strong>① D-day 대시보드</strong></td><td>다음 기한 · 30일 이내 기한 · 지난 미처리 · 완료·납부 기록 카드, 다가오는 기한(60일 이내 · 지남), 세목별 다음 기한 표, 현재 신고자 유형 요약, 예시 데이터 버튼</td><td>국세기본법 제5조① 기한 조정 · 일정 ID별 처리 기록</td></tr>
+      <tr><td><strong>② 일정·납부 관리</strong></td><td>신고자 유형 프로필(사업자 형태·부가세 과세유형·원천세 납부·성실신고확인·중간예납·지급명세서 5종)과 프리셋 6종, 일정 목록(2027·2028 · 검색·연도·세목·상태·정렬), 완료·제외 처리와 처리일·납부액·메모 기록, 사용자 지정 일정 추가, 납부 기록 표</td><td>소득세법 제70조·제70조의2·제65조·제128조·제164조·제164조의3 · 부가가치세법 제48조·제49조·제66조·제67조 · 법인세법 제60조·제63조 · 지방세법 제95조·제103조의23</td></tr>
+      <tr><td><strong>③ 체크리스트</strong></td><td>신고 전 준비 5 · 부가가치세 4 · 원천세·지급명세서 5 · 납부·마무리 6, 총 20항목 체크리스트(체크한 날짜 저장, 진행률, 초기화)</td><td>홈택스·손택스·위택스 로그인, 증빙·합계표, 가산세 점검</td></tr>
+      <tr><td><strong>④ 기한·법령·가산세</strong></td><td>법정 기한표 17행, 공휴일·기한 연장 규칙(국세기본법 제5조①)과 2026·2027·2028 공휴일 표, 가산세율 참고 7행과 안내 4건, <strong>가산세·지연이자 간이 계산</strong>(7유형 · 부정행위 토글), 1차 출처 대조표 20행</td><td>국세기본법 제47조의2~제47조의4(시행령 제27조의4①) · 국세기본법 제81조의11 · 시행령 제27조의4</td></tr>
+      <tr><td><strong>⑤ 설정·백업</strong></td><td>EUC-KR(CP949)·UTF-8 BOM CSV 12열 다운로드, CSV 가져오기(두 인코딩·한국어/영어 헤더 자동 판별), JSON 백업·복원, 2단계 전체 지우기, 툴바 배지 기간(7·14·30일), 메모, 한국어/English, 허브 링크 5종</td><td>12열 = ID·세목·항목·대상기간·법정기한·적용기한·기한조정·상태·처리일·납부액(원)·메모·근거법령</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>사업자 유형 프리셋 6종 — 2027~2028년 일정 건수</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>프리셋</th><th class="num">2027년</th><th class="num">2027~2028년</th></tr></thead>
+    <tbody>
+      <tr><td><strong>개인사업자 · 일반과세 · 직원 있음</strong></td><td class="num">32건</td><td class="num">64건</td></tr>
+      <tr><td><strong>프리랜서 · 간이과세 · 직원 없음</strong></td><td class="num">5건</td><td class="num">10건</td></tr>
+      <tr><td><strong>성실신고확인 대상 개인사업자</strong></td><td class="num">45건</td><td class="num">90건</td></tr>
+      <tr><td><strong>법인 (12월 결산) · 직원 있음</strong></td><td class="num">44건</td><td class="num">88건</td></tr>
+      <tr><td><strong>면세사업자 (병의원·학원 등)</strong></td><td class="num">42건</td><td class="num">84건</td></tr>
+      <tr><td><strong>인력·대행 사업자 (지급명세서 5종)</strong></td><td class="num">57건</td><td class="num">114건</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small" style="color:var(--muted)">건수에는 사용자 지정 일정이 들어가지 않습니다. 일정은 12월 결산 법인 기준이며 실제 사업연도·과세유형·승인 여부에 따라 달라질 수 있습니다.</p>
+
+  <h2>법정 기한표 17행 (2026-12-28 확인)</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>세목</th><th>대상</th><th>법정기한</th><th>근거</th></tr></thead>
+    <tbody>
+      <tr><td><strong>종합소득세 확정신고</strong></td><td>종합소득이 있는 거주자</td><td>다음 연도 5.1~5.31</td><td>소득세법 제70조①</td></tr>
+      <tr><td><strong>성실신고확인</strong></td><td>성실신고확인대상사업자</td><td>다음 연도 5.1~6.30 (확인서 첨부)</td><td>소득세법 제70조의2</td></tr>
+      <tr><td><strong>종합소득세 중간예납</strong></td><td>종합소득이 있는 거주자 (일부 제외)</td><td>11.30까지 (11.1~15 고지)</td><td>소득세법 제65조①</td></tr>
+      <tr><td><strong>개인지방소득세</strong></td><td>종합소득세 신고 대상 거주자</td><td>종합소득세 신고기한까지 (5.1~5.31 · 성실신고 6.30)</td><td>지방세법 제95조①</td></tr>
+      <tr><td><strong>부가가치세 예정신고</strong></td><td>일반과세 사업자</td><td>예정신고기간 종료 후 25일 (4.25 · 10.25)</td><td>부가가치세법 제48조①</td></tr>
+      <tr><td><strong>부가가치세 확정신고</strong></td><td>일반과세 사업자</td><td>과세기간 종료 후 25일 (1.25 · 7.25)</td><td>부가가치세법 제49조①</td></tr>
+      <tr><td><strong>간이과세 예정부과</strong></td><td>간이과세자</td><td>예정부과기간(1.1~6.30) 종료 후 25일 (7.25)</td><td>부가가치세법 제66조①</td></tr>
+      <tr><td><strong>간이과세 확정신고</strong></td><td>간이과세자</td><td>과세기간 종료 후 25일 (다음 해 1.25)</td><td>부가가치세법 제67조①</td></tr>
+      <tr><td><strong>사업장현황신고</strong></td><td>면세사업자 (개인)</td><td>다음 연도 2.10까지</td><td>소득세법 제78조①</td></tr>
+      <tr><td><strong>원천세 (매월)</strong></td><td>원천징수의무자</td><td>징수일이 속하는 달의 다음 달 10일</td><td>소득세법 제128조①</td></tr>
+      <tr><td><strong>원천세 (반기별)</strong></td><td>직전 연도 상시고용 20명 이하 등 승인 사업자</td><td>1.10 (7~12월분) · 7.10 (1~6월분)</td><td>소득세법 제128조②·시행령 제186조</td></tr>
+      <tr><td><strong>지급명세서 (연간)</strong></td><td>원천징수의무자</td><td>다음 연도 3.10 (근로·퇴직·사업 등) · 2월 말 (이자·배당·기타)</td><td>소득세법 제164조①</td></tr>
+      <tr><td><strong>간이지급명세서</strong></td><td>원천징수의무자</td><td>지급일 속하는 달의 다음 달 말일 (근로소득은 2027.1.1.부터 매월)</td><td>소득세법 제164조의3①</td></tr>
+      <tr><td><strong>일용근로소득 지급명세서</strong></td><td>일용근로자에게 급여를 지급한 자</td><td>지급일 속하는 달의 다음 달 말일</td><td>소득세법 제164조① 단서</td></tr>
+      <tr><td><strong>법인세</strong></td><td>내국법인 (12월 결산)</td><td>3.31 (성실신고확인 4.30)</td><td>법인세법 제60조①·제60조의2</td></tr>
+      <tr><td><strong>법인세 중간예납</strong></td><td>내국법인 (12월 결산)</td><td>8.31까지 (중간예납기간 경과 후 2개월)</td><td>법인세법 제63조③</td></tr>
+      <tr><td><strong>법인지방소득세</strong></td><td>내국법인 (12월 결산)</td><td>4.30 (성실신고확인 5.31)</td><td>지방세법 제103조의23①</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="ad-slot">광고 영역 (중단)</div>
+
+  <h2>2027년 공휴일 24일 — 기한 조정에 쓰는 날 (2026-12-28 확인)</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th class="num">날짜</th><th>요일</th><th>공휴일</th></tr></thead>
+    <tbody>
+      <tr><td class="num">2027-01-01</td><td>금</td><td>신정</td></tr>
+      <tr><td class="num">2027-02-06</td><td>토</td><td>설날 연휴</td></tr>
+      <tr><td class="num">2027-02-07</td><td>일</td><td>설날</td></tr>
+      <tr><td class="num">2027-02-08</td><td>월</td><td>설날 연휴</td></tr>
+      <tr><td class="num">2027-02-09</td><td>화</td><td>대체공휴일(설날)</td></tr>
+      <tr><td class="num">2027-03-01</td><td>월</td><td>3·1절</td></tr>
+      <tr><td class="num">2027-05-01</td><td>토</td><td>노동절</td></tr>
+      <tr><td class="num">2027-05-03</td><td>월</td><td>대체공휴일(노동절)</td></tr>
+      <tr><td class="num">2027-05-05</td><td>수</td><td>어린이날</td></tr>
+      <tr><td class="num">2027-05-13</td><td>목</td><td>부처님오신날</td></tr>
+      <tr><td class="num">2027-06-06</td><td>일</td><td>현충일</td></tr>
+      <tr><td class="num">2027-07-17</td><td>토</td><td>제헌절</td></tr>
+      <tr><td class="num">2027-07-19</td><td>월</td><td>대체공휴일(제헌절)</td></tr>
+      <tr><td class="num">2027-08-15</td><td>일</td><td>광복절</td></tr>
+      <tr><td class="num">2027-08-16</td><td>월</td><td>대체공휴일(광복절)</td></tr>
+      <tr><td class="num">2027-09-14</td><td>화</td><td>추석 연휴</td></tr>
+      <tr><td class="num">2027-09-15</td><td>수</td><td>추석</td></tr>
+      <tr><td class="num">2027-09-16</td><td>목</td><td>추석 연휴</td></tr>
+      <tr><td class="num">2027-10-03</td><td>일</td><td>개천절</td></tr>
+      <tr><td class="num">2027-10-04</td><td>월</td><td>대체공휴일(개천절)</td></tr>
+      <tr><td class="num">2027-10-09</td><td>토</td><td>한글날</td></tr>
+      <tr><td class="num">2027-10-11</td><td>월</td><td>대체공휴일(한글날)</td></tr>
+      <tr><td class="num">2027-12-25</td><td>토</td><td>기독탄신일</td></tr>
+      <tr><td class="num">2027-12-27</td><td>월</td><td>대체공휴일(기독탄신일)</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small" style="color:var(--muted)">출처: 2027년 우주항공청 2027년 월력요항(2026.6.29.) · 2026년 우주항공청 2026년 월력요항 + 노동절·제헌절 공휴일 지정(2026.5.1. 시행) · 2028년 한국천문연구원 2028년 달력자료(잠정 — 2028년 월력요항 발표 전). 임시공휴일·천재지변 등에 따른 기한 연장은 반영하지 않습니다.</p>
+
+  <h2>가산세율 참고 7행 (2026-12-28 확인)</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>구분</th><th>가산세</th><th>근거</th></tr></thead>
+    <tbody>
+      <tr><td><strong>무신고가산세</strong></td><td>무신고납부세액 × 20% (부정행위 40% · 역외거래 60%)</td><td>국세기본법 제47조의2①</td></tr>
+      <tr><td><strong>과소신고·초과환급신고가산세</strong></td><td>과소신고납부세액 × 10% (부정행위 40% · 역외거래 60%)</td><td>국세기본법 제47조의3①</td></tr>
+      <tr><td><strong>납부지연가산세</strong></td><td>미납세액 × 1일 0.022% × 경과일수 (1일 10만분의 22)</td><td>국세기본법 제47조의4①·시행령 제27조의4①</td></tr>
+      <tr><td><strong>지급명세서 제출 불성실</strong></td><td>지급금액 × 1% (기한 후 3개월 이내 제출 0.5%)</td><td>소득세법 제81조의11①1가</td></tr>
+      <tr><td><strong>간이지급명세서 제출 불성실</strong></td><td>지급금액 × 0.25% (기한 후 1개월 이내 제출 0.125%)</td><td>소득세법 제81조의11①1나</td></tr>
+      <tr><td><strong>일용근로소득 지급명세서</strong></td><td>지급금액 × 0.25% (기한 후 1개월 이내 제출 0.125%)</td><td>소득세법 제81조의11①1가 단서</td></tr>
+      <tr><td><strong>사업장현황신고 (의료업·수의업·약국)</strong></td><td>신고하지 않거나 미달 신고한 수입금액 × 0.5%</td><td>소득세법 제81조의3·시행령 제147조의2</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <ul class="privacy-list">
+    <li>납부지연가산세는 법정납부기한 다음 날부터 납부(고지)일 전날까지의 일수로 계산합니다. 2027.1.1. 이후 법정납부기한이 도래하고 납부고지 전에 자진납부하는 경우에는 납부일까지의 일수를 산입합니다(국세기본법 제47조의4, 2026.12.22. 개정 법률 제22143호).</li>
+    <li>납부고지를 받은 뒤 지정납부기한까지 내지 않으면 미납세액의 3%와 지정납부기한 다음 날부터 납부일 전날까지 경과한 개월 수 × 0.67%/월이 더해지고, 독촉 등기우편 비용이 붙습니다(2026.7.1. 시행).</li>
+    <li>무신고가산세와 납부지연가산세는 함께 부과됩니다. 과소신고가산세(10%)와 납부지연가산세도 함께 부과됩니다.</li>
+    <li>이 계산은 가산세 규모를 가늠하기 위한 참고용이며, 실제 부과액은 관할 세무서·지자체 결정에 따릅니다.</li>
+  </ul>
+
+  <h2>1차 출처 대조표 20행 — 법령·서류 기준 (2026-12-28 확인)</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>구분</th><th>내용</th><th>근거</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1. 기한의 특례 (토·일·공휴일 연장)</strong></td><td>신고·납부 기한이 토요일·일요일, 「공휴일·대체공휴일」, 노동절이면 그 다음 날이 기한</td><td>국세기본법 제5조①</td></tr>
+      <tr><td><strong>2. 종합소득세 확정신고</strong></td><td>과세기간 다음 연도 5월 1일부터 5월 31일까지</td><td>소득세법 제70조①</td></tr>
+      <tr><td><strong>3. 성실신고확인</strong></td><td>성실신고확인대상사업자는 5월 1일부터 6월 30일까지 신고·납부(성실신고확인서 첨부)</td><td>소득세법 제70조의2①·②</td></tr>
+      <tr><td><strong>4. 종합소득세 중간예납</strong></td><td>1.1~6.30을 중간예납기간으로 중간예납기준액의 1/2을 11월 30일까지 납부(11.1~15 고지서 발급)</td><td>소득세법 제65조①</td></tr>
+      <tr><td><strong>5. 종합소득세 분납</strong></td><td>납부할 세액이 1천만원을 초과하면 납부기한이 지난 후 2개월 이내 분납(2천만원 이하: 1천만원 초과분, 초과: 50% 이하)</td><td>소득세법 제77조·시행령 제140조</td></tr>
+      <tr><td><strong>6. 개인지방소득세</strong></td><td>종합소득세 확정신고를 하는 경우 그 신고기한까지 지자체에 확정신고·납부(별도 신고 필요)</td><td>지방세법 제95조①</td></tr>
+      <tr><td><strong>7. 부가가치세 예정신고</strong></td><td>예정신고기간(1.1~3.31 · 7.1~9.30)이 끝난 후 25일 이내 신고·납부</td><td>부가가치세법 제48조①</td></tr>
+      <tr><td><strong>8. 부가가치세 확정신고</strong></td><td>과세기간(1.1~6.30 · 7.1~12.31)이 끝난 후 25일 이내 신고·납부</td><td>부가가치세법 제49조①</td></tr>
+      <tr><td><strong>9. 간이과세 예정부과·확정신고</strong></td><td>예정부과기간(1.1~6.30) 종료 후 25일 이내 예정부과, 과세기간 종료 후 25일 이내 확정신고</td><td>부가가치세법 제66조①·제67조①</td></tr>
+      <tr><td><strong>10. 사업장현황신고</strong></td><td>면세사업자 등은 과세기간 다음 연도 2월 10일까지 사업장 현황을 신고</td><td>소득세법 제78조①</td></tr>
+      <tr><td><strong>11. 원천세 (매월)</strong></td><td>원천징수한 소득세를 징수일이 속하는 달의 다음 달 10일까지 납부</td><td>소득세법 제128조①</td></tr>
+      <tr><td><strong>12. 원천세 (반기별)</strong></td><td>직전 연도 상시고용인원 20명 이하(금융·보험업 제외) 등 승인 사업자는 반기 마지막 달의 다음 달 10일까지(1.10·7.10)</td><td>소득세법 제128조②·시행령 제186조</td></tr>
+      <tr><td><strong>13. 지급명세서</strong></td><td>다음 연도 2월 말일(사업·근로·퇴직·종교인소득·봉사료는 3월 10일, 일용근로소득은 다음 달 말일)</td><td>소득세법 제164조①</td></tr>
+      <tr><td><strong>14. 간이지급명세서</strong></td><td>지급일이 속하는 달의 다음 달 말일까지 제출. 근로소득(상용)은 2027.1.1.부터 매월 제출(2026년까지는 반기 다음 달 말일)</td><td>소득세법 제164조의3①</td></tr>
+      <tr><td><strong>15. 2027년 근로소득 간이지급명세서 특례</strong></td><td>2027.1.1.~12.31.(반기납부자는 2028.12.31.) 지급분을 반기 기한까지 제출하면 미제출·지연 가산세 면제</td><td>소득세법 제81조의11③1</td></tr>
+      <tr><td><strong>16. 지급명세서 등 제출 불성실 가산세</strong></td><td>지급명세서 미제출 1%(기한 후 3개월 내 0.5%), 간이·일용 지급명세서 미제출 0.25%(기한 후 1개월 내 0.125%)</td><td>소득세법 제81조의11①1</td></tr>
+      <tr><td><strong>17. 무신고·과소신고·납부지연 가산세</strong></td><td>무신고 20%(부정 40%), 과소신고 10%(부정 40%), 납부지연 1일 10만분의 22(0.022%)</td><td>국세기본법 제47조의2~제47조의4·시행령 제27조의4①</td></tr>
+      <tr><td><strong>18. 법인세·법인지방소득세</strong></td><td>사업연도 종료일이 속하는 달 말일부터 3개월(성실신고확인 4개월) · 지방소득세 4개월(성실신고 5개월)</td><td>법인세법 제60조①·지방세법 제103조의23①</td></tr>
+      <tr><td><strong>19. 법인세 중간예납</strong></td><td>중간예납기간(사업연도 개시일~6개월)이 지난 날부터 2개월 이내(12월 결산 8.31)</td><td>법인세법 제63조③</td></tr>
+      <tr><td><strong>20. 사업장현황신고 불성실 가산세</strong></td><td>의료업·수의업·약국이 신고하지 않거나 미달 신고한 수입금액의 0.5%</td><td>소득세법 제81조의3·시행령 제147조의2</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small" style="color:var(--muted)">법령은 바뀔 수 있고, 실제 신고 요건·면제·연장은 사업장 상황과 관할 세무서 판단에 따라 달라집니다. 이 표는 2026-12-28 기준 참고용이며 세무·법률 자문이 아닙니다.</p>
+
+  <h2>신고·납부 체크리스트 20항목 — 신고 전 준비 5 · 부가가치세 4 · 원천세·지급명세서 5 · 납부·마무리 6</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>단계</th><th>항목</th><th>확인할 것</th></tr></thead>
+    <tbody>
+      <tr><td><strong>신고 전 준비</strong></td><td>홈택스·손택스 로그인 수단(간편인증·공동인증서) 확인</td><td>신고 시작 전에 미리 로그인해 두면 당일 지연을 줄입니다.</td></tr>
+      <tr><td><strong>신고 전 준비</strong></td><td>국세청 안내문·모두채움 대상 여부 확인</td><td>안내문은 카카오톡·전자문서·우편으로 옵니다.</td></tr>
+      <tr><td><strong>신고 전 준비</strong></td><td>세무대리인 신고 대리 범위·자료 전달 일정 확인</td><td>대리 신고라도 납부·지방소득세는 직접 확인합니다.</td></tr>
+      <tr><td><strong>신고 전 준비</strong></td><td>세금계산서·현금영수증·카드매출전표 등 증빙 정리</td><td>업종별 수입금액·경비 증빙을 월별로 모읍니다.</td></tr>
+      <tr><td><strong>신고 전 준비</strong></td><td>장부 마감(복식부기·간편장부) 및 재무제표·합계잔액시산표 준비</td><td>복식부기의무자는 재무상태표·손익계산서·조정계산서가 필요합니다.</td></tr>
+      <tr><td><strong>부가가치세</strong></td><td>매출·매입처별 세금계산서 합계표 제출 확인</td><td>확정신고·예정신고와 함께 홈택스로 제출합니다.</td></tr>
+      <tr><td><strong>부가가치세</strong></td><td>예정고지서(4.25·10.25) 납부 또는 예정신고 선택 확인</td><td>개인사업자·법인은 직전 과세기간 납부세액의 50%가 고지됩니다(50만원 미만 제외).</td></tr>
+      <tr><td><strong>부가가치세</strong></td><td>전자세금계산서 발급분 다음 달 10일까지 전송 확인</td><td>발급·전송 기한을 놓치면 가산세가 붙습니다.</td></tr>
+      <tr><td><strong>부가가치세</strong></td><td>간이과세자 매입세액 공제(세금계산서·신용카드매출전표) 확인</td><td>공급대가의 0.5% 공제, 예정부과기한까지 신고한 경우 등.</td></tr>
+      <tr><td><strong>원천세·지급명세서</strong></td><td>원천세 이행상황 신고서 작성·납부 (매월 10일 / 반기 1.10·7.10)</td><td>퇴직소득·상여 처분 등 일부 소득은 반기납부 대상에서 빠집니다.</td></tr>
+      <tr><td><strong>원천세·지급명세서</strong></td><td>간이지급명세서(근로) 2027년 1월 지급분부터 매월 제출 확인</td><td>2027년 지급분은 반기 기한까지 내도 가산세가 면제됩니다(제81조의11③1).</td></tr>
+      <tr><td><strong>원천세·지급명세서</strong></td><td>간이지급명세서(사업·기타) 매월 제출 확인</td><td>지급일이 속하는 달의 다음 달 말일까지. 매월 내면 연간 지급명세서로 봅니다.</td></tr>
+      <tr><td><strong>원천세·지급명세서</strong></td><td>연간 지급명세서 제출 확인 (근로·사업 3.10, 이자·배당·기타 2월 말)</td><td>제출 기한이 지나면 지급금액의 1% 가산세.</td></tr>
+      <tr><td><strong>원천세·지급명세서</strong></td><td>일용근로소득 지급명세서·근로내용확인신고서 확인</td><td>지급일 속하는 달의 다음 달 말일까지.</td></tr>
+      <tr><td><strong>납부·마무리</strong></td><td>종합소득세 신고 후 개인지방소득세(위택스) 별도 신고 확인</td><td>종합소득세를 내도 지방소득세를 신고하지 않으면 무신고가산세가 부과됩니다.</td></tr>
+      <tr><td><strong>납부·마무리</strong></td><td>성실신고확인서(대상자) 확인·첨부</td><td>성실신고확인 대상자는 5.1~6.30에 신고합니다.</td></tr>
+      <tr><td><strong>납부·마무리</strong></td><td>납부세액 1천만원 초과 시 분납(2개월 이내) 대상 확인</td><td>소득세 제77조, 법인세 1천만원 초과 1개월(중소기업 2개월).</td></tr>
+      <tr><td><strong>납부·마무리</strong></td><td>납부 후 납부확인서·신고서 접수증 보관</td><td>홈택스·위택스에서 PDF로 내려받아 둡니다.</td></tr>
+      <tr><td><strong>납부·마무리</strong></td><td>환급금·경정청구(법정신고기한 후 5년) 일정 확인</td><td>경정청구는 법정신고기한 후 5년 이내에 할 수 있습니다.</td></tr>
+      <tr><td><strong>납부·마무리</strong></td><td>사업용 계좌·사업용 신용카드 사용내역 점검</td><td>매출·매입 누락과 공제 증빙 누락을 줄입니다.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>D-day 배지 기준 — 7 · 14 · 30일 설정</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>남은 일수</th><th>툴바 배지 색</th><th>표시</th></tr></thead>
+    <tbody>
+      <tr><td>D-DAY</td><td>코랄 #e4572e</td><td>D-DAY</td></tr>
+      <tr><td>D-1 ~ D-7 (7일 이내)</td><td>앰버 #f0be46</td><td>D-N · 임박</td></tr>
+      <tr><td>D-8 ~ 배지 기간 (14·30일 설정 시)</td><td>오렌지 #e98a3c</td><td>D-N · 기간 이내</td></tr>
+      <tr><td>배지 기간 밖 · 예정된 기한 없음</td><td>배지 없음</td><td>—</td></tr>
+      <tr><td>기한이 지난 미처리 일정</td><td>빨강 #c2384a</td><td>D+N</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small" style="color:var(--muted)">툴바 배지는 아직 처리하지 않은(예정) 기한 가운데 오늘 이후 가장 가까운 일정 하나를 보여 줍니다. 배지 기간은 설정 탭에서 7·14·30일 중 고르고, 기한이 지난 미처리 일정이 있으면 빨강 D+n으로 보여 줍니다.</p>
+
+  <h2>예시 숫자 (검증된 값, 가상의 샘플)</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>사례</th><th>계산</th><th class="num">결과</th></tr></thead>
+    <tbody>
+      <tr><td>① 원천세 2026년 12월분 (개인사업자 · 매월)</td><td>법정 2027-01-10(일) → 익일 연장</td><td class="num"><strong>2027-01-11 · D-14</strong></td></tr>
+      <tr><td>② 부가세 2026년 2기 확정</td><td>법정 2027-01-25</td><td class="num"><strong>2027-01-25 · D-28</strong></td></tr>
+      <tr><td>③ 간이지급명세서(근로) 2026년 하반기</td><td>법정 2027-01-31(일) → 익일</td><td class="num"><strong>2027-02-01 · D-35</strong></td></tr>
+      <tr><td>④ 간이지급명세서(근로) 2027년 1월 지급분</td><td>법정 2027-02-28(일) → 3/1 삼일절 → 3/2</td><td class="num"><strong>2027-03-02 · D-64</strong></td></tr>
+      <tr><td>⑤ 지급명세서(근로·사업) 2026년 귀속</td><td>법정 2027-03-10</td><td class="num"><strong>2027-03-10 · D-72</strong></td></tr>
+      <tr><td>⑥ 부가세 2027년 1기 예정 (일반과세)</td><td>법정 2027-04-25(일) → 익일</td><td class="num"><strong>2027-04-26 · D-119</strong></td></tr>
+      <tr><td>⑦ 종합소득세·개인지방소득세 2026년 귀속</td><td>법정 2027-05-31</td><td class="num"><strong>2027-05-31 · D-154</strong></td></tr>
+      <tr><td>⑧ 성실신고확인 (성실신고확인 대상)</td><td>법정 2027-06-30</td><td class="num"><strong>2027-06-30 · D-184</strong></td></tr>
+      <tr><td>⑨ 원천세 2027년 9월분</td><td>법정 2027-10-10(일) → 10/11 대체공휴일 → 10/12</td><td class="num"><strong>2027-10-12 · D-288</strong></td></tr>
+      <tr><td>⑩ 법인지방소득세 2028년 (법인 · 12월 결산)</td><td>법정 2028-04-30(일) → 5/1 노동절 → 5/2 부처님오신날 → 5/3</td><td class="num"><strong>2028-05-03</strong></td></tr>
+      <tr><td>⑪ 납부지연가산세 10,000,000원 · 2027-01-25 → 2027-02-10</td><td>16일 × 0.022% = 35,200원</td><td class="num"><strong>35,200원</strong></td></tr>
+      <tr><td>⑫ 무신고가산세 10,000,000원 · 2027-05-31 → 2027-06-15</td><td>20% 2,000,000원 + 지연 15일 33,000원</td><td class="num"><strong>2,033,000원</strong></td></tr>
+      <tr><td>⑬ 지급명세서 5,000,000원 · 2027-03-10 → 2027-04-30 (3개월 내)</td><td>0.5% = 25,000원 (3개월 초과 시 1% = 50,000원)</td><td class="num"><strong>25,000원</strong></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small" style="color:var(--muted)">확장의 일정·가산세 엔진과 독립 파이썬 모델이 같은 값을 냅니다. 확인일 2026-12-28. D-day는 기준일 2026-12-28 기준입니다.</p>
+
+  <h2>설치 방법 (2분)</h2>
+  <ol class="steps" id="install">
+    <li>Gumroad에서 ZIP을 내려받아 압축을 풀면 <code class="f">korean-tax-filing-dday-tracker</code> 폴더가 나옵니다.</li>
+    <li>크롬(엣지·브레이브·웨일 포함) 주소창에 <code class="f">chrome://extensions</code>를 입력합니다.</li>
+    <li>오른쪽 위 <strong>개발자 모드</strong>를 켭니다.</li>
+    <li><strong>압축해제된 확장 프로그램을 로드</strong>(Load unpacked)를 누르고 <code class="f">manifest.json</code>이 들어 있는 <code class="f">korean-tax-filing-dday-tracker</code> 폴더를 고릅니다.</li>
+    <li>툴바 퍼즐 아이콘에서 압정을 눌러 고정한 뒤 아이콘을 클릭합니다. <strong>D-day 대시보드</strong>의 <strong>예시 데이터</strong>로 가상의 샘플(일정 66건 · 체크 7항목)을 불러와 기능을 바로 확인할 수 있습니다.</li>
+  </ol>
+
+  <h2>개인정보·보안</h2>
+  <ul class="privacy-list">
+    <li><strong>권한 storage 하나</strong> — host 권한·tabs·콘텐츠 스크립트·쿠키·북마크·파일 접근이 없습니다.</li>
+    <li><strong>외부 네트워크 요청 0건</strong> — 어떤 데이터도 업로드·동기화하지 않습니다. 주소·서버·계정이 없습니다. 허브 링크 5종은 클릭할 때만 새 탭에서 열립니다.</li>
+    <li><strong>저장 위치</strong> — 이 브라우저의 <code class="f">chrome.storage.local</code>(키 <code class="f">korean-tax-filing-dday-tracker-v1</code>)에만 저장됩니다. 사업자 유형(프로필), 일정 처리일·납부액·메모, 사용자 지정 일정, 체크 기록, 메모만 저장합니다.</li>
+    <li><strong>식별번호</strong> — 사업자등록번호·주민등록번호·계좌 비밀번호·카드번호는 요구하지 않습니다. 메모와 제목 칸은 사용자가 직접 적는 글입니다.</li>
+    <li><strong>툴바 배지</strong> — 백그라운드 서비스 워커가 같은 로컬 저장소만 읽어 가장 가까운 미처리 기한을 아이콘에 표시합니다(D-DAY 코랄 · 7일 이내 앰버 · 기간 이내 오렌지 · 지난 미처리 D+n 빨강).</li>
+    <li><strong>삭제</strong> — 설정·백업 탭의 <strong>전체 지우기</strong>(두 번 누르면 적용). 확장을 삭제하면 저장된 데이터도 함께 사라집니다.</li>
+  </ul>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="faq">
+    <details><summary>D-day는 어떻게 계산되나요?</summary><p>확장은 오늘 날짜(기기 시간 기준)와 법정 기한을 국세기본법 제5조①에 따라 조정한 '적용기한'의 차이를 일 단위로 계산합니다. 미래는 D-N, 당일은 D-DAY, 지난 날짜는 D+N(지남)으로 표시합니다. 기준일 2026-12-28에 개인사업자(일반과세) 프리셋이면 다음 기한은 원천세 2026년 12월분 2027-01-11(D-14), 부가세 2026년 2기 확정 2027-01-25(D-28), 간이지급명세서(근로) 2026년 하반기 2027-02-01(D-35), 원천세 2027년 1월분 2027-02-10(D-44) 순입니다. 대시보드의 '다가오는 기한' 목록에는 60일 이내 일정과 지난 미처리 일정이 함께 나옵니다.</p></details>
+    <details><summary>기한이 토요일·일요일·공휴일이면 어떻게 되나요?</summary><p>국세기본법 제5조①은 신고·신청·청구·서류 제출·납부 기한이 ① 토요일·일요일 ② 「공휴일·대체공휴일」에 관한 법률에 따른 공휴일·대체공휴일 ③ 노동절(5월 1일)이면 그 다음 날을 기한으로 합니다. 확장은 우주항공청 2026·2027년 월력요항(2027년 6월 29일 발표)과 한국천문연구원 2028년 달력자료(잠정)의 공휴일 목록으로 이 규칙을 자동으로 적용합니다. 예: 2027-01-10(일) → 2027-01-11, 2027-02-28(일) → 03-01 삼일절 → 2027-03-02, 2027-04-25(일) → 2027-04-26, 2027-07-10(토) → 2027-07-12, 2027-10-10(일) → 10-11 대체공휴일(한글날) → 2027-10-12, 2028-04-30(일) → 05-01 노동절 → 05-02 부처님오신날 → 2028-05-03.</p></details>
+    <details><summary>종합소득세 확정신고와 성실신고확인 기한은?</summary><p>소득세법 제70조①은 종합소득이 있는 거주자의 종합소득세를 다음 연도 5월 1일부터 5월 31일까지 신고·납부하도록 합니다. 성실신고확인대상사업자(제70조의2①)는 5월 1일부터 6월 30일까지 세무대리인의 성실신고확인서를 첨부해 신고합니다. 개인지방소득세(지방세법 제95조①)도 같은 기한에 별도로 신고·납부합니다. 확장은 2026년 귀속이면 2027-05-31, 성실신고는 2027-06-30으로 일정을 만들고 6월 30일 성실신고확인 기한을 따로 표시합니다.</p></details>
+    <details><summary>종합소득세 중간예납은 무엇인가요?</summary><p>소득세법 제65조①은 1월 1일부터 6월 30일까지의 영업소득·기타소득 등에 대해 11월 1일부터 11월 15일까지 고지한 중간예납세액을 11월 30일까지 납부하도록 합니다. 직전 연도 납부세액이 일정 금액 이하이거나 휴업·사업 부진 등의 경우에는 빠지며, 납부세액이 1천만 원을 초과하면 2개월 이내에 분납할 수 있습니다(제77조). 토글로 중간예납 대상 여부를 끄고 켤 수 있습니다.</p></details>
+    <details><summary>부가가치세 예정·확정신고 기한은 과세유형마다 어떻게 다른가요?</summary><p>일반과세자는 예정신고기간 종료 후 25일 이내(4.25·10.25, 부가가치세법 제48조①)와 과세기간 종료 후 25일 이내(1.25·7.25, 제49조①)에 신고합니다. 다만 1기 예정(4월)과 2기 예정(10월)은 직전 과세기간 납부세액이 30만 원 이상이면 예정고지 대상이라 고지서로 납부합니다. 간이과세자는 예정부과기간 종료 후 25일(7.25, 제66조①)에 예정부과고지서로 내고, 과세기간 종료 후 25일(다음 해 1.25, 제67조①)에 확정신고합니다. 면세사업자는 부가가치세 신고 대신 다음 연도 2월 10일까지 사업장현황신고(소득세법 제78조①)를 합니다.</p></details>
+    <details><summary>원천세 신고·납부는 언제 하나요?</summary><p>소득세법 제128조①은 원천징수한 원천세를 매월 다음 달 10일까지 신고·납부하도록 합니다. 제128조②·시행령 제186조에 따라 직전 연도 상시고용 인원 20명 이하(금융·보험업 영위 사업자 제외) 등으로 승인받은 반기별 납부자는 1월 10일과 7월 10일에 납부합니다. 확장은 원천세 납부 주기를 '매월 / 반기별 / 없음' 중 고르게 하고, 매월 10일이 토·일·공휴일이면 익일로 조정합니다(예: 2027-01-10(일) → 2027-01-11, 2027-10-10(일) → 2027-10-12).</p></details>
+    <details><summary>지급명세서와 간이지급명세서 기한은? — 2027년에 바뀌는 점</summary><p>소득세법 제164조①의 연간 지급명세서는 다음 연도 2월 말(이자·배당·기타소득 등) 또는 3월 10일(근로·퇴직·사업·종교인·봉사료)까지 제출합니다. 일용근로소득 지급명세서는 다음 달 말일까지입니다. 제164조의3①의 간이지급명세서(근로·사업·기타·일용)는 지급일이 속하는 달의 다음 달 말일이 기한입니다. 근로소득(상용) 간이지급명세서는 2026년 지급분까지 반기 제출이었으나 2027년 1월 1일부터 매월 제출해야 합니다. 그래서 2026년 하반기분은 2027-02-01(1월 31일 일요일 연장), 2027년 1월 지급분은 2027-03-02(2월 28일 일요일 → 3월 1일 삼일절 → 3월 2일)이 첫 매월 기한입니다. 2027년 지급분은 반기 기한까지 제출하면 미제출·지연 가산세가 면제됩니다(제81조의11③1, 반기납부자는 2028-12-31까지).</p></details>
+    <details><summary>법인세와 법인지방소득세 기한은?</summary><p>법인세법 제60조①은 사업연도 종료일이 속하는 달의 말일부터 3개월 이내(성실신고확인 법인은 4개월)에 신고·납부하도록 합니다. 12월 결산이면 3월 31일(성실신고 4월 30일)입니다. 중간예납은 사업연도 개시일부터 6개월간의 영업연도 말일(6월 30일)부터 2개월 이내인 8월 31일까지이며(제63조③), 1천만 원을 초과하면 중소기업은 2개월, 그 밖은 1개월 이내 분납할 수 있습니다(제64조②). 법인지방소득세는 법인세 신고기한까지(4월 30일, 성실신고 5월 31일)이며 2028년은 4월 30일이 일요일이고 5월 1일 노동절·5월 2일 부처님오신날이어서 5월 3일로 연장됩니다.</p></details>
+    <details><summary>개인지방소득세는 언제 내나요?</summary><p>지방세법 제95조①은 종합소득세·양도소득세·연금소득세 과세표준을 신고한 거주자가 지방자치단체에 같은 기한까지 개인지방소득세를 신고·납부하도록 합니다. 종합소득세와 같은 5월 1일~5월 31일(성실신고 6월 30일)이며 위택스에서 별도로 신고합니다. 납부세액이 100만 원을 초과하면 2개월 이내에 분납할 수 있습니다. 개인지방소득세에는 종합소득세와 달리 중간예납 제도가 없습니다.</p></details>
+    <details><summary>가산세율은 얼마나 되나요?</summary><p>국세기본법 제47조의2의 무신고가산세는 무신고납부세액의 20%(부정행위 40%, 역외거래 60%), 제47조의3의 과소신고가산세는 10%(부정행위 40%)입니다. 제47조의4의 납부지연가산세는 미납세액 × 1일 10만분의 22(0.022%) × 경과일수이고(시행령 제27조의4①), 2026년 12월 22일 개정 법률 제22143호로 2027년 1월 1일 이후 도래하는 기한을 고지 전에 자진납부하면 납부일까지의 일수를 산입합니다. 지급명세서 미제출 가산세는 1%(기한 후 3개월 내 0.5%), 간이·일용 지급명세서는 0.25%(1개월 내 0.125%), 사업장현황신고(의료·수의·약국)는 0.5%입니다.</p></details>
+    <details><summary>가산세 간이 계산은 어떻게 동작하나요?</summary><p>기한·법령·가산세 탭의 간이 계산기에 금액·법정납부기한·납부(제출)일·유형을 넣으면 경과일수, 신고 관련 가산세, 납부지연가산세, 합계를 보여 줍니다. 예: 10,000,000원을 법정기한 2027-01-25(부가세 2기 확정)에서 2027-02-10에 납부하면 경과일수 16일 × 0.022% = 35,200원입니다. 같은 10,000,000원을 2027-05-31 기한인 종합소득세로 2027-06-15에 무신고 납부하면 무신고가산세 20% 2,000,000원 + 납부지연 15일 33,000원 = 2,033,000원입니다. 지급명세서는 기한 후 3개월 내 0.5%, 간이·일용은 1개월 내 0.125%로 계산합니다.</p></details>
+    <details><summary>사업자 유형 프리셋 6종은 어떤 일정을 만드나요?</summary><p>① 개인사업자 · 일반과세 · 직원 있음 — 2027년 32건(2027~2028년 64건): 부가세 4회, 종합소득세·개인지방소득세·중간예납, 원천세 매월 12회, 지급명세서(근로) 1회, 간이지급명세서(근로) 매월 12회. ② 프리랜서 · 간이과세 · 직원 없음 — 2027년 5건: 부가세 2회(1.25·7.25), 종합소득세·개인지방소득세·중간예납. ③ 성실신고확인 대상 개인사업자 — 2027년 45건: 종합소득세·개인지방소득세가 6월 30일로 옮겨지고 성실신고확인 기한이 추가되며 사업소득 간이지급명세서가 붙습니다. ④ 법인(12월 결산) — 2027년 44건: 법인세 3.31·중간예납 8.31·법인지방소득세 4.30, 종합소득세 없음. ⑤ 면세사업자 — 2027년 42건: 사업장현황신고 2.10, 부가세 없음, 기타소득 지급명세서(2월 말) 포함. ⑥ 인력·대행 사업자 — 2027년 57건: 지급명세서 5종(근로·사업·기타·일용·이자·배당)의 간이·연간 지급명세서를 모두 만듭니다.</p></details>
+    <details><summary>툴바 배지는 어떻게 동작하나요?</summary><p>백그라운드 서비스 워커가 같은 로컬 저장소만 읽어, 아직 처리하지 않은(예정) 기한 가운데 오늘 이후 가장 가까운 일정 하나를 아이콘에 표시합니다. D-DAY는 코랄 #e4572e, D-1~D-7은 앰버 #f0be46, D-8~배지 기간(설정 탭의 7·14·30일)은 오렌지 #e98a3c입니다. 배지 기간 안에 없으면 배지는 비어 있고, 기한이 지난 미처리 일정이 있으면 빨강 #c2384a로 D+n을 보여 줍니다. 완료·제외한 일정은 배지에서 빠집니다.</p></details>
+    <details><summary>완료·제외 처리와 납부 기록은 어떻게 남기나요?</summary><p>일정 목록의 [완료]를 누르면 처리일(기본 오늘)·납부액(원)·메모를 적는 창이 열리고, 저장하면 상태가 '완료'로 바뀌며 납부 기록 표에 쌓입니다. [제외]는 이번 연도에 해당하지 않는 일정을 건너뛰는 표시이고, [되돌리기]로 언제든 지울 수 있습니다. 처리 기록은 일정 ID별로 보관되므로 프로필을 바꿔 일정을 다시 계산해도 같은 ID의 일정에는 그대로 이어집니다. 세무서 제출 서류·상담 예약처럼 법정 기한이 아닌 할 일은 사용자 지정 일정으로 직접 추가합니다.</p></details>
+    <details><summary>CSV·JSON 백업은 어떻게 하나요?</summary><p>설정·백업 탭에서 일정 12열을 EUC-KR(CP949 · 한국 엑셀용)과 UTF-8 BOM 두 가지 인코딩으로 CSV 다운로드하고, CSV 가져오기(두 인코딩 자동 판별, 한국어/영어 헤더)와 JSON 백업·복원을 할 수 있습니다. 12열은 ID·세목·항목·대상기간·법정기한·적용기한·기한조정·상태·처리일·납부액(원)·메모·근거법령입니다. 사용자 지정 일정(custom:)은 새로 추가되고, 이 브라우저에 없는 일정 ID는 건너뜁니다.</p></details>
+    <details><summary>개인정보는 어떻게 보호되나요?</summary><p>요청 권한은 storage 하나뿐이고 host 권한·tabs·콘텐츠 스크립트·쿠키·북마크·파일 접근이 없습니다. 외부 네트워크 요청은 0건이며 계정·서버·광고·분석이 없습니다. 사업자 유형(프로필), 일정 처리일·납부액·메모, 사용자 지정 일정, 체크 기록, 메모만 이 브라우저의 chrome.storage.local(키 korean-tax-filing-dday-tracker-v1)에 저장됩니다. 사업자등록번호·주민등록번호·계좌 비밀번호는 받지 않습니다. 설정 탭의 '전체 지우기'를 두 번 누르거나 확장을 삭제하면 저장된 데이터도 함께 사라집니다.</p></details>
+    <details><summary>무료 계산기와 무엇이 다른가요? — 그리고 이 확장은 세무 자문인가요?</summary><p>허브의 무료 「종합소득세 계산기」·「부가가치세·간이과세 계산기」·「프리랜서 3.3% 종합소득세 환급 계산기」는 세액을 계산하는 페이지이고, 이 크롬 확장은 사업자 유형에 맞는 2027~2028년 신고·납부 기한을 자동으로 만들어 D-day·툴바 배지·체크리스트·가산세 간이 계산·CSV/JSON 백업까지 한 곳에서 챙기는 확장프로그램($5)입니다. 세액 계산은 무료 계산기를 그대로 쓰시면 됩니다. 이 확장은 참고용 일정 관리 보조 도구이며 세무·법률 자문이 아닙니다. 실제 신고·납부 기한과 세액은 국세청(홈택스·손택스)·지방자치단체(위택스) 안내와 법령 원문으로 확인하세요.</p></details>
+    <details><summary>어떤 1차 출처를 확인했나요?</summary><p>국가법령정보센터(law.go.kr)에서 국세기본법(제5조①·제47조의2~제47조의4, 2026.10.2. 시행 법률 제21987호와 2026.12.22. 개정 법률 제22143호), 소득세법(2027.1.1. 시행 법률 제22151호 — 제65조·제70조·제70조의2·제77조·제78조·제128조·제164조·제164조의3·제81조의11), 부가가치세법(제48조·제49조·제66조·제67조, 법률 제22149호), 법인세법(제60조·제63조·제64조), 지방세법(제95조·제103조의23)을 확인했고, 공휴일은 우주항공청 월력요항과 한국천문연구원 달력자료를 대조했습니다. 확인일은 2026-12-28입니다.</p></details>
+  </div>
+
+  <h2>함께 보면 좋은 것</h2>
+  <div class="rel">
+    <a href="/comprehensive-income-tax-calculator/"><strong>2026~2027 종합소득세 계산기 (무료 웹도구)</strong><span>소득·경비·공제·세액공제로 내 종합소득세와 지방소득세를 계산합니다.</span></a>
+    <a href="/vat-simple-tax-calculator/"><strong>부가세·간이과세 계산기 (무료 웹도구)</strong><span>1월 25일 신고 — 간이과세자 납부세액·0.5% 공제·과세유형 전환 기준.</span></a>
+    <a href="/freelancer-tax-refund-calculator/"><strong>프리랜서 3.3% 종합소득세 환급 계산기 (무료 웹도구)</strong><span>원천징수 3.3%만 떼인 프리랜서가 5월 신고에서 얼마를 돌려받는지 확인.</span></a>
+    <a href="/guide-may-tax-filing.html"><strong>5월 종합소득세 신고 안내 가이드</strong><span>신고 대상·기한·경비율·가산세를 글로 정리한 안내.</span></a>
+    <a href="/sme-tax-reduction-calculator/"><strong>중소기업 세액감면 계산기 (무료 웹도구)</strong><span>창업·중소기업 감면율과 공제 한도를 계산합니다.</span></a>
+    <a href="/freelancer-tax-reserve-extension/"><strong>프리랜서 3.3% 세금 예비금 트래커 확장 ($5)</strong><span>3.3% 원천징수에서 낼 세금을 따로 쌓아 두는 자매 확장프로그램.</span></a>
+    <a href="/yearend-checklist-extension/"><strong>연말정산 체크리스트 확장 ($5)</strong><span>근로자 연말정산 공제 항목을 챙기는 자매 확장프로그램.</span></a>
+    <a href="https://kmong.com/gig/915895" target="_blank" rel="noopener"><strong>2026 자동화 가계부 월말결산 엑셀 템플릿 (크몽 19,000원)</strong><span>이 사이트 운영자가 직접 제작·판매하는 자체 상품(제휴 링크 아님).</span></a>
+  </div>
+  <p class="small" style="color:var(--muted)">위 크몽 상품과 다른 확장프로그램·계산기·검로드 링크는 이 사이트 운영자가 직접 제작·판매하는 자체 상품이며 제휴 링크가 아닙니다.</p>
+
+  <h2>함께 많이 찾는 책</h2>
+  <div class="books">
+    <a class="book-card" href="https://link.coupang.com/a/jwNBtv7N12" target="_blank" rel="noopener sponsored">
+      <span class="tag">세금·절세</span>
+      <h3>종합소득세·절세 안내 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>사업소득·프리랜서 세금과 절세 방법을 공부할 때 참고할 책을 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+    <a class="book-card" href="https://link.coupang.com/a/jwFhJ48H1O" target="_blank" rel="noopener sponsored">
+      <span class="tag">장부·부가세</span>
+      <h3>부가가치세·사업자 장부 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>부가세 신고와 간편장부 기장을 준비할 때 참고할 책을 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+  </div>
+  <p class="affiliate-disclosure">
+    이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    위 링크는 특정 상품이 아닌 쿠팡 검색 결과로 연결되며, 가격·재고·배송 조건은 쿠팡에서 확인하세요.
+  </p>
+
+  <section class="tool-grid" style="margin-top:18px">
+    <div class="tool-card">
+      <span class="tagline">v1.0.0 · 2026-12-28</span>
+      <h3>이 버전에서 확인한 것</h3>
+      <p>실제 크로미움에 확장을 로드해 팝업 자동 검사 189개 항목 + ZIP 패키지 24개 항목을 통과했습니다.
+      일정 엔진은 독립 파이썬 모델과 프리셋 6종 × 2026~2028년 477건의 일정 ID·세목·법정기한·적용기한을 전부 대조했고,
+      토·일·공휴일·대체공휴일·노동절·윤년 경계 20일, 배지 7/14/30일 경계 15건, 가산세 12건(무신고·과소·지연·지급명세서·간이·일용·사업장현황·부정행위),
+      CSV 왕복·JSON 복원·EUC-KR 인코딩을 실제 팝업에서 확인했습니다.</p>
+      <p class="meta">외부 요청 0건, 콘솔 오류 0건, 780px 가로 넘침 0건, 저장 후 새로고침 유지까지 확인했습니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">만든 방식</span>
+      <h3>100% 자체 제작</h3>
+      <p>화면·일정 엔진·공휴일 표·가산세 계산기·체크리스트·CSV 변환기·EUC-KR 변환기·아이콘·커버를 모두 직접 만들었습니다. 외부 이미지·아이콘 세트·타사 코드·생성형 AI 이미지나 음원을 쓰지 않았습니다.</p>
+      <p class="meta">수록된 예시 일정·금액·날짜는 기능을 보여 주기 위한 가상의 샘플이며 실제 신고·납부 기준이 아닙니다.</p>
+    </div>
+  </section>
+
+  <div class="ad-slot">광고 영역 (하단)</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><strong>희철리서치랩</strong> · 생활·재테크 계산기와 직접 만든 디지털 상품</p>
+    <p><a href="/">홈</a> · <a href="/about.html">소개</a> · <a href="/privacy.html">개인정보처리방침</a> · <a href="https://bunkerfree2.gumroad.com/l/korean-tax-filing-dday-tracker-extension" target="_blank" rel="noopener">Gumroad 상품 페이지</a></p>
+    <p class="small">종합소득세·부가세·원천세·지급명세서 신고·납부 D-day 트래커 v1.0.0 · 2026-12-28 · 참고용 일정 관리 보조 도구 · 세무·법률 자문 아님</p>
+  </div>
+</footer>
+
+</body>
+</html>
