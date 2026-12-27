@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>해외직구 관부가세·목록통관 $150/$200·합산과세 D-day 트래커 — 크롬 확장프로그램 (무료반품·통관·배송 D-day · 면세 한도·자가사용 경고 · 관부가세 모의 계산 · 툴바 D-day 배지)</title>
+  <meta name="description" content="해외직구 주문의 무료반품·통관·배송 D-day를 추적하고, 미국 발송 목록통관 $200·그 외 $150 면세 한도, 자가사용 기준(영양제 6병·향수 60mL·주류 1병/1L), 같은 날 같은 공급자·같은 B/L·AWB 합산과세 경고, 관부가세 모의 계산(관세·부가세·주세·개별소비세·교육세·FTA), 통관 체크리스트 18항목, 1차 출처 법령표 16행, 툴바 D-day 배지, 한국어/영어, EUC-KR·UTF-8 CSV 18열, JSON 백업을 제공합니다. 권한 storage 하나, 외부 네트워크 0건. 참고용 모의 기록·계산 보조 도구이며 세무·관세·법률 자문이 아닙니다." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/overseas-customs-dday-tracker-extension/" />
+  <meta property="og:title" content="해외직구 관부가세·목록통관 $150/$200·합산과세 D-day 트래커 — 크롬 확장프로그램" />
+  <meta property="og:description" content="무료반품·통관·배송 D-day · 면세 한도 $150/$200 · 자가사용 6병·60mL·1병/1L · 같은 날 같은 판매처 합산과세 경고 · 관부가세 모의 계산 · 체크리스트 18항목 · 툴바 D-day 배지. 100% 로컬, 권한 storage 하나." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freebunker93-lab.github.io/overseas-customs-dday-tracker-extension/" />
+  <meta property="og:image" content="https://freebunker93-lab.github.io/overseas-customs-dday-tracker-extension/img/cover-1280x720.png" />
+  <meta property="og:site_name" content="희철리서치랩 생활·재테크 계산기" />
+  <link rel="icon" href="/overseas-customs-dday-tracker-extension/img/icon128.png" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6977259248859342" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "해외직구 관부가세·목록통관 $150/$200·합산과세 D-day 트래커 (Overseas Customs & $150/$200 Tax D-Day Tracker)",
+  "url": "https://freebunker93-lab.github.io/overseas-customs-dday-tracker-extension/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Chrome, Edge, Brave, Whale (Chromium)",
+  "softwareVersion": "1.0.0",
+  "inLanguage": [
+    "ko",
+    "en"
+  ],
+  "description": "해외직구 주문의 무료반품·통관·배송 D-day를 추적하고, 미국 발송 목록통관 $200·그 외 $150 면세 한도, 자가사용 기준(영양제 6병·향수 60mL·주류 1병/1L), 같은 날 같은 공급자·같은 B/L·AWB 합산과세 경고, 관부가세 모의 계산(관세·부가세·주세·개별소비세·교육세·FTA), 통관 체크리스트 18항목, 1차 출처 법령표 16행, 툴바 D-day 배지, 한국어/영어, EUC-KR·UTF-8 CSV 18열, JSON 백업을 제공합니다. 권한 storage 하나, 외부 네트워크 0건. 참고용 모의 기록·계산 보조 도구이며 세무·관세·법률 자문이 아닙니다.",
+  "featureList": "관세법 제94조·시행규칙 제45조②1호(150달러·자가사용), 한미 FTA 제7.7조·FTA 관세특례법 시행규칙 제29조(미국 발송 200달러), 특송물품 고시(관세청고시 제2025-69호) 별표 1 목록통관 배제, 수입통관 고시(관세청고시 제2025-66호) 별표 11 자가사용 인정기준·제68조 합산과세(2022.11.17 개정), 관세법 제18조 과세환율·제30조 과세가격·제50조 세율, 부가가치세법 제29조②·제27조·제30조, 개별소비세법 제1조②·제8조, 주세법 제8조, 교육세법 제5조, 국고금 관리법 제47조, 관세법 시행령 제37조(징수 최저한 1만원)",
+  "offers": {
+    "@type": "Offer",
+    "price": "5",
+    "priceCurrency": "USD",
+    "url": "https://bunkerfree2.gumroad.com/l/overseas-customs-dday-tracker-extension"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "희철리서치랩"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "D-day는 어떻게 계산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "확장은 오늘 날짜(기기 시간 기준)와 주문에 적어 둔 무료반품 마감일·통관 예정일·배송 예정일의 차이를 일 단위로 계산합니다. 미래는 D-N, 당일은 D-DAY, 지난 날짜는 D+N(지남)으로 표시합니다. 예: 기준일 2026-12-27에 배송 예정 2026-12-27 → D-DAY, 통관 예정 2026-12-28 → D-1, 무료반품 마감 2026-12-29 → D-2, 통관 예정 2026-12-26 → D+1. 대시보드의 '다가오는 일정' 목록에는 30일 이내 일정과 지난 일정이 날짜순으로 나오고, 주문 목록의 각 행에는 진행 중인 주문의 가장 가까운 일정 하나가 D-day로 표시됩니다. 수령 완료·반품 완료한 주문은 D-day 계산에서 빠집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "5개 탭은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "① 주문·D-day 대시보드 — 진행 중 주문·물품가격 합계·면세 예상·확인 필요 카드, 다가오는 일정(무료반품·통관·배송 D-day), 합산과세 자동 경고, 주문별 면세 한도 사용률 게이지. ② 주문 목록 — 주문 등록·수정·삭제, 빠른 추가 칩 8종, 다음 단계 진행(배송 시작 → 통관 시작 → 수령 완료), 검색·발송국·품목·상태·판정 필터와 정렬. ③ 관부가세·면세 계산기 — 무료 웹도구 44호와 같은 엔진으로 관세·부가세·주세·개별소비세·교육세·FTA를 모의 계산. ④ 체크리스트·법령 — 18항목 체크리스트, 1차 출처 법령표 16행, 품목별 관세율·자가사용 기준표. ⑤ 설정·백업 — EUC-KR·UTF-8 BOM CSV 18열, CSV 가져오기, JSON 백업·복원, 2단계 전체 지우기, 배지 기간(7·14·30일), 한국어/영어."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "주문 등록에는 무엇을 넣나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "상품명(필수), 판매처·공급자(필수 · 같은 이름을 그대로 적으면 같은 날짜 기준 합산과세 검토 묶음으로 묶입니다), 주문일(필수), 물품가격(USD · 필수), 발송국(미국/미국 외), 품목 14종, 수량, 향수 1개당 용량(mL), 주류 1병 용량(L), 운송장·B/L·AWB 번호, 무료반품 마감일, 통관 예정일, 배송 예정일, 상태(주문 완료·국제 배송 중·통관 중·수령 완료·반품 완료), 메모입니다. 카드번호·계정 비밀번호·주민등록번호는 받지 않습니다. 물품가격은 상품대금에 발송국 내 세금·내륙 배송비를 더한 금액(국제 배송비 제외)입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "면세 한도 $150과 $200은 어떻게 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "관세법 제94조 제4호·시행규칙 제45조 제2항 제1호는 물품가격이 미화 150달러 이하이고 자가사용으로 인정되는 물품의 관세를 면제합니다. 다만 미국에서 발송되는 특송물품은 한미 FTA 제7.7조와 FTA 관세특례법 시행령 제35조·시행규칙 제29조에 따라 미화 200달러 이하까지 면세·수입신고 생략입니다. 여기서 물품가격은 상품대금에 발송국 안에서 발생하는 세금·내륙운임·보험료를 더한 금액이고, 우리나라로 오는 국제운송비·보험료는 제외합니다. 확장은 발송국과 목록통관 배제 여부로 한도를 자동으로 정하고, 주문별 사용률 게이지로 한도까지 얼마나 남았는지 보여 줍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "목록통관 배제 품목은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "특송물품 수입통관 사무처리에 관한 고시(관세청고시 제2025-69호) 별표 1은 ① 의약품 ② 한약재 ③ 야생동물 관련 제품 ④ 농림축수산물 등 검역대상물품 ⑤ 건강기능식품 ⑥ 지식재산권 위반 의심물품 ⑦ 식품류·주류·담배류 ⑧ 화장품(기능성화장품, 태반함유화장품, 스테로이드제 함유화장품 및 성분미상 등 유해화장품에 한함) ⑨ 적재화물목록 정정 물품 ⑩ 통관목록 기재가 부정확한 물품 ⑪ 일부 방송통신기자재 ⑫ 그 밖에 세관장이 목록통관이 타당하지 않다고 인정하는 물품을 정합니다. 일반 화장품과 일반 향수는 이 배제 목록에 들지 않아 목록통관이 가능합니다. 미국 발송이어도 배제 품목이면 $150 기준으로 내려가고, 확장은 배제 품목을 고르면 이 경고를 자동으로 띄웁니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "자가사용 인정기준(수량·용량)은 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "수입통관 사무처리에 관한 고시(관세청고시 제2025-66호) 제67조·별표 11은 건강기능식품 총 6병, 의약품 총 6병(6병 초과 시 의약품 용법상 3개월 복용량), 주류 1병(1L 이하), 향수 60mL, 궐련 200개비, 농림축수산물 각 5kg 등을 자가사용 인정기준으로 정합니다. 향수는 60mg·2oz처럼 단위가 다르면 mL로 환산해 60mL 이하면 인정합니다. 이 기준을 넘으면 가격과 관계없이 전체 과세가격에 세금이 붙고 요건확인 대상이 됩니다. 예시 데이터의 미국 발송 영양제 8병 $142와 향수 100mL $88은 각각 6병·60mL를 넘어 '자가사용 기준 초과'로 표시됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "합산과세는 언제 적용되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "수입통관 사무처리에 관한 고시 제68조는 ① 하나의 선하증권(B/L)이나 항공화물운송장(AWB)으로 반입된 과세대상물품을 면세범위 내로 분할해 수입통관하는 경우 ② 같은 해외공급자로부터 같은 날짜에 구매한 과세대상물품을 면세범위 내로 분할 반입해 수입통관하는 경우에 물품가격을 합산해 면세 한도를 넘으면 합산과세한다고 정합니다. 2022년 11월 17일 개정(관세청고시 제2022-55호)으로 '입항일이 같은 물품'을 합산하던 기준이 삭제되어, 입항일이 같아도 구매처가 다르거나 다른 날짜에 구매했다면 합산과세 대상에서 제외됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "합산과세 경고는 어떻게 자동으로 뜨나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "확장은 진행 중인 주문(주문 완료·국제 배송 중·통관 중)을 두 가지로 묶어 봅니다. ① 같은 판매처 이름 + 같은 주문일 ② 같은 운송장·B/L·AWB 번호. 묶음 안의 물품가격 합계가 한도(모두 미국 발송이고 배제 품목이 없으면 $200, 아니면 $150)를 넘으면 '합산과세 위험'으로 빨간 경고를 띄우고 초과 금액을 보여 줍니다. 판매처 이름은 대소문자·공백을 정리해 비교하므로 'Amazon US'와 'amazon  us'도 같은 판매처로 묶입니다. 예시 데이터에서는 같은 날 같은 판매처인 Amazon US 두 건($120 + $95 = $215 > $200)이 '초과 $15'로 경고됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "예상 세액은 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "무료 「2026~2027 해외직구 관부가세 계산기」(웹도구 44호)와 같은 엔진을 씁니다. 물품가격(상품가 + 현지 판매세 + 현지 배송비)을 관세법 제18조 과세환율로 원화 환산(1원 미만 절사)하고, 국제 배송비(또는 과세운임)를 더해 과세가격을 구합니다. 관세 = 과세가격 × 세율(10원 미만 절사), 부가가치세 = (과세가격 + 관세 + 개별소비세·교육세 + 주세·교육세) × 10%, 고급가방·고급시계는 1개당 200만원 초과분에 개별소비세 20% + 교육세 30%, 주류는 와인 주세 30%·교육세 10%, 위스키 주세 72%·교육세 30%입니다. 면세 한도·자가사용 기준을 넘으면 전체 과세가격에 과세되고, 세액이 1만원 미만이면 징수 최저한(관세법 시행령 제37조) 안내를 띄웁니다. 예: 미국 신발 $230 + 배송 $20 → 과세가격 334,619원 · 관세 43,500원 + 부가세 37,810원 = 81,310원."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "과세환율은 어떻게 정해지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "관세법 제18조는 수입신고를 한 날이 속하는 주의 전주 기준환율 또는 재정환율을 평균해 관세청장이 정한 율로 외국통화를 환산하도록 합니다. 관세청은 매주 일요일부터 토요일까지 적용되는 주간 과세환율을 고시합니다. 확장의 기본값은 2026년 12월 27일부터 2027년 1월 2일까지 적용되는 관세청 주간 과세환율로, 미국 달러 1,338.48원, 유로 1,430.50원, 영국 파운드 1,709.75원, 중국 위안 199.46원, 일본 엔 8.2757원(100엔 827.57원)입니다. 계산기 탭에서 통화를 고르면 기본 환율이 채워지고, 실제 통관 주의 환율로 직접 바꿀 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "주류는 면세라는데 왜 세금이 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "주류는 목록통관 배제 품목이라 가격과 관계없이 일반수입신고 대상이고, 물품가격 150달러 이하이면서 1병·1L 이하이면 관세와 부가가치세만 면제되며 주세와 교육세는 과세됩니다. 주세는 관세 과세가격에 관세를 더한 금액에 매기고(주세법 시행령 제5조 제2항), 와인(과실주)은 주세 30%·교육세 10%, 위스키(증류주류)는 주세 72%·교육세 30%입니다(주세법 제8조, 교육세법 제5조). 예를 들어 미국 발송 위스키 150달러(0.75L 1병)는 관세·부가세 0원이지만 주세 144,550원과 교육세 43,360원, 합계 187,910원을 냅니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "통관 방식(목록통관·간이수입신고·일반수입신고)은 어떻게 나뉘나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "특송물품 수입통관 사무처리에 관한 고시 제9조·제10조에 따라 150달러(미국 발송 200달러) 이하는 목록통관, 그 초과부터 2,000달러 이하는 간이수입신고, 2,000달러 초과이거나 목록통관 배제 품목이면 일반수입신고입니다. 면세 한도를 넘으면 총과세가격 전체에 과세됩니다. 확장의 계산기 결과 배지에 지금 조건의 통관 방식이 자동으로 표시됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "10원 미만 절사와 1만원 미만 징수 최저한이란?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "국고금 관리법 제47조 제1항에 따라 세목별 10원 미만 끝수는 계산하지 않고, 과세표준은 1원 미만을 절사합니다(같은 조 제2항). 관세법 시행령 제37조는 세관장이 징수하지 않는 금액을 1만원으로 정해, 세액이 1만원 미만이면 징수되지 않을 수 있습니다. 확장의 계산기는 세목별로 10원 미만을 절사해 합산하고 세액이 1만원 미만이면 이 안내를 띄웁니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "예시 데이터는 어떤 값인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "예시 데이터(가상)는 기준일 2026-12-27에 주문 12건 — 그중 진행 중 9건(주문 완료 1·국제 배송 중 3·통관 중 3 등), 수령 완료 2건, 반품 완료 1건 — 입니다. 진행 중 물품가격 합계 $823, 면세 예상 4건, 확인 필요 5건입니다. 확인 필요 5건은 합산과세 위험 2건(Amazon US 두 건 $120 + $95 = $215 > $200, 초과 $15) · 면세 한도 초과 1건(Zalando EU 가방 $171 > $150) · 자가사용 기준 초과 2건(영양제 8병, 향수 100mL)입니다. 다가오는 일정은 D-DAY 1건(Aluminum Laptop Stand 배송 예정 2026-12-27), D-1 2건, D-2 3건 등 27건(30일 이내)에 지남 1건(통관 예정 2026-12-26)이고, 툴바 배지는 D-DAY(코랄)입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "툴바 배지는 어떻게 동작하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "백그라운드 서비스 워커가 같은 로컬 저장소만 읽어, 진행 중인 주문의 무료반품 마감·통관 예정·배송 예정 가운데 가장 가까운 일정까지 남은 일수를 아이콘에 표시합니다. D-DAY는 코랄 #e4572e, D-1~7은 앰버 #f0be46, D-8~배지 기간(설정 탭에서 7·14·30일)은 오렌지 #e98a3c입니다. 배지 기간 밖이거나 예정된 일정이 없으면 배지는 비어 있고, 날짜가 지난 일정은 배지가 아니라 대시보드의 '지남'으로 보여 줍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "CSV·JSON 백업은 어떻게 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "설정·백업 탭에서 주문 18열을 EUC-KR(CP949 · 한국 엑셀용)과 UTF-8 BOM 두 가지 인코딩으로 CSV 다운로드하고, CSV 가져오기(두 인코딩 자동 판별, 한국어/영어 헤더, 앞의 15열 입력값만 반영)와 JSON 백업·복원을 할 수 있습니다. 18열은 상품명·판매처·주문일·물품가격(USD)·발송국·품목·수량·향수 용량(mL)·주류 용량(L)·운송장·B/L·AWB·무료반품 마감·통관 예정일·배송 예정일·상태·메모·면세 한도(USD)·예상 판정·합산과세 위험입니다. 마지막 3열은 내보내기 전용 참고 값입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "개인정보는 어떻게 보호되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "요청 권한은 storage 하나뿐이고 host 권한·tabs·콘텐츠 스크립트·쿠키·북마크·파일 접근이 없습니다. 외부 네트워크 요청은 0건이며 계정·서버·광고·분석이 없습니다. 상품명·판매처·주문일·물품가격(USD)·운송장·날짜·체크 기록만 이 브라우저의 chrome.storage.local(키 overseas-customs-tracker-v1)에 저장됩니다. 카드번호·계정 비밀번호·주민등록번호는 받지 않습니다. 설정 탭의 '전체 지우기'를 두 번 누르거나 확장을 삭제하면 저장된 데이터도 함께 사라집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "무료 웹도구 44호 계산기와 무엇이 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "웹도구 44호 「해외직구 관부가세 계산기」는 한 번의 주문을 계산하는 무료 페이지이고, 이 크롬 확장은 여러 주문을 등록해 무료반품·통관·배송 D-day를 추적하고, 같은 날 같은 판매처·같은 운송장 합산과세와 자가사용 기준 초과를 자동으로 경고하며, 주문별 면세 한도 사용률과 18항목 체크리스트, 툴바 배지까지 한 곳에서 챙기는 확장프로그램($5)입니다. 관세·부가세 계산 공식과 1차 출처(16행)는 웹도구 44호와 같습니다. 두 도구는 서로 링크로 연결되어 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이 확장은 세무·관세 자문인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아닙니다. 이 확장은 참고용 모의 기록·계산 보조 도구이며 세무·관세·법률 자문이 아닙니다. 실제 세액은 통관 시점의 과세환율, 세관이 결정한 품목번호(HS)·세율, 운임·보험료, 세관의 세액심사, 자가사용 여부 판정에 따라 달라질 수 있습니다. 법령·고시는 2026-12-27 기준으로 확인했고 바뀔 수 있으니, 실제 신고는 관세청 유니패스·해외직구물품 예상세액 조회와 세관·관세사 안내를 확인하세요."
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+    .hero h1 { margin-bottom: 6px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 20px; }
+    .chips span { font-size: 13px; font-weight: 700; color: var(--text); background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 6px 13px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0 8px; }
+    .cta-row .small { font-size: 12.5px; color: var(--muted); }
+    .shot { margin: 0; }
+    .shot img { width: 100%; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 8px 24px rgba(16, 26, 60, .10); }
+    .shot.wide { margin: 18px 0 6px; }
+    .shot.wide img { max-width: 780px; }
+    .shot figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
+    .tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 700px) { .tool-grid { grid-template-columns: 1fr; } }
+    .tool-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px 17px; box-shadow: var(--shadow); }
+    .tool-card h3 { margin: 4px 0 8px; font-size: 16px; }
+    .tool-card p { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+    .tool-card .tagline { display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: .02em; color: #0a544d; background: #dff5f1; border-radius: 999px; padding: 3px 9px; }
+    .tool-card .meta { font-size: 12.5px; color: #7d879d; margin: 0; }
+    .steps { counter-reset: s; list-style: none; padding: 0; }
+    .steps li { counter-increment: s; position: relative; padding-left: 44px; margin-bottom: 14px; }
+    .steps li::before { content: counter(s); position: absolute; left: 0; top: -2px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: #e8edff; color: #1b2559; font-weight: 800; font-size: 13px; }
+    code.f { background: #f2f3f7; border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; font-size: 13px; }
+    table.calc { width: 100%; border-collapse: collapse; }
+    table.calc th, table.calc td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; font-size: 14px; vertical-align: top; }
+    table.calc th { color: var(--muted); font-size: 12.5px; }
+    table.calc td.num, table.calc th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .table-scroll { overflow-x: auto; }
+    .privacy-list { padding-left: 20px; }
+    .privacy-list li { font-size: 14.5px; }
+    .faq details { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 9px; }
+    .faq summary { cursor: pointer; font-weight: 800; font-size: 14.5px; }
+    .faq details p { margin: 9px 0 0; }
+    .rel { display: grid; gap: 10px; }
+    .rel a { display: block; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 13px 15px; }
+    .rel a strong { display: block; font-size: 14.8px; color: var(--primary); }
+    .rel a span { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+    pre.sample { background: #101a30; color: #dfe7ff; border-radius: 12px; padding: 14px 16px; font-size: 13px; overflow-x: auto; line-height: 1.55; }
+    pre.sample b { color: #6fe3c0; font-weight: 700; }
+    pre.sample i { color: #f2b73d; font-style: normal; }
+    main, p, li, td, th { word-break: keep-all; }
+    .ad-slot { margin: 18px 0; }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>희철리서치랩</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/overseas-customs-tax-calculator/">해외직구 관부가세 계산기</a>
+      <a href="/travel-prep-dday-tracker-extension/">여행 준비 D-day 확장</a>
+      <a href="/deposit-maturity-dday-tracker-extension/">예금 만기 D-day 확장</a>
+      <a href="/overseas-customs-dday-tracker-extension/" aria-current="page">해외직구 관부가세 D-day 확장</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">Chrome 확장프로그램 · v1.0.0 · Manifest V3 · $5</span>
+    <h1>해외직구 주문의 무료반품·통관·배송 D-day와 $150/$200 면세 한도, 합산과세를 한 화면에</h1>
+    <p class="lead">
+      해외직구 주문을 등록하면 <strong>무료반품 마감·통관 예정·배송 예정 D-day</strong>를 추적하고, <strong>미국 발송 목록통관 $200 · 그 외 $150</strong> 면세 한도와
+      <strong>자가사용 기준(영양제 6병 · 향수 60mL · 주류 1병/1L)</strong> 초과를 자동으로 경고합니다. <strong>같은 날 같은 판매처 · 같은 B/L·AWB</strong> 분할 주문은 자동으로 묶어
+      <strong>합산과세 위험</strong>을 띄우고, <strong>관부가세 모의 계산기</strong>(관세·부가세·주세·개별소비세·교육세·한미 FTA)와 <strong>통관 체크리스트 18항목</strong>,
+      <strong>1차 출처 법령표 16행</strong>, <strong>툴바 D-day 배지</strong>, <strong>한국어·영어</strong>, <strong>EUC-KR·UTF-8 BOM CSV 18열</strong>, <strong>JSON 백업</strong>까지 지원하는
+      <strong>해외직구 관부가세·목록통관 $150/$200·합산과세 D-day 트래커</strong>입니다.
+      요청 권한은 <strong>storage 하나</strong>, 네트워크 요청은 <strong>0건</strong>입니다.
+    </p>
+    <div class="chips">
+      <span>무료반품 · 통관 · 배송 D-day · 툴바 배지</span>
+      <span>면세 한도 $150 / $200 · 목록통관 배제 품목 경고</span>
+      <span>같은 날 같은 판매처 · 같은 B/L·AWB 합산과세 자동 경고</span>
+      <span>자가사용 기준 6병 · 60mL · 1병/1L 경고</span>
+      <span>관부가세 계산기 (관세·부가세·주세·개소세·교육세·FTA)</span>
+      <span>통관 체크리스트 18항목 · 법령표 16행</span>
+      <span>EUC-KR·UTF-8 CSV 18열 · JSON 백업 · 한국어·영어</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn" href="https://bunkerfree2.gumroad.com/l/overseas-customs-dday-tracker-extension" target="_blank" rel="noopener">Gumroad에서 내려받기 ($5)</a>
+      <a class="btn secondary" href="#install">설치 방법 보기</a>
+      <span class="small">ZIP 13파일 · 한국어/영어 UI · 설치 후 계정 로그인 없음 · 참고용 모의 기록·계산 보조 도구</span>
+    </div>
+  </section>
+
+  <div class="note" role="note">
+    <strong>참고용 모의 기록·계산 보조 도구이며 세무·관세·법률 자문이 아닙니다.</strong>
+    관세법 제94조·제18조·제30조·제50조, 관세법 시행규칙 제45조②1호·제4조의3, 한미 FTA 제7.7조·FTA 관세특례법 시행령 제35조·시행규칙 제29조,
+    특송물품 수입통관 사무처리에 관한 고시(관세청고시 제2025-69호) 별표 1, 수입통관 사무처리에 관한 고시(관세청고시 제2025-66호) 제67조·별표 11·제68조,
+    부가가치세법 제29조②·제27조·제30조, 개별소비세법 제1조②·제8조, 교육세법 제5조, 주세법 제7조·제8조, 국고금 관리법 제47조, 관세법 시행령 제37조를
+    2026-12-27 기준으로 확인해 반영했습니다. 실제 세액·면세 한도·통관 방식은 통관 시점의 관세청 고시와 세관 판정을 확인하세요. 확인일은 2026-12-27입니다.
+  </div>
+
+  <div class="ad-slot">광고 영역 (상단)</div>
+
+  <h2>화면 미리보기</h2>
+  <figure class="shot wide">
+    <img src="/overseas-customs-dday-tracker-extension/img/cover-1280x720.png" width="1280" height="720" alt="해외직구 관부가세·목록통관 $150/$200·합산과세 D-day 트래커 표지 — 진행 중 9건, 확인 필요 5건, D-DAY 배지" />
+    <figcaption><strong>표지</strong> — 다가오는 일정 D-DAY(배송 예정 2026-12-27) · 합산과세 $215 &gt; $200(Amazon US 같은 날) · 확인 필요 5건 · 면세 예상 4건 · 기준일 2026-12-27</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/overseas-customs-dday-tracker-extension/img/popup-dashboard.png" width="780" height="600" loading="lazy" alt="주문·D-day 대시보드 — 진행 중 9건($823), 면세 예상 4건, 확인 필요 5건, 다가오는 일정 27건, 툴바 배지 D-DAY" />
+    <figcaption><strong>① 주문·D-day 대시보드</strong> — 진행 중 주문·물품가격 합계·면세 예상·확인 필요 카드, 다가오는 일정(무료반품·통관·배송 D-day), 경고, 주문별 면세 한도 게이지.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/overseas-customs-dday-tracker-extension/img/popup-combine.png" width="780" height="600" loading="lazy" alt="합산과세 자동 경고 — 같은 날 같은 판매처 Amazon US $120 + $95 = $215 &gt; $200 (초과 $15)" />
+    <figcaption><strong>② 합산과세 자동 경고</strong> — 같은 날 같은 판매처·같은 B/L·AWB 묶음을 자동으로 찾아 합산 한도 초과를 경고합니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/overseas-customs-dday-tracker-extension/img/popup-gauges.png" width="780" height="600" loading="lazy" alt="주문별 면세 한도 사용률 게이지 — $150 / $200 기준" />
+    <figcaption><strong>③ 주문별 한도 사용률</strong> — 진행 중 주문마다 물품가격/면세 한도 사용률 막대와 판정을 보여 줍니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/overseas-customs-dday-tracker-extension/img/popup-order-form.png" width="780" height="600" loading="lazy" alt="주문 등록 양식 — 빠른 추가 칩 8종, 상품명·판매처·주문일·물품가격(USD)·발송국·품목·수량·향수 mL·주류 L·운송장·날짜·상태·메모" />
+    <figcaption><strong>④ 주문 등록</strong> — 빠른 추가 칩으로 자주 쓰는 조건을 채우고 상품명·판매처만 적으면 됩니다. 같은 판매처·주문일과 같은 운송장은 합산과세 묶음으로 자동 경고합니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/overseas-customs-dday-tracker-extension/img/popup-orders.png" width="780" height="600" loading="lazy" alt="주문 목록 — 12건, 판정 태그(합산과세 위험·면세 한도 초과·자가사용 기준 초과·면세 예상), 다음 D-day, 필터·정렬" />
+    <figcaption><strong>⑤ 주문 목록</strong> — 검색·발송국·품목·상태·판정 필터와 정렬, 다음 단계 진행(배송 시작 → 통관 시작 → 수령 완료), 수정·삭제를 제공합니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/overseas-customs-dday-tracker-extension/img/popup-calc.png" width="780" height="600" loading="lazy" alt="관부가세·면세 계산기 입력 — 발송국·시나리오·품목 14종·통화 6종·과세환율·상품가·현지 세금·배송비·수량·향수 mL·주류 L, 프리셋 8종" />
+    <figcaption><strong>⑥ 관부가세·면세 계산기</strong> — 무료 웹도구 44호와 같은 엔진 — 목록통관 배제 체크, 과세운임, 합산과세 검토, 한미 FTA 협정세율을 입력합니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/overseas-customs-dday-tracker-extension/img/popup-calc-result.png" width="780" height="600" loading="lazy" alt="계산 결과 — 미국 신발 $230 + 배송 $20 → 관세 43,500 + 부가세 37,810 = 81,310원, 계산 흐름 표, FTA 비교" />
+    <figcaption><strong>⑦ 계산 결과·흐름 표</strong> — 결과 히어로·배지 4종·경고·계산 흐름 표(물품가격·운송비·과세가격·관세·부가세·합계)와 한미 FTA 절감 비교.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/overseas-customs-dday-tracker-extension/img/popup-compare.png" width="780" height="600" loading="lazy" alt="품목별 세율·면세 한도 비교 표 13행 — 같은 조건에서 품목만 바꾼 관세 + 부가세" />
+    <figcaption><strong>⑧ 품목별 비교 표</strong> — 의류·신발 13%, 가방·시계·완구·가전·영양제 8%, 화장품·향수 6.5%, 노트북·도서 0%, 와인·위스키 복합세.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/overseas-customs-dday-tracker-extension/img/popup-checklist.png" width="780" height="600" loading="lazy" alt="해외직구 통관 체크리스트 — 주문 전 5 · 결제 직후 5 · 입항·통관 5 · 수령 후 3, 총 18항목(완료 날짜 저장)" />
+    <figcaption><strong>⑨ 통관 체크리스트 18항목</strong> — 목록통관 배제·면세 한도·합산과세·자가사용 기준·요건확인·반품 환급까지 순서대로 안내합니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/overseas-customs-dday-tracker-extension/img/popup-rules.png" width="780" height="600" loading="lazy" alt="1차 출처 법령표 16행 — 관세법 제94조·한미 FTA 제7.7조·특송물품 고시 별표 1·수입통관 고시 별표 11·제68조 등" />
+    <figcaption><strong>⑩ 1차 출처 법령표 16행</strong> — 관세법·시행규칙·FTA 특례법·관세청 고시·부가가치세법·개별소비세법·주세법·국고금 관리법 16행.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/overseas-customs-dday-tracker-extension/img/popup-rate.png" width="780" height="600" loading="lazy" alt="품목별 관세율·목록통관 배제·자가사용 기준표 13행 + 자가사용 인정기준 6행" />
+    <figcaption><strong>⑪ 품목별 관세율·자가사용 기준표</strong> — 품목별 관세율·목록통관 배제 여부·자가사용 기준·부가세율과 별표 11 자가사용 인정기준.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/overseas-customs-dday-tracker-extension/img/popup-settings.png" width="780" height="600" loading="lazy" alt="설정·백업 — EUC-KR·UTF-8 BOM CSV 18열 다운로드, CSV 가져오기, JSON 백업·복원, 2단계 전체 지우기, 배지 기간 7·14·30일" />
+    <figcaption><strong>⑫ 설정·백업</strong> — 두 인코딩 CSV 다운로드와 가져오기, JSON 백업·복원, 두 번 눌러 적용하는 전체 지우기, 배지 기간, 허브 링크.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/overseas-customs-dday-tracker-extension/img/popup-en.png" width="780" height="600" loading="lazy" alt="한국어·영어 전환 — 버튼 하나로 화면·표·CSV 헤더까지 영어로 바뀌고 선택 언어 저장" />
+    <figcaption><strong>⑬ 한국어·영어 전환</strong> — 버튼 하나로 화면·표·CSV 헤더까지 영어로 바뀌고, 선택한 언어는 다음에 열 때도 유지됩니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/overseas-customs-dday-tracker-extension/img/inside-1280x720.png" width="1280" height="720" loading="lazy" alt="한눈에 보기 — 주문·D-day 대시보드와 통관 체크리스트" />
+    <figcaption><strong>한눈에 보기</strong> — 예시 데이터로 주문·D-day 대시보드와 통관 체크리스트 화면을 나란히 봅니다.</figcaption>
+  </figure>
+
+  <h2>왜 만들었나 — 면세 한도·합산과세·자가사용 기준은 주문마다 달라지고, 놓치는 건 날짜와 한도입니다</h2>
+  <pre class="sample">예시 데이터 · 가상의 샘플 (기준일 2026-12-27)
+
+<b>다가오는 일정</b>  배송 예정 2026-12-27 → <i>D-DAY</i>  ·  통관 예정 2026-12-28 → <i>D-1</i> (2건)  ·  무료반품 마감 2026-12-29 → <i>D-2</i> (2건)
+<b>지남</b>         통관 예정 2026-12-26 → <i>D+1</i>  (Aluminum Laptop Stand · 배송 예정은 오늘)
+<b>합산과세</b>     Amazon US 같은 날 $120 + $95 = <b>$215</b> &gt; $200 → <i>초과 $15</i>  (수입통관 고시 제68조)
+<b>면세 초과</b>    Zalando EU 가방 $171 &gt; $150 → 관세율 8% 기준 과세
+<b>자가사용 초과</b>  미국 영양제 8병 $142 &gt; 6병 · 향수 100mL $88 &gt; 60mL → 전체 과세가격 과세
+<b>진행 중</b>      9건 · 물품가격 합계 <b>$823</b> · 면세 예상 4건 · 확인 필요 5건
+<b>툴바 배지</b>    <i>D-DAY</i>(코랄) · D-7 이내 9건 · 지남 1건
+
+날짜·경계 예
+  2026-12-27 − 2026-12-27 = <b>0일</b> (D-DAY) · 2026-12-29 − 2026-12-27 = <b>2일</b> (D-2) · 2026-12-26 − 2026-12-27 = <b>D+1</b>
+  배지: D-DAY 코랄 · D-1~7 앰버 · D-8~30(배지 기간 14·30일 설정 시) 오렌지 · 기간 밖이면 배지 없음
+  미국 의류 $120 = 160,617원 ≤ $200(267,696원) → 면세 0원 · 여유 107,079원
+  미국 신발 $230 + 배송 $20 = 과세가격 334,619원 → 관세 43,500 + 부가세 37,810 = <b>81,310원</b>
+</pre>
+
+  <h2>무엇을 할 수 있나</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>탭</th><th>기능</th><th>근거·기준</th></tr></thead>
+    <tbody>
+      <tr><td><strong>① 주문·D-day 대시보드</strong></td><td>진행 중 주문 · 물품가격 합계 · 면세 예상 · 확인 필요 카드, 다가오는 일정(무료반품 마감·통관 예정·배송 예정, 30일 이내·지남), 합산과세 자동 경고 목록, 주문별 면세 한도 사용률 게이지, 예시 데이터 버튼</td><td>수입통관 고시 제68조(합산과세) · 관세법 제94조·시행규칙 제45조②1호($150) · 한미 FTA 제7.7조($200)</td></tr>
+      <tr><td><strong>② 주문 목록</strong></td><td>상품명·판매처·주문일·물품가격(USD)·발송국(미국/미국 외)·품목 14종·수량·향수 1개당 mL·주류 1병 L·운송장(B/L·AWB)·무료반품 마감일·통관 예정일·배송 예정일·상태·메모 등록·수정·삭제, 빠른 추가 칩 8종, 다음 단계 진행(배송 시작 → 통관 시작 → 수령 완료), 검색·발송국·품목·상태·판정 필터와 정렬, 주문별 면세 한도 미니 게이지</td><td>물품가격 = 상품대금 + 발송국 내 세금·내륙운임(국제운임 제외) · 별표 11 자가사용 기준</td></tr>
+      <tr><td><strong>③ 관부가세·면세 계산기</strong></td><td>발송국 × 시나리오(일반/한미 FTA) × 품목 14종 × 통화 6종, 관세청 주간 고시 과세환율 기본값(직접 수정), 현지 판매세·현지 배송비·국제 배송비, 수량·향수 mL·주류 L, 목록통관 배제 체크(미국 발송이면 $150 자동 전환 경고), 과세운임(간이운임), 합산과세 검토, FTA 협정세율, 품목별 비교 표 13행, FTA 절감 비교, 배지 4종, 경고 문구, 계산 흐름 표, 프리셋 8종</td><td>관세법 제30조 과세가격·제50조 세율 · 부가가치세법 제29조②·제30조 · 개별소비세법 제1조②·제8조 · 주세법 제8조 · 국고금 관리법 제47조 · 관세법 시행령 제37조</td></tr>
+      <tr><td><strong>④ 체크리스트·법령</strong></td><td>주문 전 5 · 결제 직후 5 · 입항·통관 5 · 수령 후 3, 총 18항목 체크리스트(체크한 날짜 저장, 초기화), 1차 출처 법령표 16행, 품목별 관세율·목록통관 배제·자가사용 기준표 13행, 자가사용 인정기준(별표 11) 6행</td><td>관세청고시 제2025-69호 별표 1 · 제2025-66호 제67조·별표 11·제68조</td></tr>
+      <tr><td><strong>⑤ 설정·백업</strong></td><td>EUC-KR(CP949)·UTF-8 BOM CSV 18열 다운로드, CSV 가져오기(두 인코딩·한국어/영어 헤더 자동 판별), JSON 백업·복원, 2단계 전체 지우기, 툴바 배지 기간(7·14·30일), 한국어/English, 허브 링크 4종</td><td>18열 = 입력 15열 + 면세 한도(USD)·예상 판정·합산과세 위험(참고)</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>품목별 관세율·목록통관 배제·자가사용 기준표 (2026-12-27 확인)</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>품목</th><th class="num">관세율</th><th>목록통관 배제</th><th>자가사용 기준</th><th class="num">부가세</th></tr></thead>
+    <tbody>
+      <tr><td><strong>의류 (티셔츠·바지·니트·아우터)</strong></td><td class="num">13%</td><td>가능</td><td>—</td><td class="num">10%</td></tr>
+      <tr><td><strong>신발·운동화·구두</strong></td><td class="num">13%</td><td>가능</td><td>—</td><td class="num">10%</td></tr>
+      <tr><td><strong>가방·지갑 (핸드백·백팩·서류가방)</strong></td><td class="num">8%</td><td>가능</td><td>—</td><td class="num">10%</td></tr>
+      <tr><td><strong>노트북·태블릿·컴퓨터 주변기기</strong></td><td class="num">0%</td><td>가능</td><td>—</td><td class="num">10%</td></tr>
+      <tr><td><strong>가전제품 (TV·청소기·주방가전)</strong></td><td class="num">8%</td><td>가능</td><td>—</td><td class="num">10%</td></tr>
+      <tr><td><strong>일반 화장품 (스킨케어·색조)</strong></td><td class="num">6.5%</td><td>가능</td><td>—</td><td class="num">10%</td></tr>
+      <tr><td><strong>향수</strong></td><td class="num">6.5%</td><td>가능</td><td>60mL</td><td class="num">10%</td></tr>
+      <tr><td><strong>건강기능식품·영양제 (비타민 등)</strong></td><td class="num">8%</td><td>배제 (일반수입신고)</td><td>총 6병</td><td class="num">10%</td></tr>
+      <tr><td><strong>손목시계</strong></td><td class="num">8%</td><td>가능</td><td>—</td><td class="num">10%</td></tr>
+      <tr><td><strong>완구·레고·피규어</strong></td><td class="num">8%</td><td>가능</td><td>—</td><td class="num">10%</td></tr>
+      <tr><td><strong>도서 (종이책)</strong></td><td class="num">0%</td><td>가능</td><td>—</td><td class="num">0%</td></tr>
+      <tr><td><strong>와인 (과실주, 2204)</strong></td><td class="num">15%</td><td>배제 (일반수입신고)</td><td>1병 · 1L 이하</td><td class="num">10%</td></tr>
+      <tr><td><strong>위스키 (증류주류, 2208.30)</strong></td><td class="num">20%</td><td>배제 (일반수입신고)</td><td>1병 · 1L 이하</td><td class="num">10%</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>자가사용 인정기준 (별표 11)</th><th>면세 범위</th></tr></thead>
+    <tbody>
+      <tr><td><strong>건강기능식품</strong></td><td>총 6병</td></tr>
+      <tr><td><strong>의약품</strong></td><td>총 6병 (6병 초과 시 의약품 용법상 3개월 복용량)</td></tr>
+      <tr><td><strong>주류</strong></td><td>1병 · 1L 이하</td></tr>
+      <tr><td><strong>향수</strong></td><td>60mL (60mg·2oz처럼 단위가 다르면 mL로 환산)</td></tr>
+      <tr><td><strong>궐련</strong></td><td>200개비</td></tr>
+      <tr><td><strong>농림축수산물</strong></td><td>각 5kg</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small" style="color:var(--muted)">관세율은 기본세율·WTO 협정세율 중 낮은 대표값입니다(관세법 제50조). 같은 품목도 재질·용도·HS 10단위에 따라 달라질 수 있습니다. 일반 화장품·일반 향수는 목록통관 배제 품목이 아니며, 향수는 자가사용 기준 60mL를 넘으면 면세 대상에서 제외됩니다.</p>
+
+  <div class="ad-slot">광고 영역 (중단)</div>
+
+  <h2>관부가세·면세 기준 16행 — 1차 출처 대조 (2026-12-27 확인)</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>구분</th><th>기준</th><th>근거</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1. 소액물품 등의 면세 (소액물품 150달러)</strong></td><td>우리나라 거주자가 받는 소액물품으로서 재정경제부령으로 정하는 물품의 관세를 면제(관세법 제94조 제4호)</td><td>관세법 [시행 2026. 10. 2.] [법률 제21490호] 제94조</td></tr>
+      <tr><td><strong>2. 관세 면제 소액물품의 기준 (물품가격 150달러·자가사용)</strong></td><td>물품가격이 미화 150달러 이하의 물품으로서 자가사용 물품으로 인정되는 것. 반복·분할 수입은 관세청장 기준 제외. 물품가격 = 과세가격에서 국제운임·보험료(명백히 구분되는 경우)를 뺀 가격</td><td>관세법 시행규칙 [시행 2026. 7. 31.] [재정경제부령 제42호] 제45조 제2항 제1호</td></tr>
+      <tr><td><strong>3. 미국 발송 특송물품 200달러 면세·수입신고 생략</strong></td><td>한미 FTA 제7.7조(특송화물): 미화 200달러 이하 특송화물은 관세·세금 미부과. FTA 관세특례법 시행령 제35조·시행규칙 제29조의 금액은 미합중국 화폐 200달러(2026. 1. 2. 개정)</td><td>자유무역협정의 이행을 위한 관세법의 특례에 관한 법률 시행령 제35조·시행규칙 제29조, 한미 FTA 제7.7조</td></tr>
+      <tr><td><strong>4. 목록통관 배제대상물품 12개 호</strong></td><td>의약품, 한약재, 야생동물 관련 제품, 농림축수산물 등 검역대상물품, 건강기능식품, 지식재산권 위반 의심물품, 식품류·주류·담배류, 화장품(기능성화장품·태반함유·스테로이드제 함유·성분미상 등 유해화장품에 한함) 등</td><td>특송물품 수입통관 사무처리에 관한 고시 [관세청고시 제2025-69호, 2025. 12. 22.] 별표 1</td></tr>
+      <tr><td><strong>5. 통관 방식: 목록통관 · 간이수입신고 · 일반수입신고</strong></td><td>150달러(미국 200달러) 이하 목록통관, 150/200달러 초과~2,000달러 이하 간이수입신고, 2,000달러 초과 또는 배제 품목 일반수입신고. 면세 한도 초과 시 총과세가격 전체 과세</td><td>특송물품 수입통관 사무처리에 관한 고시 제9조·제10조, 관세청 특송물품 통관 안내</td></tr>
+      <tr><td><strong>6. 자가사용 인정기준 (수량·용량)</strong></td><td>건강기능식품 총6병, 의약품 총6병(초과 시 3개월 복용량), 주류 1병(1L 이하), 향수 60mL, 궐련 200개비, 농림축수산물 각 5kg 등. 면세범위를 넘으면 과세·요건확인</td><td>수입통관 사무처리에 관한 고시 [관세청고시 제2025-66호, 2025. 12. 17.] 제67조 및 별표 11</td></tr>
+      <tr><td><strong>7. 합산과세 기준 (2022. 11. 17. 개정)</strong></td><td>① 하나의 B/L·AWB로 반입된 과세대상물품을 면세범위 내로 분할 통관 ② 같은 해외공급자로부터 같은 날짜에 구매한 과세대상물품을 면세범위 내로 분할 반입. 입항일 동일 기준 삭제 → 입항일이 같아도 구매처·구매일이 다르면 제외</td><td>수입통관 사무처리에 관한 고시 제68조 (관세청고시 제2022-55호, 2022. 11. 17. 개정 / 현행 제2025-66호)</td></tr>
+      <tr><td><strong>8. 과세환율 (주간 고시)</strong></td><td>수입신고일이 속하는 주의 전주 기준환율·재정환율을 평균해 관세청장이 정한 율. 2026-12-27~2027-01-02 적용: USD 1,338.48 · EUR 1,430.50 · GBP 1,709.75 · CNY 199.46 · JPY 8.2757원</td><td>관세법 [시행 2026. 10. 2.] 제18조, 관세청(유니패스) 주간 과세환율 고시</td></tr>
+      <tr><td><strong>9. 과세가격과 운임의 가산 (과세운임)</strong></td><td>과세가격 = 실제 지급가격 + 수입항까지의 운임·보험료·운송관련비용. 운임을 알 수 없는 탁송품은 탁송품 과세운임표, 자가사용 물품으로 운임·보험료 제외 과세가격 20만원 이하는 선편소포우편물요금표 적용</td><td>관세법 제30조, 관세법 시행규칙 제4조의3 제1항 제4호·제2항 제7호·제3항</td></tr>
+      <tr><td><strong>10. 세율 적용 우선순위와 간이세율</strong></td><td>기본세율·잠정세율에 협정세율(WTO 양허세율 등)이 낮은 경우 우선 적용. 우편물 등은 간이세율(시행령 별표 2) 적용 가능 — 고급시계·고급가방 등은 별도 세율</td><td>관세법 [시행 2026. 10. 2.] 제50조, 관세법 시행령 [시행 2026. 12. 15.] 제96조 및 별표 2</td></tr>
+      <tr><td><strong>11. 수입재화 부가가치세 과세표준·세율 10%</strong></td><td>과세표준 = 관세의 과세가격 + 관세 + 개별소비세 + 주세 + 교육세 + 농어촌특별세 + 교통·에너지·환경세. 세율 10%</td><td>부가가치세법 [시행 2026. 1. 2.] [법률 제21065호] 제29조 제2항·제30조</td></tr>
+      <tr><td><strong>12. 수입재화 부가가치세 면세 (도서·소액물품)</strong></td><td>제2호 도서·신문·잡지, 제6호 거주자가 받는 소액물품으로서 관세가 면제되는 재화 등은 부가가치세 면제</td><td>부가가치세법 [시행 2026. 1. 2.] 제27조 제2호·제6호</td></tr>
+      <tr><td><strong>13. 고급가방·고급시계 개별소비세 20% (기준가격 200만원)와 교육세 30%</strong></td><td>고급가방·고급시계 등은 1개당 기준가격(200만원)을 초과하는 과세가격(관세 과세가격+관세−기준가격)에 20%. 개별소비세액의 30%가 교육세, 부가세 과세표준에 합산</td><td>개별소비세법 [시행 2026. 4. 24.] [법률 제21216호] 제1조 제2항 제2호·제8조, 시행령 제4조, 교육세법 [시행 2026. 1. 1.] [법률 제21210호] 제5조 제1항</td></tr>
+      <tr><td><strong>14. 주세율 — 과실주 30% · 증류주류 72%, 교육세 10% / 30%</strong></td><td>약주·과실주·청주 30%, 증류주류 72%. 수입 주류의 과세표준은 수입신고 가격(관세 과세가격+관세). 교육세는 주세액의 10%(과실주) 또는 30%(주세율 70% 초과 증류주류)</td><td>주세법 [시행 2025. 1. 1.] [법률 제20618호] 제7조·제8조 제1항, 주세법 시행령 제5조 제2항, 교육세법 제5조 제1항 제4호</td></tr>
+      <tr><td><strong>15. 국고금의 끝수 계산 (10원·1원 미만 절사)</strong></td><td>국고금 수입·지출의 10원 미만 끝수는 계산하지 않고, 국세 과세표준액 산정 시 1원 미만 끝수는 계산하지 않음</td><td>국고금 관리법 [시행 2026. 1. 2.] [법률 제21065호] 제47조 제1항·제2항</td></tr>
+      <tr><td><strong>16. 징수금액의 최저한 (1만원)</strong></td><td>세관장이 징수하지 아니하는 금액은 1만원 — 세액이 1만원 미만이면 징수하지 않을 수 있음</td><td>관세법 시행령 [시행 2026. 12. 15.] [대통령령 제36941호] 제37조 제1항</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small" style="color:var(--muted)">법령·고시는 바뀔 수 있고, 실제 세율·면세 한도·통관 방식은 품목번호(HS)·통관 시점·세관 판정에 따라 달라집니다. 이 표는 2026-12-27 기준 참고용이며 세무·관세·법률 자문이 아닙니다.</p>
+
+  <h2>통관 체크리스트 18항목 — 주문 전 5 · 결제 직후 5 · 입항·통관 5 · 수령 후 3</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>단계</th><th>항목</th><th>확인할 것</th></tr></thead>
+    <tbody>
+      <tr><td><strong>주문 전</strong></td><td>목록통관 배제 품목인지 확인</td><td>의약품·한약재·검역대상 농림축수산물·건강기능식품·식품류·주류·담배류·기능성화장품 등은 목록통관 배제 품목입니다(특송물품 고시 별표 1). 일반 화장품·일반 향수는 배제 품목이 아닙니다.</td></tr>
+      <tr><td><strong>주문 전</strong></td><td>면세 한도 확인 — 미국 발송 $200 · 그 외 $150</td><td>물품가격 = 상품대금 + 발송국 내 세금·내륙운임·보험료(국제송료·보험료는 제외). 미국 발송 특송물품은 $200 이하, 그 외는 $150 이하이면 관세·부가세가 면제됩니다. 목록통관 배제 품목은 미국 발송이라도 $150 기준입니다.</td></tr>
+      <tr><td><strong>주문 전</strong></td><td>합산과세 대상인지 확인 — 같은 날·같은 판매처 또는 같은 운송장</td><td>① 하나의 B/L·AWB로 반입된 분할 ② 같은 해외공급자로부터 같은 날짜에 구매한 분할은 물품가격을 합산해 한도를 넘으면 합산과세됩니다(수입통관 고시 제68조). 입항일이 같다는 기준은 2022.11.17 개정으로 삭제됐습니다.</td></tr>
+      <tr><td><strong>주문 전</strong></td><td>자가사용 수량·용량 확인 — 영양제 6병 · 향수 60mL · 주류 1병(1L)</td><td>건강기능식품·의약품은 총 6병, 향수는 60mL, 주류는 1병(1L 이하)까지가 자가사용 면세 범위입니다(별표 11). 넘으면 가격과 관계없이 전체 과세가격에 세금이 붙고 요건확인 대상이 됩니다.</td></tr>
+      <tr><td><strong>주문 전</strong></td><td>배송 방식·국제 배송비·관세 부담 조건(DDT/DDU) 확인</td><td>국제 배송비·보험료는 면세 한도(물품가격)에는 빠지지만, 과세될 때 과세가격에는 더해집니다(관세법 제30조). 판매처가 관세를 대신 내는 DDT인지, 수입자가 내는 DDU인지 확인하세요.</td></tr>
+      <tr><td><strong>결제 직후</strong></td><td>주문 내역·영수증(실제 지급가격) PDF 저장</td><td>세관은 실제 지급가격을 과세가격의 기준으로 봅니다. 통관 시 과세가격을 다투려면 주문 화면·결제 영수증을 그대로 보관하세요.</td></tr>
+      <tr><td><strong>결제 직후</strong></td><td>운송장 번호(B/L·AWB) 기록</td><td>같은 운송장으로 반입된 분할 주문은 합산과세 대상입니다. 트래커의 운송장 칸에 적으면 같은 운송장 주문을 자동으로 묶어 경고합니다.</td></tr>
+      <tr><td><strong>결제 직후</strong></td><td>주문일·판매처 기록 — 같은 날 같은 공급자 합산과세 확인</td><td>같은 판매처에서 같은 날 두 건 이상 주문했다면 합계가 $200(미국)·$150(그 외)을 넘지 않는지 확인하세요. 넘으면 작은 주문은 따로 받아도 합산과세될 수 있습니다.</td></tr>
+      <tr><td><strong>결제 직후</strong></td><td>무료반품 마감일 확인·저장</td><td>판매처의 반품 기한(보통 배송 완료 후 14~30일)과 왕복 배송비·관세 환급 조건을 확인해 트래커의 무료반품 마감일에 적어 두세요.</td></tr>
+      <tr><td><strong>결제 직후</strong></td><td>해외 결제 수수료·환율 확인</td><td>카드 해외결제 수수료와 환율은 물품가격이 아니라 실제 결제액에 영향을 주니, 과세가격은 상품대금 기준으로 판단하세요.</td></tr>
+      <tr><td><strong>입항·통관</strong></td><td>입항 알림·통관 안내 문자 확인</td><td>우체국·DHL·FedEx·UPS 등 운송사가 보내는 통관 안내(세액 통지, 물품 확인 요청)를 놓치지 마세요. 요건확인 서류를 요구받을 수 있습니다.</td></tr>
+      <tr><td><strong>입항·통관</strong></td><td>관세청 유니패스·모바일 관세청에서 통관 진행 상태 조회</td><td>운송장 번호로 목록통관·간이수입신고·일반수입신고 중 어떤 방식인지와 진행 상태를 확인합니다.</td></tr>
+      <tr><td><strong>입항·통관</strong></td><td>세액·과세가격 통지 확인</td><td>과세가격 = 물품가격 + 국제 배송비·보험료(관세법 제30조). 무료배송이면 과세운임표·선편소포우편물요금표의 운임이 붙을 수 있습니다(시행규칙 제4조의3).</td></tr>
+      <tr><td><strong>입항·통관</strong></td><td>10원 미만 절사·세액 1만원 미만 징수 최저한 확인</td><td>세목별 10원 미만은 절사하고(국고금 관리법 제47조①), 세액이 1만원 미만이면 징수하지 않을 수 있습니다(관세법 시행령 제37조).</td></tr>
+      <tr><td><strong>입항·통관</strong></td><td>목록통관 배제 품목이면 간이수입신고·요건확인 확인</td><td>$150/$200 초과~$2,000 이하는 간이수입신고, $2,000 초과 또는 배제 품목은 일반수입신고입니다. 건강기능식품·식품은 수입식품등 수입신고 등 요건확인이 필요할 수 있습니다.</td></tr>
+      <tr><td><strong>수령 후</strong></td><td>개봉 전 파손·오배송 사진 촬영 후 판매처 클레임</td><td>무료반품 기한 안에 클레임을 넣어야 환불·교환이 됩니다. 박스와 송장 라벨을 함께 찍어 두세요.</td></tr>
+      <tr><td><strong>수령 후</strong></td><td>반품 시 관세·부가세 환급 가능 여부 확인</td><td>반품·수입신고 수정·경정 청구로 환급받을 수 있는지 세관·관세사·판매처에 확인하세요. 수입신고 전 반송이면 세금이 부과되지 않습니다.</td></tr>
+      <tr><td><strong>수령 후</strong></td><td>이번 통관 결과를 기록해 다음 주문에 반영</td><td>과세·면세 결과와 실제 세액을 남겨 두면 다음 주문의 면세 한도·합산과세·자가사용 기준 판단에 도움이 됩니다.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>D-day 배지 기준 — 7 · 14 · 30일 설정</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>남은 일수</th><th>툴바 배지 색</th><th>표시</th></tr></thead>
+    <tbody>
+      <tr><td>D-DAY</td><td>코랄 #e4572e</td><td>D-DAY</td></tr>
+      <tr><td>D-7 ~ D-1 (7일 이내)</td><td>앰버 #f0be46</td><td>D-N · 임박</td></tr>
+      <tr><td>D-8 ~ 배지 기간 (14·30일 설정 시)</td><td>오렌지 #e98a3c</td><td>D-N · 기간 이내</td></tr>
+      <tr><td>배지 기간 밖 · 예정된 일정 없음</td><td>배지 없음</td><td>—</td></tr>
+      <tr><td>날짜가 지난 진행 중 주문</td><td>배지 대신 대시보드 '지남'</td><td>D+N</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small" style="color:var(--muted)">툴바 배지는 진행 중인 주문의 무료반품 마감·통관 예정·배송 예정 가운데 오늘 이후 가장 가까운 일정 하나를 보여 줍니다. 배지 기간은 설정 탭에서 7·14·30일 중 고릅니다.</p>
+
+  <h2>예시 숫자 (검증된 값, 가상의 샘플)</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>사례</th><th>계산</th><th class="num">결과</th></tr></thead>
+    <tbody>
+      <tr><td>① 미국 의류 $120</td><td>물품가 160,617원 ≤ $200(267,696원) · 여유 107,079원</td><td class="num"><strong>면세 · 0원</strong></td></tr>
+      <tr><td>② 미국 신발 $230 + 배송 $20</td><td>과세가격 334,619원 × 13% 관세 43,500 + 부가세 37,810</td><td class="num"><strong>81,310원 (실질 415,929원)</strong></td></tr>
+      <tr><td>③ EU 가방 €160 + 배송 €12 (€=1,430.50)</td><td>물품가 228,880원($171) &gt; $150 · 관세 19,680 + 부가세 26,570</td><td class="num"><strong>46,250원 (실질 292,296원)</strong></td></tr>
+      <tr><td>④ 미국 영양제 8병 $140</td><td>$150 기준 · 6병 초과 → 관세 14,990 + 부가세 20,230</td><td class="num"><strong>35,220원</strong></td></tr>
+      <tr><td>⑤ 미국 향수 100mL $90</td><td>60mL 초과 → 관세 7,830 + 부가세 12,820</td><td class="num"><strong>20,650원</strong></td></tr>
+      <tr><td>⑥ 한미 FTA 의류 $300 + 배송 $20</td><td>관세 0% · 부가세 42,830</td><td class="num"><strong>42,830원</strong></td></tr>
+      <tr><td>⑦ 고급 가방 $1,800 + 배송 $60</td><td>관세 199,160 + 개소세 137,740 + 교육세 41,320 + 부가세 286,770</td><td class="num"><strong>664,990원</strong></td></tr>
+      <tr><td>⑧ 미국 위스키 $150 · 0.75L 1병</td><td>관세·부가세 0 · 주세 144,550 + 교육세 43,360</td><td class="num"><strong>187,910원</strong></td></tr>
+      <tr><td>예시 데이터 요약 (주문 12건 · 진행 중 9건)</td><td>물품가격 $823 · 면세 예상 4 · 확인 필요 5 · 합산과세 1묶음($215 &gt; $200, 초과 $15)</td><td class="num"><strong>D-DAY</strong> 배지 · 지남 1건</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small" style="color:var(--muted)">확장의 관부가세 엔진과 독립 파이썬 모델이 같은 값을 냅니다. 확인일 2026-12-27.</p>
+
+  <h2>설치 방법 (2분)</h2>
+  <ol class="steps" id="install">
+    <li>Gumroad에서 ZIP을 내려받아 압축을 풀면 <code class="f">overseas-customs-tracker</code> 폴더가 나옵니다.</li>
+    <li>크롬(엣지·브레이브·웨일 포함) 주소창에 <code class="f">chrome://extensions</code>를 입력합니다.</li>
+    <li>오른쪽 위 <strong>개발자 모드</strong>를 켭니다.</li>
+    <li><strong>압축해제된 확장 프로그램을 로드</strong>(Load unpacked)를 누르고 <code class="f">manifest.json</code>이 들어 있는 <code class="f">overseas-customs-tracker</code> 폴더를 고릅니다.</li>
+    <li>툴바 퍼즐 아이콘에서 압정을 눌러 고정한 뒤 아이콘을 클릭합니다. <strong>주문·D-day 대시보드</strong>의 <strong>예시 데이터</strong>로 가상의 샘플(주문 12건 · 진행 중 9건)을 불러와 기능을 바로 확인할 수 있습니다.</li>
+  </ol>
+
+  <h2>개인정보·보안</h2>
+  <ul class="privacy-list">
+    <li><strong>권한 storage 하나</strong> — host 권한·tabs·콘텐츠 스크립트·쿠키·북마크·파일 접근이 없습니다.</li>
+    <li><strong>외부 네트워크 요청 0건</strong> — 어떤 데이터도 업로드·동기화하지 않습니다. 주소·서버·계정이 없습니다. 허브 링크 4종은 클릭할 때만 새 탭에서 열립니다.</li>
+    <li><strong>저장 위치</strong> — 이 브라우저의 <code class="f">chrome.storage.local</code>(키 <code class="f">overseas-customs-tracker-v1</code>)에만 저장됩니다. 상품명·판매처·주문일·물품가격(USD)·발송국·품목·수량·용량·운송장·날짜·상태·메모와 체크 기록만 저장합니다.</li>
+    <li><strong>식별번호</strong> — 카드번호·계정 비밀번호·주민등록번호·여권번호는 요구하지 않습니다. 판매처 칸은 사용자가 직접 적는 이름입니다.</li>
+    <li><strong>툴바 배지</strong> — 백그라운드 서비스 워커가 같은 로컬 저장소만 읽어 배지 기간 안의 가장 가까운 일정 D-day를 아이콘에 표시합니다(D-DAY 코랄 · 7일 이내 앰버 · 기간 이내 오렌지).</li>
+    <li><strong>삭제</strong> — 설정·백업 탭의 <strong>전체 지우기</strong>(두 번 누르면 적용) 또는 주문 삭제. 확장을 삭제하면 저장된 데이터도 함께 사라집니다.</li>
+  </ul>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="faq">
+    <details><summary>D-day는 어떻게 계산되나요?</summary><p>확장은 오늘 날짜(기기 시간 기준)와 주문에 적어 둔 무료반품 마감일·통관 예정일·배송 예정일의 차이를 일 단위로 계산합니다. 미래는 D-N, 당일은 D-DAY, 지난 날짜는 D+N(지남)으로 표시합니다. 예: 기준일 2026-12-27에 배송 예정 2026-12-27 → D-DAY, 통관 예정 2026-12-28 → D-1, 무료반품 마감 2026-12-29 → D-2, 통관 예정 2026-12-26 → D+1. 대시보드의 '다가오는 일정' 목록에는 30일 이내 일정과 지난 일정이 날짜순으로 나오고, 주문 목록의 각 행에는 진행 중인 주문의 가장 가까운 일정 하나가 D-day로 표시됩니다. 수령 완료·반품 완료한 주문은 D-day 계산에서 빠집니다.</p></details>
+    <details><summary>5개 탭은 무엇인가요?</summary><p>① 주문·D-day 대시보드 — 진행 중 주문·물품가격 합계·면세 예상·확인 필요 카드, 다가오는 일정(무료반품·통관·배송 D-day), 합산과세 자동 경고, 주문별 면세 한도 사용률 게이지. ② 주문 목록 — 주문 등록·수정·삭제, 빠른 추가 칩 8종, 다음 단계 진행(배송 시작 → 통관 시작 → 수령 완료), 검색·발송국·품목·상태·판정 필터와 정렬. ③ 관부가세·면세 계산기 — 무료 웹도구 44호와 같은 엔진으로 관세·부가세·주세·개별소비세·교육세·FTA를 모의 계산. ④ 체크리스트·법령 — 18항목 체크리스트, 1차 출처 법령표 16행, 품목별 관세율·자가사용 기준표. ⑤ 설정·백업 — EUC-KR·UTF-8 BOM CSV 18열, CSV 가져오기, JSON 백업·복원, 2단계 전체 지우기, 배지 기간(7·14·30일), 한국어/영어.</p></details>
+    <details><summary>주문 등록에는 무엇을 넣나요?</summary><p>상품명(필수), 판매처·공급자(필수 · 같은 이름을 그대로 적으면 같은 날짜 기준 합산과세 검토 묶음으로 묶입니다), 주문일(필수), 물품가격(USD · 필수), 발송국(미국/미국 외), 품목 14종, 수량, 향수 1개당 용량(mL), 주류 1병 용량(L), 운송장·B/L·AWB 번호, 무료반품 마감일, 통관 예정일, 배송 예정일, 상태(주문 완료·국제 배송 중·통관 중·수령 완료·반품 완료), 메모입니다. 카드번호·계정 비밀번호·주민등록번호는 받지 않습니다. 물품가격은 상품대금에 발송국 내 세금·내륙 배송비를 더한 금액(국제 배송비 제외)입니다.</p></details>
+    <details><summary>면세 한도 $150과 $200은 어떻게 다른가요?</summary><p>관세법 제94조 제4호·시행규칙 제45조 제2항 제1호는 물품가격이 미화 150달러 이하이고 자가사용으로 인정되는 물품의 관세를 면제합니다. 다만 미국에서 발송되는 특송물품은 한미 FTA 제7.7조와 FTA 관세특례법 시행령 제35조·시행규칙 제29조에 따라 미화 200달러 이하까지 면세·수입신고 생략입니다. 여기서 물품가격은 상품대금에 발송국 안에서 발생하는 세금·내륙운임·보험료를 더한 금액이고, 우리나라로 오는 국제운송비·보험료는 제외합니다. 확장은 발송국과 목록통관 배제 여부로 한도를 자동으로 정하고, 주문별 사용률 게이지로 한도까지 얼마나 남았는지 보여 줍니다.</p></details>
+    <details><summary>목록통관 배제 품목은 무엇인가요?</summary><p>특송물품 수입통관 사무처리에 관한 고시(관세청고시 제2025-69호) 별표 1은 ① 의약품 ② 한약재 ③ 야생동물 관련 제품 ④ 농림축수산물 등 검역대상물품 ⑤ 건강기능식품 ⑥ 지식재산권 위반 의심물품 ⑦ 식품류·주류·담배류 ⑧ 화장품(기능성화장품, 태반함유화장품, 스테로이드제 함유화장품 및 성분미상 등 유해화장품에 한함) ⑨ 적재화물목록 정정 물품 ⑩ 통관목록 기재가 부정확한 물품 ⑪ 일부 방송통신기자재 ⑫ 그 밖에 세관장이 목록통관이 타당하지 않다고 인정하는 물품을 정합니다. 일반 화장품과 일반 향수는 이 배제 목록에 들지 않아 목록통관이 가능합니다. 미국 발송이어도 배제 품목이면 $150 기준으로 내려가고, 확장은 배제 품목을 고르면 이 경고를 자동으로 띄웁니다.</p></details>
+    <details><summary>자가사용 인정기준(수량·용량)은 어떻게 되나요?</summary><p>수입통관 사무처리에 관한 고시(관세청고시 제2025-66호) 제67조·별표 11은 건강기능식품 총 6병, 의약품 총 6병(6병 초과 시 의약품 용법상 3개월 복용량), 주류 1병(1L 이하), 향수 60mL, 궐련 200개비, 농림축수산물 각 5kg 등을 자가사용 인정기준으로 정합니다. 향수는 60mg·2oz처럼 단위가 다르면 mL로 환산해 60mL 이하면 인정합니다. 이 기준을 넘으면 가격과 관계없이 전체 과세가격에 세금이 붙고 요건확인 대상이 됩니다. 예시 데이터의 미국 발송 영양제 8병 $142와 향수 100mL $88은 각각 6병·60mL를 넘어 '자가사용 기준 초과'로 표시됩니다.</p></details>
+    <details><summary>합산과세는 언제 적용되나요?</summary><p>수입통관 사무처리에 관한 고시 제68조는 ① 하나의 선하증권(B/L)이나 항공화물운송장(AWB)으로 반입된 과세대상물품을 면세범위 내로 분할해 수입통관하는 경우 ② 같은 해외공급자로부터 같은 날짜에 구매한 과세대상물품을 면세범위 내로 분할 반입해 수입통관하는 경우에 물품가격을 합산해 면세 한도를 넘으면 합산과세한다고 정합니다. 2022년 11월 17일 개정(관세청고시 제2022-55호)으로 '입항일이 같은 물품'을 합산하던 기준이 삭제되어, 입항일이 같아도 구매처가 다르거나 다른 날짜에 구매했다면 합산과세 대상에서 제외됩니다.</p></details>
+    <details><summary>합산과세 경고는 어떻게 자동으로 뜨나요?</summary><p>확장은 진행 중인 주문(주문 완료·국제 배송 중·통관 중)을 두 가지로 묶어 봅니다. ① 같은 판매처 이름 + 같은 주문일 ② 같은 운송장·B/L·AWB 번호. 묶음 안의 물품가격 합계가 한도(모두 미국 발송이고 배제 품목이 없으면 $200, 아니면 $150)를 넘으면 '합산과세 위험'으로 빨간 경고를 띄우고 초과 금액을 보여 줍니다. 판매처 이름은 대소문자·공백을 정리해 비교하므로 'Amazon US'와 'amazon  us'도 같은 판매처로 묶입니다. 예시 데이터에서는 같은 날 같은 판매처인 Amazon US 두 건($120 + $95 = $215 &gt; $200)이 '초과 $15'로 경고됩니다.</p></details>
+    <details><summary>예상 세액은 어떻게 계산하나요?</summary><p>무료 「2026~2027 해외직구 관부가세 계산기」(웹도구 44호)와 같은 엔진을 씁니다. 물품가격(상품가 + 현지 판매세 + 현지 배송비)을 관세법 제18조 과세환율로 원화 환산(1원 미만 절사)하고, 국제 배송비(또는 과세운임)를 더해 과세가격을 구합니다. 관세 = 과세가격 × 세율(10원 미만 절사), 부가가치세 = (과세가격 + 관세 + 개별소비세·교육세 + 주세·교육세) × 10%, 고급가방·고급시계는 1개당 200만원 초과분에 개별소비세 20% + 교육세 30%, 주류는 와인 주세 30%·교육세 10%, 위스키 주세 72%·교육세 30%입니다. 면세 한도·자가사용 기준을 넘으면 전체 과세가격에 과세되고, 세액이 1만원 미만이면 징수 최저한(관세법 시행령 제37조) 안내를 띄웁니다. 예: 미국 신발 $230 + 배송 $20 → 과세가격 334,619원 · 관세 43,500원 + 부가세 37,810원 = 81,310원.</p></details>
+    <details><summary>과세환율은 어떻게 정해지나요?</summary><p>관세법 제18조는 수입신고를 한 날이 속하는 주의 전주 기준환율 또는 재정환율을 평균해 관세청장이 정한 율로 외국통화를 환산하도록 합니다. 관세청은 매주 일요일부터 토요일까지 적용되는 주간 과세환율을 고시합니다. 확장의 기본값은 2026년 12월 27일부터 2027년 1월 2일까지 적용되는 관세청 주간 과세환율로, 미국 달러 1,338.48원, 유로 1,430.50원, 영국 파운드 1,709.75원, 중국 위안 199.46원, 일본 엔 8.2757원(100엔 827.57원)입니다. 계산기 탭에서 통화를 고르면 기본 환율이 채워지고, 실제 통관 주의 환율로 직접 바꿀 수 있습니다.</p></details>
+    <details><summary>주류는 면세라는데 왜 세금이 있나요?</summary><p>주류는 목록통관 배제 품목이라 가격과 관계없이 일반수입신고 대상이고, 물품가격 150달러 이하이면서 1병·1L 이하이면 관세와 부가가치세만 면제되며 주세와 교육세는 과세됩니다. 주세는 관세 과세가격에 관세를 더한 금액에 매기고(주세법 시행령 제5조 제2항), 와인(과실주)은 주세 30%·교육세 10%, 위스키(증류주류)는 주세 72%·교육세 30%입니다(주세법 제8조, 교육세법 제5조). 예를 들어 미국 발송 위스키 150달러(0.75L 1병)는 관세·부가세 0원이지만 주세 144,550원과 교육세 43,360원, 합계 187,910원을 냅니다.</p></details>
+    <details><summary>통관 방식(목록통관·간이수입신고·일반수입신고)은 어떻게 나뉘나요?</summary><p>특송물품 수입통관 사무처리에 관한 고시 제9조·제10조에 따라 150달러(미국 발송 200달러) 이하는 목록통관, 그 초과부터 2,000달러 이하는 간이수입신고, 2,000달러 초과이거나 목록통관 배제 품목이면 일반수입신고입니다. 면세 한도를 넘으면 총과세가격 전체에 과세됩니다. 확장의 계산기 결과 배지에 지금 조건의 통관 방식이 자동으로 표시됩니다.</p></details>
+    <details><summary>10원 미만 절사와 1만원 미만 징수 최저한이란?</summary><p>국고금 관리법 제47조 제1항에 따라 세목별 10원 미만 끝수는 계산하지 않고, 과세표준은 1원 미만을 절사합니다(같은 조 제2항). 관세법 시행령 제37조는 세관장이 징수하지 않는 금액을 1만원으로 정해, 세액이 1만원 미만이면 징수되지 않을 수 있습니다. 확장의 계산기는 세목별로 10원 미만을 절사해 합산하고 세액이 1만원 미만이면 이 안내를 띄웁니다.</p></details>
+    <details><summary>예시 데이터는 어떤 값인가요?</summary><p>예시 데이터(가상)는 기준일 2026-12-27에 주문 12건 — 그중 진행 중 9건(주문 완료 1·국제 배송 중 3·통관 중 3 등), 수령 완료 2건, 반품 완료 1건 — 입니다. 진행 중 물품가격 합계 $823, 면세 예상 4건, 확인 필요 5건입니다. 확인 필요 5건은 합산과세 위험 2건(Amazon US 두 건 $120 + $95 = $215 &gt; $200, 초과 $15) · 면세 한도 초과 1건(Zalando EU 가방 $171 &gt; $150) · 자가사용 기준 초과 2건(영양제 8병, 향수 100mL)입니다. 다가오는 일정은 D-DAY 1건(Aluminum Laptop Stand 배송 예정 2026-12-27), D-1 2건, D-2 3건 등 27건(30일 이내)에 지남 1건(통관 예정 2026-12-26)이고, 툴바 배지는 D-DAY(코랄)입니다.</p></details>
+    <details><summary>툴바 배지는 어떻게 동작하나요?</summary><p>백그라운드 서비스 워커가 같은 로컬 저장소만 읽어, 진행 중인 주문의 무료반품 마감·통관 예정·배송 예정 가운데 가장 가까운 일정까지 남은 일수를 아이콘에 표시합니다. D-DAY는 코랄 #e4572e, D-1~7은 앰버 #f0be46, D-8~배지 기간(설정 탭에서 7·14·30일)은 오렌지 #e98a3c입니다. 배지 기간 밖이거나 예정된 일정이 없으면 배지는 비어 있고, 날짜가 지난 일정은 배지가 아니라 대시보드의 '지남'으로 보여 줍니다.</p></details>
+    <details><summary>CSV·JSON 백업은 어떻게 하나요?</summary><p>설정·백업 탭에서 주문 18열을 EUC-KR(CP949 · 한국 엑셀용)과 UTF-8 BOM 두 가지 인코딩으로 CSV 다운로드하고, CSV 가져오기(두 인코딩 자동 판별, 한국어/영어 헤더, 앞의 15열 입력값만 반영)와 JSON 백업·복원을 할 수 있습니다. 18열은 상품명·판매처·주문일·물품가격(USD)·발송국·품목·수량·향수 용량(mL)·주류 용량(L)·운송장·B/L·AWB·무료반품 마감·통관 예정일·배송 예정일·상태·메모·면세 한도(USD)·예상 판정·합산과세 위험입니다. 마지막 3열은 내보내기 전용 참고 값입니다.</p></details>
+    <details><summary>개인정보는 어떻게 보호되나요?</summary><p>요청 권한은 storage 하나뿐이고 host 권한·tabs·콘텐츠 스크립트·쿠키·북마크·파일 접근이 없습니다. 외부 네트워크 요청은 0건이며 계정·서버·광고·분석이 없습니다. 상품명·판매처·주문일·물품가격(USD)·운송장·날짜·체크 기록만 이 브라우저의 chrome.storage.local(키 overseas-customs-tracker-v1)에 저장됩니다. 카드번호·계정 비밀번호·주민등록번호는 받지 않습니다. 설정 탭의 '전체 지우기'를 두 번 누르거나 확장을 삭제하면 저장된 데이터도 함께 사라집니다.</p></details>
+    <details><summary>무료 웹도구 44호 계산기와 무엇이 다른가요?</summary><p>웹도구 44호 「해외직구 관부가세 계산기」는 한 번의 주문을 계산하는 무료 페이지이고, 이 크롬 확장은 여러 주문을 등록해 무료반품·통관·배송 D-day를 추적하고, 같은 날 같은 판매처·같은 운송장 합산과세와 자가사용 기준 초과를 자동으로 경고하며, 주문별 면세 한도 사용률과 18항목 체크리스트, 툴바 배지까지 한 곳에서 챙기는 확장프로그램($5)입니다. 관세·부가세 계산 공식과 1차 출처(16행)는 웹도구 44호와 같습니다. 두 도구는 서로 링크로 연결되어 있습니다.</p></details>
+    <details><summary>이 확장은 세무·관세 자문인가요?</summary><p>아닙니다. 이 확장은 참고용 모의 기록·계산 보조 도구이며 세무·관세·법률 자문이 아닙니다. 실제 세액은 통관 시점의 과세환율, 세관이 결정한 품목번호(HS)·세율, 운임·보험료, 세관의 세액심사, 자가사용 여부 판정에 따라 달라질 수 있습니다. 법령·고시는 2026-12-27 기준으로 확인했고 바뀔 수 있으니, 실제 신고는 관세청 유니패스·해외직구물품 예상세액 조회와 세관·관세사 안내를 확인하세요.</p></details>
+  </div>
+
+  <h2>함께 보면 좋은 것</h2>
+  <div class="rel">
+    <a href="/overseas-customs-tax-calculator/"><strong>2026~2027 해외직구 관부가세 계산기 (무료 웹도구)</strong><span>목록통관 $150/$200 · 품목별 관세·부가세·주세·개별소비세·FTA 원산지 비교 — 이 확장과 같은 엔진.</span></a>
+    <a href="/travel-prep-dday-tracker-extension/"><strong>여행 준비물·항공/숙소 무료취소 마감·여권 만료 D-day 트래커 확장 ($5)</strong><span>여권·비자·예약·준비물을 챙기는 자매 확장프로그램.</span></a>
+    <a href="/warranty-receipt-tracker-extension/"><strong>가전·디지털 보증기간·영수증·교환/반품·AS D-day 트래커 확장 ($5)</strong><span>반품 마감 7·14·30일과 보증기간을 챙기는 자매 확장프로그램.</span></a>
+    <a href="/deposit-maturity-dday-tracker-extension/"><strong>정기예금·적금 만기·예보 1억·금융소득 2,000만 D-day 트래커 확장 ($5)</strong><span>면세로 아낀 돈을 적금으로 — 만기·이자·한도를 챙기는 자매 확장프로그램.</span></a>
+    <a href="/subscription-tracker-extension/"><strong>구독·멤버십 갱신일 &amp; 연간 누수 리포트 확장 ($5)</strong><span>해외 구독의 갱신일과 연간 지출을 점검하는 자매 확장프로그램.</span></a>
+    <a href="/expense-sorter-extension/"><strong>영수증·지출 분류 도우미 확장 ($5)</strong><span>직구 지출을 15개 분류로 정리하는 자매 확장프로그램.</span></a>
+    <a href="https://bunkerfree2.gumroad.com/l/2027-car-ownership-maintenance-kit" target="_blank" rel="noopener"><strong>2027 자동차 유지비·정비·연료·EV 충전 트래커 키트 ($9)</strong><span>차량 2대의 유지비·TCO·주행을 정리하는 엑셀 + PDF 키트.</span></a>
+    <a href="https://kmong.com/gig/915895" target="_blank" rel="noopener"><strong>2026 자동화 가계부 월말결산 엑셀 템플릿 (크몽 19,000원)</strong><span>이 사이트 운영자가 직접 제작·판매하는 자체 상품(제휴 링크 아님).</span></a>
+  </div>
+  <p class="small" style="color:var(--muted)">위 크몽 상품과 다른 확장프로그램·계산기·검로드 링크는 이 사이트 운영자가 직접 제작·판매하는 자체 상품이며 제휴 링크가 아닙니다.</p>
+
+  <h2>함께 많이 찾는 책</h2>
+  <div class="books">
+    <a class="book-card" href="https://link.coupang.com/a/jwNBtv7N12" target="_blank" rel="noopener sponsored">
+      <span class="tag">재테크·소비 관리</span>
+      <h3>가계부·소비 관리 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>직구 지출과 고정비를 가계부에 함께 정리할 때 참고할 책을 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+    <a class="book-card" href="https://link.coupang.com/a/jwFhJ48H1O" target="_blank" rel="noopener sponsored">
+      <span class="tag">해외직구·관세</span>
+      <h3>해외직구·통관 안내 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>해외직구 반품·면세·통관 절차를 공부할 때 참고할 책을 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+  </div>
+  <p class="affiliate-disclosure">
+    이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    위 링크는 특정 상품이 아닌 쿠팡 검색 결과로 연결되며, 가격·재고·배송 조건은 쿠팡에서 확인하세요.
+  </p>
+
+  <section class="tool-grid" style="margin-top:18px">
+    <div class="tool-card">
+      <span class="tagline">v1.0.0 · 2026-12-27</span>
+      <h3>이 버전에서 확인한 것</h3>
+      <p>실제 크로미움에 확장을 로드해 팝업 자동 검사 250개 항목 + ZIP 패키지 35개 항목을 통과했습니다.
+      관부가세 엔진은 독립 파이썬 모델(웹도구 44호)과 335건(프리셋 8종·한도·수량·용량·개소세·과세운임·FTA·무작위 220건)을 대조해 모두 일치했습니다.
+      면세 한도 경계($149.99/$150/$150.01·$199.99/$200/$200.01)·자가사용 경계(6병·60mL·1L)·합산과세 경계($200·$200.01)·배지 7/14/30일 경계·체크리스트 18항목·CSV 가져오기 왕복·JSON 복원을 실제 팝업에서 확인했습니다.</p>
+      <p class="meta">외부 요청 0건, 콘솔 오류 0건, 780px 가로 넘침 0건, 저장 후 새로고침 유지까지 확인했습니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">만든 방식</span>
+      <h3>100% 자체 제작</h3>
+      <p>화면·면세 한도/합산과세/자가사용 엔진·관부가세 계산기·체크리스트·법령 기준표·CSV 변환기·EUC-KR 변환기·아이콘·커버를 모두 직접 만들었습니다. 외부 이미지·아이콘 세트·타사 코드·생성형 AI 이미지나 음원을 쓰지 않았습니다.</p>
+      <p class="meta">수록된 예시 판매처·금액·날짜는 기능을 보여 주기 위한 가상의 샘플이며 실제 주문·세액 기준이 아닙니다.</p>
+    </div>
+  </section>
+
+  <div class="ad-slot">광고 영역 (하단)</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><strong>희철리서치랩</strong> · 생활·재테크 계산기와 직접 만든 디지털 상품</p>
+    <p><a href="/">홈</a> · <a href="/about.html">소개</a> · <a href="/privacy.html">개인정보처리방침</a> · <a href="https://bunkerfree2.gumroad.com/l/overseas-customs-dday-tracker-extension" target="_blank" rel="noopener">Gumroad 상품 페이지</a></p>
+    <p class="small">해외직구 관부가세·목록통관 $150/$200·합산과세 D-day 트래커 v1.0.0 · 2026-12-27 · 참고용 모의 기록·계산 보조 도구 · 세무·관세·법률 자문 아님</p>
+  </div>
+</footer>
+
+</body>
+</html>
