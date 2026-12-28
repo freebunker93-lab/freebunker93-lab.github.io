@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026~2027 중도상환수수료 &amp; 대출 갈아타기(대환) 손익분기 계산기 (원리금균등·원금균등·만기일시 · 3년 면제 · 인지세 50% · 말소등기 · 국민주택채권) — 무료</title>
+  <meta name="description" content="2026년 12월 29일 기준 금융소비자 보호에 관한 법률 제20조①4호나목(대출일부터 3년 이내 상환 시에만 중도상환수수료 부과 가능), 금소법 감독규정 제14조⑥9호(2025.1.13 시행 실비용 內 부과), 2026년 상호금융권 확대(2026.1.1), 전국은행연합회 소비자포털 2026년 공시(가계) 요율과 산식(중도상환금액 × 수수료율 × 대출잔여일수 ÷ 대출기간, 부과기간이 짧으면 부과기간)으로 중도상환수수료를 일할 계산합니다. 원리금균등·원금균등·만기일시 3가지 상환 방식, 기존 대출 유지 vs 대환(금리 인하) 비교, 인지세(인지세법 제3조·제6조: 5천만원 이하 비과세·5천만 초과 1억 7만·1억 초과 10억 15만·10억 초과 35만, 은행·차주 50%씩)·근저당 말소등기(지방세법 제28조 0.2%·말소 6,000원+지방교육세 20%)·국민주택채권(설정금액 2천만원 이상 1% 매입·즉시매도 할인 부담)·보증료 부대비용, 누적 순절감액 손익분기 차트, 대환대출 인프라 자격 예비 체크(주담대 6개월·전세 3개월·신용 6개월·개인사업자 2026.3.18), 프리셋 8종·FAQ 20문항·CSV·인쇄·복사." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/loan-refinance-fee-calculator/" />
+  <meta property="og:title" content="2026~2027 중도상환수수료 &amp; 대출 갈아타기(대환) 손익분기 계산기 (3년 면제 · 인지세 50% · 말소등기 · 국민주택채권)" />
+  <meta property="og:description" content="중도상환수수료 일할 계산(3년·윤년 1,096일 반영) + 인지세·말소등기·국민주택채권·보증료 부대비용 vs 금리 인하 이자 절감액 → 누적 순절감액 손익분기 개월·차트, 대환대출 인프라 자격 예비 체크, 2026년 5대 은행 공시 요율표." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freebunker93-lab.github.io/loan-refinance-fee-calculator/" />
+  <meta property="og:site_name" content="희철리서치랩 생활·재테크 계산기" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Cpath d='M7 16l9-8 9 8v9h-6v-6h-6v6H7z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6977259248859342" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2026~2027 중도상환수수료 & 대출 갈아타기(대환) 손익분기 계산기",
+  "url": "https://freebunker93-lab.github.io/loan-refinance-fee-calculator/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko",
+  "description": "금융소비자보호법 제20조①4호나목(3년 이내)·금소법 감독규정 제14조⑥9호(2025.1.13 시행 실비용)·전국은행연합회 2026년 공시 요율·산식으로 중도상환수수료를 일할 계산하고, 인지세(차주 50%)·근저당 말소등기·국민주택채권 할인·보증료 부대비용과 금리 인하 이자 절감액을 비교해 손익분기 개월 수와 누적 순절감액 차트를 보여 주는 무료 계산기. 원리금균등·원금균등·만기일시 3가지 상환 방식, 대환대출 인프라 자격 예비 체크 포함.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "희철리서치랩"
+  }
+}
+  </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "중도상환수수료는 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "전국은행연합회 소비자포털 공시 계산방법은 중도상환수수료 = 중도상환금액 × 중도상환수수료율 × 대출잔여일수 ÷ 대출기간입니다. 대출기간은 최초 대출실행일부터 대출만기일까지이고, 수수료 부과기간(보통 3년)이 대출기간보다 짧으면 부과기간을 대출기간으로 봅니다. 대출잔여일수는 대출기간에서 최초 실행일부터 상환일까지의 경과일수를 뺀 기간입니다. 예를 들어 하나은행 상품설명서는 1억원을 수수료율 1.4%로 만기 1년 전에 상환하면 1억원 × 1.4% × 365 ÷ 1,095 = 466,666원이라고 안내합니다. 이 계산기는 실행일+3년(대출기간이 더 짧으면 만기)을 부과 종료일로 두고 실제 날짜 차이를 계산해 윤년(1,096일)도 반영합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "중도상환수수료는 언제까지 부과되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "「금융소비자 보호에 관한 법률」 제20조 제1항 제4호 나목은 대출계약이 성립한 날부터 3년 이내에 상환하는 경우 등 예외가 아니면 수수료·위약금 또는 어떤 명목이든 중도상환수수료를 부과하는 행위를 불공정영업행위로 금지합니다. 은행권은 통상 최초 실행일부터 3년간 잔여일수에 비례해(일할) 부과하고 3년이 지나면 0원입니다. 대출기간 자체가 3년보다 짧으면(예: 2년 만기 전세대출) 대출기간을 기준으로 계산합니다. 이 계산기의 ‘부과기간’ 선택(3년·2년·1년·면제)은 약정서 기준이 다를 때 바꿔 씁니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "대출을 갈아타면(대환) 중도상환수수료가 새로 생기나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "대환은 새 대출 계약이므로 신규 대출의 중도상환수수료 부과기간(보통 3년)이 대출 실행일부터 새로 시작됩니다. 2025년 1월 13일 이후 체결하는 신규 계약에는 실비용 기준으로 매년 1월 재산정·공시되는 요율이 적용됩니다. 그래서 3년이 지나 수수료가 0원이던 대출을 갈아타면 새 수수료가 생길 수 있고, 반대로 대환 후 3년 안에 또 갈아타면 그 수수료를 다시 부담하게 됩니다. 이 계산기는 대환 시점의 기존 수수료와 신규 대출의 부과기간 재시작을 모두 안내합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2025~2026년 중도상환수수료 제도개편으로 무엇이 바뀌었나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "금융위원회는 「금융소비자 보호에 관한 감독규정」 제14조 제6항 제9호를 개정(고시 제2024-36호, 2024.7.12)해 ① 자금운용 차질에 따른 기회비용(새 대출처 탐색기간 이자손실, 재대출 시 금리차 손실 등) ② 인지세·감정평가수수료·담보권설정비·임대차조사수수료·모집수수료비용 등 대출 관련 행정·모집비용, 실비용 內에서만 중도상환수수료를 부과하도록 하고 그 외 항목을 가산하면 불공정영업행위로 금지했습니다. 2025년 1월 13일 이후 체결(갱신 포함) 계약부터 적용되고 기존 계약은 소급되지 않습니다. 그 결과 은행권 평균은 주담대 고정 1.43→0.56%, 변동 1.25→0.55%, 신용 변동 0.83→0.11%로 낮아졌습니다. 2026년 1월 1일부터는 농협·수협·산림조합(상호금융업 감독규정 개정)과 새마을금고(감독기준 개정)도 같은 실비용 부과 방식으로 시행됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2026년 은행별 중도상환수수료율은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "전국은행연합회 소비자포털의 2026년 공시(가계) 기준으로 5대 은행 주택담보대출(부동산·동산 담보) 수수료율은 고정금리 KB국민 0.75%, 신한 0.59%, 우리 0.71%, 하나 0.65%, NH농협 0.63%, 변동금리 KB국민 0.55%, 신한 0.69%, 우리 0.95%, 하나 0.78%, NH농협 0.93%입니다. 신용대출은 대부분 0.00~0.20%(KB 0.18/0.11, 신한 0.17/0.13, 우리 0.03/0.03, 하나 0.20/0.05, NH 0.01/0.01)이고 카카오뱅크는 전 항목 0.00%, 케이뱅크는 주담대 고정 0.00%·변동 0.58%입니다. 다만 이미 받은 대출은 약정 당시 요율이 그대로 적용되므로(2025.1.12 이전 주담대는 1.2~1.4%대) 약정서를 확인해 넣어야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "대환(갈아타기) 때 드는 비용에는 어떤 항목이 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "① 기존 대출의 중도상환수수료, ② 신규 대출 약정서의 인지세 차주 부담 50%, ③ 근저당 말소등기 비용(표준약관상 차주 부담), ④ 국민주택채권 매입·할인 부담(근저당 설정 시 차주 부담), ⑤ 전세대출의 보증료 정산·감정평가 등 기타 부대비용이 있습니다. 반대로 설정등기의 등록면허세·지방교육세·등기신청수수료·법무사수수료와 설정 목적 감정평가는 공정거래위원회 표준약관상 은행 부담입니다. 이 계산기는 ①②③④⑤를 모두 합산해 대환비용으로 쓰고, 이자 절감액과 비교해 손익분기를 냅니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "인지세는 얼마이고 누가 부담하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "「인지세법」 제3조 제1항 제2호는 대통령령으로 정하는 금융·보험기관과의 금전소비대차 증서에 제1호 세액을 준용하고, 제6조 제8호는 금전소비대차 증서로서 기재금액이 5천만원 이하인 경우 비과세로 정합니다. 세액은 5천만원 초과~1억원 이하 7만원, 1억원 초과~10억원 이하 15만원, 10억원 초과 35만원입니다. 대출거래약정서 표준약관 제3조는 “인지세는 각 50%씩 본인과 은행이 부담합니다”라고 정해 차주는 절반만 부담합니다(3억원 대출이면 15만원 중 7만 5,000원). 이 계산기는 차주 부담분만 부대비용에 반영합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "근저당 설정비와 말소비는 누가 부담하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "공정거래위원회 표준약관(근저당권 설정 계약서 제8조)에 따라 국민주택채권 매입비는 채무자(설정자)가, 등록면허세·지방교육세·등기신청수수료·법무사수수료는 근저당 설정등기는 은행, 말소등기는 차주가 부담합니다. 설정을 위한 감정평가수수료는 은행 부담입니다. 세율은 지방세법 제28조에 따라 저당권 설정 등기 0.2%(채권금액 기준, 세액 6,000원 미만은 6,000원), 말소 등 그 밖의 등기는 건당 6,000원이고, 지방교육세가 등록면허세액의 20% 붙습니다(말소 6,000원+1,200원=7,200원). 실제 말소는 법무사 대행 보수가 더해지는 경우가 많아 계산기의 ‘말소등기 비’에 함께 넣어 주세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "국민주택채권 매입·할인 부담이란 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "「주택도시기금법」 제8조와 시행령 제8조 별표는 저당권 설정금액(근저당은 채권최고액)이 2,000만원 이상일 때 설정금액의 10/1,000(1%, 매입금액 10억원 상한)을 제1종 국민주택채권으로 매입하도록 정합니다. 대부분 즉시 매도하기 때문에 실제 부담은 매입액 전액이 아니라 할인 차액(고객부담금)이고, 할인율은 매입일의 시장금리에 따라 매일 달라집니다. 예를 들어 설정금액이 3억 6,000만원이면 360만원어치를 매입합니다. 이 계산기 프리셋은 설정금액=대출금×120%, 부담률 10% 가정으로 대출금의 약 0.12%를 채워 두었으니, 실제 주택도시기금 고객부담금 조회값이나 은행 안내 금액으로 바꿔 넣으세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "대환대출 인프라(대출 갈아타기)란 무엇이고 어떤 대출이 대상인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "금융위원회의 온라인·원스톱 대환대출 인프라로, 스마트폰 앱에서 마이데이터로 기존 대출을 조회하고 여러 금융회사의 조건을 비교한 뒤 약정하면 금융결제원 대출이동 중계시스템을 통해 기존 대출이 자동 상환되는 서비스입니다. 대상은 ① 개인 신용대출(2023.5.31~) ② 시세 조회 가능한 아파트 주택담보대출(2024.1.9~), 주거용 오피스텔·빌라(2024.9.30~) ③ 모든 주택의 보증부 전세자금대출(2024.1.31~) ④ 개인사업자 신용대출 중 운전자금대출(2026.3.18~)입니다. 네이버페이·카카오페이·토스·뱅크샐러드·핀다 등 대출비교 플랫폼과 은행 자체 앱에서 이용합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "대환대출 인프라 이용 조건(기간·한도)은 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "주택담보대출은 기존 대출 실행 6개월 경과 후, 10억원 이하, 만기는 기존 만기까지, 증액은 불가(한도는 기존 잔액 이내)입니다. 전세대출은 기존 대출 실행 3개월 경과 후부터 임대차 계약 종료 6개월 전까지(2024.6.3 개선), 전세계약 갱신 시에는 기존 계약 만기 2개월 전부터 15일 전까지 신청해야 하며, 기존 보증기관(HF·HUG·SGI)과 같은 보증기관의 보증부 대출로만 갈아탈 수 있습니다. 신용대출은 취급 후 6개월 경과(중도상환수수료가 있는 신용대출은 6개월 전에도 가능), 만기·증액 제한이 없습니다. 개인사업자 신용대출은 기간·증액·만기 제한 없이 영업일 09~16시에 이용합니다. 이용 시간은 주담대·전세 09~20시, 신용 09~22시입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "대환대출 인프라를 쓸 수 없는 경우는?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "저금리 정책금융상품(디딤돌·버팀목·보금자리론 등), 중도금 집단대출·잔금대출(일부 요건 충족 시 예외), 지자체 협약 대출, 연체·압류·거래정지·법적 분쟁 상태의 대출은 갈아탈 수 없습니다. 또 차주 단위 DSR 규제비율(은행 40%, 제2금융권 50%)을 초과하는 차주는 대환을 위한 신규 대출을 받을 수 없고, 기존 부채의 일부를 먼저 상환해 규제비율을 맞춘 뒤 이용해야 합니다. 전세대출은 DSR 산정에서 제외됩니다. 확인 체크박스로 입력하면 이 계산기가 예비 판정을 보여 줍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "손익분기 개월 수는 어떻게 계산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "대환비용(중도상환수수료 + 인지세 차주분 + 말소등기 + 국민주택채권 + 기타)을 매월 누적 이자 절감액이 처음 따라잡는 달이 손익분기 개월입니다. 누적 이자 절감액은 기존 대출의 월별 이자와 신규 대출의 월별 이자의 차이를 1개월부터 누적한 값이고, 차트에서는 대환비용을 뺀 ‘누적 순절감액’ 곡선이 0선을 넘는 지점으로 표시합니다. 금리차가 작거나 대환비용이 크면 손익분기가 수십 개월로 길어지거나 비교기간 안에 회수하지 못할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이자 절감액을 ‘같은 기간’으로 비교하는 이유는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "기존 대출의 잔여기간과 신규 대출 기간이 다르면 총이자끼리 비교할 때 기간 차이 때문에 결과가 왜곡됩니다(신규 기간이 길수록 총이자는 커 보임). 그래서 이 계산기는 두 기간 중 짧은 쪽(비교기간)까지의 이자를 같은 기간 기준으로 비교하고, 각 만기까지의 전체 기간 총이자는 참고로 함께 표시합니다. 신규 대출 기간을 기존 잔여기간과 같게 넣으면 그대로 전체 기간 1:1 비교가 됩니다. 두 기간이 다르면 계산 메모에 비교기간 안내가 붙습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "원리금균등·원금균등·만기일시 중 무엇으로 비교해야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "약정서에 적힌 상환 방식을 그대로 고르세요. 원리금균등은 매월 같은 금액(원금+이자)을 내고, 원금균등은 원금을 균등하게 나눠 매월 원금+잔액 이자를 내므로 월 상환액이 점점 줄어듭니다. 만기일시는 매월 이자만 내고 만기에 원금을 한꺼번에 갚는 방식으로 전세대출에서 흔합니다. 같은 금리라도 상환 방식이 다르면 월 상환액과 기간 이자가 달라지므로, 기존·신규 각각의 약정 방식을 넣어야 비교가 맞습니다. 상환 방식이 바뀌는 대환(예: 만기일시→원리금균등)도 각각 선택해 비교할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "전세대출도 대환할 수 있나요? 보증료는 어떻게 반영되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "보증부 전세자금대출은 2024년 1월 31일부터 대환대출 인프라 대상입니다. 기존 대출 실행 3개월 경과 후~임대차 계약 종료 6개월 전까지, 기존 보증기관(HF·HUG·SGI)과 같은 보증기관의 보증부 대출로만 갈아탈 수 있고 한도는 기존 잔액 이내(보증금 증액 시 예외)입니다. 보증료율은 상품·보증기관·신용도에 따라 다르므로 계산기의 ‘기존/신규 보증료율’에 각각 넣으면 실질금리 = 금리 + 보증료로 비교됩니다. 대환 시 보증서 재발급과 보증료 정산이 발생할 수 있으니 보증기관의 안내를 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "신용대출도 갈아타는 게 유리한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026년 공시 기준 신용대출 중도상환수수료율은 대부분 0~0.20%로 낮고(카카오뱅크·케이뱅크 등 0.00%), 인지세는 5,000만원 이하 비과세, 보증서 담보가 아니므로 근저당 설정·말소 비용도 없습니다. 그래서 금리차가 1%p 정도만 나도 대환비용을 몇 달 안에 회수하는 경우가 많습니다. 다만 신규 대출도 6개월 경과 요건(중도상환수수료가 있는 신용대출은 예외)과 DSR 한도, 대환 후 새로 시작되는 3년 부과기간은 함께 확인해야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "금리를 낮추는 대환이면 무조건 이득인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아닙니다. ① 대환비용(중도상환수수료 + 인지세 차주분 + 말소등기 + 국민주택채권)이 이자 절감보다 크면 손실이고, ② 금리차가 작으면(예: 0.15%p) 손익분기가 4년 이상으로 길어질 수 있으며, ③ 대환하면 신규 대출의 3년 부과기간이 새로 시작되고, ④ 기간·상환방식이 바뀌면 월 상환액이 달라지고, ⑤ 우대금리 조건(급여이체·카드 사용·자동이체 등)이 충족되지 않으면 실제 금리가 높아집니다. ⑥ DSR 한도에 걸리면 대환 자체가 불가능합니다. 이 계산기로 손익분기와 순절감액을 확인한 뒤 결정하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이 계산 결과와 실제 금융회사 청구액이 다를 수 있는 이유는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이 계산기는 2026년 12월 29일 기준 공시·법령을 반영한 참고용 모의 계산입니다. 실제 금액은 ① 약정서의 수수료율·부과기간(상품·가입 시점별 상이), ② 은행별 상환일 계산(영업일·윤년·절사 방식), ③ 실제 국민주택채권 고객부담금(매입일 할인율)과 법무사 보수, ④ 보증료 정산·감정평가 등 부대비용, ⑤ 신규 대출 심사 결과(최종 금리·한도·DSR·우대금리 충족 여부)에 따라 달라집니다. 상환·대환 전에 거래 금융회사의 상환 예정 안내와 약정서를 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "정책금융 대출도 대환 대상인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "디딤돌·버팀목·보금자리론 같은 저금리 정책금융상품은 대환대출 인프라 이용 대상에서 제외됩니다. 다만 신생아 특례대출 등 별도 정책 상품으로의 대환은 해당 상품의 자격·소득·주택가격 요건을 따로 확인해야 합니다. 기존 대출이 정책금융이면 계산기의 ‘정책금융·중도금·협약 대출’ 체크박스를 선택해 인프라 자격 예비 판정에서 제외하고, 은행 자체 대환 상품 조건을 비교하세요."
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+    .tool, .card { word-break: keep-all; }
+    h1, h2, h3, .hero .lead, .faq p, .card li, .card p { word-break: keep-all; overflow-wrap: break-word; }
+    [hidden] { display: none !important; }
+    .tool { background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow); margin-bottom:18px; }
+    .tool h2 { margin-top:0; }
+    .field { margin-bottom:16px; }
+    .field label.lbl { display:block; font-size:13px; font-weight:700; color:#374151; margin-bottom:6px; }
+    .hint { font-size:12px; color:var(--muted); margin-top:5px; line-height:1.55; }
+    .money { position:relative; }
+    .money input { width:100%; padding:12px 56px 12px 13px; border:1px solid #d1d5db; border-radius:11px; font-size:17px; font-weight:700; letter-spacing:-0.01em; }
+    .money .unit { position:absolute; right:13px; top:50%; transform:translateY(-50%); font-size:13px; color:var(--muted); font-weight:600; }
+    input[type="text"], input[type="number"], input[type="date"], select { width:100%; padding:11px 12px; border:1px solid #d1d5db; border-radius:11px; font-size:15px; background:#fff; color:var(--text); }
+    input:focus, select:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(29,78,216,.12); }
+    input[type="checkbox"] { width:18px; height:18px; accent-color:var(--primary); vertical-align:middle; margin:0 6px 0 0; }
+    .chk { display:flex; align-items:flex-start; gap:4px; font-size:13.5px; color:#374151; line-height:1.55; cursor:pointer; }
+    .chk input { flex:none; margin-top:2px; }
+    .grid2 { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; }
+    .grid3 { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; }
+    .grid4 { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:14px; }
+    @media (max-width:720px){ .grid2, .grid3, .grid4 { grid-template-columns:1fr; } }
+    .subhead { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:800; color:var(--primary-dark); margin:22px 0 12px; padding-top:16px; border-top:1px dashed var(--border); }
+    .subhead:first-of-type { margin-top:4px; padding-top:0; border-top:0; }
+    .subhead .no { width:22px; height:22px; border-radius:50%; background:var(--primary); color:#fff; font-size:12px; display:inline-flex; align-items:center; justify-content:center; flex:none; }
+    .result-hero { background:linear-gradient(135deg,#1e3a8a,#2563eb); color:#fff; border-radius:16px; padding:24px; margin:6px 0 16px; }
+    .result-hero .cap { font-size:13px; opacity:.85; }
+    .result-hero .big { font-size:30px; font-weight:800; letter-spacing:-0.035em; line-height:1.25; margin:2px 0 6px; word-break:keep-all; }
+    .result-hero .sub { font-size:13.5px; opacity:.92; line-height:1.6; word-break:keep-all; }
+    .result-hero .mini { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-top:18px; }
+    .result-hero .mini div { background:rgba(255,255,255,.13); border-radius:11px; padding:10px 12px; }
+    .result-hero .mini .k { font-size:11.5px; opacity:.85; }
+    .result-hero .mini .v { font-size:16px; font-weight:800; margin-top:2px; }
+    @media (max-width:620px){ .result-hero .big { font-size:23px; } .result-hero .mini { grid-template-columns:1fr 1fr; } .result-hero .mini .v { font-size:13px; letter-spacing:-0.03em; } }
+    table.detail th:first-child, table.detail td:first-child { width:auto; }
+    table.detail td.num { text-align:right; font-weight:700; white-space:nowrap; }
+    table.detail { min-width:560px; }
+    .table-scroll { overflow-x:auto; }
+    @media (max-width:620px){
+      table th, table td { padding:9px 6px; font-size:12.5px; }
+      table.detail td.num { font-size:12px; }
+      .scroll-hint { display:block; }
+    }
+    .scroll-hint { display:none; font-size:12px; color:var(--muted); margin:-6px 0 10px; }
+    tr.total-row th, tr.total-row td { background:#f3f6fb; font-weight:800; }
+    td.note, th.note { font-size:12px; color:#6b7280; font-weight:500; white-space:normal; min-width:180px; border-left:1px solid var(--border); background:transparent; border-radius:0; margin:0; padding:10px 12px; }
+    .note-mini { font-size:12.5px; color:var(--muted); margin-top:12px; word-break:keep-all; }
+    .faq h3 { font-size:15.5px; margin:18px 0 5px; }
+    .faq p { font-size:14px; color:#4b5563; margin:0; }
+    .rel { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    @media (max-width:620px){ .rel { grid-template-columns:1fr; } }
+    .rel a { display:block; background:#fff; border:1px solid var(--border); border-radius:14px; padding:16px; }
+    .rel a:hover { border-color:#c7d5ee; text-decoration:none; }
+    .rel strong { display:block; font-size:15px; margin-bottom:3px; }
+    .rel span { font-size:13px; color:var(--muted); }
+    .disclaimer-box {
+      word-break: keep-all;
+      border:1px solid #f3d9a4; border-left:5px solid var(--warn); background:var(--warn-soft);
+      border-radius:0 12px 12px 0; padding:14px 16px; margin:0 0 18px; font-size:13.5px; color:#5b4a20;
+    }
+    .disclaimer-box strong { display:block; color:#8a5a06; font-size:14px; margin-bottom:3px; }
+    .disclaimer-box span { display:block; margin-top:6px; font-size:12.5px; color:#7a6a45; }
+    .badge { display:inline-block; font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:999px; background:#eef2ff; color:#3730a3; margin-left:6px; vertical-align:middle; }
+    .chips { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+    .hero .chips span { background:#fff; border:1px solid #c7d5ee; color:#1d4ed8; font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:999px; }
+    .stat-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:16px; }
+    @media (max-width:620px){ .stat-row { grid-template-columns:1fr 1fr; } }
+    .stat { background:#fff; border:1px solid var(--border); border-radius:12px; padding:12px 14px; }
+    .stat .k { font-size:11.5px; color:var(--muted); font-weight:700; }
+    .stat .v { font-size:16.5px; font-weight:800; margin-top:3px; letter-spacing:-0.02em; }
+    .stat .v.sm { font-size:13.5px; }
+    .btn-reset { margin-top:6px; border:1px solid #c7d5ee; background:#fff; color:var(--primary); font-size:12.5px; font-weight:700; padding:7px 13px; border-radius:999px; cursor:pointer; }
+    .btn-reset:hover { background:var(--primary-soft); }
+    .btn-preset { margin:6px 0 0 0; border:1px solid #c7d5ee; background:#fff; color:#1e3a8a; font-size:12.5px; font-weight:700; padding:7px 13px; border-radius:999px; cursor:pointer; text-align:left; }
+    .btn-preset:hover { background:var(--primary-soft); }
+    .btn-act { margin:12px 8px 0 0; border:1px solid var(--primary); background:var(--primary); color:#fff; font-size:13px; font-weight:700; padding:9px 15px; border-radius:10px; cursor:pointer; }
+    .btn-act.secondary { background:#fff; color:var(--primary); }
+    .btn-act:hover { opacity:.92; }
+    a, .formula { overflow-wrap:break-word; }
+    .src-list li { margin-bottom:8px; }
+    .formula { background:#f8fafc; border:1px solid var(--border); border-radius:11px; padding:12px 14px; font-size:13px; line-height:1.8; margin:0 0 14px; }
+    .ex-box { border:1px dashed #c7d5ee; border-radius:12px; padding:14px 16px; background:#fbfcff; margin:0 0 14px; }
+    .ex-box h3 { margin:0 0 6px; font-size:15px; }
+    .ex-box ul { margin:0; padding-left:18px; font-size:13.5px; line-height:1.75; }
+    .warn { border:1px solid #c7d5ee; background:#f8fafc; border-radius:12px; padding:14px 16px; font-size:13.5px; line-height:1.65; color:#374151; word-break:keep-all; }
+    .warn strong { font-size:14px; }
+    .warn ul { margin:0; padding-left:18px; }
+    .warn li { margin-bottom:4px; }
+    .preset-row { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:12px; }
+    .preset-row .lbl2 { font-size:12.5px; font-weight:700; color:var(--muted); }
+    .badge-row { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 4px; }
+    .pill { display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:800; padding:6px 12px; border-radius:999px; border:1px solid #c7d5ee; background:#f8fafc; color:#1e3a8a; white-space:nowrap; }
+    .pill.ok { border-color:#a7f3d0; background:#ecfdf5; color:#065f46; }
+    .pill.warn { border-color:#fcd34d; background:#fffbeb; color:#92400e; }
+    .pill.bad { border-color:#fecaca; background:#fef2f2; color:#991b1b; }
+    .pill.na, .pill.unk { border-color:#e5e7eb; background:#f3f4f6; color:#4b5563; }
+    .score-row { display:grid; grid-template-columns:190px 1fr 160px; gap:12px; align-items:center; margin:10px 0; }
+    .sr-label { display:flex; flex-direction:column; font-size:13px; color:#1f2937; line-height:1.35; }
+    .sr-label span { font-size:11.5px; color:var(--muted); font-weight:600; }
+    .sr-track { height:22px; background:#eef2f7; border-radius:7px; overflow:hidden; }
+    .sr-bar { height:100%; border-radius:7px; }
+    .sr-val { text-align:right; font-weight:800; font-size:13.5px; white-space:nowrap; }
+    .sr-val span { font-weight:600; color:var(--muted); font-size:11.5px; }
+    @media (max-width:620px){ .score-row { grid-template-columns:1fr; gap:4px; } .sr-val { text-align:left; } }
+    .chk-list { list-style:none; margin:6px 0 0; padding:0; font-size:13px; }
+    .chk-list li { padding:4px 0; line-height:1.55; }
+    .chk-list li .mk { font-weight:800; margin-right:3px; }
+    .chk-list li.ok .mk { color:#059669; }
+    .chk-list li.bad { color:#991b1b; }
+    .chk-list li.bad .mk { color:#b91c1c; }
+    .chk-list li.unk .mk { color:#b45309; }
+    .chart-card { border:1px solid var(--border); border-radius:12px; padding:14px 16px; background:#fff; margin-top:16px; }
+    .chart-card h3 { margin:0 0 8px; font-size:15px; }
+    .chart-legend { font-size:12px; color:var(--muted); margin:6px 0 0; line-height:1.55; }
+    .copy-msg { font-size:12.5px; color:#047857; margin-left:8px; font-weight:700; }
+    .rate-table td.num, .rate-table th.num { text-align:right; white-space:nowrap; }
+    .rate-table td.hl, .rate-table th.hl { background:#eff6ff; font-weight:800; }
+    .flow-line { display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:12.5px; font-weight:700; color:#1e3a8a; margin:4px 0 2px; }
+    .flow-line span { background:#eff6ff; border:1px solid #c7d5ee; border-radius:8px; padding:5px 9px; }
+    @media print {
+      .site-header, .site-footer, .ad-slot, .rel, .books, .affiliate-disclosure, .preset-row, #resetBtn, .btn-act, .copy-msg { display:none !important; }
+      body { background:#fff; }
+      .wrap { max-width:none; padding:0; }
+      .tool, .card { box-shadow:none; break-inside:avoid; }
+      .result-hero { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>희철리서치랩</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/loan-refinance-fee-calculator/" aria-current="page">중도상환·대환 손익분기</a>
+      <a href="/loan-calculator/">대출 이자</a>
+      <a href="/stress-dsr-calculator/">스트레스 DSR</a>
+      <a href="/jeonse-deposit-guarantee-calculator/">전세보증 반환보증</a>
+      <a href="/housing-subscription-score-calculator/">청약 가점·특별공급</a>
+      <a href="/housing-acquisition-tax-calculator/">주택 취득세</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">2026~2027 · 금소법 §20①4호나목 · 감독규정 §14⑥9호 실비용 개편 · 은행연합회 2026 공시 · 기준일 2026-12-29 · 무료</span>
+    <h1>2026~2027 중도상환수수료 &amp; 대출 갈아타기(대환) 손익분기 계산기 (원리금균등·원금균등·만기일시 · 3년 면제 · 인지세 50% · 말소등기 · 국민주택채권)</h1>
+    <p class="lead">
+      대출 잔액·약정 금리·실행일·만기일과 <strong>중도상환수수료율</strong>을 넣으면
+      <strong>일할 계산한 중도상환수수료</strong>(3년 부과기간, 윤년 1,096일 반영),
+      <strong>인지세 차주 부담 50%</strong>·<strong>근저당 말소등기 비</strong>·<strong>국민주택채권 할인</strong>·<strong>보증료</strong> 같은 대환 부대비용과
+      <strong>금리 인하로 아끼는 이자</strong>를 맞붙여 <strong>손익분기 개월 수</strong>와 <strong>누적 순절감액 차트</strong>를 보여 줍니다.
+      <strong>2026년 은행별 공시 요율 자동 채우기</strong>, <strong>대환대출 인프라 자격 예비 체크</strong>,
+      <strong>대환을 3·6·12개월 미룰 때 줄어드는 수수료</strong>까지 한 번에 계산합니다.
+    </p>
+    <div class="chips">
+      <span>수수료 = 금액 × 요율 × 잔여일수 ÷ 대출기간</span>
+      <span>3년(1,095일 · 윤년 1,096일)</span>
+      <span>금소법 §20①4호나목</span>
+      <span>실비용 개편 2025.1.13</span>
+      <span>상호금융권 2026.1.1</span>
+      <span>2026 주담대 공시 0.55~0.95%</span>
+      <span>신용대출 0.01~0.20%</span>
+      <span>카카오뱅크 0.00%</span>
+      <span>인지세 5천만 비과세 · 7·15·35만원</span>
+      <span>인지세 50% 차주</span>
+      <span>말소등기 차주 · 설정등기 은행</span>
+      <span>국민주택채권 1%</span>
+      <span>대환대출 인프라 4종</span>
+      <span>주담대 6개월 · 전세 3개월</span>
+      <span>DSR 40% / 50%</span>
+      <span>프리셋 8종</span>
+    </div>
+  </section>
+
+  <div class="disclaimer-box" role="note">
+    <strong>⚠ 참고용 모의 계산기입니다 · 금융·법률·세무 자문이 아닙니다</strong>
+    이 계산기는 <strong style="display:inline">2026년 12월 29일</strong> 「금융소비자 보호에 관한 법률」(법률 제21065호) 제20조①4호나목, 「금융소비자 보호에 관한 감독규정」 제14조⑥9호(금융위 고시 제2024-36호, 2025.1.13 시행), 금융위원회 보도자료(2025.1.9·2025.10.22·2025.12.30), 전국은행연합회 소비자포털 「대출관련 중도상환수수료율」 2026년 공시(가계), 「인지세법」 제3조·제6조, 「지방세법」 제28조·제151조, 「주택도시기금법」 제8조·시행령 제8조 별표, 공정거래위원회 은행 표준약관(대출거래약정서 제3조·근저당권 설정 계약서 제8조), 금융위원회 대환대출 인프라 안내(2024.1.8·1.16·6.3, 2026.3.17)를 반영한 <strong style="display:inline">참고용 추정치</strong>입니다.
+    <strong style="display:inline">실제 중도상환수수료·대환 비용·금리·자격은 대출 약정서와 상품설명서, 거래 금융회사의 상환 안내, 신규 대출 심사 결과가 우선합니다.</strong> 공시 요율은 대표 상품 기준이며 은행·상품·가입 시점에 따라 다르고, 국민주택채권 할인율(고객부담금)·법무사 보수는 매입일·거래처마다 다릅니다.
+    <span>기준일 2026-12-29 · 중도상환수수료율은 2026년 공시 참고값(약정서 우선) · 인지세는 차주 50%만 반영 · 국민주택채권은 설정금액(대출금×120%)의 1% 매입 후 부담률 10% 가정 예시(직접 수정) · 결과는 투자·대출 권유가 아닙니다.</span>
+  </div>
+
+  <div class="ad-slot">광고 영역 (상단)</div>
+
+  <div class="stat-row">
+    <div class="stat"><div class="k">중도상환수수료 부과 한도</div><div class="v sm">대출일부터 <strong>3년 이내</strong> 상환 시에만 부과 가능 (금소법 §20①4호나목)</div></div>
+    <div class="stat"><div class="k">실비용 內만 부과</div><div class="v sm">2025.1.13 신규 계약부터 · 기회비용+행정·모집비용만 (감독규정 §14⑥9호)</div></div>
+    <div class="stat"><div class="k">상호금융권 확대</div><div class="v sm">농협·수협·산림조합·새마을금고도 2026.1.1부터 실비용 기준</div></div>
+    <div class="stat"><div class="k">인지세 차주 부담</div><div class="v sm">1억 초과~10억 15만원의 <strong>50%</strong> = 7만 5,000원</div></div>
+  </div>
+
+  <!-- ① 중도상환수수료·대환 손익분기 계산기 -->
+  <section class="tool" id="tool-calc">
+    <h2 style="margin-top:0"><span class="badge">①</span> 중도상환수수료·대환 손익분기 계산 — 기존 대출·수수료율·부대비용·신규 금리 → 수수료 일할 계산 → 이자 절감 → 손익분기 개월·차트</h2>
+
+    <div class="preset-row">
+      <span class="lbl2">예시 불러오기:</span>
+      <button type="button" class="btn-preset" data-preset="p1">① 주담대 고정→변동 2년차 (KB 0.75%)</button>
+      <button type="button" class="btn-preset" data-preset="p2">② 주담대 1년차 (신한 변동 0.69%)</button>
+      <button type="button" class="btn-preset" data-preset="p3">③ 주담대 2.5년차 원금균등 (우리 0.95%)</button>
+      <button type="button" class="btn-preset" data-preset="p4">④ 주담대 3년 경과 — 수수료 0원 (하나 0.65%)</button>
+      <button type="button" class="btn-preset" data-preset="p5">⑤ 신용대출 1년차 (KB 0.11%)</button>
+      <button type="button" class="btn-preset" data-preset="p6">⑥ 전세대출 만기일시 (신한 0.43%+보증료 0.05%)</button>
+      <button type="button" class="btn-preset" data-preset="p7">⑦ 5억 주담대 (NH 0.63%·윤년 1,096일)</button>
+      <button type="button" class="btn-preset" data-preset="p8">⑧ 금리 0.15%p 소폭 인하 (손익분기 4년+)</button>
+      <button type="button" class="btn-reset" id="resetBtn">초기 예시로 되돌리기</button>
+    </div>
+
+    <div class="subhead"><span class="no">1</span> 기존 대출 정보 — 잔액·약정 금리·실행일·만기일·상환 방식</div>
+    <div class="grid4">
+      <div class="field">
+        <label class="lbl" for="loanType">대출 유형</label>
+        <select id="loanType">
+          <option value="mortgage" selected>주택담보대출 (부동산 담보)</option>
+          <option value="jeonse">전세자금대출 (보증서 담보)</option>
+          <option value="credit">신용대출</option>
+          <option value="other">기타 대출</option>
+        </select>
+        <p class="hint">인프라 대상·공시 요율 구분을 가릅니다. 전세대출은 보증부(HF·HUG·SGI) 기준.</p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="rateType">기존 대출 금리 유형</label>
+        <select id="rateType">
+          <option value="fixed" selected>고정금리</option>
+          <option value="variable">변동금리</option>
+        </select>
+        <p class="hint">은행 공시 요율(고정/변동)을 자동으로 불러올 때 씁니다. 실제 약정서의 금리 유형을 고르세요.</p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="balance">대출 잔액 = 대환(중도상환) 금액</label>
+        <div class="money"><input id="balance" type="text" inputmode="numeric" value="300000000" /><span class="unit">원</span></div>
+        <p class="hint">현재 남은 원금 전액을 대환하는 것으로 계산합니다. 중도상환수수료·신규 인지세의 기준 금액입니다.</p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="oldRate">기존 대출 금리 (연 %)</label>
+        <input id="oldRate" type="number" min="0" max="30" step="0.01" value="4.5" />
+        <p class="hint">약정서의 금리. 전세대출은 아래 보증료를 더한 ‘실질금리’로 비교합니다.</p>
+      </div>
+    </div>
+    <div class="grid4">
+      <div class="field">
+        <label class="lbl" for="oldGuarantee">기존 보증료율 (연 %, 없으면 0)</label>
+        <input id="oldGuarantee" type="number" min="0" max="5" step="0.01" value="0" />
+        <p class="hint">전세대출 보증료(HF·HUG·SGI) 등. 실질금리 = 금리 + 보증료.</p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="startDate">최초 대출 실행일</label>
+        <input id="startDate" type="date" value="2024-12-29" />
+        <p class="hint">부과기간(3년)의 기산일. 실행일 + 3년이 지나면 중도상환수수료 0원입니다.</p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="maturityDate">대출 만기일</label>
+        <input id="maturityDate" type="date" value="2054-12-29" />
+        <p class="hint">잔여기간·잔여 이자 계산 기준. 대출기간이 부과기간보다 짧으면 대출기간이 기준이 됩니다.</p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="oldRepay">기존 대출 상환 방식</label>
+        <select id="oldRepay">
+          <option value="annuity" selected>원리금균등 (매월 같은 금액)</option>
+          <option value="equalPrincipal">원금균등 (원금 균등 + 잔액 이자)</option>
+          <option value="bullet">만기일시 (매월 이자, 만기에 원금)</option>
+        </select>
+        <p class="hint">약정서의 상환 방식을 그대로 고르세요. 전세대출은 만기일시가 흔합니다.</p>
+      </div>
+    </div>
+
+    <div class="subhead"><span class="no">2</span> 중도상환수수료 — 대환 예정일 · 은행 공시 요율 · 수수료율 · 부과기간</div>
+    <div class="grid4">
+      <div class="field">
+        <label class="lbl" for="refinanceDate">대환(중도상환) 예정일</label>
+        <input id="refinanceDate" type="date" value="2026-12-29" />
+        <p class="hint">이 날짜 기준으로 경과일·잔여일·잔여기간을 계산합니다. 미래 날짜로 바꿔 대환 연기 효과도 볼 수 있습니다.</p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="bankSelect">2026년 공시 요율 불러오기 (은행)</label>
+        <select id="bankSelect">
+          <option value="direct" selected>직접 입력</option>
+          <option value="kb">KB국민은행</option>
+          <option value="shinhan">신한은행</option>
+          <option value="woori">우리은행</option>
+          <option value="hana">하나은행</option>
+          <option value="nh">NH농협은행</option>
+          <option value="kakao">카카오뱅크</option>
+          <option value="kbank">케이뱅크</option>
+          <option value="ibk">IBK기업은행</option>
+        </select>
+        <p class="hint" id="bankHint">은행을 고르면 대출 유형·금리 유형에 맞는 2026년 공시(가계) 요율을 채워 넣습니다. 실제로는 약정서 요율이 우선합니다.</p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="feeRate">중도상환수수료율 (연 %)</label>
+        <input id="feeRate" type="number" min="0" max="10" step="0.01" value="0.75" />
+        <p class="hint">약정서·상품설명서의 수수료율. 2025.1.13 이전 약정은 1%대(예: 주담대 고정 1.4%)가 남아 있을 수 있습니다.</p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="feeYears">중도상환수수료 부과기간</label>
+        <select id="feeYears">
+          <option value="3" selected>3년 (법정 상한 · 은행권 표준)</option>
+          <option value="2">2년</option>
+          <option value="1">1년</option>
+          <option value="0">면제 (0년 · 수수료 없음)</option>
+        </select>
+        <p class="hint">금소법 §20①4호나목상 3년을 넘길 수 없습니다. 대출기간이 이보다 짧으면 만기까지가 부과기간입니다.</p>
+      </div>
+    </div>
+
+    <div class="subhead"><span class="no">3</span> 신규 대출(대환) 조건 — 금리 · 보증료 · 기간 · 상환 방식</div>
+    <div class="grid4">
+      <div class="field">
+        <label class="lbl" for="newRate">신규 대출 금리 (연 %)</label>
+        <input id="newRate" type="number" min="0" max="30" step="0.01" value="3.7" />
+        <p class="hint">갈아탈 상품의 최종 적용금리(우대금리 반영 후).</p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="newGuarantee">신규 보증료율 (연 %, 없으면 0)</label>
+        <input id="newGuarantee" type="number" min="0" max="5" step="0.01" value="0" />
+        <p class="hint">전세대출은 보증기관이 같아야 인프라 대환이 됩니다(HF·HUG·SGI).</p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="newTermYears">신규 대출 기간 (년)</label>
+        <input id="newTermYears" type="number" min="0.5" max="50" step="0.5" value="28" />
+        <p class="hint">기존 대출 잔여기간과 같게 넣으면 조건이 같은 1:1 비교가 됩니다(0.5년 단위 가능).</p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="newRepay">신규 대출 상환 방식</label>
+        <select id="newRepay">
+          <option value="annuity" selected>원리금균등 (매월 같은 금액)</option>
+          <option value="equalPrincipal">원금균등 (원금 균등 + 잔액 이자)</option>
+          <option value="bullet">만기일시 (매월 이자, 만기에 원금)</option>
+        </select>
+        <p class="hint">신규 상품의 상환 방식. 기존과 다르면 월 상환액·이자 비교에 함께 반영됩니다.</p>
+      </div>
+    </div>
+
+    <div class="subhead"><span class="no">4</span> 대환 부대비용 · 대환대출 인프라 자격 체크</div>
+    <div class="grid4">
+      <div class="field">
+        <label class="chk"><input type="checkbox" id="applyInji" checked />인지세 차주 50% 반영 (자동: 5천만 이하 0 / 1억 이하 3.5만 / 10억 이하 7.5만 / 10억 초과 17.5만)</label>
+        <p class="hint">인지세법 제3조①2호·제6조8호 세액의 절반(표준약관 대출거래약정서 제3조). 1억 초과~10억은 15만원 → 차주 7만 5,000원.</p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="cancelFee">근저당 말소등기 비 (원)</label>
+        <div class="money"><input id="cancelFee" type="text" inputmode="numeric" value="150000" /><span class="unit">원</span></div>
+        <p class="hint">표준약관상 말소등기는 차주 부담(등록면허세 6,000원+지방교육세 1,200원+법무사 보수). 전세(보증서)·신용대출은 보통 0원.</p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="bondCost">국민주택채권 매입·할인 부담 (원)</label>
+        <div class="money"><input id="bondCost" type="text" inputmode="numeric" value="360000" /><span class="unit">원</span></div>
+        <p class="hint">근저당 설정금액(대출금×통상 120%) 2천만원 이상 → 1% 매입 후 즉시 할인. 예시는 설정금액×1%×부담률 10% 가정(대출금의 약 0.12%). 실제 고객부담금 조회값으로 바꾸세요.</p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="otherCost">기타 부대비용 (원)</label>
+        <div class="money"><input id="otherCost" type="text" inputmode="numeric" value="0" /><span class="unit">원</span></div>
+        <p class="hint">보증료 정산·서류 발급·평가 등 직접 입력. 설정등기 비용(등록면허세·지방교육세·법무사수수료)은 표준약관상 은행 부담입니다.</p>
+      </div>
+    </div>
+    <div class="grid3">
+      <div class="field">
+        <label class="chk"><input type="checkbox" id="collateralOk" checked />담보가 아파트(시세 조회 가능) 또는 주거용 오피스텔·빌라 (2024.9.30 확대)</label>
+        <p class="hint">주택담보대출 인프라 대상 여부. 해당 없으면 은행 자체 대환 비교만 가능합니다.</p>
+      </div>
+      <div class="field">
+        <label class="chk"><input type="checkbox" id="ineligiblePolicy" />기존 대출이 정책금융(디딤돌·버팀목·보금자리론 등)·중도금 집단대출·지자체 협약 대출</label>
+        <p class="hint">체크하면 대환대출 인프라 이용 불가(은행 자체 대환만).</p>
+      </div>
+      <div class="field">
+        <label class="chk"><input type="checkbox" id="delinquent" />연체·압류·법적 분쟁 상태</label>
+        <p class="hint">체크하면 신규 대출 심사가 불가합니다.</p>
+      </div>
+    </div>
+
+    <div class="result-hero" id="resHero">
+      <div class="cap" id="resCap">대환 손익분기 — 같은 기간 비교</div>
+      <div class="big" id="resBig">—</div>
+      <div class="sub" id="resSub"></div>
+      <div class="mini">
+        <div><div class="k">중도상환수수료 (일할 계산)</div><div class="v" id="miniFee">—</div></div>
+        <div><div class="k">대환비용 합계</div><div class="v" id="miniCost">—</div></div>
+        <div><div class="k">같은 기간 이자 절감</div><div class="v" id="miniSaved">—</div></div>
+        <div><div class="k">같은 기간 순절감액</div><div class="v" id="miniNet">—</div></div>
+      </div>
+    </div>
+
+    <div class="badge-row" id="badgeRow"></div>
+
+    <div class="warn" id="resMsg" style="margin-top:12px"></div>
+
+    <div class="chart-card">
+      <h3>누적 순절감액 손익분기 차트 — 누적 이자 절감 − 대환비용</h3>
+      <div id="breakEvenChart"></div>
+      <p class="chart-legend">파란 곡선이 0선(회색 가로선)을 위로 넘는 달이 손익분기입니다. 주황 점선은 대환비용(시작점) 수준, 파란 점선·점은 손익분기 개월을 표시합니다. 가로축은 비교기간(개월), 세로축은 원 단위 누적 순절감액입니다.</p>
+    </div>
+
+    <div class="chart-card">
+      <h3>대환비용 구성 — 중도상환수수료 · 인지세 차주 50% · 말소등기 · 국민주택채권 · 기타</h3>
+      <div id="costBars"></div>
+    </div>
+
+    <h3>기존 대출 유지 vs 대환(신규 대출) 비교 표</h3>
+    <div id="compareTable"></div>
+
+    <h3>대환비용 · 중도상환수수료 명세</h3>
+    <div id="costTable"></div>
+
+    <h3>중도상환수수료 시점별 비교 — 대환을 3·6·12개월 미룰 때</h3>
+    <div id="feeTimeline"></div>
+
+    <h3>대환대출 인프라(온라인·원스톱 대출 갈아타기) 자격 예비 체크</h3>
+    <div id="eligBox"></div>
+
+    <button type="button" class="btn-act" id="printBtn">인쇄 / PDF로 저장</button>
+    <button type="button" class="btn-act secondary" id="csvBtn">CSV 저장</button>
+    <button type="button" class="btn-act secondary" id="copyBtn">결과 복사</button>
+    <span class="copy-msg" id="copyMsg" aria-live="polite"></span>
+    <p class="note-mini" id="formulaNote"></p>
+  </section>
+
+  <div class="ad-slot">광고 영역 (중단)</div>
+
+  <h2>중도상환수수료 계산 공식과 법적 근거 (2026-12-29 기준)</h2>
+  <div class="card">
+    <div class="formula">
+      <strong>중도상환수수료 = 중도상환금액 × 중도상환수수료율 × 대출잔여일수 ÷ 대출기간</strong><br>
+      · <strong>대출기간</strong>: 최초 대출실행일부터 대출만기일까지. <strong>수수료 부과기간(보통 3년)이 대출기간보다 짧으면 부과기간을 대출기간으로 봅니다</strong>(은행연합회 소비자포털 공시 계산방법).<br>
+      · <strong>대출잔여일수</strong>: 대출기간 − 최초 실행일부터 상환일까지 경과일수 → 3년 부과기간이면 <strong>실행일+3년 − 상환일</strong>.<br>
+      · 3년 = 1,095일(그 사이 2월 29일이 들어가면 <strong>1,096일</strong>). 하나은행 상품설명서 예시: 1억원 × 1.4% × 365 ÷ 1,095 = <strong>466,666원</strong>.
+    </div>
+    <ol>
+      <li><strong>금융소비자 보호에 관한 법률 제20조①4호나목</strong> — 대출계약이 성립한 날부터 <strong>3년 이내에 상환하는 경우</strong> 등 예외가 아니면 수수료·위약금 등 어떤 명목이든 중도상환수수료를 부과하면 불공정영업행위입니다. 그래서 30년 만기 주담대도 수수료 계산의 분모는 3년입니다.</li>
+      <li><strong>금융소비자 보호에 관한 감독규정 제14조⑥9호</strong>(금융위 고시 제2024-36호, 2024.7.12 개정 · <strong>2025.1.13 시행</strong>) — ① 자금운용 차질에 따른 기회비용(새 대출처 탐색기간 이자손실, 재대출 시 금리차 손실 등) ② 인지세·감정평가수수료·담보권설정비·임대차조사수수료·모집수수료비용 등 대출 관련 행정·모집비용, <strong>실비용 內에서만</strong> 부과하고 그 외 항목을 가산하면 불공정영업행위로 금지. 2025.1.13 이후 체결(갱신 포함) 계약부터 적용되고 기존 계약은 소급되지 않습니다.</li>
+      <li><strong>요율은 매년 1월 재산정·공시</strong> — 은행연합회 소비자포털에 2026년 공시(가계)가 올라와 있고, 대출을 받은 시점의 요율이 그 대출 기간 내내 유지됩니다. 2025.1.12 이전 약정은 1%대(주담대 고정 1.4% 등)가 남아 있을 수 있습니다.</li>
+      <li><strong>상호금융권 확대(2026.1.1)</strong> — 농협·수협·산림조합은 「상호금융업 감독규정」 개정(2025.10.22 의결), 새마을금고는 「새마을금고 감독기준」(행정안전부 고시 제2025-64호)으로 2026.1.1부터 같은 실비용 부과 방식이 적용됩니다.</li>
+      <li><strong>대환하면 부과기간이 새로 시작</strong> — 대환은 새 대출 계약이므로 신규 대출의 3년 부과기간이 그날부터 다시 흐릅니다. 3년이 지나 0원이던 대출을 갈아타면 새 수수료가 생길 수 있습니다.</li>
+    </ol>
+    <p class="note-mini">※ 정책금융 상품(디딤돌·버팀목·보금자리론 등)은 은행 일반 대출과 별도 기준일 수 있으므로 그 상품의 상품설명서·약정서를 확인하세요.</p>
+  </div>
+
+  <h2>2026년 은행별 중도상환수수료율 공시 (가계 · 은행연합회 소비자포털)</h2>
+  <div class="card">
+    <p class="scroll-hint">← 좌우로 밀면 전체 표가 보입니다</p>
+    <div class="table-scroll">
+      <table class="rate-table detail">
+        <thead><tr><th>은행</th><th class="num">주담대 등 담보<br>고정 / 변동</th><th class="num">보증서·기타(전세 등)<br>고정 / 변동</th><th class="num">신용대출<br>고정 / 변동</th></tr></thead>
+        <tbody>
+          <tr><td><strong>KB국민은행</strong></td><td class="num">0.75% / 0.55%</td><td class="num">0.96% / 0.54%</td><td class="num">0.18% / 0.11%</td></tr>
+          <tr><td><strong>신한은행</strong></td><td class="num">0.59% / 0.69%</td><td class="num">0.85% / 0.43%</td><td class="num">0.17% / 0.13%</td></tr>
+          <tr><td><strong>우리은행</strong></td><td class="num">0.71% / 0.95%</td><td class="num">0.76% / 0.35%</td><td class="num">0.03% / 0.03%</td></tr>
+          <tr><td><strong>하나은행</strong></td><td class="num">0.65% / 0.78%</td><td class="num">0.59% / 0.59%</td><td class="num">0.20% / 0.05%</td></tr>
+          <tr><td><strong>NH농협은행</strong></td><td class="num">0.63% / 0.93%</td><td class="num">0.93% / 0.52%</td><td class="num">0.01% / 0.01%</td></tr>
+          <tr><td>IBK기업은행</td><td class="num">0.74% / 0.61%</td><td class="num">0.70% / 0.57%</td><td class="num">0.02% / 0.02%</td></tr>
+          <tr><td>카카오뱅크</td><td class="num">0.00% / 0.00%</td><td class="num">0.00% / 0.00%</td><td class="num">0.00% / 0.00%</td></tr>
+          <tr><td>케이뱅크</td><td class="num">0.00% / 0.58%</td><td class="num">0.00% / 0.00%</td><td class="num">0.00% / 0.00%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">※ 출처: 전국은행연합회 소비자포털 「대출관련 중도상환수수료율」 비교공시(기준연도 2026, 가계) · 2026-12-29 확인. 은행별 적용 시점이 달라(NH 2026.1.13~, 우리 2026.1.1~ 등) 대출 실행일의 공시가 우선이고, <strong>이미 받은 대출은 약정서의 수수료율</strong>이 그대로 적용됩니다. 상품별·개인별 실제 요율은 다를 수 있습니다.</p>
+    <h3 style="margin-top:16px">2025.1.13 실비용 개편 전후 — 은행권 평균 수수료율 (금융위원회 2025.1.9)</h3>
+    <div class="table-scroll">
+      <table class="rate-table detail">
+        <thead><tr><th>구분 (은행권 가계 평균)</th><th class="num">개편 전</th><th class="num">개편 후</th><th class="num">인하 폭</th></tr></thead>
+        <tbody>
+          <tr><td>주택담보대출 등 담보 · 고정</td><td class="num">1.43%</td><td class="num hl">0.56%</td><td class="num">−0.87%p</td></tr>
+          <tr><td>주택담보대출 등 담보 · 변동</td><td class="num">1.25%</td><td class="num hl">0.55%</td><td class="num">−0.70%p</td></tr>
+          <tr><td>기타담보(보증서·전세대출 등) · 고정</td><td class="num">1.09%</td><td class="num hl">0.45%</td><td class="num">−0.64%p</td></tr>
+          <tr><td>기타담보(보증서·전세대출 등) · 변동</td><td class="num">0.95%</td><td class="num hl">0.40%</td><td class="num">−0.55%p</td></tr>
+          <tr><td>신용대출 · 고정</td><td class="num">0.95%</td><td class="num hl">0.12%</td><td class="num">−0.83%p</td></tr>
+          <tr><td>신용대출 · 변동</td><td class="num">0.83%</td><td class="num hl">0.11%</td><td class="num">−0.72%p</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">※ 같은 보도자료의 5대 시중은행 개선 요율(주담대 고정/변동): 국민 0.58/0.58 · 농협 0.65/0.65 · 신한 0.61/0.60 · 우리 0.74/0.74 · 하나 0.66/0.66%. 2026년 공시는 실비용 산정 기간이 바뀌어 은행별로 방향이 갈렸습니다(위 표).</p>
+  </div>
+
+  <h2>대환 부대비용 — 인지세 · 근저당 말소등기 · 국민주택채권 (누가 얼마나 부담?)</h2>
+  <div class="card">
+    <h3 style="margin-top:0">① 인지세 (인지세법 제3조①2호·제6조8호 · 은행·차주 50%씩)</h3>
+    <div class="table-scroll">
+      <table class="rate-table detail">
+        <thead><tr><th>대출금(금전소비대차 증서 기재금액)</th><th class="num">인지세 세액</th><th class="num">차주 50% 부담</th><th>근거</th></tr></thead>
+        <tbody>
+          <tr><td>5천만원 이하</td><td class="num">0원 (비과세)</td><td class="num">0원</td><td class="note">인지세법 제6조8호</td></tr>
+          <tr><td>5천만원 초과 ~ 1억원 이하</td><td class="num">7만원</td><td class="num">3만 5,000원</td><td class="note">제3조①2호(제1호 세액 준용)</td></tr>
+          <tr><td>1억원 초과 ~ 10억원 이하</td><td class="num">15만원</td><td class="num">7만 5,000원</td><td class="note">제3조①2호 · 표준약관 제3조 50%</td></tr>
+          <tr><td>10억원 초과</td><td class="num">35만원</td><td class="num">17만 5,000원</td><td class="note">제3조①2호</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">※ 「인지세법」 [시행 2026.1.2.] [법률 제21065호] 제3조①2호(대통령령으로 정하는 금융·보험기관과의 금전소비대차 증서 — 시행령 제2조의2: 은행·저축은행·신협·새마을금고·보험회사·여전사 등) · 대출거래약정서 표준약관 제3조 “이 약정서 작성에 따른 인지세는 각 50%씩 본인과 은행이 부담합니다.”</p>
+
+    <h3 style="margin-top:18px">② 근저당 설정·말소 비용 — 표준약관상 부담 주체 (공정거래위원회 표준약관)</h3>
+    <div class="table-scroll">
+      <table class="rate-table detail">
+        <thead><tr><th>항목</th><th class="num">금액 / 세율</th><th>부담 주체</th><th>근거</th></tr></thead>
+        <tbody>
+          <tr><td>인지세</td><td class="num">세액의 50%</td><td class="hl">차주 50% · 은행 50%</td><td class="note">대출거래약정서 표준약관 제3조</td></tr>
+          <tr><td>국민주택채권 매입비</td><td class="num">설정금액의 1%(10/1,000)·상한 10억원</td><td class="hl">차주(설정자)</td><td class="note">주택도시기금법 §8·시행령 §8 별표 · 근저당권 설정 계약서 §8 1호</td></tr>
+          <tr><td>등록면허세(근저당 설정)</td><td class="num">채권금액(채권최고액)의 0.2% · 최저 6,000원</td><td>은행 (설정등기)</td><td class="note">지방세법 §28①1호다목2) · 표준약관 §8 2호 가목</td></tr>
+          <tr><td>지방교육세</td><td class="num">등록면허세의 20%</td><td>은행 (설정등기)</td><td class="note">지방세법 §151 · 표준약관 §8 2호 가목</td></tr>
+          <tr><td>등기신청수수료·법무사수수료</td><td class="num">—</td><td>설정: 은행 / <strong>말소: 차주</strong></td><td class="note">표준약관 §8 2호 가·나목</td></tr>
+          <tr><td>근저당 말소 등기</td><td class="num">등록면허세 6,000원 + 지방교육세 1,200원 + 법무사 보수</td><td class="hl">차주</td><td class="note">지방세법 §28①1호마목·§151 · 표준약관 §8 2호 나목</td></tr>
+          <tr><td>감정평가(설정 목적)</td><td class="num">—</td><td>은행</td><td class="note">표준약관 §8 3호 가목</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">※ 은행이 아닌 금융회사(보험사·상호금융 등)는 약정서 내용이 다를 수 있습니다. 국민주택채권은 설정금액이 2,000만원 이상일 때만 매입하며, 보통 즉시 매도해 할인 차액(고객부담금, 매일 변동)만 부담합니다 — 예: 설정금액 3억 6,000만원 → 360만원어치 매입. 설정금액(채권최고액)은 대출금의 110~130%가 보통입니다.</p>
+  </div>
+
+  <h2>대환대출 인프라(온라인·원스톱 대출 갈아타기) — 대상·조건·불가 사유</h2>
+  <div class="card">
+    <p class="flow-line"><span>앱에서 기존 대출 조회</span> → <span>여러 금융사 조건 비교</span> → <span>신규 대출 약정</span> → <span>대출이동 중계시스템(금융결제원) 자동 상환</span></p>
+    <div class="table-scroll">
+      <table class="rate-table detail">
+        <thead><tr><th>구분</th><th>개시일</th><th>대상</th><th>이동 가능 기간</th><th>한도·만기·증액</th></tr></thead>
+        <tbody>
+          <tr><td><strong>신용대출</strong></td><td>2023.5.31</td><td>개인 신용대출 10억원 이하</td><td>취급 후 6개월 경과 (중도상환수수료가 있는 신용대출은 6개월 전에도 가능)</td><td>만기 제한 없음 · 증액 가능 · 한도 기존 잔액 이내</td></tr>
+          <tr><td><strong>주택담보대출</strong></td><td>2024.1.9<br>(오피스텔·빌라 2024.9.30)</td><td>시세 조회 가능한 아파트, 주거용 오피스텔·빌라 · 10억원 이하</td><td>기존 대출 실행 6개월 경과</td><td>만기 기존 만기까지 · 증액 불가 · 한도 기존 잔액 이내</td></tr>
+          <tr><td><strong>전세자금대출</strong></td><td>2024.1.31</td><td>모든 주택의 보증부 전세자금대출(HF·HUG·SGI)</td><td>실행 3개월 경과 ~ 임대차 종료 6개월 전 (갱신 시 만기 2개월 전~15일 전 신청)</td><td>같은 보증기관으로만 · 한도 기존 잔액 이내(보증금 증액 시 예외)</td></tr>
+          <tr><td><strong>개인사업자 신용대출</strong></td><td>2026.3.18</td><td>은행권 사업자명의 운전자금 신용대출 10억원 이하</td><td>제한 없음 (영업일 09~16시)</td><td>만기 제한 없음 · 증액 가능</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">※ 갈아탈 수 없는 기존 대출: 저금리 정책금융상품(디딤돌·버팀목·보금자리론 등), 중도금 집단대출·잔금대출(요건 충족 시 예외), 지자체 협약 대출, 연체·압류·법적 분쟁 상태. 차주 단위 DSR 규제비율(은행 40%·2금융권 50%)을 초과하면 신규 대출을 받을 수 없습니다(일부 상환 후 가능). 이용 시간: 주담대·전세 09~20시, 신용 09~22시. 금융위 2026.3.17 보도자료 기준: 2025년 말까지 약 42만명이 이용해 1인당 연간 약 169만원 이자를 절감(총 22.8조원 이동, 평균 금리 인하폭 1.44%p).</p>
+  </div>
+
+  <h2>자주 틀리는 계산 7가지</h2>
+  <div class="card">
+    <ol>
+      <li><strong>분모를 30년으로 넣는 오류</strong> — 30년 만기 주담대도 수수료 부과기간(보통 3년)이 대출기간보다 짧으면 분모는 3년(1,095일, 윤년 포함 1,096일)입니다. 30년으로 나누면 수수료를 10분의 1로 잘못 봅니다.</li>
+      <li><strong>잔여일수를 ‘만기까지 남은 날’로 계산하는 오류</strong> — 대출잔여일수는 부과기간 종료일(실행일+3년) − 대환일입니다. 3년이 지나면 만기가 20년 남아도 수수료는 0원입니다.</li>
+      <li><strong>지금 공시 요율을 내 대출에 넣는 오류</strong> — 2026년 공시는 2026년 신규 계약분 기준입니다. 2025.1.12 이전에 받은 주담대는 약정 당시 요율(고정 1.4%·변동 1.2% 수준)이 그대로 적용됩니다.</li>
+      <li><strong>인지세 전액을 차주 부담으로 보는 오류</strong> — 세액의 50%만 차주 부담입니다(1억 초과~10억 15만원 → 차주 7만 5,000원). 5천만원 이하는 비과세입니다.</li>
+      <li><strong>설정등기 비용까지 차주가 내는 것으로 보는 오류</strong> — 표준약관상 설정등기의 등록면허세·지방교육세·등기신청수수료·법무사수수료는 은행 부담이고, 말소등기 비용이 차주 부담입니다.</li>
+      <li><strong>국민주택채권 ‘매입액 1%’를 전부 비용으로 넣는 오류</strong> — 1%(설정금액 기준, 상한 10억원)는 매입 금액이고, 실제 부담은 즉시 매도 시 할인 차액(고객부담금)입니다.</li>
+      <li><strong>금리차만 보고 대환하는 오류</strong> — 대환하면 신규 대출의 3년 부과기간이 새로 시작되고, 기간·상환방식·DSR·우대금리 조건(급여이체·카드 사용 등)이 바뀝니다. 전세대출은 보증료까지 더한 실질금리로 비교해야 합니다.</li>
+    </ol>
+  </div>
+
+  <h2>중도상환수수료·대환 손익분기 계산식 · 예시 8가지 (기준일 2026-12-29)</h2>
+  <div class="card">
+    <p class="note-mini" style="margin-top:0">아래 예시는 위 계산기 프리셋 8종과 같은 값이며, 모든 금액은 반올림해 표시했습니다. ‘같은 기간’은 기존 잔여기간과 신규 기간 중 짧은 쪽입니다.</p>
+
+    <div class="ex-box">
+      <h3>① 주담대 고정→변동 2년차 (KB 0.75%) — 3억 · 4.5% → 3.7% · 28년 · 원리금균등</h3>
+      <ul>
+        <li><strong>중도상환수수료</strong> 3억 × 0.75% × 365일 ÷ 1,095일 = <strong>750,000원</strong> (실행 2024-12-29 → 2년 경과, 부과 종료 2027-12-29)</li>
+        <li><strong>대환비용</strong> 수수료 750,000 + 인지세 차주분 75,000 + 말소등기 150,000 + 국민주택채권 360,000 = <strong>1,335,000원</strong></li>
+        <li><strong>월 상환액</strong> 1,571,939원 → 1,435,082원 (−136,857원) · <strong>같은 28년 이자 절감</strong> 4,598만원(228,171,432 → 182,187,463원)</li>
+        <li><strong>손익분기 7개월</strong> · 28년 순절감 +4,465만원 · 3·6개월 미루면 수수료 565,068원·376,027원으로 감소</li>
+      </ul>
+    </div>
+
+    <div class="ex-box">
+      <h3>② 주담대 1년차 (신한 변동 0.69%) — 4억 · 4.8% → 3.9% · 29년 · 원리금균등</h3>
+      <ul>
+        <li><strong>중도상환수수료</strong> 4억 × 0.69% × 731일 ÷ 1,096일(윤년 포함) = <strong>1,840,839원</strong></li>
+        <li><strong>대환비용</strong> 1,840,839 + 인지세 75,000 + 말소 150,000 + 채권 480,000 = <strong>2,545,839원</strong></li>
+        <li><strong>월 상환액</strong> 2,131,256원 → 1,921,095원 · <strong>같은 29년 이자 절감</strong> 7,314만원</li>
+        <li><strong>손익분기 9개월</strong> · 순절감 +7,059만원</li>
+      </ul>
+    </div>
+
+    <div class="ex-box">
+      <h3>③ 주담대 2.5년차 · 원금균등 (우리 변동 0.95%) — 2.5억 · 4.4% → 3.6% · 27.5년</h3>
+      <ul>
+        <li><strong>중도상환수수료</strong> 2.5억 × 0.95% × 182일 ÷ 1,095일 = <strong>394,749원</strong> (6개월 뒤면 0원)</li>
+        <li><strong>대환비용</strong> 394,749 + 75,000 + 140,000 + 300,000 = <strong>909,749원</strong></li>
+        <li><strong>월 상환액</strong> 1,674,242원 → 1,507,576원(첫 달, 매월 감소) · <strong>같은 27.5년 이자 절감</strong> 2,758만원</li>
+        <li><strong>손익분기 6개월</strong> · 순절감 +2,667만원</li>
+      </ul>
+    </div>
+
+    <div class="ex-box">
+      <h3>④ 주담대 3년 경과 — 수수료 0원 (하나 0.65%) — 2억 · 4.6% → 3.7% · 26.5년</h3>
+      <ul>
+        <li><strong>중도상환수수료 0원</strong> (실행 2023-06-29 → 부과 종료 2026-06-29 경과) — 공시 요율 0.65%를 넣어도 면제</li>
+        <li><strong>대환비용</strong> 인지세 75,000 + 말소 120,000 + 채권 240,000 = <strong>435,000원</strong></li>
+        <li><strong>같은 26.5년 이자 절감</strong> 3,231만원 · 월 1,089,348원 → 987,757원</li>
+        <li><strong>손익분기 3개월</strong> · 순절감 +3,187만원</li>
+      </ul>
+    </div>
+
+    <div class="ex-box">
+      <h3>⑤ 신용대출 1년차 (KB 변동 0.11%) — 5,000만 · 7.5% → 5.2% · 1년 · 원리금균등</h3>
+      <ul>
+        <li><strong>중도상환수수료</strong> 5,000만 × 0.11% × 365일 ÷ 730일(대출기간 2년이 부과기간 3년보다 짧음) = <strong>27,500원</strong></li>
+        <li><strong>대환비용</strong> 수수료 27,500원 (5천만원 이하 인지세 0 · 보증서/신용은 근저당 없음) = <strong>27,500원</strong></li>
+        <li><strong>월 상환액</strong> 4,337,871원 → 4,284,958원 · <strong>같은 12개월 이자 절감</strong> 634,953원</li>
+        <li><strong>손익분기 1개월</strong> · 순절감 +607,453원 — 신용대출은 수수료가 사실상 0에 가깝습니다</li>
+      </ul>
+    </div>
+
+    <div class="ex-box">
+      <h3>⑥ 전세대출 만기일시 (신한 변동 0.43% + 보증료 0.05%) — 2억 · 실질 3.95% → 3.25% · 2년</h3>
+      <ul>
+        <li><strong>중도상환수수료</strong> 2억 × 0.43% × 396일 ÷ 730일(대출기간 2년) = <strong>466,521원</strong></li>
+        <li><strong>대환비용</strong> 466,521 + 인지세 75,000 = <strong>541,521원</strong> (보증서 담보 → 말소등기·국민주택채권 없음)</li>
+        <li><strong>같은 13개월 이자 절감</strong> 1,516,667원(8,558,333 → 7,041,667원) · 월 이자 658,333원 → 541,667원</li>
+        <li><strong>손익분기 5개월</strong> · 비교기간 순절감 +975,146원</li>
+      </ul>
+    </div>
+
+    <div class="ex-box">
+      <h3>⑦ 5억 주담대 고정→고정 (NH 0.63%) — 5.0% → 3.8% · 28.5년 · 윤년 1,096일</h3>
+      <ul>
+        <li><strong>중도상환수수료</strong> 5억 × 0.63% × 548일 ÷ 1,096일 = <strong>1,575,000원</strong> (실행 2025-06-29 → 부과 종료 2028-06-29, 2028년 윤년 포함)</li>
+        <li><strong>대환비용</strong> 1,575,000 + 75,000 + 160,000 + 600,000 = <strong>2,410,000원</strong></li>
+        <li><strong>월 상환액</strong> 2,745,641원 → 2,395,934원 · <strong>같은 28.5년 이자 절감</strong> 1억 1,960만원</li>
+        <li><strong>손익분기 5개월</strong> · 순절감 +1억 1,719만원</li>
+      </ul>
+    </div>
+
+    <div class="ex-box">
+      <h3>⑧ 금리 0.15%p 소폭 인하 (신한 고정 0.59%) — 2억 · 4.15% → 4.0% · 29년</h3>
+      <ul>
+        <li><strong>중도상환수수료</strong> 2억 × 0.59% × 731일 ÷ 1,096일 = <strong>787,026원</strong></li>
+        <li><strong>대환비용</strong> 787,026 + 75,000 + 120,000 + 240,000 = <strong>1,222,026원</strong></li>
+        <li><strong>같은 29년 이자 절감</strong> 599만원(144,233,684 → 138,237,532원) · 월 989,177원 → 971,947원</li>
+        <li><strong>손익분기 50개월(4년 2개월)</strong> — 금리차가 작으면 회수가 오래 걸립니다 · 순절감 +477만원</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>근거 자료 (1차 출처 · 기준일 2026-12-29)</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table class="rate-table">
+        <thead><tr><th>#</th><th>항목</th><th>내용</th><th>근거</th><th>원문</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><strong>「금융소비자 보호에 관한 법률」 [시행 2026. 1. 2.] [법률 제21065호] 제20조①4호나목</strong></td><td>대출계약이 성립한 날부터 3년 이내에 상환하는 경우 등 예외가 아니면 수수료·위약금 또는 그 밖의 어떤 명목이든 중도상환수수료를 부과하는 행위 금지(불공정영업행위)</td><td>국가법령정보센터 — 금융소비자 보호에 관한 법률 제20조 (2026-12-29 확인)</td><td><a href="https://www.law.go.kr/lsLinkProc.do?joNo=002000&amp;lsNm=%EA%B8%88%EC%9C%B5%EC%86%8C%EB%B9%84%EC%9E%90+%EB%B3%B4%ED%98%B8%EC%97%90+%EA%B4%80%ED%95%9C+%EB%B2%95%EB%A5%A0&amp;mode=10" target="_blank" rel="noopener">원문 ↗</a></td></tr>
+          <tr><td>2</td><td><strong>「금융소비자 보호에 관한 감독규정」 일부개정 고시 (금융위원회 고시 제2024-36호, 2024.7.12)</strong></td><td>제14조⑥9호: 대출 계약 체결·변경·해지 과정에서 실제 소요된 비용(자금운용 차질 기회비용, 인지세·감정평가수수료·담보권설정비·임대차조사수수료·모집수수료비용 등)이 아닌 비용을 가산해 중도상환수수료를 부과하는 행위를 불공정영업행위로 금지 — 2025.1.13 시행</td><td>금융위원회 — 소관규정/고시/공고/훈령 (2026-12-29 확인)</td><td><a href="https://www.fsc.go.kr/po040200/82666" target="_blank" rel="noopener">원문 ↗</a></td></tr>
+          <tr><td>3</td><td><strong>금융위원회 보도자료 「중도상환수수료 제도개선을 위한 금융소비자보호 감독규정 개정안 의결」 (2024.7.10)</strong></td><td>실비용 內에서만 부과 — ❶ 자금운용 차질에 따른 손실 비용(새 대출처 탐색기간 이자손실, 재대출 시 금리차이에 따른 이자손실) ❷ 대출 관련 행정·모집비용(인지세, 감정평가비, 법무사수수료, 모집수수료비용) · 2025.1월 중순 시행 예정</td><td>금융위원회 — 보도자료 (2026-12-29 확인)</td><td><a href="https://www.fsc.go.kr/po010102/82646" target="_blank" rel="noopener">원문 ↗</a></td></tr>
+          <tr><td>4</td><td><strong>금융위원회 보도자료 「1월 13일(월) 신규 대출부터 중도상환수수료율이 인하됩니다」 (2025.1.9)</strong></td><td>2025.1.13 시행 · 은행권 가계 평균: 주담대 고정 1.43→0.56%, 변동 1.25→0.55% · 기타담보(보증서·전세) 고정 1.09→0.45%, 변동 0.95→0.40% · 신용 고정 0.95→0.12%, 변동 0.83→0.11% · 5대 시중은행 요율표 · 2025.1.13~12.31 체결 신규 계약분 적용</td><td>금융위원회 — 보도자료 (2026-12-29 확인)</td><td><a href="https://fsc.go.kr/no010101/83833" target="_blank" rel="noopener">원문 ↗</a></td></tr>
+          <tr><td>5</td><td><strong>금융위원회 「신규 대출부터 중도상환수수료율 인하 관련 주요 Q&amp;A」 (2025.1.9)</strong></td><td>2025.1.13 이후 계약 체결(기존 계약 갱신 포함)분부터 적용, 주요사항 동일한 ‘사실상 동일한 계약’ 제외 · 개인·기업대출 포함 · 요율은 1년 단위 재산정해 매년 1월 협회 공시 · 공시 요율은 2025.12.31까지 체결분</td><td>금융위원회 — 주요정책문답 (2026-12-29 확인)</td><td><a href="https://fsc.go.kr/po020201/83840" target="_blank" rel="noopener">원문 ↗</a></td></tr>
+          <tr><td>6</td><td><strong>금융위원회 보도자료 「내년부터 상호금융권도 중도상환수수료가 인하됩니다」 (2025.10.22)</strong></td><td>「상호금융업 감독규정」 개정안 의결 — 농협·수협·산림조합 여수신업무방법서에 금소법 감독규정 제14조⑥9호 부과방식 반영 · 새마을금고도 새마을금고 감독기준 개정으로 동일 도입 · 2026.1.1 시행</td><td>금융위원회 — 보도자료 (2026-12-29 확인)</td><td><a href="https://www.fsc.go.kr/po010102/85455" target="_blank" rel="noopener">원문 ↗</a></td></tr>
+          <tr><td>7</td><td><strong>금융위원회 「2026년 새해부터 달라지는 금융제도」 (2025.12.30)</strong></td><td>중도상환수수료 개편 확대시행 — 상호금융권도 대출 실행에 소요되는 실비용만 반영(2026.1.1)</td><td>금융위원회 — 보도자료 (2026-12-29 확인)</td><td><a href="https://www.fsc.go.kr/no010101/85970" target="_blank" rel="noopener">원문 ↗</a></td></tr>
+          <tr><td>8</td><td><strong>전국은행연합회 소비자포털 「대출관련 중도상환수수료율」 비교공시 (기준연도 2026, 가계) 및 계산방법</strong></td><td>중도상환수수료 = 중도상환금액 × 중도상환수수료율 × 대출잔여일수 ÷ 대출기간 · 대출기간보다 적용기간이 짧으면 적용기간을 대출기간으로 간주 · 대출잔여일수 = 대출기간 − 경과일수 · 2026년 공시 요율(5대 은행 주담대 고정 0.59~0.75%·변동 0.55~0.95%, 신용 0.01~0.20%)</td><td>전국은행연합회 소비자포털 — 대출수수료 (2026-12-29 확인)</td><td><a href="https://portal.kfb.or.kr/compare/commission_loan_search.php" target="_blank" rel="noopener">원문 ↗</a></td></tr>
+          <tr><td>9</td><td><strong>「인지세법」 [시행 2026. 1. 2.] [법률 제21065호] 제3조①2호·제6조8호</strong></td><td>대통령령으로 정하는 금융·보험기관과의 금전소비대차 증서 → 제1호 세액(5천만원 초과 1억원 이하 7만원 / 1억원 초과 10억원 이하 15만원 / 10억원 초과 35만원) · 제6조8호 금전소비대차 증서 5천만원 이하 비과세</td><td>국가법령정보센터 — 인지세법 (2026-12-29 확인)</td><td><a href="https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&amp;chrClsCd=010202&amp;efYd=20260102&amp;lsiSeq=276139&amp;urlMode=lsInfoP" target="_blank" rel="noopener">원문 ↗</a></td></tr>
+          <tr><td>10</td><td><strong>「인지세법 시행령」 제2조의2 (금전소비대차증서의 범위)</strong></td><td>은행, 한국산업은행, 한국수출입은행, 중소기업은행, 여신전문금융회사, 신용협동조합, 상호저축은행, 새마을금고, 신탁업자, 집합투자업자, 보험회사, 투자매매·중개업자, 종합금융회사, 농협·수협·산림조합 등</td><td>국가법령정보센터 — 인지세법 시행령 (2026-12-29 확인)</td><td><a href="https://www.law.go.kr/LSBW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1031595835" target="_blank" rel="noopener">원문 ↗</a></td></tr>
+          <tr><td>11</td><td><strong>은행 표준약관 — 대출거래약정서 제3조(인지세 부담)·근저당권 설정 계약서 제8조(비용 부담)</strong></td><td>인지세는 본인과 은행이 각 50%씩 부담 · 국민주택채권 매입비는 채무자(설정자) · 등록면허세·지방교육세·등기신청수수료·법무사수수료는 설정등기 시 은행, 말소등기 시 차주 · 설정 목적 감정평가는 은행 · 그 외 비용은 균분</td><td>하나은행 대출 상품설명서(적격대출용) · 공정거래위원회 표준약관 (2026-12-29 확인)</td><td><a href="https://image.kebhana.com/cont/download/documents/manual/0000005160253_20210325_m.pdf" target="_blank" rel="noopener">원문 ↗</a></td></tr>
+          <tr><td>12</td><td><strong>「지방세법」 [시행 2026. 7. 1.] [법률 제21308호] 제28조①1호다목2)·마목, 제151조</strong></td><td>저당권 설정 등기: 채권금액의 1,000분의 2(0.2%), 세액 6,000원 미만 시 6,000원 · 그 밖의 등기(말소): 건당 6,000원 · 지방교육세: 등록면허세액의 20%</td><td>국가법령정보센터 — 지방세법 제28조 (2026-12-29 확인)</td><td><a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?ancYnChk=&amp;chrClsCd=010202&amp;lsJoLnkSeq=1033595803" target="_blank" rel="noopener">원문 ↗</a></td></tr>
+          <tr><td>13</td><td><strong>「주택도시기금법」 제8조·시행령 제8조 별표(제1종국민주택채권 매입대상자 및 매입기준)</strong></td><td>저당권 설정·이전: 설정금액 2천만원 이상인 경우 설정금액의 10/1,000(1%), 매입금액 10억원 초과 시 10억원 · 최저 1만원 · 즉시 매도 시 할인 차액(고객부담금) 부담</td><td>국가법령정보센터 — 주택도시기금법 시행령 별표 (2026-12-29 확인)</td><td><a href="https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&amp;flSeq=25963504&amp;gubun=" target="_blank" rel="noopener">원문 ↗</a></td></tr>
+          <tr><td>14</td><td><strong>금융위원회 보도자료 「오늘부터 아파트 주택담보대출도 쉽고 편리하게 갈아탈 수 있게 됩니다」 (2024.1.8) · 「주담대·전세대출 갈아타기 서비스 주요 Q&amp;A」 (2024.1.16)</strong></td><td>아파트 주담대 2024.1.9 · 전세대출 2024.1.31 개시 · 아파트 주담대 10억원 이하·6개월 경과 · 전세 3개월 경과~임차기간 1/2 이전 · 같은 보증기관 · 한도 기존 잔액 이내 · DSR 40%/50% 초과 시 불가 · 정책금융·중도금·지자체 협약·연체·법적분쟁 불가</td><td>대한민국 정책브리핑 · 금융위원회 (2026-12-29 확인)</td><td><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148924532" target="_blank" rel="noopener">원문 ↗</a></td></tr>
+          <tr><td>15</td><td><strong>금융위원회 「대출 갈아타기 서비스 주요 Q&amp;A」 (2024.6.3)</strong></td><td>신용대출·주담대 6개월(중도상환수수료 있는 신용대출은 6개월 전에도 가능) · 전세대출 3개월 이후~임대차 계약기간 종료 6개월 전 · 갱신 시 만료 2개월 전~15일 전 신청 · 주거용 오피스텔·빌라 2024.9월~</td><td>대한민국 정책브리핑 (2026-12-29 확인)</td><td><a href="https://www.korea.kr/multi/visualNewsView.do?newsId=148929824" target="_blank" rel="noopener">원문 ↗</a></td></tr>
+          <tr><td>16</td><td><strong>금융위원회 보도자료 「이제 사장님 신용대출도 스마트폰으로 쉽고 편리하게 갈아탈 수 있습니다」 (2026.3.17)</strong></td><td>개인사업자 신용대출 갈아타기 2026.3.18 개시 · 은행권 사업자명의 운전자금 신용대출 10억원 이하 · 이동가능기간·증액·만기 제한 없음 · 영업일 09~16시 · 2025년 말까지 약 42만명 이용, 1인당 연간 169만원 이자 절감(22.8조원, 평균 금리 인하폭 1.44%p)</td><td>금융위원회 — 보도자료 (2026-12-29 확인)</td><td><a href="https://fsc.go.kr/no010101/86471" target="_blank" rel="noopener">원문 ↗</a></td></tr>
+          <tr><td>17</td><td><strong>금융위원회 「대환대출 인프라 운영 현황·소통24」 (2024.6.16)</strong></td><td>대환대출 인프라 구조(대출비교 플랫폼·금융결제원 대출이동 중계시스템) · 이용시간 신용 09~22시, 주담대·전세 09~20시 · 보증부 전세대출 보증기관 HF·HUG·SGI</td><td>금융위원회 소통24 (2026-12-29 확인)</td><td><a href="https://www.korea.kr/multi/visualNewsView.do?newsId=148924607" target="_blank" rel="noopener">원문 ↗</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">※ 추가 참고: 금융위원회 고시·보도자료(2024.7~2026.3), 전국은행연합회 소비자포털. 요율·규정은 변경될 수 있으므로 실제 상환·대환 전에는 거래 금융회사의 약정서·상품설명서와 상환 예정 안내를 확인하세요.</p>
+  </div>
+
+  <h2>함께 보면 좋은 계산기</h2>
+  <div class="rel">
+    <a href="/loan-calculator/"><strong>대출 이자 계산기</strong><span>원리금균등·원금균등·만기일시 상환과 총 이자 비교 — 대환 전후 월 상환액을 먼저 확인</span></a>
+    <a href="/stress-dsr-calculator/"><strong>2026 스트레스 DSR(3단계) 주담대·신용대출 한도 계산기</strong><span>수도권 규제지역 3.0% 하한 · 지방 0.75% · 은행 40%·2금융권 50% — 대환 가능 한도 점검</span></a>
+    <a href="/jeonse-deposit-guarantee-calculator/"><strong>2026~2027 전세보증금 반환보증 계산기 (HUG·HF·SGI)</strong><span>전세대출 대환 전 반환보증 가입 가능 여부·보증료 비교</span></a>
+    <a href="/housing-subscription-score-calculator/"><strong>2026~2027 주택청약 가점·특별공급 자격 계산기 (84점)</strong><span>무주택기간 32점·부양가족 35점·청약통장 17점 · 특별공급 5종 예비 체크</span></a>
+    <a href="/housing-acquisition-tax-calculator/"><strong>2026 아파트·주택 취득세 &amp; 생애최초 감면 계산기</strong><span>6억 이하 1%·6~9억 1~3%·9억 초과 3%·다주택 8%/12%</span></a>
+    <a href="/comprehensive-income-tax-calculator/"><strong>2026~2027 종합소득세 계산기</strong><span>사업·프리랜서·N잡러 · 경비율·세액공제·8단계 누진세율 6~45%</span></a>
+    <a href="/loan-repayment-tracker-extension/"><strong>대출 원리금·중도상환수수료 비교 트래커 크롬 확장프로그램 ($5)</strong><span>주담대·전세대출·신용대출을 등록해 월 상환액·잔여 원금·DSR·중도상환수수료 손익분기 개월을 팝업에서</span></a>
+    <a href="/real-estate-brokerage-fee-calculator/"><strong>2026 부동산 중개보수(복비) 계산기</strong><span>주택 매매 0.6~0.7%·임대차 0.5~0.6% · 한도 25·80·20·30만원</span></a>
+    <a href="/"><strong>희철리서치랩 생활·재테크 계산기 허브</strong><span>중도상환·대환·취득세·DSR·전세보증반환 등 계산기 47종을 한곳에서.</span></a>
+  </div>
+
+  <h2>함께 보면 좋은 것 — 직접 만든 디지털 상품</h2>
+  <div class="rel">
+    <a href="https://bunkerfree2.gumroad.com/l/loan-repayment-tracker-extension" target="_blank" rel="noopener"><strong>Loan, Mortgage &amp; Prepayment Fee Tracker — 대출·주담대·전세대출 상환 D-day 트래커 (크롬 확장 · $5)</strong><span>월 상환액·총 이자·DSR 40/50% 게이지·중도상환수수료 — 이 사이트 운영자 직접 제작(검로드).</span></a>
+    <a href="https://kmong.com/gig/915895" target="_blank" rel="noopener"><strong>2026 자동화 가계부 월말결산 엑셀 템플릿 (크몽 19,000원)</strong><span>대출 상환·고정비를 월별로 정리 — 이 사이트 운영자 직접 제작(제휴 링크 아님).</span></a>
+    <a href="https://kmong.com/gig/914716" target="_blank" rel="noopener"><strong>미국주식 포트폴리오 양도세 자동계산 엑셀 템플릿 (크몽 19,000원)</strong><span>해외주식 양도세 250만원 공제·환율·물타기 — 이 사이트 운영자 직접 제작(제휴 링크 아님).</span></a>
+    <a href="https://bunkerfree2.gumroad.com/l/2027-home-inventory-emergency-binder-kit" target="_blank" rel="noopener"><strong>2027 Home Inventory, Important Documents &amp; Emergency Binder Kit ($9)</strong><span>대출 약정서·등기 서류 보관 — 이 사이트 운영자 직접 제작(검로드).</span></a>
+    <a href="https://bunkerfree2.gumroad.com/l/2027-savings-challenge-planner" target="_blank" rel="noopener"><strong>2027 Savings Challenge &amp; Emergency Fund Planner ($9)</strong><span>대출 상환·비상금 저축 목표 — 이 사이트 운영자 직접 제작(검로드).</span></a>
+    <a href="https://bunkerfree2.gumroad.com/l/2027-rental-property-landlord-kit" target="_blank" rel="noopener"><strong>2027 Rental Property, Landlord &amp; Cash Flow Planner Kit ($9)</strong><span>임대 물건·세입자·현금흐름 관리 — 이 사이트 운영자 직접 제작(검로드).</span></a>
+  </div>
+  <p class="affiliate-disclosure" style="margin-top:10px">
+    위 검로드·크몽 상품은 이 사이트 운영자가 직접 제작·판매하는 상품이며 제휴 링크가 아닙니다. 가격·구성·환불 조건은 각 판매 페이지의 최신 안내를 확인하세요.
+  </p>
+
+  <h2>함께 많이 찾는 책</h2>
+  <div class="books">
+    <a class="book-card" href="https://link.coupang.com/a/jwFhJ48H1O" target="_blank" rel="noopener sponsored">
+      <span class="tag">대출·DSR</span>
+      <h3>대출 한도·DSR·주택담보대출 안내 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>DSR·스트레스 DSR, LTV, 주택담보대출 한도와 중도상환·대환을 사례 중심으로 이해할 때 참고할 책을 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+    <a class="book-card" href="https://link.coupang.com/a/jwNBtv7N12" target="_blank" rel="noopener sponsored">
+      <span class="tag">절세·가계부</span>
+      <h3>절세·가계부·소비 관리 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>대출 이자·고정비·가계부 관리 도서를 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+  </div>
+  <p class="affiliate-disclosure">
+    이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    위 링크는 특정 상품이 아닌 쿠팡 검색 결과로 연결되며, 가격·재고·배송 조건은 쿠팡에서 확인하세요.
+  </p>
+
+  <div class="ad-slot">광고 영역 (하단)</div>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="card faq" id="faq">
+    <h3>중도상환수수료는 어떻게 계산하나요?</h3>
+    <p>전국은행연합회 소비자포털 공시 계산방법은 <strong>중도상환수수료 = 중도상환금액 × 중도상환수수료율 × 대출잔여일수 ÷ 대출기간</strong>입니다. 대출기간은 최초 대출실행일부터 대출만기일까지이고, 수수료 부과기간(보통 3년)이 대출기간보다 짧으면 부과기간을 대출기간으로 봅니다. 대출잔여일수는 대출기간에서 최초 실행일부터 상환일까지의 경과일수를 뺀 기간입니다. 예를 들어 하나은행 상품설명서는 1억원을 수수료율 1.4%로 만기 1년 전에 상환하면 1억원 × 1.4% × 365 ÷ 1,095 = 466,666원이라고 안내합니다. 이 계산기는 실행일+3년(대출기간이 더 짧으면 만기)을 부과 종료일로 두고 실제 날짜 차이를 계산해 윤년(1,096일)도 반영합니다.</p>
+    <h3>중도상환수수료는 언제까지 부과되나요?</h3>
+    <p>「금융소비자 보호에 관한 법률」 제20조 제1항 제4호 나목은 대출계약이 성립한 날부터 <strong>3년 이내에 상환하는 경우</strong> 등 예외가 아니면 수수료·위약금 또는 어떤 명목이든 중도상환수수료를 부과하는 행위를 불공정영업행위로 금지합니다. 은행권은 통상 최초 실행일부터 3년간 잔여일수에 비례해(일할) 부과하고 3년이 지나면 0원입니다. 대출기간 자체가 3년보다 짧으면(예: 2년 만기 전세대출) 대출기간을 기준으로 계산합니다. 이 계산기의 ‘부과기간’ 선택(3년·2년·1년·면제)은 약정서 기준이 다를 때 바꿔 씁니다.</p>
+    <h3>대출을 갈아타면(대환) 중도상환수수료가 새로 생기나요?</h3>
+    <p>대환은 새 대출 계약이므로 <strong>신규 대출의 중도상환수수료 부과기간(보통 3년)이 대출 실행일부터 새로 시작</strong>됩니다. 2025년 1월 13일 이후 체결하는 신규 계약에는 실비용 기준으로 매년 1월 재산정·공시되는 요율이 적용됩니다. 그래서 3년이 지나 수수료가 0원이던 대출을 갈아타면 새 수수료가 생길 수 있고, 반대로 대환 후 3년 안에 또 갈아타면 그 수수료를 다시 부담하게 됩니다. 이 계산기는 대환 시점의 기존 수수료와 신규 대출의 부과기간 재시작을 모두 안내합니다.</p>
+    <h3>2025~2026년 중도상환수수료 제도개편으로 무엇이 바뀌었나요?</h3>
+    <p>금융위원회는 「금융소비자 보호에 관한 감독규정」 제14조 제6항 제9호를 개정(고시 제2024-36호, 2024.7.12)해 ① 자금운용 차질에 따른 기회비용(새 대출처 탐색기간 이자손실, 재대출 시 금리차 손실 등) ② 인지세·감정평가수수료·담보권설정비·임대차조사수수료·모집수수료비용 등 대출 관련 행정·모집비용, <strong>실비용 內에서만</strong> 중도상환수수료를 부과하도록 하고 그 외 항목을 가산하면 불공정영업행위로 금지했습니다. 2025년 1월 13일 이후 체결(갱신 포함) 계약부터 적용되고 기존 계약은 소급되지 않습니다. 그 결과 은행권 평균은 주담대 고정 1.43→0.56%, 변동 1.25→0.55%, 신용 변동 0.83→0.11%로 낮아졌습니다. 2026년 1월 1일부터는 농협·수협·산림조합(상호금융업 감독규정 개정)과 새마을금고(감독기준 개정)도 같은 실비용 부과 방식으로 시행됩니다.</p>
+    <h3>2026년 은행별 중도상환수수료율은 얼마인가요?</h3>
+    <p>전국은행연합회 소비자포털의 2026년 공시(가계) 기준으로 5대 은행 주택담보대출(부동산·동산 담보) 수수료율은 고정금리 KB국민 0.75%, 신한 0.59%, 우리 0.71%, 하나 0.65%, NH농협 0.63%, 변동금리 KB국민 0.55%, 신한 0.69%, 우리 0.95%, 하나 0.78%, NH농협 0.93%입니다. 신용대출은 대부분 0.00~0.20%(KB 0.18/0.11, 신한 0.17/0.13, 우리 0.03/0.03, 하나 0.20/0.05, NH 0.01/0.01)이고 카카오뱅크는 전 항목 0.00%, 케이뱅크는 주담대 고정 0.00%·변동 0.58%입니다. 다만 <strong>이미 받은 대출은 약정 당시 요율</strong>이 그대로 적용되므로(2025.1.12 이전 주담대는 1.2~1.4%대) 약정서를 확인해 넣어야 합니다.</p>
+    <h3>대환(갈아타기) 때 드는 비용에는 어떤 항목이 있나요?</h3>
+    <p>① 기존 대출의 <strong>중도상환수수료</strong>, ② 신규 대출 약정서의 <strong>인지세 차주 부담 50%</strong>, ③ <strong>근저당 말소등기 비용</strong>(표준약관상 차주 부담), ④ <strong>국민주택채권 매입·할인 부담</strong>(근저당 설정 시 차주 부담), ⑤ 전세대출의 보증료 정산·감정평가 등 <strong>기타 부대비용</strong>이 있습니다. 반대로 설정등기의 등록면허세·지방교육세·등기신청수수료·법무사수수료와 설정 목적 감정평가는 공정거래위원회 표준약관상 은행 부담입니다. 이 계산기는 ①②③④⑤를 모두 합산해 대환비용으로 쓰고, 이자 절감액과 비교해 손익분기를 냅니다.</p>
+    <h3>인지세는 얼마이고 누가 부담하나요?</h3>
+    <p>「인지세법」 제3조 제1항 제2호는 대통령령으로 정하는 금융·보험기관과의 금전소비대차 증서에 제1호 세액을 준용하고, 제6조 제8호는 금전소비대차 증서로서 기재금액이 <strong>5천만원 이하인 경우 비과세</strong>로 정합니다. 세액은 5천만원 초과~1억원 이하 7만원, 1억원 초과~10억원 이하 15만원, 10억원 초과 35만원입니다. 대출거래약정서 표준약관 제3조는 “인지세는 각 50%씩 본인과 은행이 부담합니다”라고 정해 <strong>차주는 절반</strong>만 부담합니다(3억원 대출이면 15만원 중 7만 5,000원). 이 계산기는 차주 부담분만 부대비용에 반영합니다.</p>
+    <h3>근저당 설정비와 말소비는 누가 부담하나요?</h3>
+    <p>공정거래위원회 표준약관(근저당권 설정 계약서 제8조)에 따라 국민주택채권 매입비는 채무자(설정자)가, 등록면허세·지방교육세·등기신청수수료·법무사수수료는 <strong>근저당 설정등기는 은행</strong>, <strong>말소등기는 차주</strong>가 부담합니다. 설정을 위한 감정평가수수료는 은행 부담입니다. 세율은 지방세법 제28조에 따라 저당권 설정 등기 0.2%(채권금액 기준, 세액 6,000원 미만은 6,000원), 말소 등 그 밖의 등기는 건당 6,000원이고, 지방교육세가 등록면허세액의 20% 붙습니다(말소 6,000원+1,200원=7,200원). 실제 말소는 법무사 대행 보수가 더해지는 경우가 많아 계산기의 ‘말소등기 비’에 함께 넣어 주세요.</p>
+    <h3>국민주택채권 매입·할인 부담이란 무엇인가요?</h3>
+    <p>「주택도시기금법」 제8조와 시행령 제8조 별표는 저당권 설정금액(근저당은 채권최고액)이 2,000만원 이상일 때 설정금액의 10/1,000(1%, 매입금액 10억원 상한)을 제1종 국민주택채권으로 매입하도록 정합니다. 대부분 즉시 매도하기 때문에 실제 부담은 매입액 전액이 아니라 <strong>할인 차액(고객부담금)</strong>이고, 할인율은 매입일의 시장금리에 따라 매일 달라집니다. 예를 들어 설정금액이 3억 6,000만원이면 360만원어치를 매입합니다. 이 계산기 프리셋은 설정금액=대출금×120%, 부담률 10% 가정으로 대출금의 약 0.12%를 채워 두었으니, 실제 주택도시기금 고객부담금 조회값이나 은행 안내 금액으로 바꿔 넣으세요.</p>
+    <h3>대환대출 인프라(대출 갈아타기)란 무엇이고 어떤 대출이 대상인가요?</h3>
+    <p>금융위원회의 온라인·원스톱 대환대출 인프라로, 스마트폰 앱에서 마이데이터로 기존 대출을 조회하고 여러 금융회사의 조건을 비교한 뒤 약정하면 금융결제원 대출이동 중계시스템을 통해 기존 대출이 자동 상환되는 서비스입니다. 대상은 ① 개인 신용대출(2023.5.31~) ② 시세 조회 가능한 아파트 주택담보대출(2024.1.9~), 주거용 오피스텔·빌라(2024.9.30~) ③ 모든 주택의 보증부 전세자금대출(2024.1.31~) ④ 개인사업자 신용대출 중 운전자금대출(2026.3.18~)입니다. 네이버페이·카카오페이·토스·뱅크샐러드·핀다 등 대출비교 플랫폼과 은행 자체 앱에서 이용합니다.</p>
+    <h3>대환대출 인프라 이용 조건(기간·한도)은 어떻게 되나요?</h3>
+    <p>주택담보대출은 기존 대출 실행 6개월 경과 후, 10억원 이하, 만기는 기존 만기까지, 증액은 불가(한도는 기존 잔액 이내)입니다. 전세대출은 기존 대출 실행 3개월 경과 후부터 임대차 계약 종료 6개월 전까지(2024.6.3 개선), 전세계약 갱신 시에는 기존 계약 만기 2개월 전부터 15일 전까지 신청해야 하며, 기존 보증기관(HF·HUG·SGI)과 같은 보증기관의 보증부 대출로만 갈아탈 수 있습니다. 신용대출은 취급 후 6개월 경과(중도상환수수료가 있는 신용대출은 6개월 전에도 가능), 만기·증액 제한이 없습니다. 개인사업자 신용대출은 기간·증액·만기 제한 없이 영업일 09~16시에 이용합니다. 이용 시간은 주담대·전세 09~20시, 신용 09~22시입니다.</p>
+    <h3>대환대출 인프라를 쓸 수 없는 경우는? </h3>
+    <p>저금리 정책금융상품(디딤돌·버팀목·보금자리론 등), 중도금 집단대출·잔금대출(일부 요건 충족 시 예외), 지자체 협약 대출, 연체·압류·거래정지·법적 분쟁 상태의 대출은 갈아탈 수 없습니다. 또 차주 단위 DSR 규제비율(은행 40%, 제2금융권 50%)을 초과하는 차주는 대환을 위한 신규 대출을 받을 수 없고, 기존 부채의 일부를 먼저 상환해 규제비율을 맞춘 뒤 이용해야 합니다. 전세대출은 DSR 산정에서 제외됩니다. 확인 체크박스로 입력하면 이 계산기가 예비 판정을 보여 줍니다.</p>
+    <h3>손익분기 개월 수는 어떻게 계산되나요?</h3>
+    <p>대환비용(중도상환수수료 + 인지세 차주분 + 말소등기 + 국민주택채권 + 기타)을 <strong>매월 누적 이자 절감액이 처음 따라잡는 달</strong>이 손익분기 개월입니다. 누적 이자 절감액은 기존 대출의 월별 이자와 신규 대출의 월별 이자의 차이를 1개월부터 누적한 값이고, 차트에서는 대환비용을 뺀 ‘누적 순절감액’ 곡선이 0선을 넘는 지점으로 표시합니다. 금리차가 작거나 대환비용이 크면 손익분기가 수십 개월로 길어지거나 비교기간 안에 회수하지 못할 수 있습니다.</p>
+    <h3>이자 절감액을 ‘같은 기간’으로 비교하는 이유는 무엇인가요?</h3>
+    <p>기존 대출의 잔여기간과 신규 대출 기간이 다르면 총이자끼리 비교할 때 기간 차이 때문에 결과가 왜곡됩니다(신규 기간이 길수록 총이자는 커 보임). 그래서 이 계산기는 두 기간 중 <strong>짧은 쪽(비교기간)까지의 이자</strong>를 같은 기간 기준으로 비교하고, 각 만기까지의 전체 기간 총이자는 참고로 함께 표시합니다. 신규 대출 기간을 기존 잔여기간과 같게 넣으면 그대로 전체 기간 1:1 비교가 됩니다. 두 기간이 다르면 계산 메모에 비교기간 안내가 붙습니다.</p>
+    <h3>원리금균등·원금균등·만기일시 중 무엇으로 비교해야 하나요?</h3>
+    <p>약정서에 적힌 상환 방식을 그대로 고르세요. 원리금균등은 매월 같은 금액(원금+이자)을 내고, 원금균등은 원금을 균등하게 나눠 매월 원금+잔액 이자를 내므로 월 상환액이 점점 줄어듭니다. 만기일시는 매월 이자만 내고 만기에 원금을 한꺼번에 갚는 방식으로 전세대출에서 흔합니다. 같은 금리라도 상환 방식이 다르면 월 상환액과 기간 이자가 달라지므로, 기존·신규 각각의 약정 방식을 넣어야 비교가 맞습니다. 상환 방식이 바뀌는 대환(예: 만기일시→원리금균등)도 각각 선택해 비교할 수 있습니다.</p>
+    <h3>전세대출도 대환할 수 있나요? 보증료는 어떻게 반영되나요?</h3>
+    <p>보증부 전세자금대출은 2024년 1월 31일부터 대환대출 인프라 대상입니다. 기존 대출 실행 3개월 경과 후~임대차 계약 종료 6개월 전까지, 기존 보증기관(HF·HUG·SGI)과 <strong>같은 보증기관</strong>의 보증부 대출로만 갈아탈 수 있고 한도는 기존 잔액 이내(보증금 증액 시 예외)입니다. 보증료율은 상품·보증기관·신용도에 따라 다르므로 계산기의 ‘기존/신규 보증료율’에 각각 넣으면 <strong>실질금리 = 금리 + 보증료</strong>로 비교됩니다. 대환 시 보증서 재발급과 보증료 정산이 발생할 수 있으니 보증기관의 안내를 확인하세요.</p>
+    <h3>신용대출도 갈아타는 게 유리한가요?</h3>
+    <p>2026년 공시 기준 신용대출 중도상환수수료율은 대부분 0~0.20%로 낮고(카카오뱅크·케이뱅크 등 0.00%), 인지세는 5,000만원 이하 비과세, 보증서 담보가 아니므로 근저당 설정·말소 비용도 없습니다. 그래서 금리차가 1%p 정도만 나도 대환비용을 몇 달 안에 회수하는 경우가 많습니다. 다만 신규 대출도 6개월 경과 요건(중도상환수수료가 있는 신용대출은 예외)과 DSR 한도, 대환 후 새로 시작되는 3년 부과기간은 함께 확인해야 합니다.</p>
+    <h3>금리를 낮추는 대환이면 무조건 이득인가요?</h3>
+    <p>아닙니다. ① 대환비용(중도상환수수료 + 인지세 차주분 + 말소등기 + 국민주택채권)이 이자 절감보다 크면 손실이고, ② 금리차가 작으면(예: 0.15%p) 손익분기가 4년 이상으로 길어질 수 있으며, ③ 대환하면 신규 대출의 3년 부과기간이 새로 시작되고, ④ 기간·상환방식이 바뀌면 월 상환액이 달라지고, ⑤ 우대금리 조건(급여이체·카드 사용·자동이체 등)이 충족되지 않으면 실제 금리가 높아집니다. ⑥ DSR 한도에 걸리면 대환 자체가 불가능합니다. 이 계산기로 손익분기와 순절감액을 확인한 뒤 결정하세요.</p>
+    <h3>이 계산 결과와 실제 금융회사 청구액이 다를 수 있는 이유는 무엇인가요?</h3>
+    <p>이 계산기는 2026년 12월 29일 기준 공시·법령을 반영한 <strong>참고용 모의 계산</strong>입니다. 실제 금액은 ① 약정서의 수수료율·부과기간(상품·가입 시점별 상이), ② 은행별 상환일 계산(영업일·윤년·절사 방식), ③ 실제 국민주택채권 고객부담금(매입일 할인율)과 법무사 보수, ④ 보증료 정산·감정평가 등 부대비용, ⑤ 신규 대출 심사 결과(최종 금리·한도·DSR·우대금리 충족 여부)에 따라 달라집니다. 상환·대환 전에 거래 금융회사의 상환 예정 안내와 약정서를 확인하세요.</p>
+    <h3>정책금융 대출도 대환 대상인가요?</h3>
+    <p>디딤돌·버팀목·보금자리론 같은 저금리 정책금융상품은 대환대출 인프라 이용 대상에서 제외됩니다. 다만 신생아 특례대출 등 별도 정책 상품으로의 대환은 해당 상품의 자격·소득·주택가격 요건을 따로 확인해야 합니다. 기존 대출이 정책금융이면 계산기의 ‘정책금융·중도금·협약 대출’ 체크박스를 선택해 인프라 자격 예비 판정에서 제외하고, 은행 자체 대환 상품 조건을 비교하세요.</p>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="푸터 메뉴">
+      <a href="/">홈</a>
+      <a href="/loan-refinance-fee-calculator/">2026~2027 중도상환수수료 &amp; 대출 갈아타기(대환) 손익분기 계산기</a>
+      <a href="/loan-calculator/">대출 이자 계산기</a>
+      <a href="/stress-dsr-calculator/">스트레스 DSR 한도 계산기</a>
+      <a href="/jeonse-deposit-guarantee-calculator/">전세보증금 반환보증 계산기</a>
+      <a href="/about.html">소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </nav>
+    <p class="copy">© 2026 희철리서치랩 · 본 계산기는 참고용 모의 계산이며 금융·법률·세무 자문이 아닙니다.</p>
+  </div>
+</footer>
+
+<script src="/loan-refinance-fee-calculator/calc.js"></script>
+</body>
+</html>
