@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>중도상환수수료 3년 면제 &amp; 대출 갈아타기(대환) 손익분기 D-day 트래커 — 크롬 확장프로그램 (8개 은행 2026 공시 요율 · 3·6·12개월 수수료 감소 · 인지세 50% · 말소등기 · 국민주택채권 · 툴바 D-day 배지)</title>
+  <meta name="description" content="보유 대출별 중도상환수수료 3년 면제 D-day, 오늘 기준 잔여 수수료(잔액 × 수수료율 × 대출잔여일수 ÷ 대출기간), 3·6·12개월 후 수수료 감소액, 신규 금리로 갈아탈 때의 대환 손익분기 개월 수를 한 화면에서 추적합니다. 8개 은행(KB·신한·우리·하나·NH·카카오·케이뱅크·IBK) 2026 공시 요율 자동 채우기 계산기, 원리금균등·원금균등·만기일시 3방식, 인지세 차주 50%·말소등기·국민주택채권 자동 반영, 대환대출 인프라·서류 체크리스트 20항목, 1차 출처 18행(금소법 제20조①4호나목·감독규정 제14조⑥9호 2025.1.13 실비용 개편·상호금융 2026.1.1·은행연합회 2026 공시·인지세법·지방세법·주택도시기금법·금융위 대환대출 인프라), 5탭, 한국어·영어, CSV 26열(UTF-8 BOM), JSON 백업. 권한 storage 하나, 외부 네트워크 0건. 참고용 계산·기록 보조 도구이며 금융·법률·세무 자문이 아닙니다." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/loan-refinance-dday-tracker-extension/" />
+  <meta property="og:title" content="중도상환수수료 3년 면제 &amp; 대출 갈아타기(대환) 손익분기 D-day 트래커 — 크롬 확장프로그램" />
+  <meta property="og:description" content="보유 대출별 중도상환수수료 3년 면제 D-day · 오늘 잔여 수수료 · 3/6/12개월 감소액 · 대환 손익분기 개월 수 · 8개 은행 2026 공시 요율 자동 채우기 · 인지세 50% · 체크리스트 20항목 · 100% 로컬." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freebunker93-lab.github.io/loan-refinance-dday-tracker-extension/" />
+  <meta property="og:image" content="https://freebunker93-lab.github.io/loan-refinance-dday-tracker-extension/img/cover-1280x720.png" />
+  <meta property="og:site_name" content="희철리서치랩 생활·재테크 계산기" />
+  <link rel="icon" href="/loan-refinance-dday-tracker-extension/img/icon128.png" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6977259248859342" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "중도상환수수료 3년 면제 & 대출 갈아타기(대환) 손익분기 D-day 트래커",
+  "alternateName": "Loan Prepayment Fee Waiver & Refinance Break-Even D-day Tracker",
+  "operatingSystem": "Chrome (Manifest V3) · Edge · Brave · Whale",
+  "applicationCategory": "FinanceApplication",
+  "softwareVersion": "1.0.0",
+  "datePublished": "2026-12-29",
+  "inLanguage": [
+    "ko",
+    "en"
+  ],
+  "offers": {
+    "@type": "Offer",
+    "price": "5",
+    "priceCurrency": "USD",
+    "url": "https://bunkerfree2.gumroad.com/l/loan-refinance-dday-tracker-extension"
+  },
+  "description": "보유 대출별 중도상환수수료 3년 면제 D-day, 오늘 기준 잔여 수수료(잔액 × 수수료율 × 대출잔여일수 ÷ 대출기간), 3·6·12개월 후 수수료 감소액, 신규 금리로 갈아탈 때의 대환 손익분기 개월 수를 한 화면에서 추적합니다. 8개 은행(KB·신한·우리·하나·NH·카카오·케이뱅크·IBK) 2026 공시 요율 자동 채우기 계산기, 원리금균등·원금균등·만기일시 3방식, 인지세 차주 50%·말소등기·국민주택채권 자동 반영, 대환대출 인프라·서류 체크리스트 20항목, 1차 출처 18행(금소법 제20조①4호나목·감독규정 제14조⑥9호 2025.1.13 실비용 개편·상호금융 2026.1.1·은행연합회 2026 공시·인지세법·지방세법·주택도시기금법·금융위 대환대출 인프라), 5탭, 한국어·영어, CSV 26열(UTF-8 BOM), JSON 백업. 권한 storage 하나, 외부 네트워크 0건. 참고용 계산·기록 보조 도구이며 금융·법률·세무 자문이 아닙니다.",
+  "featureList": [
+    "① D-day 대시보드 — 대출별 면제 D-day·오늘 잔여 수수료·3/6/12개월 후 수수료와 감소액·대환 손익분기·진행 막대, 요약 카드 4개(오늘 잔여 수수료·가장 가까운 면제 D-day·12개월 감소액·최단 손익분기), 대출 추가/수정/삭제, 예시 데이터",
+    "② 대환 손익분기 계산기 — 8개 은행 2026 공시 요율 자동 채우기(KB·신한·우리·하나·NH·카카오·케이뱅크·IBK), 기존·신규 대출 입력(원리금균등·원금균등·만기일시), 인지세 차주 50% 자동·말소등기·국민주택채권·기타, 프리셋 8종, 시점별 수수료 표, 총비용 구성표, 인프라 자격 예비 체크, 「이 대출을 내 목록에 추가」",
+    "③ 인프라·서류 체크리스트 — 자격·사전 점검 9 · 준비 서류 8 · 진행·사후 처리 3 = 20항목(체크 날짜 저장·진행률), 대환대출 인프라 자격 요건 표 6행",
+    "④ 1차 출처·법령표 — 은행별 2026 공시 요율표(8개 은행 × 6요율), 1차 출처 대조표 18행, 꼭 알아둘 점 10",
+    "⑤ 설정·백업 — 툴바 배지 기간 30·90·180일, CSV 26열(UTF-8 BOM) 내보내기·가져오기, JSON 백업·복원, 메모, 2단계 전체 지우기, 한국어/English",
+    "툴바 배지 — 면제되지 않은 대출 중 면제일이 가장 가까운 하나를 D-일수(100일 이상은 개월 수)로 표시, 30·90·180일 창 설정",
+    "보안·개인정보 — Manifest V3, permissions: [\"storage\"] 하나, host 권한·콘텐츠 스크립트 없음, 외부 네트워크 요청 0건, 100% chrome.storage.local 저장",
+    "언어·백업 — 한국어·영어 화면 전환(제목·표·CSV 헤더까지), CSV 26열(UTF-8 BOM) 왕복, JSON 백업·복원"
+  ],
+  "url": "https://freebunker93-lab.github.io/loan-refinance-dday-tracker-extension/"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "이 확장은 무엇을 해 주나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "보유 대출을 등록하면 대출마다 ① 중도상환수수료 3년 부과기간이 끝나는 면제일을 D-day로 세고, ② 오늘 갚으면 내는 중도상환수수료를 「잔액 × 수수료율 × 대출잔여일수 ÷ 대출기간」으로 일할 계산하고, ③ 3·6·12개월 기다렸을 때 수수료가 얼마까지 줄어드는지, ④ 신규 금리로 갈아탈 때 누적 이자 절감이 대환 총비용을 넘는 손익분기 개월 수를 보여 줍니다. 계산기 탭에는 8개 은행 2026 공시 요율 자동 채우기·인지세 50%·말소등기·국민주택채권을 넣은 정밀 계산기가 있고, 대환대출 인프라·서류 체크리스트 20항목과 1차 출처 18행을 함께 담았습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "중도상환수수료는 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "전국은행연합회 소비자포털 공시 계산방법은 중도상환수수료 = 중도상환금액 × 중도상환수수료율 × 대출잔여일수 ÷ 대출기간입니다. 부과기간(보통 3년)이 대출기간보다 짧으면 부과기간을 대출기간으로 봅니다. 예를 들어 KB 주담대 3억원·고정 0.75%·실행 2024-12-29·만기 2054-12-29를 2026-12-29에 갚으면 3년(1,095일) 중 730일이 지나 잔여 365일이므로 300,000,000 × 0.75% × 365 ÷ 1,095 = 750,000원입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "3년 면제 D-day는 어떻게 정해지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "「금융소비자 보호에 관한 법률」 제20조①4호나목은 대출계약이 성립한 날부터 3년 이내에 상환하는 경우 등 예외가 아니면 중도상환수수료를 부과하는 행위를 불공정영업행위로 금지합니다. 그래서 확장은 최초 실행일 + 부과기간(보통 3년, 대출기간이 더 짧으면 만기일)을 면제일로 잡고 오늘 기준 D-day를 셉니다. 윤년이 끼면 3년이 1,096일이 됩니다(예: 2025-12-29 실행 → 2028-12-29 면제, 1,096일)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2025년 1월 13일 제도 개편이 계산에 반영되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 금융소비자 보호에 관한 감독규정 제14조⑥9호(금융위 고시 제2024-36호, 2024.7.12 개정, 2025.1.13 시행)에 따라 2025.1.13 이후 신규 계약(갱신 포함)은 자금운용 차질 기회비용과 행정·모집비용 등 실비용 內에서만 수수료를 부과합니다. 금융위 2025.1.9 보도자료 기준 은행권 평균은 주담대 고정 1.43→0.56%, 변동 1.25→0.55%, 신용 고정 0.95→0.12%로 내려갔습니다. 기존 계약은 소급 적용되지 않으므로 약정서 요율을 직접 입력하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "상호금융권도 2026년부터 바뀌었나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 금융위원회 2025.10.22 보도자료와 상호금융업 감독규정 개정, 새마을금고 감독기준(행정안전부 고시 제2025-64호), 「2026년 새해부터 달라지는 금융제도」에 따라 2026.1.1부터 농협·수협·산림조합·새마을금고에도 실비용 기준이 확대 적용됩니다. 이 확장의 8개 은행 공시 요율표는 시중은행 기준이며, 상호금융권 대출은 약정서 요율을 직접 입력해 같은 공식으로 계산할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "8개 은행 공시 요율은 어디서 왔나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "전국은행연합회 소비자포털의 「대출관련 중도상환수수료율」 비교공시(기준연도 2026, 가계)입니다. KB·신한·우리·하나·NH·카카오·케이뱅크·IBK 8개 은행의 주담대(고정·변동), 보증서 담보(고정·변동), 신용대출(고정·변동) 요율을 담았습니다. 계산기에서 은행·대출 유형·금리 유형을 고르면 자동으로 채워지고, 실제 적용 요율은 대출 약정서가 우선합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "손익분기 개월 수는 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "기존 대출과 신규 대출의 상환 스케줄(원리금균등·원금균등·만기일시)을 각각 만들어 같은 비교기간(기존 잔여기간과 신규 기간 중 짧은 쪽) 동안의 누적 이자 차이를 구하고, 그 누적 절감액이 대환 총비용(중도상환수수료 + 인지세 차주 50% + 말소등기 + 국민주택채권 + 기타)을 처음 넘는 달을 찾습니다. 신규 실질금리(금리+보증료)가 기존보다 높으면 절감이 없어 손익분기가 없고, 비교기간 안에 회수하지 못하면 '회수 불가'로 표시합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "인지세는 얼마이고 누가 내나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "인지세법 [시행 2026.1.2.] [법률 제21065호] 제3조①2호·제6조8호에 따라 5천만원 이하는 비과세, 5천만원 초과~1억원 이하 7만원, 1억원 초과~10억원 이하 15만원, 10억원 초과 35만원입니다. 대출거래약정서 표준약관 제3조에 따라 은행과 차주가 50%씩 부담하므로, 확장은 차주 부담분(7만원→3.5만원, 15만원→7.5만원, 35만원→17.5만원)을 자동으로 대환 총비용에 넣습니다. 체크박스로 뺄 수도 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "근저당 말소등기와 국민주택채권 비용은 누가 부담하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "공정거래위원회 표준약관 제10045호 근저당권 설정 계약서 제8조에 따라 국민주택채권 매입비와 근저당 말소등기 비용은 차주, 설정등기(등록면허세·지방교육세·등기신청수수료·법무사수수료)는 은행이 부담합니다. 지방세법 제28조①1호다목2)·마목과 제151조상 말소등기는 건당 6,000원(지방교육세 20% 별도)이고, 주택도시기금법 제8조·시행령 제8조 별표상 저당권 설정금액(2천만원 이상)의 1%(상한 10억원)만큼 국민주택채권을 매입해 즉시매도할 때 할인 차액을 차주가 부담합니다. 확장은 이 두 비용을 직접 입력칸으로 받고, 인지세만 자동 계산합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "대환대출 인프라로 갈아탈 수 있는 조건은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "금융위원회 보도자료(2024.1.8·1.16·6.3, 2026.3.17) 기준으로 신용대출은 2023.5.31 개시(실행 6개월 경과·중도상환수수료가 있으면 예외·10억원 이하), 아파트 주담대는 2024.1.9(6개월 경과·10억원 이하·증액 불가·만기 이내), 주거용 오피스텔·빌라는 2024.9.30 확대, 전세자금대출은 2024.1.31(실행 3개월 경과~임대차 종료 6개월 전·같은 보증기관), 개인사업자 신용대출은 2026.3.18 개시입니다. 정책금융(디딤돌·버팀목·보금자리론)·중도금 집단대출·지자체 협약 대출·연체·법적 분쟁 대출은 이용할 수 없고, 차주 단위 DSR(은행 40%·2금융 50%)을 넘으면 신규 대출이 불가합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "DSR은 계산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이 확장은 DSR 금액 자체를 계산하지 않고, 계산기 탭의 자격 예비 체크에서 '차주 단위 DSR(은행 40%·2금융 50%) 이내' 항목으로 안내만 합니다. 정확한 DSR 한도는 허브의 무료 「스트레스 DSR 한도 계산기」로 먼저 확인한 뒤, 그 결과를 대환 손익분기와 함께 보세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "프리셋 8종은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "기준일 2026-12-29로 ① KB 주담대 고정 4.5%·2년차(750,000원·손익분기 7개월) ② 신한 주담대 변동 4.8%·1년차(1,840,839원·9개월) ③ 우리 주담대 2.5년차 원금균등(394,749원·6개월) ④ 하나 주담대 3년 경과·수수료 0원(3개월) ⑤ KB 신용대출 1년차(27,500원·1개월) ⑥ 신한 전세대출 만기일시(466,521원·5개월) ⑦ NH 5억 주담대 윤년 1,096일(1,575,000원·5개월) ⑧ 신한 주담대 4.15%→4.0% 소폭 인하(787,026원·50개월)입니다. 계산기 탭에서 프리셋을 누르면 입력이 한 번에 채워지고, [이 대출을 내 목록에 추가]로 대시보드에 옮길 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "예시 데이터에는 무엇이 들어 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "대시보드의 [예시 데이터]는 가상의 4개 대출(KB 주담대 3억 2년차, 신한 주담대 4억 1년차, KB 신용대출 5,000만 1년차, 하나 주담대 2억 3년 경과)을 넣습니다. 오늘 기준 잔여 수수료 합계 2,618,339원, 가장 가까운 면제 D-365(2027-12-29), 3개월 후 2,199,984원·6개월 후 1,772,333원·12개월 후 921,679원(12개월까지 1,696,660원 감소), 최단 손익분기 1개월(KB 신용대출)이 계산됩니다. 모든 값은 가상의 샘플입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "툴바 배지는 어떻게 동작하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "백그라운드 서비스 워커가 같은 로컬 저장소만 읽어, 아직 면제되지 않은 대출 가운데 면제일이 가장 가까운 하나를 아이콘에 D-일수로 표시합니다. 면제일까지 30일 이내는 오렌지(#e98a3c), 7일 이내는 앰버(#f0be46), 당일은 코랄(#e4572e), 그 밖의 기간 이내는 블루(#2f6fdf)이고, 100일 이상 남으면 개월 수(예: 4M)로 줄여 표시합니다. 설정한 배지 기간(30·90·180일) 안에 없으면 비워 둡니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "대출은 어떻게 추가하고 고치나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "대시보드의 [+ 대출 추가]를 누르면 대출 별칭, 은행(요율 자동), 대출 유형, 금리 유형, 잔액, 기존 금리·보증료, 최초 실행일, 만기일, 수수료율, 부과기간(0~3년), 상환방식을 입력하는 창이 열립니다. 실행일과 부과기간을 넣으면 면제 예정일을 미리 보여 주고, 은행·유형을 고르면 2026 공시 요율이 자동으로 채워집니다. 신규(대환) 금리·보증료·기간·상환방식과 기타 대환비용을 넣으면 대환 손익분기가 계산됩니다. 카드의 [수정]·[삭제]로 언제든 바꿀 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "체크리스트 20항목에는 무엇이 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "자격·사전 점검 9항목(약정서 확인, 정책금융·중도금 아님, 연체·분쟁 없음, 주담대 6개월·10억 이하, 전세 3개월 경과~만기 6개월 전·같은 보증기관, 신용 6개월·10억 이하, DSR 확인, 수수료율·면제일 확인, 손익분기 확인), 준비 서류 8항목(신분증, 등본, 소득·재직 증빙, 건강보험 자격득실확인서, 약정서·잔액증명서, 등기사항전부증명서/확정일자, 가족관계증명서, 보증서), 진행·사후 처리 3항목(인프라에서 비교·신청, 승인 후 중도상환·영수증 보관, 말소등기·설정등기·국민주택채권 확인)입니다. 체크한 날짜가 저장되고 진행률을 보여 줍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "1차 출처는 무엇을 확인했나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "금융소비자 보호에 관한 법률 [시행 2026.1.2.] [법률 제21065호] 제20조①4호나목, 금융소비자 보호에 관한 감독규정 제14조⑥9호(금융위 고시 제2024-36호), 금융위 보도자료 2025.1.9·2025.10.22·2025.12.30, 새마을금고 감독기준(행안부 고시 제2025-64호), 전국은행연합회 2026 공시와 계산방법, 인지세법 제3조①2호·제6조8호와 대출거래약정서 표준약관 제3조, 근저당권 설정 계약서 표준약관 제8조, 지방세법 제28조·제151조, 주택도시기금법 제8조·시행령 제8조 별표, 금융위 대환대출 인프라 보도자료 4건과 DSR 안내를 2026-12-29 기준으로 확인했습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "CSV·JSON 백업은 어떻게 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "설정·백업 탭에서 대출 26열(대출 19열 + 면제일·D-day·현재/3/6/12개월 수수료·손익분기 7열)을 UTF-8 BOM CSV로 내려받고 다시 가져올 수 있습니다. 같은 대출ID는 갱신, 새 ID나 ID 없는 행은 추가되며 CSV에 없는 기존 대출은 그대로 남습니다. JSON 백업·복원은 대출 목록·설정·체크리스트·메모를 한 파일로 저장·복원합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "개인정보는 어떻게 보호되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "요청 권한은 storage 하나뿐이고 host 권한·tabs·콘텐츠 스크립트·쿠키·북마크·파일 접근이 없습니다. 외부 네트워크 요청은 0건이며 계정·서버·광고·분석이 없습니다. 대출 별칭·금액·날짜·금리·메모와 체크 기록만 이 브라우저의 chrome.storage.local(키 loan-refinance-dday-tracker-v1)에 저장됩니다. 주민등록번호·계좌번호·카드번호는 받지 않습니다. 설정 탭의 '전체 지우기'를 두 번 누르거나 확장을 삭제하면 저장된 데이터도 사라집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "무료 계산기와 무엇이 다른가요? — 그리고 이 확장은 금융 자문인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "허브의 무료 「2026~2027 중도상환수수료 & 대출 갈아타기(대환) 손익분기 계산기」는 한 번의 대환을 계산하는 페이지이고, 이 크롬 확장은 여러 대출의 면제일 D-day·잔여 수수료·3/6/12개월 감소액·대환 손익분기를 대시보드에서 계속 추적하고 툴바 배지로 알려 주며, 체크리스트·1차 출처표·CSV/JSON 백업까지 한 곳에서 챙기는 확장프로그램($5)입니다. 이 확장은 참고용 계산·기록 보조 도구이며 금융·법률·세무 자문이 아닙니다. 실제 수수료·금리·자격은 약정서와 금융회사 심사 결과를 따릅니다."
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+    .hero h1 { margin-bottom: 6px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 20px; }
+    .chips span { font-size: 13px; font-weight: 700; color: var(--text); background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 6px 13px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0 8px; }
+    .cta-row .small { font-size: 12.5px; color: var(--muted); }
+    .shot { margin: 0; }
+    .shot img { width: 100%; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 8px 24px rgba(16, 26, 60, .10); }
+    .shot.wide { margin: 18px 0 6px; }
+    .shot.wide img { max-width: 780px; }
+    .shot figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
+    .tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 700px) { .tool-grid { grid-template-columns: 1fr; } }
+    .tool-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px 17px; box-shadow: var(--shadow); }
+    .tool-card h3 { margin: 4px 0 8px; font-size: 16px; }
+    .tool-card p { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+    .tool-card .tagline { display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: .02em; color: #0a544d; background: #dff5f1; border-radius: 999px; padding: 3px 9px; }
+    .tool-card .meta { font-size: 12.5px; color: #7d879d; margin: 0; }
+    .steps { counter-reset: s; list-style: none; padding: 0; }
+    .steps li { counter-increment: s; position: relative; padding-left: 44px; margin-bottom: 14px; }
+    .steps li::before { content: counter(s); position: absolute; left: 0; top: -2px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: #e8edff; color: #1b2559; font-weight: 800; font-size: 13px; }
+    code.f { background: #f2f3f7; border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; font-size: 13px; }
+    table.calc { width: 100%; border-collapse: collapse; }
+    table.calc th, table.calc td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; font-size: 14px; vertical-align: top; }
+    table.calc th { color: var(--muted); font-size: 12.5px; }
+    table.calc td.num, table.calc th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .table-scroll { overflow-x: auto; }
+    .privacy-list { padding-left: 20px; }
+    .privacy-list li { font-size: 14.5px; }
+    .faq details { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 9px; }
+    .faq summary { cursor: pointer; font-weight: 800; font-size: 14.5px; }
+    .faq details p { margin: 9px 0 0; }
+    .rel { display: grid; gap: 10px; }
+    .rel a { display: block; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 13px 15px; }
+    .rel a strong { display: block; font-size: 14.8px; color: var(--primary); }
+    .rel a span { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+    pre.sample { background: #101a30; color: #dfe7ff; border-radius: 12px; padding: 14px 16px; font-size: 13px; overflow-x: auto; line-height: 1.55; }
+    pre.sample b { color: #6fe3c0; font-weight: 700; }
+    pre.sample i { color: #f2b73d; font-style: normal; }
+    main, p, li, td, th { word-break: keep-all; }
+    .ad-slot { margin: 18px 0; }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>희철리서치랩</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/loan-refinance-fee-calculator/">중도상환·대환 계산기</a>
+      <a href="/loan-repayment-tracker-extension/">대출 상환 트래커 확장</a>
+      <a href="/stress-dsr-calculator/">DSR 한도 계산기</a>
+      <a href="/loan-refinance-dday-tracker-extension/" aria-current="page">대환 D-day 확장</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">Chrome 확장프로그램 · v1.0.0 · Manifest V3 · $5</span>
+    <h1>중도상환수수료 3년 면제일을 D-day로 세고, 지금 갈아타면 손익분기까지 몇 개월인지 계산합니다</h1>
+    <p class="lead">
+      보유 대출을 등록하면 <strong>중도상환수수료 3년 면제 D-day</strong>, <strong>오늘 기준 잔여 수수료(잔액 × 수수료율 × 대출잔여일수 ÷ 대출기간)</strong>,
+      <strong>3·6·12개월 후 수수료와 감소액</strong>, <strong>신규 금리로 갈아탈 때의 대환 손익분기 개월 수</strong>를 한 화면에서 보여 줍니다.
+      계산기 탭은 <strong>8개 은행(KB·신한·우리·하나·NH·카카오·케이뱅크·IBK) 2026 공시 요율 자동 채우기</strong>, <strong>원리금균등·원금균등·만기일시 3방식</strong>,
+      <strong>인지세 차주 50%·말소등기·국민주택채권</strong>을 반영하고, <strong>대환대출 인프라·서류 체크리스트 20항목</strong>, <strong>1차 출처 18행</strong>,
+      <strong>CSV 26열(UTF-8 BOM)</strong>, <strong>JSON 백업</strong>, <strong>한국어·영어</strong>까지 담았습니다.
+      요청 권한은 <strong>storage 하나</strong>, 네트워크 요청은 <strong>0건</strong>입니다.
+    </p>
+    <div class="chips">
+      <span>보유 대출별 면제 D-day · 툴바 배지(30·90·180일)</span>
+      <span>중도상환수수료 = 잔액 × 요율 × 잔여일수 ÷ 대출기간 (윤년 1,096일)</span>
+      <span>8개 은행 2026 공시 요율 자동 채우기 · 프리셋 8종</span>
+      <span>대환 손익분기 개월 수 · 시점별 수수료(지금·3·6·12개월·면제)</span>
+      <span>인지세 50% 자동 · 말소등기 · 국민주택채권 · 기타 비용</span>
+      <span>대환대출 인프라 자격·서류 체크리스트 20항목 · 1차 출처 18행</span>
+      <span>CSV 26열(UTF-8 BOM) · JSON 백업 · 한국어·영어 · 100% 로컬</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn" href="https://bunkerfree2.gumroad.com/l/loan-refinance-dday-tracker-extension" target="_blank" rel="noopener">Gumroad에서 내려받기 ($5)</a>
+      <a class="btn secondary" href="#install">설치 방법 보기</a>
+      <span class="small">ZIP 14파일 · 한국어/영어 UI · 설치 후 계정 로그인 없음 · 참고용 계산·기록 보조 도구</span>
+    </div>
+  </section>
+
+  <div class="note" role="note">
+    <strong>참고용 계산·기록 보조 도구이며 금융·법률·세무 자문이 아닙니다.</strong>
+    금융소비자 보호에 관한 법률 [시행 2026.1.2.] [법률 제21065호] 제20조①4호나목, 금융소비자 보호에 관한 감독규정 제14조⑥9호(금융위 고시 제2024-36호, 2025.1.13 시행),
+    금융위원회 보도자료(2025.1.9 · 2025.10.22 · 2025.12.30 · 2024.1.8 · 2024.1.16 · 2024.6.3 · 2026.3.17), 새마을금고 감독기준(행안부 고시 제2025-64호),
+    전국은행연합회 소비자포털 2026 공시(가계)와 계산방법, 인지세법 제3조①2호·제6조8호, 대출거래약정서 표준약관 제3조, 근저당권 설정 계약서 표준약관 제8조,
+    지방세법 제28조·제151조, 주택도시기금법 제8조·시행령 제8조 별표를 2026-12-29 기준으로 확인해 반영했습니다.
+    실제 수수료·금리·자격은 대출 약정서와 금융회사 심사 결과를 따릅니다. 확인일은 2026-12-29입니다.
+  </div>
+
+  <div class="ad-slot">광고 영역 (상단)</div>
+
+  <h2>화면 미리보기</h2>
+  <figure class="shot wide">
+    <img src="/loan-refinance-dday-tracker-extension/img/cover-1280x720.png" width="1280" height="720" loading="lazy" alt="표지 — 중도상환수수료 3년 면제 &amp; 대환 손익분기 D-day 트래커, 오늘 잔여 수수료 2,618,339원·면제 D-365·손익분기 7개월(예시)" />
+    <figcaption>표지 — 오늘 잔여 수수료 2,618,339원 · 가장 가까운 면제 D-365 · 12개월 감소액 1,696,660원 · 최단 손익분기 1개월(예시) · 기준일 2026-12-29</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/loan-refinance-dday-tracker-extension/img/popup-dashboard.png" width="780" height="600" loading="lazy" alt="D-day 대시보드 — 요약 카드 4개와 보유 대출 카드" />
+    <figcaption>① D-day 대시보드 — 오늘 잔여 수수료·가장 가까운 면제 D-day·12개월 감소액·최단 손익분기 요약, 대출별 면제일·오늘 수수료·3/6/12개월 후·대환 손익분기.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/loan-refinance-dday-tracker-extension/img/popup-loans.png" width="780" height="600" loading="lazy" alt="보유 대출 카드 — KB 주담대·신한 주담대 등 대출별 면제일·수수료·손익분기" />
+    <figcaption>① 대출 카드 — 잔액·면제일·오늘 잔여 수수료·3개월 후·6개월 후·12개월 후·대환 손익분기·신규 금리·진행 막대.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/loan-refinance-dday-tracker-extension/img/popup-calc-form.png" width="780" height="600" loading="lazy" alt="대환 손익분기 계산기 입력 — 프리셋 8칩, 은행·유형·금리 유형·잔액·실행일·만기일·수수료율·부과기간·상환방식" />
+    <figcaption>② 계산기 입력 — 프리셋 8종, 은행 선택 시 2026 공시 요율 자동 채우기, 부과기간·상환방식 3종, 신규 대출·부대비용·자격 체크.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/loan-refinance-dday-tracker-extension/img/popup-calc-result.png" width="780" height="600" loading="lazy" alt="계산기 결과 — 손익분기 히어로·미니 카드·시점별 수수료 표(지금 750,000원·3개월 후 565,068원·6개월 후 376,027원·면제 0원)" />
+    <figcaption>② 계산기 결과 — 손익분기·총비용·비교기간 이자 절감·순절감, 시점별 중도상환수수료 표, 계산 메모·주의.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/loan-refinance-dday-tracker-extension/img/popup-calc-timeline.png" width="780" height="600" loading="lazy" alt="대환 총비용 구성표와 대환대출 인프라 자격 예비 체크" />
+    <figcaption>② 총비용 구성 — 수수료·인지세 차주 50%·말소등기·국민주택채권·기타·합계, 인프라 자격 예비 체크 6항목.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/loan-refinance-dday-tracker-extension/img/popup-checklist.png" width="780" height="600" loading="lazy" alt="대환대출 인프라 자격·서류·진행 체크리스트 20항목 — 진행률 25% (예시 5/20)" />
+    <figcaption>③ 체크리스트 20항목 — 자격·사전 점검 9 · 준비 서류 8 · 진행·사후 처리 3, 진행률 막대.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/loan-refinance-dday-tracker-extension/img/popup-infra.png" width="780" height="600" loading="lazy" alt="대환대출 인프라 자격 요건 표 6행 — 신용 2023.5.31 · 아파트 주담대 2024.1.9 · 오피스텔·빌라 2024.9.30 · 전세 2024.1.31 · 개인사업자 2026.3.18" />
+    <figcaption>③ 인프라 자격 요건 — 시행일·경과 요건·한도·DSR 메모 6행.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/loan-refinance-dday-tracker-extension/img/popup-banks.png" width="780" height="600" loading="lazy" alt="은행별 2026년 중도상환수수료율 공시 표 — 8개 은행 × 주담대·보증서·신용 고정/변동" />
+    <figcaption>④ 은행별 2026 공시 요율 — KB·신한·우리·하나·NH·카카오·케이뱅크·IBK 6요율.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/loan-refinance-dday-tracker-extension/img/popup-laws.png" width="780" height="600" loading="lazy" alt="1차 출처 대조표 18행 — 금소법 제20조①4호나목·감독규정 제14조⑥9호·인지세법·지방세법·주택도시기금법·대환대출 인프라" />
+    <figcaption>④ 1차 출처 대조표 18행 — 법령·고시·공시와 원문 링크.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/loan-refinance-dday-tracker-extension/img/popup-settings.png" width="780" height="600" loading="lazy" alt="설정·백업 — 툴바 배지 기간 30·90·180일, CSV 26열(UTF-8 BOM), JSON 백업, 메모, 2단계 전체 지우기" />
+    <figcaption>⑤ 설정·백업 — 배지 기간, CSV 26열, JSON 백업·복원, 메모, 전체 지우기.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/loan-refinance-dday-tracker-extension/img/popup-en.png" width="780" height="600" loading="lazy" alt="한국어·영어 전환 — English dashboard" />
+    <figcaption>한국어·English — 버튼 하나로 화면·표·CSV 헤더까지 영어로 바뀌고 선택 언어가 저장됩니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/loan-refinance-dday-tracker-extension/img/inside-1280x720.png" width="1280" height="720" loading="lazy" alt="한눈에 보기 — D-day 대시보드와 체크리스트 20항목" />
+    <figcaption>한눈에 보기 — D-day 대시보드와 체크리스트 20항목.</figcaption>
+  </figure>
+  <h2>왜 만들었나 — 중도상환수수료는 3년이 지나면 0원인데, 그 날이 정해져 있는데도 아무도 세어 주지 않습니다</h2>
+  <p>은행 대출의 중도상환수수료는 보통 최초 실행일부터 3년 동안만 잔여일수에 비례해 부과되고 3년이 지나면 0원입니다. 그런데 2년쯤 지나면 수수료가 얼마나 줄었는지, 지금 갈아타는 게 손익분기까지 몇 개월인지, 몇 달만 기다리면 수수료가 얼마로 떨어지는지를 매번 계산기와 약정서를 오가며 따져야 했습니다.</p>
+  <p>이 확장은 보유 대출을 한 번 등록해 두고 <strong>면제 D-day·오늘 잔여 수수료·3/6/12개월 감소액·대환 손익분기</strong>를 대시보드에서 계속 보여 줍니다. 무료 웹도구 47호 <a href="/loan-refinance-fee-calculator/">「2026~2027 중도상환수수료 &amp; 대출 갈아타기(대환) 손익분기 계산기」</a>와 <strong>같은 계산 엔진</strong>(요율·계산식·인지세·자격 규칙)을 그대로 담아, 웹도구에서 계산한 값과 확장의 값이 일치합니다.</p>
+
+  <h2>무엇을 할 수 있나</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>탭</th><th>내용</th></tr></thead>
+    <tbody>
+
+      <tr><td><strong>① D-day 대시보드</strong></td><td>대출별 면제 D-day·오늘 잔여 수수료·3/6/12개월 후 수수료와 감소액·대환 손익분기·진행 막대, 요약 카드 4개(오늘 잔여 수수료·가장 가까운 면제 D-day·12개월 감소액·최단 손익분기), 대출 추가/수정/삭제, 예시 데이터</td></tr>
+      <tr><td><strong>② 대환 손익분기 계산기</strong></td><td>8개 은행 2026 공시 요율 자동 채우기(KB·신한·우리·하나·NH·카카오·케이뱅크·IBK), 기존·신규 대출 입력(원리금균등·원금균등·만기일시), 인지세 차주 50% 자동·말소등기·국민주택채권·기타, 프리셋 8종, 시점별 수수료 표, 총비용 구성표, 인프라 자격 예비 체크, 「이 대출을 내 목록에 추가」</td></tr>
+      <tr><td><strong>③ 인프라·서류 체크리스트</strong></td><td>자격·사전 점검 9 · 준비 서류 8 · 진행·사후 처리 3 = 20항목(체크 날짜 저장·진행률), 대환대출 인프라 자격 요건 표 6행</td></tr>
+      <tr><td><strong>④ 1차 출처·법령표</strong></td><td>은행별 2026 공시 요율표(8개 은행 × 6요율), 1차 출처 대조표 18행, 꼭 알아둘 점 10</td></tr>
+      <tr><td><strong>⑤ 설정·백업</strong></td><td>툴바 배지 기간 30·90·180일, CSV 26열(UTF-8 BOM) 내보내기·가져오기, JSON 백업·복원, 메모, 2단계 전체 지우기, 한국어/English</td></tr>
+      <tr><td><strong>툴바 배지</strong></td><td>면제되지 않은 대출 중 면제일이 가장 가까운 하나를 D-일수(100일 이상은 개월 수)로 표시, 30·90·180일 창 설정</td></tr>
+      <tr><td><strong>보안·개인정보</strong></td><td>Manifest V3, permissions: [&quot;storage&quot;] 하나, host 권한·콘텐츠 스크립트 없음, 외부 네트워크 요청 0건, 100% chrome.storage.local 저장</td></tr>
+      <tr><td><strong>언어·백업</strong></td><td>한국어·영어 화면 전환(제목·표·CSV 헤더까지), CSV 26열(UTF-8 BOM) 왕복, JSON 백업·복원</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h2>프리셋 8종 — 기준일 2026-12-29 계산 결과</h2>
+  <p>계산기 탭의 프리셋 버튼을 누르면 아래 입력이 한 번에 채워지고, 결과는 확장·무료 웹도구·검증 로그(<code class="f">test-log.txt</code>)와 같은 값입니다.</p>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>프리셋</th><th class="num">잔액</th><th class="num">수수료율</th><th class="num">오늘 수수료</th><th>면제일</th><th class="num">3개월 후</th><th class="num">6개월 후</th><th class="num">12개월 후</th><th class="num">대환 총비용</th><th class="num">손익분기</th></tr></thead>
+    <tbody>
+
+      <tr><td><strong>1. KB 주담대 고정 4.5% · 2년차</strong></td><td class="num">3억원</td><td class="num">0.75%</td><td class="num">750,000원</td><td>2027-12-29</td><td class="num">565,068원</td><td class="num">376,027원</td><td class="num">0원</td><td class="num">1,335,000원</td><td class="num">7개월</td></tr>
+      <tr><td><strong>2. 신한 주담대 변동 4.8% · 1년차</strong></td><td class="num">4억원</td><td class="num">0.69%</td><td class="num">1,840,839원</td><td>2028-12-29</td><td class="num">1,614,197원</td><td class="num">1,382,518원</td><td class="num">921,679원</td><td class="num">2,545,839원</td><td class="num">9개월</td></tr>
+      <tr><td><strong>3. 우리 주담대 변동 4.4% · 2.5년차 원금균등</strong></td><td class="num">2억 5,000만원</td><td class="num">0.95%</td><td class="num">394,749원</td><td>2027-06-29</td><td class="num">199,543원</td><td class="num">0원</td><td class="num">0원</td><td class="num">909,749원</td><td class="num">6개월</td></tr>
+      <tr><td><strong>4. 하나 주담대 4.6% · 3년 경과(수수료 0원)</strong></td><td class="num">2억원</td><td class="num">0.65%</td><td class="num">0원</td><td>2026-06-29</td><td class="num">0원</td><td class="num">0원</td><td class="num">0원</td><td class="num">435,000원</td><td class="num">3개월</td></tr>
+      <tr><td><strong>5. KB 신용대출 변동 7.5% · 1년차</strong></td><td class="num">5,000만원</td><td class="num">0.11%</td><td class="num">27,500원</td><td>2027-12-29</td><td class="num">20,719원</td><td class="num">13,788원</td><td class="num">0원</td><td class="num">27,500원</td><td class="num">1개월</td></tr>
+      <tr><td><strong>6. 신한 전세대출 3.9%+보증료 0.05% · 만기일시</strong></td><td class="num">2억원</td><td class="num">0.43%</td><td class="num">466,521원</td><td>2028-01-29</td><td class="num">360,493원</td><td class="num">252,110원</td><td class="num">36,521원</td><td class="num">541,521원</td><td class="num">5개월</td></tr>
+      <tr><td><strong>7. NH 주담대 고정 5.0% · 5억 · 윤년 1,096일</strong></td><td class="num">5억원</td><td class="num">0.63%</td><td class="num">1,575,000원</td><td>2028-06-29</td><td class="num">1,316,332원</td><td class="num">1,051,916원</td><td class="num">525,958원</td><td class="num">2,410,000원</td><td class="num">5개월</td></tr>
+      <tr><td><strong>8. 신한 주담대 4.15%→4.0% · 소폭 인하(손익분기 4년+)</strong></td><td class="num">2억원</td><td class="num">0.59%</td><td class="num">787,026원</td><td>2028-12-29</td><td class="num">690,128원</td><td class="num">591,077원</td><td class="num">394,051원</td><td class="num">1,222,026원</td><td class="num">4년 2개월</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h2>은행별 2026년 중도상환수수료율 공시 — 가계 (%)</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>은행</th><th class="num">주담대 고정</th><th class="num">주담대 변동</th><th class="num">보증서 고정</th><th class="num">보증서 변동</th><th class="num">신용 고정</th><th class="num">신용 변동</th></tr></thead>
+    <tbody>
+
+      <tr><td><strong>KB국민은행</strong></td><td class="num">0.75</td><td class="num">0.55</td><td class="num">0.96</td><td class="num">0.54</td><td class="num">0.18</td><td class="num">0.11</td></tr>
+      <tr><td><strong>신한은행</strong></td><td class="num">0.59</td><td class="num">0.69</td><td class="num">0.85</td><td class="num">0.43</td><td class="num">0.17</td><td class="num">0.13</td></tr>
+      <tr><td><strong>우리은행</strong></td><td class="num">0.71</td><td class="num">0.95</td><td class="num">0.76</td><td class="num">0.35</td><td class="num">0.03</td><td class="num">0.03</td></tr>
+      <tr><td><strong>하나은행</strong></td><td class="num">0.65</td><td class="num">0.78</td><td class="num">0.59</td><td class="num">0.59</td><td class="num">0.20</td><td class="num">0.05</td></tr>
+      <tr><td><strong>NH농협은행</strong></td><td class="num">0.63</td><td class="num">0.93</td><td class="num">0.93</td><td class="num">0.52</td><td class="num">0.01</td><td class="num">0.01</td></tr>
+      <tr><td><strong>카카오뱅크</strong></td><td class="num">0.00</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">0.00</td></tr>
+      <tr><td><strong>케이뱅크</strong></td><td class="num">0.00</td><td class="num">0.58</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">0.00</td></tr>
+      <tr><td><strong>IBK기업은행</strong></td><td class="num">0.74</td><td class="num">0.61</td><td class="num">0.70</td><td class="num">0.57</td><td class="num">0.02</td><td class="num">0.02</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>전국은행연합회 소비자포털 「대출관련 중도상환수수료율」 비교공시(기준연도 2026, 가계) 기준입니다. 2025.1.13 이후 신규 계약에 적용되는 공시 요율이며, 2025.1.13 이전 계약은 약정서 요율(예: 1%대)일 수 있습니다. 카카오뱅크·케이뱅크의 0%는 공시값 그대로입니다.</p>
+
+  <h2>1차 출처 대조표 18행 (2026-12-29 확인)</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>구분</th><th>출처</th><th>핵심 내용</th></tr></thead>
+    <tbody>
+
+      <tr><td>법률</td><td><strong>금융소비자 보호에 관한 법률 [시행 2026.1.2.] [법률 제21065호] 제20조①4호나목</strong><br /><a href="https://www.law.go.kr/법령/금융소비자보호에관한법률" target="_blank" rel="noopener">https://www.law.go.kr/법령/금융소비자보호에관한법률</a></td><td>대출계약이 성립한 날부터 3년 이내에 상환하는 경우 등 예외가 아니면 중도상환수수료 부과 금지(불공정영업행위)</td></tr>
+      <tr><td>감독규정</td><td><strong>금융소비자 보호에 관한 감독규정 제14조⑥9호 (금융위 고시 제2024-36호 · 2024.7.12 개정 · 2025.1.13 시행)</strong><br /><a href="https://www.law.go.kr/행정규칙/금융소비자보호에관한감독규정" target="_blank" rel="noopener">https://www.law.go.kr/행정규칙/금융소비자보호에관한감독규정</a></td><td>자금운용 차질 기회비용 + 대출 관련 행정·모집비용 등 실비용 內에서만 부과. 2025.1.13 이후 신규 계약(갱신 포함) 적용, 소급 없음, 요율 매년 1월 공시</td></tr>
+      <tr><td>보도자료</td><td><strong>금융위원회 보도자료 2025.1.9 — 중도상환수수료 합리화 방안</strong><br /><a href="https://www.fsc.go.kr/no010101/83859" target="_blank" rel="noopener">https://www.fsc.go.kr/no010101/83859</a></td><td>2025.1.13 시행 · 은행권 평균 주담대 고정 1.43→0.56%·변동 1.25→0.55%, 기타담보 고정 1.09→0.45%·변동 0.95→0.40%, 신용 고정 0.95→0.12%·변동 0.83→0.11%</td></tr>
+      <tr><td>보도자료</td><td><strong>금융위원회 보도자료 2025.10.22 · 상호금융업 감독규정 개정</strong><br /><a href="https://www.fsc.go.kr/no010101" target="_blank" rel="noopener">https://www.fsc.go.kr/no010101</a></td><td>상호금융권(농협·수협·산림조합) 중도상환수수료 개편 — 2026.1.1 시행</td></tr>
+      <tr><td>감독기준</td><td><strong>새마을금고 감독기준 (행정안전부 고시 제2025-64호)</strong><br /><a href="https://www.mois.go.kr" target="_blank" rel="noopener">https://www.mois.go.kr</a></td><td>새마을금고 중도상환수수료 실비용 기준 — 2026.1.1 시행</td></tr>
+      <tr><td>보도자료</td><td><strong>금융위원회 「2026년 새해부터 달라지는 금융제도」(2025.12.30)</strong><br /><a href="https://www.fsc.go.kr/no010101" target="_blank" rel="noopener">https://www.fsc.go.kr/no010101</a></td><td>상호금융권 중도상환수수료 개편 2026.1.1 시행 확인</td></tr>
+      <tr><td>공시</td><td><strong>전국은행연합회 소비자포털 「대출관련 중도상환수수료율」 비교공시 (기준연도 2026 · 가계)</strong><br /><a href="https://consumer.kfb.or.kr" target="_blank" rel="noopener">https://consumer.kfb.or.kr</a></td><td>8개 은행(KB·신한·우리·하나·NH·카카오·케이뱅크·IBK) 주담대·보증서·신용 요율 자동 채우기 근거</td></tr>
+      <tr><td>공시</td><td><strong>은행연합회 중도상환수수료 계산방법</strong><br /><a href="https://consumer.kfb.or.kr" target="_blank" rel="noopener">https://consumer.kfb.or.kr</a></td><td>중도상환수수료 = 중도상환금액 × 중도상환수수료율 × 대출잔여일수 ÷ 대출기간 (적용기간이 대출기간보다 짧으면 적용기간). 예: 1억×1.4%×365÷1,095 = 466,666원</td></tr>
+      <tr><td>세법</td><td><strong>인지세법 [시행 2026.1.2.] [법률 제21065호] 제3조①2호·제6조8호</strong><br /><a href="https://www.law.go.kr/법령/인지세법" target="_blank" rel="noopener">https://www.law.go.kr/법령/인지세법</a></td><td>5천만원 이하 비과세 / 5천만 초과~1억원 이하 7만원 / 1억 초과~10억원 이하 15만원 / 10억원 초과 35만원 — 대출거래약정서 표준약관 제3조 은행·차주 50%씩</td></tr>
+      <tr><td>약관</td><td><strong>공정거래위원회 표준약관 제10045호 근저당권 설정 계약서 제8조</strong><br /><a href="https://www.ftc.go.kr" target="_blank" rel="noopener">https://www.ftc.go.kr</a></td><td>국민주택채권 매입비·근저당 말소등기 비용은 차주, 설정등기(등록면허세·지방교육세·등기신청수수료·법무사수수료)는 은행 부담</td></tr>
+      <tr><td>세법</td><td><strong>지방세법 제28조①1호다목2)·마목, 제151조</strong><br /><a href="https://www.law.go.kr/법령/지방세법" target="_blank" rel="noopener">https://www.law.go.kr/법령/지방세법</a></td><td>저당권 설정 등기 0.2%(최저 6,000원), 그 밖의 등기(말소) 건당 6,000원, 지방교육세 20%</td></tr>
+      <tr><td>법률</td><td><strong>주택도시기금법 제8조·시행령 제8조 별표</strong><br /><a href="https://www.law.go.kr/법령/주택도시기금법" target="_blank" rel="noopener">https://www.law.go.kr/법령/주택도시기금법</a></td><td>저당권 설정금액(2천만원 이상)의 10/1,000(1%, 상한 10억원) 국민주택채권 매입 — 즉시매도 할인 차액(고객부담금)은 차주 부담</td></tr>
+      <tr><td>인프라</td><td><strong>금융위원회 대환대출 인프라 보도자료 2024.1.8</strong><br /><a href="https://www.fsc.go.kr/no010101" target="_blank" rel="noopener">https://www.fsc.go.kr/no010101</a></td><td>신용대출 온라인 대환대출 인프라 개시 — 2023.5.31 서비스</td></tr>
+      <tr><td>인프라</td><td><strong>금융위원회 대환대출 인프라 보도자료 2024.1.16</strong><br /><a href="https://www.fsc.go.kr/no010101" target="_blank" rel="noopener">https://www.fsc.go.kr/no010101</a></td><td>아파트 주담대 갈아타기 — 2024.1.9 시행 · 6개월 경과·10억원 이하·증액 불가·만기 이내</td></tr>
+      <tr><td>인프라</td><td><strong>금융위원회 대환대출 인프라 보도자료 2024.6.3</strong><br /><a href="https://www.fsc.go.kr/no010101" target="_blank" rel="noopener">https://www.fsc.go.kr/no010101</a></td><td>전세대출 갈아타기 2024.1.31 시행(3개월 경과~만기 6개월 전·같은 보증기관), 주거용 오피스텔·빌라 주담대 2024.9.30 확대</td></tr>
+      <tr><td>인프라</td><td><strong>금융위원회 대환대출 인프라 보도자료 2026.3.17</strong><br /><a href="https://www.fsc.go.kr/no010101" target="_blank" rel="noopener">https://www.fsc.go.kr/no010101</a></td><td>개인사업자 신용대출 갈아타기 2026.3.18 시행</td></tr>
+      <tr><td>안내</td><td><strong>금융감독원 · 은행연합회 중도상환수수료 소비자 안내</strong><br /><a href="https://www.fss.or.kr" target="_blank" rel="noopener">https://www.fss.or.kr</a></td><td>2025.1.13 이후 신규 대출 계약(갱신 포함)에 개편 요율 적용 · 부과기간은 3년과 대출기간 중 짧은 기간 · 기존 계약은 종전 약정 유지</td></tr>
+      <tr><td>인프라</td><td><strong>금융위원회 대환대출 인프라 자격 요건 — 차주 단위 DSR</strong><br /><a href="https://www.fsc.go.kr/no010101" target="_blank" rel="noopener">https://www.fsc.go.kr/no010101</a></td><td>DSR 은행 40%·2금융 50% 초과 불가 · 정책금융·중도금·협약·연체 불가 · 한도는 기존 대출 잔액 이내(증액 불가)</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h2>대환대출 인프라 자격 요건 6행 (2026-12-29 확인)</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>대상</th><th>시행일</th><th>경과·기간 요건</th><th>한도·담보</th><th>메모</th></tr></thead>
+    <tbody>
+
+      <tr><td><strong>신용대출</strong></td><td>2023-05-31</td><td>실행 6개월 경과 (중도상환수수료가 있는 신용대출은 6개월 전에도 가능)</td><td>10억원 이하 · 한도는 기존 잔액 이내(증액 불가)</td><td>DSR 은행 40% · 2금융 50%</td></tr>
+      <tr><td><strong>아파트 주담대</strong></td><td>2024-01-09</td><td>실행 6개월 경과</td><td>10억원 이하 · 만기는 기존 만기까지 · 증액 불가</td><td>시세 조회 가능 아파트</td></tr>
+      <tr><td><strong>주거용 오피스텔·빌라 주담대</strong></td><td>2024-09-30</td><td>실행 6개월 경과</td><td>10억원 이하 · 시세 조회 가능 담보</td><td>주거용 오피스텔·빌라 확대</td></tr>
+      <tr><td><strong>전세자금대출</strong></td><td>2024-01-31</td><td>실행 3개월 경과 ~ 임대차 종료 6개월 전까지</td><td>기존 잔액 이내(보증금 증액 시 예외)</td><td>기존과 같은 보증기관(HF·HUG·SGI) 보증부</td></tr>
+      <tr><td><strong>개인사업자 신용대출</strong></td><td>2026-03-18</td><td>개인사업자 명의 신용대출</td><td>10억원 이하</td><td>2026.3.18 시행</td></tr>
+      <tr><td><strong>공통 제외</strong></td><td>—</td><td>정책금융(디딤돌·버팀목·보금자리론)·중도금 집단대출·지자체 협약 대출</td><td>연체·압류·거래정지·법적 분쟁 상태</td><td>차주 단위 DSR 초과 시 불가</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h2>대환대출 인프라·서류·진행 체크리스트 20항목</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>구분</th><th>항목</th></tr></thead>
+    <tbody>
+
+      <tr><td>자격·사전 점검</td><td>기존 대출 실행일·만기일·잔액을 약정서에서 확인했다</td></tr>
+      <tr><td>자격·사전 점검</td><td>정책금융(디딤돌·버팀목·보금자리론)·중도금 집단대출·지자체 협약 대출이 아니다</td></tr>
+      <tr><td>자격·사전 점검</td><td>연체·압류·거래정지·법적 분쟁이 없다</td></tr>
+      <tr><td>자격·사전 점검</td><td>주담대: 아파트(또는 시세 조회 가능한 주거용 오피스텔·빌라) · 실행 6개월 경과 · 잔액 10억원 이하</td></tr>
+      <tr><td>자격·사전 점검</td><td>전세대출: 기존과 같은 보증기관(HF·HUG·SGI) 상품 · 실행 3개월 경과 ~ 임대차 종료 6개월 전</td></tr>
+      <tr><td>자격·사전 점검</td><td>신용대출: 실행 6개월 경과(중도상환수수료가 있으면 예외) · 10억원 이하</td></tr>
+      <tr><td>자격·사전 점검</td><td>차주 단위 DSR(은행 40%·2금융 50%)과 스트레스 DSR 한도 확인</td></tr>
+      <tr><td>자격·사전 점검</td><td>중도상환수수료율·부과기간(3년)·면제 예정일을 약정서와 공시에서 확인했다</td></tr>
+      <tr><td>자격·사전 점검</td><td>신규 금리·보증료·인지세·말소등기·국민주택채권 비용을 넣어 손익분기 개월 수를 확인했다</td></tr>
+      <tr><td>준비 서류</td><td>신분증</td></tr>
+      <tr><td>준비 서류</td><td>주민등록등본 (주담대·전세)</td></tr>
+      <tr><td>준비 서류</td><td>소득·재직 증빙 (재직증명서·원천징수영수증·소득금액증명원 등)</td></tr>
+      <tr><td>준비 서류</td><td>건강보험 자격득실확인서</td></tr>
+      <tr><td>준비 서류</td><td>기존 대출 약정서·잔액증명서(또는 상환내역)</td></tr>
+      <tr><td>준비 서류</td><td>등기사항전부증명서(주담대) / 확정일자·임대차계약서(전세)</td></tr>
+      <tr><td>준비 서류</td><td>가족관계증명서·혼인관계증명서(해당 시)</td></tr>
+      <tr><td>준비 서류</td><td>보증기관 보증서(전세대출)</td></tr>
+      <tr><td>진행·사후 처리</td><td>대환대출 인프라(뱅크샐러드·카카오페이·네이버페이·토스 등)에서 금리 비교 후 갈아타기 신청</td></tr>
+      <tr><td>진행·사후 처리</td><td>신규 대출 승인 후 기존 대출 중도상환 진행 — 영수증·수수료 내역 보관</td></tr>
+      <tr><td>진행·사후 처리</td><td>근저당 말소등기(차주)·신규 설정등기(은행) 완료 확인, 국민주택채권 매입·즉시매도 확인</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h2>D-day 배지 기준 — 30 · 90 · 180일 설정</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>표시</th><th>색</th><th>색상 코드</th><th>의미</th></tr></thead>
+    <tbody>
+
+      <tr><td><strong>D-30 ~ D-8</strong></td><td>오렌지</td><td>#e98a3c</td><td>면제일까지 8~30일 남음</td></tr>
+      <tr><td><strong>D-7 ~ D-1</strong></td><td>앰버</td><td>#f0be46</td><td>면제일까지 7일 이내</td></tr>
+      <tr><td><strong>당일(D0)</strong></td><td>코랄</td><td>#e4572e</td><td>오늘이 면제일</td></tr>
+      <tr><td><strong>기간 이내(31~180일)</strong></td><td>블루</td><td>#2f6fdf</td><td>100일 이상은 개월 수(예: 4M)로 표시</td></tr>
+      <tr><td><strong>창 밖·면제·대출 없음</strong></td><td>없음</td><td>—</td><td>배지 비움 (툴바 설명에만 표시)</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h2>예시 숫자 (검증된 값, 가상의 샘플)</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>대출(가상)</th><th>오늘·시점별 수수료</th><th>면제일·손익분기</th></tr></thead>
+    <tbody>
+
+      <tr><td><strong>KB 주담대 3억 · 고정 4.5% · 실행 2024-12-29 · 만기 2054-12-29 · 0.75%</strong></td><td>오늘 수수료 750,000원 (3년 1,095일 중 잔여 365일)</td><td>면제 2027-12-29 · D-365 · 손익분기 7개월 (총비용 1,335,000원)</td></tr>
+      <tr><td><strong>신한 주담대 4억 · 변동 4.8% · 실행 2025-12-29 · 만기 2055-12-29 · 0.69%</strong></td><td>오늘 수수료 1,840,839원 (1,096일 중 잔여 731일)</td><td>면제 2028-12-29 · D-731 · 손익분기 9개월 (총비용 2,545,839원)</td></tr>
+      <tr><td><strong>우리 주담대 2.5억 · 변동 4.4% · 실행 2024-06-29 · 원금균등 · 0.95%</strong></td><td>오늘 수수료 394,749원 · 3개월 후 199,543원 · 6개월 후 0원</td><td>면제 2027-06-29 · 손익분기 6개월</td></tr>
+      <tr><td><strong>하나 주담대 2억 · 고정 4.6% · 실행 2023-06-29 · 0.65%</strong></td><td>오늘 수수료 0원 (3년 경과)</td><td>면제 2026-06-29 · 손익분기 3개월</td></tr>
+      <tr><td><strong>KB 신용대출 5,000만 · 변동 7.5% · 실행 2025-12-29 · 만기 2027-12-29 · 0.11%</strong></td><td>오늘 수수료 27,500원 (만기 캡 730일 중 잔여 365일)</td><td>면제 2027-12-29 · 손익분기 1개월 (총비용 27,500원)</td></tr>
+      <tr><td><strong>신한 전세대출 2억 · 3.9%+보증료 0.05% · 만기일시 · 0.43%</strong></td><td>오늘 수수료 466,521원</td><td>면제 2028-01-29 · 손익분기 5개월 (총비용 541,521원)</td></tr>
+      <tr><td><strong>NH 주담대 5억 · 고정 5.0% · 실행 2025-06-29 · 0.63% (윤년 1,096일)</strong></td><td>오늘 수수료 1,575,000원 (1,096일 중 잔여 548일)</td><td>면제 2028-06-29 · 손익분기 5개월 (총비용 2,410,000원)</td></tr>
+      <tr><td><strong>신한 주담대 2억 · 4.15%→4.0% 소폭 인하 · 0.59%</strong></td><td>오늘 수수료 787,026원</td><td>면제 2028-12-29 · 손익분기 4년 2개월(50개월) · 총비용 1,222,026원</td></tr>
+      <tr><td><strong>예시 데이터 4개 대출 합계</strong></td><td>오늘 잔여 수수료 2,618,339원</td><td>3개월 후 2,199,984원 · 6개월 후 1,772,333원 · 12개월 후 921,679원 (12개월까지 1,696,660원 감소) · 최단 손익분기 1개월</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h2 id="install">설치 방법 (2분)</h2>
+  <ol class="steps">
+    <li>Gumroad에서 ZIP을 내려받아 압축을 풉니다. loan-refinance-dday-tracker/ 폴더가 나옵니다.</li>
+    <li>크롬(엣지·브레이브·웨일 포함) 주소창에 chrome://extensions 를 입력하고 오른쪽 위 개발자 모드를 켭니다.</li>
+    <li>압축해제된 확장 프로그램을 로드 → manifest.json이 있는 loan-refinance-dday-tracker 폴더를 선택합니다.</li>
+    <li>툴바 퍼즐 아이콘에서 압정을 눌러 고정한 뒤 클릭 → [예시 데이터]로 가상 샘플을 불러와 화면을 확인합니다.</li>
+    <li>내 대출은 [+ 대출 추가]로 등록합니다. 은행과 유형을 고르면 2026 공시 요율이 자동으로 채워집니다.</li>
+  </ol>
+  <h2>개인정보·보안</h2>
+  <ul class="privacy-list">
+    <li>권한은 storage 하나뿐입니다. host 권한·tabs·콘텐츠 스크립트·쿠키·북마크·파일 접근이 없습니다.</li>
+    <li>외부 네트워크 요청 0건 — 계정·서버·광고·분석·원격 설정이 없습니다.</li>
+    <li>대출 별칭·금액·날짜·금리·메모와 체크 기록만 이 브라우저의 chrome.storage.local(키 loan-refinance-dday-tracker-v1)에 저장됩니다.</li>
+    <li>주민등록번호·계좌번호·카드번호·소득 서류는 요청하거나 저장하지 않습니다.</li>
+    <li>CSV·JSON 파일은 브라우저 안에서 만들어져 다운로드 폴더에 저장될 뿐 어디로도 업로드되지 않습니다.</li>
+    <li>설정 탭의 '전체 지우기'(두 번 누름) 또는 확장 삭제로 저장된 데이터가 모두 사라집니다.</li>
+  </ul>
+  <h2>자주 묻는 질문</h2>
+  <div class="faq">
+    <details><summary>이 확장은 무엇을 해 주나요?</summary><p>보유 대출을 등록하면 대출마다 ① 중도상환수수료 3년 부과기간이 끝나는 면제일을 D-day로 세고, ② 오늘 갚으면 내는 중도상환수수료를 「잔액 × 수수료율 × 대출잔여일수 ÷ 대출기간」으로 일할 계산하고, ③ 3·6·12개월 기다렸을 때 수수료가 얼마까지 줄어드는지, ④ 신규 금리로 갈아탈 때 누적 이자 절감이 대환 총비용을 넘는 손익분기 개월 수를 보여 줍니다. 계산기 탭에는 8개 은행 2026 공시 요율 자동 채우기·인지세 50%·말소등기·국민주택채권을 넣은 정밀 계산기가 있고, 대환대출 인프라·서류 체크리스트 20항목과 1차 출처 18행을 함께 담았습니다.</p></details>
+    <details><summary>중도상환수수료는 어떻게 계산하나요?</summary><p>전국은행연합회 소비자포털 공시 계산방법은 중도상환수수료 = 중도상환금액 × 중도상환수수료율 × 대출잔여일수 ÷ 대출기간입니다. 부과기간(보통 3년)이 대출기간보다 짧으면 부과기간을 대출기간으로 봅니다. 예를 들어 KB 주담대 3억원·고정 0.75%·실행 2024-12-29·만기 2054-12-29를 2026-12-29에 갚으면 3년(1,095일) 중 730일이 지나 잔여 365일이므로 300,000,000 × 0.75% × 365 ÷ 1,095 = 750,000원입니다.</p></details>
+    <details><summary>3년 면제 D-day는 어떻게 정해지나요?</summary><p>「금융소비자 보호에 관한 법률」 제20조①4호나목은 대출계약이 성립한 날부터 3년 이내에 상환하는 경우 등 예외가 아니면 중도상환수수료를 부과하는 행위를 불공정영업행위로 금지합니다. 그래서 확장은 최초 실행일 + 부과기간(보통 3년, 대출기간이 더 짧으면 만기일)을 면제일로 잡고 오늘 기준 D-day를 셉니다. 윤년이 끼면 3년이 1,096일이 됩니다(예: 2025-12-29 실행 → 2028-12-29 면제, 1,096일).</p></details>
+    <details><summary>2025년 1월 13일 제도 개편이 계산에 반영되나요?</summary><p>네. 금융소비자 보호에 관한 감독규정 제14조⑥9호(금융위 고시 제2024-36호, 2024.7.12 개정, 2025.1.13 시행)에 따라 2025.1.13 이후 신규 계약(갱신 포함)은 자금운용 차질 기회비용과 행정·모집비용 등 실비용 內에서만 수수료를 부과합니다. 금융위 2025.1.9 보도자료 기준 은행권 평균은 주담대 고정 1.43→0.56%, 변동 1.25→0.55%, 신용 고정 0.95→0.12%로 내려갔습니다. 기존 계약은 소급 적용되지 않으므로 약정서 요율을 직접 입력하세요.</p></details>
+    <details><summary>상호금융권도 2026년부터 바뀌었나요?</summary><p>네. 금융위원회 2025.10.22 보도자료와 상호금융업 감독규정 개정, 새마을금고 감독기준(행정안전부 고시 제2025-64호), 「2026년 새해부터 달라지는 금융제도」에 따라 2026.1.1부터 농협·수협·산림조합·새마을금고에도 실비용 기준이 확대 적용됩니다. 이 확장의 8개 은행 공시 요율표는 시중은행 기준이며, 상호금융권 대출은 약정서 요율을 직접 입력해 같은 공식으로 계산할 수 있습니다.</p></details>
+    <details><summary>8개 은행 공시 요율은 어디서 왔나요?</summary><p>전국은행연합회 소비자포털의 「대출관련 중도상환수수료율」 비교공시(기준연도 2026, 가계)입니다. KB·신한·우리·하나·NH·카카오·케이뱅크·IBK 8개 은행의 주담대(고정·변동), 보증서 담보(고정·변동), 신용대출(고정·변동) 요율을 담았습니다. 계산기에서 은행·대출 유형·금리 유형을 고르면 자동으로 채워지고, 실제 적용 요율은 대출 약정서가 우선합니다.</p></details>
+    <details><summary>손익분기 개월 수는 어떻게 계산하나요?</summary><p>기존 대출과 신규 대출의 상환 스케줄(원리금균등·원금균등·만기일시)을 각각 만들어 같은 비교기간(기존 잔여기간과 신규 기간 중 짧은 쪽) 동안의 누적 이자 차이를 구하고, 그 누적 절감액이 대환 총비용(중도상환수수료 + 인지세 차주 50% + 말소등기 + 국민주택채권 + 기타)을 처음 넘는 달을 찾습니다. 신규 실질금리(금리+보증료)가 기존보다 높으면 절감이 없어 손익분기가 없고, 비교기간 안에 회수하지 못하면 '회수 불가'로 표시합니다.</p></details>
+    <details><summary>인지세는 얼마이고 누가 내나요?</summary><p>인지세법 [시행 2026.1.2.] [법률 제21065호] 제3조①2호·제6조8호에 따라 5천만원 이하는 비과세, 5천만원 초과~1억원 이하 7만원, 1억원 초과~10억원 이하 15만원, 10억원 초과 35만원입니다. 대출거래약정서 표준약관 제3조에 따라 은행과 차주가 50%씩 부담하므로, 확장은 차주 부담분(7만원→3.5만원, 15만원→7.5만원, 35만원→17.5만원)을 자동으로 대환 총비용에 넣습니다. 체크박스로 뺄 수도 있습니다.</p></details>
+    <details><summary>근저당 말소등기와 국민주택채권 비용은 누가 부담하나요?</summary><p>공정거래위원회 표준약관 제10045호 근저당권 설정 계약서 제8조에 따라 국민주택채권 매입비와 근저당 말소등기 비용은 차주, 설정등기(등록면허세·지방교육세·등기신청수수료·법무사수수료)는 은행이 부담합니다. 지방세법 제28조①1호다목2)·마목과 제151조상 말소등기는 건당 6,000원(지방교육세 20% 별도)이고, 주택도시기금법 제8조·시행령 제8조 별표상 저당권 설정금액(2천만원 이상)의 1%(상한 10억원)만큼 국민주택채권을 매입해 즉시매도할 때 할인 차액을 차주가 부담합니다. 확장은 이 두 비용을 직접 입력칸으로 받고, 인지세만 자동 계산합니다.</p></details>
+    <details><summary>대환대출 인프라로 갈아탈 수 있는 조건은 무엇인가요?</summary><p>금융위원회 보도자료(2024.1.8·1.16·6.3, 2026.3.17) 기준으로 신용대출은 2023.5.31 개시(실행 6개월 경과·중도상환수수료가 있으면 예외·10억원 이하), 아파트 주담대는 2024.1.9(6개월 경과·10억원 이하·증액 불가·만기 이내), 주거용 오피스텔·빌라는 2024.9.30 확대, 전세자금대출은 2024.1.31(실행 3개월 경과~임대차 종료 6개월 전·같은 보증기관), 개인사업자 신용대출은 2026.3.18 개시입니다. 정책금융(디딤돌·버팀목·보금자리론)·중도금 집단대출·지자체 협약 대출·연체·법적 분쟁 대출은 이용할 수 없고, 차주 단위 DSR(은행 40%·2금융 50%)을 넘으면 신규 대출이 불가합니다.</p></details>
+    <details><summary>DSR은 계산되나요?</summary><p>이 확장은 DSR 금액 자체를 계산하지 않고, 계산기 탭의 자격 예비 체크에서 '차주 단위 DSR(은행 40%·2금융 50%) 이내' 항목으로 안내만 합니다. 정확한 DSR 한도는 허브의 무료 「스트레스 DSR 한도 계산기」로 먼저 확인한 뒤, 그 결과를 대환 손익분기와 함께 보세요.</p></details>
+    <details><summary>프리셋 8종은 무엇인가요?</summary><p>기준일 2026-12-29로 ① KB 주담대 고정 4.5%·2년차(750,000원·손익분기 7개월) ② 신한 주담대 변동 4.8%·1년차(1,840,839원·9개월) ③ 우리 주담대 2.5년차 원금균등(394,749원·6개월) ④ 하나 주담대 3년 경과·수수료 0원(3개월) ⑤ KB 신용대출 1년차(27,500원·1개월) ⑥ 신한 전세대출 만기일시(466,521원·5개월) ⑦ NH 5억 주담대 윤년 1,096일(1,575,000원·5개월) ⑧ 신한 주담대 4.15%→4.0% 소폭 인하(787,026원·50개월)입니다. 계산기 탭에서 프리셋을 누르면 입력이 한 번에 채워지고, [이 대출을 내 목록에 추가]로 대시보드에 옮길 수 있습니다.</p></details>
+    <details><summary>예시 데이터에는 무엇이 들어 있나요?</summary><p>대시보드의 [예시 데이터]는 가상의 4개 대출(KB 주담대 3억 2년차, 신한 주담대 4억 1년차, KB 신용대출 5,000만 1년차, 하나 주담대 2억 3년 경과)을 넣습니다. 오늘 기준 잔여 수수료 합계 2,618,339원, 가장 가까운 면제 D-365(2027-12-29), 3개월 후 2,199,984원·6개월 후 1,772,333원·12개월 후 921,679원(12개월까지 1,696,660원 감소), 최단 손익분기 1개월(KB 신용대출)이 계산됩니다. 모든 값은 가상의 샘플입니다.</p></details>
+    <details><summary>툴바 배지는 어떻게 동작하나요?</summary><p>백그라운드 서비스 워커가 같은 로컬 저장소만 읽어, 아직 면제되지 않은 대출 가운데 면제일이 가장 가까운 하나를 아이콘에 D-일수로 표시합니다. 면제일까지 30일 이내는 오렌지(#e98a3c), 7일 이내는 앰버(#f0be46), 당일은 코랄(#e4572e), 그 밖의 기간 이내는 블루(#2f6fdf)이고, 100일 이상 남으면 개월 수(예: 4M)로 줄여 표시합니다. 설정한 배지 기간(30·90·180일) 안에 없으면 비워 둡니다.</p></details>
+    <details><summary>대출은 어떻게 추가하고 고치나요?</summary><p>대시보드의 [+ 대출 추가]를 누르면 대출 별칭, 은행(요율 자동), 대출 유형, 금리 유형, 잔액, 기존 금리·보증료, 최초 실행일, 만기일, 수수료율, 부과기간(0~3년), 상환방식을 입력하는 창이 열립니다. 실행일과 부과기간을 넣으면 면제 예정일을 미리 보여 주고, 은행·유형을 고르면 2026 공시 요율이 자동으로 채워집니다. 신규(대환) 금리·보증료·기간·상환방식과 기타 대환비용을 넣으면 대환 손익분기가 계산됩니다. 카드의 [수정]·[삭제]로 언제든 바꿀 수 있습니다.</p></details>
+    <details><summary>체크리스트 20항목에는 무엇이 있나요?</summary><p>자격·사전 점검 9항목(약정서 확인, 정책금융·중도금 아님, 연체·분쟁 없음, 주담대 6개월·10억 이하, 전세 3개월 경과~만기 6개월 전·같은 보증기관, 신용 6개월·10억 이하, DSR 확인, 수수료율·면제일 확인, 손익분기 확인), 준비 서류 8항목(신분증, 등본, 소득·재직 증빙, 건강보험 자격득실확인서, 약정서·잔액증명서, 등기사항전부증명서/확정일자, 가족관계증명서, 보증서), 진행·사후 처리 3항목(인프라에서 비교·신청, 승인 후 중도상환·영수증 보관, 말소등기·설정등기·국민주택채권 확인)입니다. 체크한 날짜가 저장되고 진행률을 보여 줍니다.</p></details>
+    <details><summary>1차 출처는 무엇을 확인했나요?</summary><p>금융소비자 보호에 관한 법률 [시행 2026.1.2.] [법률 제21065호] 제20조①4호나목, 금융소비자 보호에 관한 감독규정 제14조⑥9호(금융위 고시 제2024-36호), 금융위 보도자료 2025.1.9·2025.10.22·2025.12.30, 새마을금고 감독기준(행안부 고시 제2025-64호), 전국은행연합회 2026 공시와 계산방법, 인지세법 제3조①2호·제6조8호와 대출거래약정서 표준약관 제3조, 근저당권 설정 계약서 표준약관 제8조, 지방세법 제28조·제151조, 주택도시기금법 제8조·시행령 제8조 별표, 금융위 대환대출 인프라 보도자료 4건과 DSR 안내를 2026-12-29 기준으로 확인했습니다.</p></details>
+    <details><summary>CSV·JSON 백업은 어떻게 하나요?</summary><p>설정·백업 탭에서 대출 26열(대출 19열 + 면제일·D-day·현재/3/6/12개월 수수료·손익분기 7열)을 UTF-8 BOM CSV로 내려받고 다시 가져올 수 있습니다. 같은 대출ID는 갱신, 새 ID나 ID 없는 행은 추가되며 CSV에 없는 기존 대출은 그대로 남습니다. JSON 백업·복원은 대출 목록·설정·체크리스트·메모를 한 파일로 저장·복원합니다.</p></details>
+    <details><summary>개인정보는 어떻게 보호되나요?</summary><p>요청 권한은 storage 하나뿐이고 host 권한·tabs·콘텐츠 스크립트·쿠키·북마크·파일 접근이 없습니다. 외부 네트워크 요청은 0건이며 계정·서버·광고·분석이 없습니다. 대출 별칭·금액·날짜·금리·메모와 체크 기록만 이 브라우저의 chrome.storage.local(키 loan-refinance-dday-tracker-v1)에 저장됩니다. 주민등록번호·계좌번호·카드번호는 받지 않습니다. 설정 탭의 '전체 지우기'를 두 번 누르거나 확장을 삭제하면 저장된 데이터도 사라집니다.</p></details>
+    <details><summary>무료 계산기와 무엇이 다른가요? — 그리고 이 확장은 금융 자문인가요?</summary><p>허브의 무료 「2026~2027 중도상환수수료 &amp; 대출 갈아타기(대환) 손익분기 계산기」는 한 번의 대환을 계산하는 페이지이고, 이 크롬 확장은 여러 대출의 면제일 D-day·잔여 수수료·3/6/12개월 감소액·대환 손익분기를 대시보드에서 계속 추적하고 툴바 배지로 알려 주며, 체크리스트·1차 출처표·CSV/JSON 백업까지 한 곳에서 챙기는 확장프로그램($5)입니다. 이 확장은 참고용 계산·기록 보조 도구이며 금융·법률·세무 자문이 아닙니다. 실제 수수료·금리·자격은 약정서와 금융회사 심사 결과를 따릅니다.</p></details>
+  </div>
+  <h2>함께 보면 좋은 것</h2>
+  <div class="rel">
+    <a href="/loan-refinance-fee-calculator/"><strong>2026~2027 중도상환수수료 &amp; 대출 갈아타기(대환) 손익분기 계산기 (무료 웹도구 47호)</strong><span>이 확장과 같은 계산 엔진 — 브라우저에서 열어 바로 계산·인쇄·CSV 저장.</span></a>
+    <a href="/loan-repayment-tracker-extension/"><strong>대출 원리금·중도상환수수료 비교 트래커 크롬 확장프로그램 ($5)</strong><span>월 상환액·잔여 원금·DSR·중도상환수수료 손익분기를 팝업에서 추적하는 자매 확장.</span></a>
+    <a href="/stress-dsr-calculator/"><strong>2026 스트레스 DSR(3단계) 주담대·신용대출 한도 계산기 (무료)</strong><span>대환 전 차주 단위 DSR 40%·50% 한도 점검.</span></a>
+    <a href="/jeonse-deposit-guarantee-calculator/"><strong>2026~2027 전세보증금 반환보증 계산기 (HUG·HF·SGI) (무료)</strong><span>전세대출 대환 전 반환보증 가입 가능 여부·보증료 비교.</span></a>
+    <a href="/loan-calculator/"><strong>대출 이자 계산기 (무료)</strong><span>원리금균등·원금균등·만기일시 상환과 총 이자 비교.</span></a>
+    <a href="/"><strong>희철리서치랩 생활·재테크 계산기 허브</strong><span>중도상환·대환·DSR·전세보증·취득세 등 계산기 47종과 확장프로그램 32종.</span></a>
+  </div>
+  <p class="small" style="color:var(--muted)">위 확장프로그램·계산기 링크는 이 사이트 운영자가 직접 제작·판매하는 자체 상품이며 제휴 링크가 아닙니다.</p>
+
+  <h2>함께 많이 찾는 책</h2>
+  <div class="books">
+    <a class="book-card" href="https://link.coupang.com/a/jwFhJ48H1O" target="_blank" rel="noopener sponsored">
+      <span class="tag">대출·DSR</span>
+      <h3>대출 한도·DSR·주택담보대출 안내 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>DSR·스트레스 DSR, LTV, 주택담보대출 한도와 중도상환·대환을 사례 중심으로 이해할 때 참고할 책을 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+    <a class="book-card" href="https://link.coupang.com/a/jwNBtv7N12" target="_blank" rel="noopener sponsored">
+      <span class="tag">절세·가계부</span>
+      <h3>절세·가계부·소비 관리 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>대출 이자·고정비·가계부 관리 도서를 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+  </div>
+  <p class="affiliate-disclosure">
+    이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    위 링크는 특정 상품이 아닌 쿠팡 검색 결과로 연결되며, 가격·재고·배송 조건은 쿠팡에서 확인하세요.
+  </p>
+
+  <section class="tool-grid" style="margin-top:18px">
+    <div class="tool-card">
+      <span class="tagline">v1.0.0 · 2026-12-29</span>
+      <h3>이 버전에서 확인한 것</h3>
+      <p>실제 크로미움에 확장을 로드해 팝업 자동 검사 110개 항목 + ZIP 패키지 30개 항목을 통과했습니다.
+      수수료·면제일·손익분기 엔진은 독립 파이썬 모델과 프리셋 8종 전체 필드(수수료·면제일·기간·잔여일·총비용·손익분기·이자 절감·월 상환액 차이)를 대조했고,
+      윤년 1,096일, 만기 캡, 부과기간 0년, 실행 전, 인지세 4구간, 배지 경계(5·20·60·120·200일), CSV 26열 왕복까지 확인했습니다.
+      계산기 엔진은 무료 웹도구 47호의 <code class="f">calc.js</code> 엔진 부분을 그대로 복사해 값이 일치합니다.</p>
+      <p class="meta">외부 요청 0건, 콘솔 오류 0건, 저장 후 새로고침 유지까지 확인했습니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">만든 방식</span>
+      <h3>100% 자체 제작</h3>
+      <p>화면·수수료 엔진·손익분기 계산기·체크리스트·CSV 변환기·아이콘·커버를 모두 직접 만들었습니다. 외부 이미지·아이콘 세트·타사 코드·생성형 AI 이미지나 음원을 쓰지 않았습니다.</p>
+      <p class="meta">수록된 예시 대출·금액·날짜는 기능을 보여 주기 위한 가상의 샘플이며 실제 수수료·금리·자격 기준이 아닙니다.</p>
+    </div>
+  </section>
+
+  <div class="ad-slot">광고 영역 (하단)</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><strong>희철리서치랩</strong> · 생활·재테크 계산기와 직접 만든 디지털 상품</p>
+    <p><a href="/">홈</a> · <a href="/about.html">소개</a> · <a href="/privacy.html">개인정보처리방침</a> · <a href="https://bunkerfree2.gumroad.com/l/loan-refinance-dday-tracker-extension" target="_blank" rel="noopener">Gumroad 상품 페이지</a></p>
+    <p class="small">중도상환수수료 3년 면제 &amp; 대출 갈아타기(대환) 손익분기 D-day 트래커 v1.0.0 · 2026-12-29 · 참고용 계산·기록 보조 도구 · 금융·법률·세무 자문 아님</p>
+  </div>
+</footer>
+
+</body>
+</html>
