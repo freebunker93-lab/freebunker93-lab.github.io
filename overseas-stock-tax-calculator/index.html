@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026~2027 해외주식 양도소득세 계산기 | 250만원 기본공제·손익통산·분할매도 절세 시뮬레이터</title>
+  <meta name="description" content="2026년 귀속 해외주식(미국·일본·유럽) 양도소득세를 계산합니다. 종목별 매수·매도 단가와 결제일 환율·수수료(SEC Section 31 $20.60/백만·FINRA TAF)·손익통산을 반영해 연 250만원 기본공제 후 22%(국세 20%+지방소득세 2%) 예상 세액을 산출하고, 250만원 비과세 잔여 한도·손실상계(Tax-Loss Harvesting) 절세액, 1년 일시 매도 vs 2년 분할 매도 비교 차트, 미국 T+1 결제일 연말 귀속연도 표(12/29 체결까지 2026년), 선입선출·이동평균, 1차 출처 24행을 보여 줍니다. 대화형 계산기 최초 공개." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/overseas-stock-tax-calculator/" />
+  <meta property="og:title" content="2026~2027 해외주식 양도소득세·250만원 기본공제·손익통산 계산기" />
+  <meta property="og:description" content="미국주식 양도차익 250만원 공제 후 22%, 종목별 결제일 환율·필요경비 자동 반영. 250만원 잔여 한도·손실상계 절세액·1년 vs 2년 분할 매도 비교까지 무료로 계산하세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freebunker93-lab.github.io/overseas-stock-tax-calculator/" />
+  <meta property="og:site_name" content="희철리서치랩 생활·재테크 계산기" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Cpath d='M9 17l7-7 7 7v8h-5v-5h-4v5H9z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6977259248859342" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2026~2027 해외주식 양도소득세 & 250만원 기본공제·손익통산 계산기",
+    "url": "https://freebunker93-lab.github.io/overseas-stock-tax-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko",
+    "description": "종목별 매수·매도 단가·수량·결제일 환율·필요경비(매매수수료, 미국 SEC Section 31, FINRA TAF)를 입력하면 국내외 주식 손익통산과 연 250만원 양도소득 기본공제를 반영해 해외주식 양도소득세 22%(국세 20%+지방소득세 2%)를 계산합니다. 250만원 비과세 잔여 한도·손실상계 절세액, 1년 일시 매도 vs 2년 분할 매도 비교 차트, 미국 T+1 결제일 연말 귀속연도 안내, CSV 내보내기, 1차 출처 24행을 제공하는 무료 계산기.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "publisher": { "@type": "Organization", "name": "희철리서치랩" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "해외주식 양도소득세 세율은 얼마인가요?", "acceptedAnswer": { "@type": "Answer", "text": "같은 해 국내·국외 주식 양도손익을 통산해 연 250만 원을 공제한 과세표준에 국세 20%와 개인지방소득세 2%(국세의 10%)를 더한 22%를 적용합니다(소득세법 제104조제1항제12호, 지방세법 제103조의3). 국외주식은 20% 단일세율이며, 국내 대주주 주식에 있는 과세표준 3억 원 초과 25% 구간은 국외주식에는 없습니다. 중소 내국법인이 해외에 상장한 주식은 10%(지방세 포함 11%)입니다." } },
+      { "@type": "Question", "name": "기본공제 250만 원은 국내주식과 해외주식에서 각각 받나요?", "acceptedAnswer": { "@type": "Answer", "text": "아니요. 국내 주식(대주주·비상장주식 등 과세대상)과 국외주식의 양도소득금액을 합산해 연 250만 원을 한 번만 공제합니다(소득세법 제103조제1항제2호). 부동산 등 다른 종류의 양도소득과는 소득별로 각각 공제합니다. 국내·국외 주식 간 손익통산과 합산 공제는 2020년 1월 1일 이후 양도분부터 적용됩니다." } },
+      { "@type": "Question", "name": "해외주식 양도소득세는 언제 신고·납부하나요?", "acceptedAnswer": { "@type": "Answer", "text": "2026년 1월 1일부터 12월 31일까지 결제된 해외주식 양도손익은 2027년 5월 1일부터 5월 31일까지 확정신고·납부합니다(소득세법 제110조제1항). 해외주식은 예정신고 대상에서 제외되어(제105조제1항) 다음 해 5월에 한 번만 신고합니다. 홈택스·손택스에서 전자신고하거나 주소지 관할 세무서에 서면 제출합니다." } },
+      { "@type": "Question", "name": "손실이 났거나 세금이 0원이어도 신고해야 하나요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 양도소득금액이 없거나 결손금액이 있는 경우에도 확정신고 의무가 있습니다(소득세법 제110조제2항). 손익통산과 기본공제로 낼 세액이 0원이더라도 신고해 두면 나중에 국세청 안내문을 받았을 때 소명하기 쉽고, 다른 증권사 계좌의 손익을 합산했는지도 확인할 수 있습니다." } },
+      { "@type": "Question", "name": "2026년 연말에는 언제까지 팔아야 2026년 귀속이 되나요?", "acceptedAnswer": { "@type": "Answer", "text": "해외주식 양도소득의 귀속연도는 주문 체결일이 아니라 결제일(대금이 계좌에 입금되는 날) 기준입니다. 미국 주식은 2024년 5월 28일부터 T+1 결제이며 시차 때문에 국내 계좌 반영은 미국 결제일 다음 한국 영업일입니다. 2026년 12월 29일(화) 미국 정규장까지 체결한 거래가 국내 반영 12월 31일(목)로 2026년 귀속이 되는 안전선이고, 12월 30일(수) 체결분은 2027년 귀속입니다. 증권사별 반영 시각과 마감 공지를 반드시 확인하세요." } },
+      { "@type": "Question", "name": "환율은 어느 날 기준으로 적용하나요?", "acceptedAnswer": { "@type": "Answer", "text": "양도가액은 매도 대금이 입금(결제)되는 날의 환율, 취득가액과 필요경비는 매수·지출 대금이 출금(결제)되는 날의 환율을 적용합니다(국세청 2026년 신고안내 해외주식과 세금). 외국환거래법상 기준환율 또는 재정환율, 즉 서울외국환중개가 고시하는 매매기준율을 씁니다. 주말·공휴일이면 직전 영업일 고시 환율을 적용합니다. 2027년 1월 1일부터 달러-원 매매기준율 산출방식이 시장평균환율(MAR)에서 시간가중평균환율(TWAP)로 바뀝니다." } },
+      { "@type": "Question", "name": "매매수수료와 미국 SEC·TAF 수수료도 공제되나요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 양도를 위해 직접 지출한 매매수수료, 미국 SEC Section 31 수수료(2026년 4월 4일부터 매도금액 100만 달러당 20.60달러), FINRA Trading Activity Fee(2026년 주당 0.000195달러, 거래당 최대 9.79달러), 거래소 제비용 등이 필요경비로 공제됩니다. 매수 수수료는 취득가액에 산입합니다. 다만 FINRA TAF는 2026년 10월 1일부터 12월 31일 거래분까지 한시적으로 0달러이며 2027년 1월 1일부터 다시 부과됩니다. 실제 금액은 증권사 거래명세서를 확인하세요." } },
+      { "@type": "Question", "name": "취득가액은 선입선출법과 이동평균법 중 무엇으로 계산하나요?", "acceptedAnswer": { "@type": "Answer", "text": "취득시기가 분명하지 않으면 먼저 취득한 주식을 먼저 양도한 것으로 보는 선입선출법이 원칙입니다(소득세법 시행령 제162조제5항). 다만 해외주식을 매매 또는 단기투자 목적으로 매입한 경우 증권사가 기업회계기준에 따라 과세연도별로 계속 적용하는 이동평균법으로 계산할 수 있습니다(기획재정부 국제세원-229, 2010.5.10). 어느 방법인지는 증권사 양도소득 계산보조자료에 표시된 평가방법을 확인하세요." } },
+      { "@type": "Question", "name": "해외주식 손실은 다음 해로 이월할 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "아니요. 해외주식 양도손실은 이월공제되지 않습니다. 같은 과세기간(1월 1일~12월 31일 결제분) 안에서 이익 종목과 손실 종목을 통산할 수만 있습니다. 따라서 연말에 보유 중인 평가손실 종목을 정리해 올해 실현 이익과 상계하는 손익통산(Tax-Loss Harvesting)이 절세의 핵심이며, 반대로 올해 손익통산 금액이 250만 원 이하이면 추가 손실을 실현해도 절세 효과가 없고 손실은 사라집니다." } },
+      { "@type": "Question", "name": "올해 250만 원 한도가 남았는데 얼마까지 추가로 팔아도 세금이 0원인가요?", "acceptedAnswer": { "@type": "Answer", "text": "손익통산 금액이 250만 원보다 작으면 (250만 원 − 손익통산 금액)까지 추가 수익을 실현해도 세금이 0원입니다. 이미 순손실이 있는 해라면 손실액에 250만 원을 더한 금액까지 세금 없이 이익을 실현할 수 있습니다. 계산기 ④의 '250만 원 비과세 잔여 한도'에서 내 숫자로 바로 확인할 수 있습니다." } },
+      { "@type": "Question", "name": "세금이 0원이 되는 데 필요한 손실은 얼마인가요?", "acceptedAnswer": { "@type": "Answer", "text": "손익통산 금액에서 250만 원을 뺀 금액, 즉 현재 과세표준만큼 손실을 실현하면 세금이 0원이 됩니다. 그보다 큰 손실은 세금이 이미 0원 아래로 내려가기 때문에 올해 절세 효과가 없고 다음 해로 이월되지도 않습니다. 계산기 ④에 실현할 평가손실을 입력하면 절세액과 효과 없는 손실을 나눠 보여 줍니다." } },
+      { "@type": "Question", "name": "매도 시점을 1년에 몰아 팔지 말고 2년에 나눠 팔면 세금을 얼마나 아낄 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "기본공제 250만 원은 매년 새로 적용되므로, 다른 양도소득이 없다고 가정하면 두 해에 걸쳐 나눠 팔 때 최대 250만 원 × 22% = 55만 원을 아낄 수 있습니다. 다만 2년차까지 주가가 변하면 손익 자체가 달라지고 거래비용·환율 변동 위험도 있습니다. 계산기 ⑤에서 올해 매도 비중과 내년 주가 변동률을 넣어 1년 일시 매도와 2년 분할 매도를 비교해 볼 수 있습니다." } },
+      { "@type": "Question", "name": "미국 주식 결제일 T+1은 무엇이고 언제부터 시행됐나요?", "acceptedAnswer": { "@type": "Answer", "text": "미국 증권거래위원회(SEC)는 대부분의 증권 거래 표준 결제 주기를 거래일 다음 영업일(T+1)로 줄이는 규정을 2024년 5월 28일부터 시행했습니다. 이전에는 T+2(거래일 다음 두 번째 영업일)였습니다. 한국 시간 시차 때문에 미국에서 결제가 끝나는 시각이 한국의 다음 날 새벽이어서 국내 증권사 계좌에는 대개 미국 결제일의 다음 한국 영업일에 반영됩니다." } },
+      { "@type": "Question", "name": "국내 주식 손실과 해외주식 이익을 합칠 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "일부만 가능합니다. 국내 상장주식 중 대주주의 양도분과 비상장주식의 양도손익만 해외주식 손익과 통산할 수 있습니다(2020년 1월 1일 이후 양도분부터). 대주주가 아닌 일반 투자자의 국내 상장주식 매매차익은 비과세이므로 이익은 물론 손실도 통산 대상이 아닙니다. 국내 주식 손익이 있으면 계산기 ①의 '국내 과세대상 주식 양도손익'에 입력해 보세요." } },
+      { "@type": "Question", "name": "해외주식 배당금·예금 이자와 합산해 과세하나요?", "acceptedAnswer": { "@type": "Answer", "text": "아니요. 해외주식 양도차익은 양도소득으로 분리 과세되며, 배당금이나 예금 이자 같은 금융소득(원천징수 15.4%, 연 2,000만 원 초과 시 금융소득종합과세)과 합산하지 않습니다. 해외주식 양도차익은 근로소득·사업소득과도 합산하지 않으므로 직장인의 연봉 수준과 관계없이 250만 원 공제 후 22%가 적용됩니다." } },
+      { "@type": "Question", "name": "신고 기한을 넘기면 가산세가 얼마인가요?", "acceptedAnswer": { "@type": "Answer", "text": "기한(2027년 5월 31일)까지 신고하지 않으면 무신고 납부세액의 20%가 무신고 가산세로 붙고, 낼 세금을 늦게 낸 일수만큼 1일 0.022%의 납부지연 가산세가 더해집니다(국세청 2026년 5월 4일 보도자료). 납부할 세액이 1,000만 원을 초과하면 일부를 8월 초까지 나누어 낼 수 있습니다." } },
+      { "@type": "Question", "name": "세금을 한 번에 다 내야 하나요, 분납할 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "납부할 세액이 1,000만 원을 초과하면 납부기한이 지난 후 2개월 이내에 세액의 일부를 나누어 낼 수 있습니다(소득세법 제112조). 2026년 국세청 안내에서 2025년 귀속분(신고기한 6월 1일)의 분납 기한은 8월 3일이었습니다. 2026년 귀속분은 납부기한 2027년 5월 31일부터 2개월 되는 2027년 7월 31일(토)이 주말이어서 2027년 8월 2일(월)까지로 예상합니다. 정확한 분납 금액과 기한은 홈택스 신고 화면에서 확인하세요." } },
+      { "@type": "Question", "name": "해외주식 양도차익이 건강보험료나 연말정산에 영향이 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "양도소득은 건강보험료 소득월액 산정 대상 소득(이자·배당·사업·근로·연금·기타소득)에 포함되지 않으므로 해외주식 양도차익만으로 건강보험료가 오르거나 피부양자 자격이 상실되지는 않습니다(국민건강보험법 시행령 제41조). 다만 연말정산 기본공제의 부양가족 요건은 해당 과세기간 소득금액 합계(종합소득금액+퇴직소득금액+양도소득금액)가 100만 원 이하여야 하며, 이때 양도소득금액은 250만 원 기본공제를 차감하기 전 금액입니다(국세청 상담사례)." } },
+      { "@type": "Question", "name": "증여받은 해외주식을 1년 안에 팔면 세금이 어떻게 달라지나요?", "acceptedAnswer": { "@type": "Answer", "text": "배우자나 직계존비속에게 증여받은 주식을 1년 이내 양도하면 증여자의 취득가액을 이어받아 양도차익을 계산하는 이월과세가 적용됩니다. 2025년 1월 1일 이후 증여받은 분부터는 증여자의 취득가액을 기준으로 계산하며(소득세법 제97조의2제1항), 1년이 지나 양도하면 증여받은 때의 시가를 취득가액으로 씁니다. 증여세와 양도세를 함께 검토해야 하므로 사전에 세무 상담을 받는 것이 좋습니다." } },
+      { "@type": "Question", "name": "계산 결과가 실제 신고 세액과 다른 이유는 무엇인가요?", "acceptedAnswer": { "@type": "Answer", "text": "이 계산기는 종목별 입력값으로 만든 참고용 모의 계산입니다. 실제 신고에서는 증권사가 적용한 결제일 환율·평가방법(선입선출·이동평균)·수수료 내역, 국내 대주주 주식의 별도 세율(1년 미만 30%, 3억 초과 25% 등), 외국납부세액공제, 감면, 가산세, 국내 주식과의 손익통산 순서 등이 달라질 수 있습니다. 최종 세액은 증권사 양도소득 계산보조자료와 홈택스 신고서가 우선하며, 국세청 126 또는 세무 전문가에게 확인하세요." } }
+    ]
+  }
+  </script>
+  <style>
+    .tool, .card { word-break: keep-all; }
+    h1, h2, h3, .hero .lead, .faq p, .card li, .card p { word-break: keep-all; overflow-wrap: break-word; }
+    [hidden] { display: none !important; }
+    .tool { background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow); margin-bottom:18px; }
+    .tool h2 { margin-top:0; }
+    .field { margin-bottom:16px; }
+    .field label.lbl { display:block; font-size:13px; font-weight:700; color:#374151; margin-bottom:6px; }
+    .hint { font-size:12px; color:var(--muted); margin-top:5px; line-height:1.55; }
+    input[type="text"], input[type="number"], input[type="date"], input[type="month"], select { width:100%; padding:11px 12px; border:1px solid #d1d5db; border-radius:11px; font-size:15px; background:#fff; color:var(--text); }
+    input:focus, select:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(29,78,216,.12); }
+    input:disabled { background:#f3f4f6; color:#6b7280; }
+    .chips { display:flex; gap:8px; flex-wrap:wrap; margin-top:9px; }
+    .hero .chips { margin-top:14px; }
+    .hero .chips span { background:#fff; border:1px solid #c7d5ee; color:#1d4ed8; font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:999px; }
+    .chip { border:1px solid #c7d5ee; background:#fff; color:var(--primary); font-size:12.5px; font-weight:700; padding:7px 12px; border-radius:999px; cursor:pointer; font-family:inherit; }
+    .chip:hover { background:var(--primary-soft); }
+    .chip.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+    .chip.ghost { color:#6b7280; border-color:#d1d5db; }
+    .chip.ghost:hover { background:#f3f4f6; }
+    .chip:disabled, .btn:disabled { opacity:.5; cursor:not-allowed; }
+    .grid2 { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; }
+    .grid3 { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; }
+    .grid4 { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:14px; }
+    @media (max-width:720px){ .grid2, .grid3, .grid4 { grid-template-columns:1fr; } }
+    .preset-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+    .btn-row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:8px; }
+    .trade-card { border:1px dashed #cbd5e1; background:#f9fafb; border-radius:14px; padding:16px; margin-bottom:14px; }
+    .trade-head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; font-size:14px; color:var(--primary-dark); }
+    .trade-card .field { margin-bottom:12px; }
+    .result-hero { background:linear-gradient(135deg,#1e3a8a,#2563eb); color:#fff; border-radius:16px; padding:24px; margin-bottom:16px; }
+    .result-hero.alt { background:linear-gradient(135deg,#065f46,#059669); }
+    .result-hero .cap { font-size:13px; opacity:.85; }
+    .result-hero .big { font-size:36px; font-weight:800; letter-spacing:-0.035em; line-height:1.15; margin:2px 0 6px; white-space:nowrap; }
+    .result-hero .sub { font-size:13.5px; opacity:.92; }
+    .result-hero .mini { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:18px; }
+    .result-hero .mini div { background:rgba(255,255,255,.13); border-radius:11px; padding:10px 12px; }
+    .result-hero .mini .k { font-size:11.5px; opacity:.85; }
+    .result-hero .mini .v { font-size:15.5px; font-weight:800; margin-top:2px; }
+    @media (max-width:620px){
+      .result-hero { padding:18px; }
+      .result-hero .big { font-size:25px; }
+      .result-hero .mini { grid-template-columns:1fr 1fr; }
+      .result-hero .mini .v { font-size:14px; }
+    }
+    table.detail th:first-child, table.detail td:first-child { width:44%; }
+    table.detail td.num { text-align:right; font-weight:700; white-space:nowrap; }
+    table.detail td.per { font-size:12.5px; color:var(--muted); }
+    table td.num, table th.num { white-space:nowrap; font-variant-numeric:tabular-nums; }
+    tr.total-row th, tr.total-row td { background:#f3f6fb; font-weight:800; }
+    .muted-cell { color:var(--muted); font-size:12px; font-weight:400; }
+    .ok-txt { color:#047857; font-weight:700; }
+    .no-txt { color:#b91c1c; font-weight:700; }
+    .note-mini { font-size:12.5px; color:var(--muted); margin-top:12px; word-break:keep-all; }
+    .faq h3 { font-size:15.5px; margin:18px 0 5px; }
+    .faq p { font-size:14px; color:#4b5563; margin:0; }
+    .rel { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    @media (max-width:620px){ .rel { grid-template-columns:1fr; } }
+    .rel a { display:block; background:#fff; border:1px solid var(--border); border-radius:14px; padding:16px; }
+    .rel a:hover { border-color:#c7d5ee; text-decoration:none; }
+    .rel strong { display:block; font-size:15px; margin-bottom:3px; }
+    .rel span { font-size:13px; color:var(--muted); }
+    .disclaimer-box {
+      word-break: keep-all;
+      border:1px solid #f3d9a4; border-left:5px solid var(--warn); background:var(--warn-soft);
+      border-radius:0 12px 12px 0; padding:14px 16px; margin:0 0 18px; font-size:13.5px; color:#5b4a20;
+    }
+    .disclaimer-box strong { display:block; color:#8a5a06; font-size:14px; margin-bottom:3px; }
+    .disclaimer-box span { display:block; margin-top:6px; font-size:12.5px; color:#7a6a45; }
+    .info-box {
+      word-break: keep-all;
+      border:1px solid #c7d5ee; border-left:5px solid var(--primary); background:#f5f8ff;
+      border-radius:0 12px 12px 0; padding:14px 16px; margin:0 0 16px; font-size:13.5px; color:#1e3a6e;
+    }
+    .info-box strong { display:block; color:#1e3a8a; font-size:14px; margin-bottom:3px; }
+    .warnbox { border:1px solid #f5c2c7; background:#fdf2f3; border-radius:12px; padding:13px 15px; font-size:13.5px; color:#8a1c26; margin:0 0 14px; }
+    .warnbox strong { display:block; margin-bottom:3px; }
+    .stat-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:16px; }
+    .stat-row.three { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    @media (max-width:620px){ .stat-row, .stat-row.three { grid-template-columns:1fr 1fr; } }
+    .stat { background:#fff; border:1px solid var(--border); border-radius:12px; padding:12px 14px; }
+    .stat .k { font-size:11.5px; color:var(--muted); font-weight:700; }
+    .stat .v { font-size:17px; font-weight:800; margin-top:3px; letter-spacing:-0.02em; }
+    .stat.hl { background:#f0f7ff; border-color:#bfdbfe; }
+    .stat.hl2 { background:#f0fdf4; border-color:#bbf7d0; }
+    .chart-wrap { background:#fff; border:1px solid var(--border); border-radius:14px; padding:8px 6px 2px; margin:0 0 10px; overflow:hidden; }
+    .chart-wrap svg { display:block; width:100%; height:auto; }
+    .chart-cap { font-size:12.5px; color:var(--muted); margin:0 0 12px; }
+    .pill { display:inline-block; font-size:11.5px; font-weight:800; padding:2px 8px; border-radius:999px; margin-right:4px; }
+    .pill.ok { background:#e7f6ee; color:#065f46; border:1px solid #b7e4c9; }
+    .pill.pre { background:#eef2ff; color:#3730a3; border:1px solid #c7d5ee; }
+    .formula { font-family:inherit; background:#f3f6fb; border:1px solid #dbe4f3; border-radius:9px; padding:2px 7px; font-weight:700; color:#1e3a8a; white-space:nowrap; }
+    a, .formula { overflow-wrap:break-word; }
+    .t-rows { min-width:720px; }
+    .t-summary { min-width:320px; }
+    .t-yearend { min-width:560px; }
+    .t-rule { min-width:680px; }
+    .t-fee { min-width:560px; }
+    .t-src { min-width:680px; }
+    @media (max-width:620px){
+      table th, table td { padding:8px 6px; font-size:12.5px; }
+      .tool { padding:16px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>희철리서치랩</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/overseas-stock-tax-calculator/" aria-current="page">해외주식 양도세</a>
+      <a href="/guide-capital-gains-tax.html">양도세 가이드</a>
+      <a href="/guide-loss-harvesting.html">손익통산</a>
+      <a href="/guide-may-tax-filing.html">5월 신고</a>
+      <a href="/us-stock-tax-tracker-extension/">양도세 D-day 확장</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">2026-12-30 기준 · 소득세법·지방세법·국세청 2026년 신고안내 · 무료</span>
+    <h1>해외주식 양도소득세 계산기<br class="pc-only" /> 2026~2027</h1>
+    <p class="lead">
+      미국·일본·유럽 등 해외주식 매도 차익은 같은 해 <strong>손익통산</strong> 뒤 <strong>연 250만 원 기본공제</strong>를 빼고
+      <strong>22%(국세 20% + 지방소득세 2%)</strong>를 다음 해 5월에 신고합니다.
+      종목별 <strong>매수·매도 단가·수량·결제일 환율·수수료</strong>를 넣으면 양도차익과 예상 세액,
+      <strong>250만 원 비과세 잔여 한도·손실상계 절세액</strong>, <strong>1년 일시 매도 vs 2년 분할 매도</strong> 비교까지
+      한 화면에서 보여 줍니다.
+    </p>
+    <div class="chips">
+      <span>250만 원 기본공제 자동</span>
+      <span>손익통산·필요경비 공제</span>
+      <span>250만 잔여 한도·손실상계</span>
+      <span>1년 vs 2년 분할 매도 차트</span>
+      <span>미국 T+1 연말 귀속표</span>
+      <span>USD·JPY·EUR·KRW</span>
+      <span>CSV·복사·로컬 저장</span>
+    </div>
+  </section>
+
+  <div class="disclaimer-box" role="note">
+    <strong>⚠ 참고용 모의 계산입니다 · 공식 기관 안내가 아닙니다</strong>
+    이 계산기는 <strong style="display:inline">2026년 12월 30일 기준</strong> 시행 중인 소득세법·소득세법 시행령·지방세법과
+    국세청 「2026년 신고안내 해외주식과 세금」, 미국 SEC·FINRA 고시로 만든 추정치이며
+    <strong style="display:inline">법률·세무·투자 자문이 아닙니다</strong>(자본시장법상 투자자문업·유사투자자문업이 아닙니다).
+    증권사별 환율 적용·평가방법(선입선출·이동평균)·수수료, 국내 대주주 주식의 별도 세율, 외국납부세액공제, 감면·가산세는 일부만 반영했습니다.
+    <span>최종 세액은 증권사 양도소득 계산보조자료와 국세청 홈택스 신고서가 우선합니다. 세무 상담은 국세청 126 또는 세무 전문가에게 확인하세요. 투자 판단과 그 결과의 책임은 투자자 본인에게 있습니다.</span>
+  </div>
+
+  <div class="ad-slot">광고 영역 (상단)</div>
+
+  <div class="stat-row">
+    <div class="stat"><div class="k">양도소득 기본공제 (국내·국외 주식 합산 1회)</div><div class="v">연 250만 원</div></div>
+    <div class="stat"><div class="k">세율 (국세 20% + 지방소득세 2%)</div><div class="v">22%</div></div>
+    <div class="stat"><div class="k">2026년 귀속 확정신고</div><div class="v">2027. 5. 1.~5. 31.</div></div>
+    <div class="stat"><div class="k">귀속 판정 · 미국 결제</div><div class="v">결제일 · T+1</div></div>
+  </div>
+
+  <!-- ① 입력 -->
+  <section class="tool" id="calcTool">
+    <h2 style="margin-top:0"><span class="badge">①</span> 매매 내역 입력 (최대 20행)</h2>
+
+    <div class="preset-row" id="presetRow">
+      <button type="button" class="chip btn-preset" data-preset="p1">미국 빅테크 단타 이익</button>
+      <button type="button" class="chip btn-preset" data-preset="p2">손익통산 — 이익 2 + 손실 1</button>
+      <button type="button" class="chip btn-preset" data-preset="p3">250만 원 비과세 딱 맞음</button>
+      <button type="button" class="chip btn-preset" data-preset="p4">큰 손실 — 이월 안 됨</button>
+      <button type="button" class="chip btn-preset" data-preset="p5">달러 손실 · 원화 이익</button>
+      <button type="button" class="chip btn-preset" data-preset="p6">부분 매도 + 수수료 안분</button>
+      <button type="button" class="chip btn-preset" data-preset="p7">연말 매도 2종목(12/29)</button>
+      <button type="button" class="chip btn-preset" data-preset="p8">다통화 3종목</button>
+    </div>
+
+    <div class="grid2">
+      <div class="field">
+        <label class="lbl" for="otherIncome">국내 과세대상 주식 양도손익 (선택, 원)</label>
+        <input id="otherIncome" type="number" step="10000" value="0" />
+        <div class="hint">국내 상장주식 대주주·비상장주식의 양도손익이 있으면 입력하세요. 국내·국외 주식을 합산해 <strong>250만 원 기본공제를 1회만</strong> 적용합니다(소득세법 제103조). 일반 투자자의 국내 상장주식 비과세 매매차익은 넣지 않습니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl">환율 프리셋 (2026-12-30 참고 매매기준율)</label>
+        <div class="chips" style="margin-top:0">
+          <button type="button" class="chip btn-fx" data-fx="USD">USD 1,332.80 일괄</button>
+          <button type="button" class="chip btn-fx" data-fx="JPY">JPY 8.245 일괄</button>
+          <button type="button" class="chip btn-fx" data-fx="EUR">EUR 1,428.81 일괄</button>
+        </div>
+        <div class="hint" id="fxNote">서울외국환중개 매매기준율: 2026-12-30 USD 1,332.80 · JPY 100엔=824.50(1엔 8.245) · EUR 1,428.81(12-28 고시). <strong>실제 신고는 각 거래의 결제일 환율</strong>을 입력하세요.</div>
+      </div>
+    </div>
+
+    <div id="rowList"></div>
+
+    <div class="btn-row">
+      <button type="button" class="btn secondary" id="addRowBtn">+ 종목 추가 (1/20)</button>
+      <button type="button" class="chip ghost" id="resetBtn">처음 예시(p1)로 되돌리기</button>
+      <span class="note-mini" style="margin-top:0">입력값은 이 브라우저에 자동 저장됩니다.</span>
+    </div>
+
+    <div class="warnbox" id="warnBox" hidden></div>
+
+    <p class="note-mini" style="margin-top:14px">
+      ※ 매수 수수료는 <strong>매수 수량 전체</strong>에 대해 낸 금액으로 보고, 매도한 수량 비율만큼만 취득가액에 산입합니다(부분 매도).
+      미국 주식 매도 시 필요한 <strong>SEC Section 31 수수료(매도금액 × $20.60/100만, 2026.4.4.~)</strong>와 <strong>FINRA TAF(주당 $0.000195, 최대 $9.79 — 2026.10.1.~12.31.은 한시 $0)</strong>는 증권사 명세서의 제비용과 함께 매도 수수료에 넣으세요.
+    </p>
+  </section>
+
+  <!-- 결과 히어로 -->
+  <section class="result-hero" id="resHero" aria-live="polite">
+    <div class="cap">2026년 귀속 예상 양도소득세 (국세 + 개인지방소득세)</div>
+    <div class="big" id="resBig">0원</div>
+    <div class="sub" id="resSub">-</div>
+    <div class="mini">
+      <div><div class="k">국세 (과세표준 × 20%)</div><div class="v" id="resNational">-</div></div>
+      <div><div class="k">개인지방소득세 (국세 × 10% = 2%)</div><div class="v" id="resLocal">-</div></div>
+      <div><div class="k">세후 손익 (손익통산 − 세금)</div><div class="v" id="resAfterTax">-</div></div>
+    </div>
+  </section>
+
+  <!-- ② 계산 내역 -->
+  <section class="tool">
+    <h2 style="margin-top:0"><span class="badge">②</span> 종목별 양도손익 계산 내역</h2>
+    <div class="table-scroll">
+      <table class="t-rows">
+        <thead><tr><th>종목</th><th>통화</th><th class="num">양도가액 (원)</th><th class="num">취득가액 (원)</th><th class="num">필요경비 (원)</th><th class="num">양도차익 (원)</th><th>비고</th></tr></thead>
+        <tbody id="rowBody"></tbody>
+      </table>
+    </div>
+
+    <h2 style="margin-top:24px"><span class="badge">③</span> 연간 세액 계산 요약</h2>
+    <div class="table-scroll">
+      <table class="t-summary">
+        <thead><tr><th>구분</th><th class="num">금액</th></tr></thead>
+        <tbody id="summaryBody"></tbody>
+      </table>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn secondary" id="csvBtn">CSV 내려받기 (Excel · UTF-8 BOM)</button>
+      <button type="button" class="btn secondary" id="copyBtn">결과 복사</button>
+      <button type="button" class="btn secondary" id="printBtn">인쇄</button>
+    </div>
+    <p class="note-mini">
+      ※ 세액은 원 단위 버림(국세 = 과세표준 ÷ 5 버림, 지방소득세 = 국세 ÷ 10 버림). 가산세는 반영하지 않았습니다 — 무신고 시 납부세액의 20%, 납부지연 시 1일 0.022%(국세청 2026.5.4 보도자료).
+      납부세액이 1,000만 원을 초과하면 일부를 2027년 8월 초까지 분납할 수 있습니다.
+    </p>
+  </section>
+
+  <!-- ④ 250만 한도·손실상계 -->
+  <section class="tool" id="harvestTool">
+    <h2 style="margin-top:0"><span class="badge">④</span> 250만 원 비과세 잔여 한도 &amp; 손실상계(Tax-Loss Harvesting) 시뮬레이터</h2>
+    <div class="stat-row">
+      <div class="stat hl"><div class="k">세금 0원으로 추가 실현 가능한 수익</div><div class="v" id="roomBig">-</div></div>
+      <div class="stat"><div class="k">세금 0원까지 필요한 추가 손실</div><div class="v" id="lossNeededBig">-</div></div>
+      <div class="stat"><div class="k">적용된 기본공제</div><div class="v" id="usedDeduction">-</div></div>
+      <div class="stat"><div class="k">현재 손익통산 금액</div><div class="v" id="netPool">-</div></div>
+    </div>
+
+    <div class="field">
+      <label class="lbl" for="harvestLoss">추가로 실현할 평가손실 (원)</label>
+      <input id="harvestLoss" type="number" step="100000" min="0" value="0" />
+      <div class="chips" style="margin-top:8px">
+        <button type="button" class="chip btn-harvest" data-harvest="1000000">+100만 원</button>
+        <button type="button" class="chip btn-harvest" data-harvest="3000000">+300만 원</button>
+        <button type="button" class="chip btn-harvest" data-harvest="5000000">+500만 원</button>
+        <button type="button" class="chip ghost btn-harvest" data-harvest="0">0으로 초기화</button>
+      </div>
+      <div class="hint">연말 전에 손실 종목을 팔아 올해 실현한 이익과 상계하는 금액입니다. 손실은 <strong>같은 해 안에서만</strong> 통산되고 다음 해로 이월되지 않습니다.</div>
+    </div>
+
+    <div class="stat-row three">
+      <div class="stat hl2"><div class="k">예상 절세액</div><div class="v" id="harvestSaving">-</div></div>
+      <div class="stat"><div class="k">손실 실현 후 세금</div><div class="v" id="harvestAfter">-</div></div>
+      <div class="stat"><div class="k">절세 효과 없는 손실 (이월 불가)</div><div class="v" id="harvestUnused">-</div></div>
+    </div>
+    <div class="info-box" id="harvestNote">-</div>
+  </section>
+
+  <!-- ⑤ 분할 매도 비교 -->
+  <section class="tool" id="splitTool">
+    <h2 style="margin-top:0"><span class="badge">⑤</span> 연도 분할 매도 비교 — 1년 일시 매도 vs 2년 분할 매도</h2>
+    <div class="grid3">
+      <div class="field">
+        <label class="lbl" for="splitGain">매도 예정 총 양도차익 (원)</label>
+        <input id="splitGain" type="number" step="100000" min="0" value="0" />
+        <div class="btn-row"><button type="button" class="chip" id="loadPoolBtn">현재 손익통산 금액 불러오기</button></div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="splitPct">올해 매도 비중 (%)</label>
+        <input id="splitPct" type="number" step="5" min="0" max="100" value="50" />
+        <div class="hint">나머지는 내년에 매도한다고 가정합니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="splitRet">내년 주가 변동률 (%)</label>
+        <input id="splitRet" type="number" step="0.5" min="-100" max="100" value="0" />
+        <div class="hint">0%면 순수 절세 효과만 비교합니다. +10%면 남은 주식이 10% 오른 뒤 내년에 판다고 봅니다.</div>
+      </div>
+    </div>
+
+    <div class="stat-row three">
+      <div class="stat"><div class="k">1년 일시 매도 세금</div><div class="v" id="splitOne">-</div></div>
+      <div class="stat"><div class="k">2년 분할 매도 세금 합계</div><div class="v" id="splitTwo">-</div></div>
+      <div class="stat hl2"><div class="k">분할 매도 절세액</div><div class="v" id="splitSaving">-</div></div>
+    </div>
+
+    <div class="chart-wrap" id="splitChart" aria-label="분할 매도 세금 비교 차트"></div>
+    <p class="chart-cap" id="splitCap">-</p>
+
+    <div class="table-scroll">
+      <table class="t-summary">
+        <thead><tr><th>구분</th><th class="num">과세표준</th><th class="num">세금</th></tr></thead>
+        <tbody id="splitBody"></tbody>
+      </table>
+    </div>
+    <p class="note-mini">
+      ※ 각 연도에 250만 원 기본공제가 새로 적용되고, 두 해 모두 다른 양도소득이 없다고 가정한 단순 비교입니다.
+      실제로는 내년 주가·환율·다른 소득·거래비용에 따라 달라지며, 내년에 가격이 오르면 2년차 차익도 함께 커집니다. 투자 권유가 아닌 참고용 시뮬레이션입니다.
+    </p>
+  </section>
+
+  <!-- 기준표 -->
+  <h2>2026 · 2027 해외주식 양도소득세 한 표</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table class="t-rule">
+        <thead><tr><th>항목</th><th>2026년 귀속(2027년 5월 신고) 기준</th><th>근거</th></tr></thead>
+        <tbody>
+          <tr><td>과세 대상</td><td>외국법인이 발행했거나 외국 시장에 상장된 주식등(소액주주 포함), 회사형 해외 ETF. 해외에서만 상장된 국내법인 주식 포함</td><td>소득세법 제94조①3호다목, 시행령 제157조의3</td></tr>
+          <tr><td>손익통산</td><td>같은 과세기간 해외주식 이익·손실, 국내 과세대상 주식(대주주·비상장) 손익과 통산. 국내 소액주주 비과세 주식·배당·이자와는 통산 불가</td><td>소득세법 제94조, 제102조, 국세청 안내</td></tr>
+          <tr><td>양도소득금액</td><td>양도가액 − 취득가액 − 필요경비 (종목별 계산 후 합산)</td><td>제95조, 제118조의4</td></tr>
+          <tr><td>기본공제</td><td>국내·국외 주식 양도소득 합산 <strong>연 250만 원 1회</strong> (부동산 등 다른 양도소득과는 소득별로 각각)</td><td>소득세법 제103조①2호</td></tr>
+          <tr><td>세율</td><td><strong>20%</strong>(국외주식 그 밖의 주식등) + 개인지방소득세 <strong>2%</strong> = <strong>22%</strong>. 해외 상장 중소내국법인 주식은 10%+1%=11%. <strong>국외주식에는 3억 원 초과 25% 구간이 없음</strong>(그 구간은 국내 대주주 주식 제104조①11호)</td><td>소득세법 제104조①12호, 지방세법 제103조의3①12호</td></tr>
+          <tr><td>신고</td><td>예정신고 없음 → <strong>확정신고 2027. 5. 1.~5. 31.</strong> (홈택스·손택스 전자신고 또는 관할 세무서)</td><td>제105조①, 제110조①</td></tr>
+          <tr><td>귀속연도</td><td>주문 체결일이 아닌 <strong>결제일(대금 입금일)</strong> 기준. 미국 주식은 2024.5.28.부터 <strong>T+1</strong> 결제</td><td>제98조, SEC T+1</td></tr>
+          <tr><td>환율</td><td>양도가액 = 매도 <strong>결제일</strong> 환율 · 취득가액·필요경비 = 매수·지출 <strong>결제일</strong> 환율. 서울외국환중개 <strong>매매기준율</strong>(재정환율), 주말·공휴일은 직전 영업일 고시</td><td>국세청 2026년 신고안내, 국제세원-229</td></tr>
+          <tr><td>필요경비</td><td>매매수수료, 미국 SEC Section 31 수수료, FINRA TAF, 거래소·증권사 제비용 등 실제 지출. 매수 수수료는 취득가액에 산입</td><td>제97조, 제118조의4, SEC·FINRA 고시</td></tr>
+          <tr><td>취득가액 방법</td><td>취득시기 불분명 → <strong>선입선출법</strong>(원칙). 해외주식 매매·단기투자자는 증권사가 과세연도별로 계속 적용하는 <strong>이동평균법</strong> 허용</td><td>시행령 제162조⑤, 국제세원-229</td></tr>
+          <tr><td>손실 이월</td><td><strong>불가</strong> — 같은 해 안에서만 통산</td><td>국세청 해외주식과 세금</td></tr>
+          <tr><td>가산세·분납</td><td>무신고 납부세액 20% · 납부지연 1일 0.022% · 납부세액 1,000만 원 초과 시 일부 8월 초 분납</td><td>국세청 2026.5.4. 보도자료</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 연말 T+1 -->
+  <h2>2026년 연말 미국주식 — 언제 팔아야 2026년 귀속인가 (T+1)</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table class="t-yearend">
+        <thead><tr><th>미국 체결일 (현지)</th><th>미국 결제일 (T+1)</th><th>국내 계좌 반영일 (증권사 예시)</th><th>귀속연도</th><th>비고</th></tr></thead>
+        <tbody>
+          <tr><td>12월 24일 (목)</td><td>12월 28일 (월)</td><td>12월 29일 (화)</td><td><strong>2026년</strong></td><td>조기 폐장 13:00 ET (한국시간 25일 새벽 3시)</td></tr>
+          <tr><td>12월 28일 (월)</td><td>12월 29일 (화)</td><td>12월 30일 (수)</td><td><strong>2026년</strong></td><td>정상 거래일</td></tr>
+          <tr><td>12월 29일 (화)</td><td>12월 30일 (수)</td><td>12월 31일 (목)</td><td><strong>2026년</strong></td><td><strong>안전선</strong> — 한국시간 12월 30일 새벽 정규장 마감</td></tr>
+          <tr><td>12월 30일 (수)</td><td>12월 31일 (목)</td><td>2027년 1월 4일 (월)</td><td><strong>2027년</strong></td><td>1월 1일 신정 휴장으로 반영 밀림</td></tr>
+          <tr><td>12월 31일 (목)</td><td>2027년 1월 4일 (월)</td><td>2027년 1월 5일 (화)</td><td><strong>2027년</strong></td><td>정상 거래일, 신정 연휴 후 첫 결제</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">
+      ※ 2026년 12월 25일(금) 크리스마스 휴장, 2027년 1월 1일(금) 신정 휴장(NYSE). 미국 결제는 T+1이지만 시차 때문에 국내 계좌 반영은 미국 결제일 다음 한국 영업일에 이뤄지는 것이 일반적입니다.
+      증권사별로 반영 시각·연말 주문 마감 시각이 다르므로 12월 중순 이후 증권사 공지와 양도소득 계산보조자료에서 실제 반영된 귀속연도를 확인하세요. 장외·애프터마켓 거래의 결제·귀속은 별도 확인이 필요합니다.
+    </p>
+  </div>
+
+  <!-- 제비용·주의 -->
+  <h2>미국 매도 제비용(SEC·TAF)과 환율·취득가액 참고</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table class="t-fee">
+        <thead><tr><th>항목</th><th>2026년 기준</th><th>적용 시점·비고</th></tr></thead>
+        <tbody>
+          <tr><td>SEC Section 31 수수료</td><td>매도금액 × $20.60 / $1,000,000 (약 0.00206%)</td><td>2026. 4. 4.부터 시행(FY2026). 2026. 4. 3. 이전 거래는 $0.00</td></tr>
+          <tr><td>FINRA Trading Activity Fee (TAF)</td><td>매도 주식수 × $0.000195 (거래당 최대 $9.79)</td><td>2026년 요율. 단, 2026. 10. 1.~12. 31. 거래분은 한시 $0.00, 2027. 1. 1.부터 재개</td></tr>
+          <tr><td>증권사 수수료·거래소 제비용</td><td>증권사별 요율(주당 $0.001~$0.01, 건당 등) + 환전 스프레드</td><td>증권사 거래명세서의 실제 제비용을 입력</td></tr>
+          <tr><td>매도 금액 환산</td><td>매도 단가 × 수량 × 매도 <strong>결제일</strong> 매매기준율</td><td>2027. 1. 1.부터 달러-원 매매기준율은 시간가중평균환율(TWAP) 방식</td></tr>
+          <tr><td>취득가액 환산</td><td>매수 단가 × 수량 × 매수 <strong>결제일</strong> 매매기준율</td><td>매수 수수료는 매수 결제일 환율로 취득가액에 산입</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">
+      ※ 환율 예시(2026-12-30 기준): USD 1,332.80 · JPY 100엔 824.50(1엔 8.245원) · EUR 1,428.81(12-28 고시). 이는 프리셋 참고값이며 세금 계산에는 각 거래의 결제일 환율을 적용해야 합니다.
+      달러로는 손실이어도 환율이 오르면 원화 양도차익이 날 수 있고, 반대로 달러 이익이 원화 차익을 줄일 수도 있습니다(프리셋 p5).
+    </p>
+  </div>
+
+  <h2>자주 틀리는 계산 6가지</h2>
+  <div class="card">
+    <ol>
+      <li><strong>체결일로 귀속연도를 정하기</strong> — 귀속은 결제일(대금 입금일) 기준입니다. 미국주식은 T+1이라 12월 30일(수) 체결은 2027년 귀속입니다. 2026년으로 잡으려면 12월 29일(화) 정규장까지 체결하는 것이 안전선입니다.</li>
+      <li><strong>"3억 원 초과 25%"를 해외주식에 적용하기</strong> — 3억 원 초과 25% 구간은 국내 대주주 주식(제104조①11호)의 세율입니다. 국외주식(같은 항 12호)은 금액과 관계없이 20%(+지방소득세 2%) 단일세율입니다.</li>
+      <li><strong>국내 소액주주 손실·배당·이자와 통산하기</strong> — 국내 상장주식 대주주·비상장주식 손익만 통산됩니다. 대주주가 아닌 일반 투자자의 국내 상장주식 매매차익(비과세)과 배당·이자는 통산 대상이 아닙니다.</li>
+      <li><strong>손실을 다음 해로 넘기기</strong> — 해외주식 양도손실은 이월되지 않습니다. 올해 이익이 있을 때 올해 안에 손실 종목을 정리해 상계해야 절세 효과가 있습니다.</li>
+      <li><strong>환율을 한 번에, 체결일 환율로 적용하기</strong> — 양도가액은 매도 결제일, 취득가액과 필요경비는 매수·지출 결제일의 매매기준율을 각각 적용합니다.</li>
+      <li><strong>수수료·제비용 빼먹기</strong> — 매매수수료, SEC Section 31 수수료, FINRA TAF, 거래소 제비용을 필요경비로 공제합니다. 매수 수수료는 취득가액에 산입합니다.</li>
+    </ol>
+  </div>
+
+  <h2>신고 절차 5단계 (2026년 귀속 · 2027년 5월)</h2>
+  <div class="card">
+    <ol>
+      <li><strong>증권사 양도소득 계산보조자료 내려받기</strong> — 사용한 모든 증권사의 2026년 귀속 양도소득 자료를 내려받습니다. 여러 증권사 계좌가 있으면 합산해 기본공제 250만 원이 중복되지 않게 합니다.</li>
+      <li><strong>홈택스·손택스에서 양도소득세 정기신고 선택</strong> — 2027년 5월 1일~5월 31일, 로그인 후 세금신고 → 양도소득세 신고 → 정기신고에서 2026년 귀속을 선택합니다.</li>
+      <li><strong>국외주식 양도내역 입력</strong> — 종목별 양도가액·취득가액·필요경비와 국내·국외 주식 손익통산, 기본공제 250만 원을 반영합니다. 국세청은 예정신고가 없는 국외주식 신고자 약 18만 2천 명에게 안내문을 보냈습니다(2026년 5월 기준).</li>
+      <li><strong>신고서·증빙 제출 및 외국납부세액 확인</strong> — 금융기관이 확인·제공한 양도소득금액 계산보조자료를 제출하면 주식등 양도소득금액 계산명세서·필요경비 증빙을 생략할 수 있습니다. 해외에서 양도소득세를 냈으면 세액공제 또는 필요경비 산입 중 하나를 선택합니다(제118조의6).</li>
+      <li><strong>납부</strong> — 신고 후 가상계좌·신용카드·간편결제 등으로 납부합니다. 1,000만 원을 넘으면 일부를 8월 초까지 분납할 수 있습니다.</li>
+    </ol>
+  </div>
+
+  <h2>참고 주의사항 — 건강보험료 · 연말정산 인적공제 · 증여 이월과세</h2>
+  <div class="info-box">
+    <strong>양도소득은 건강보험료 소득월액 대상이 아닙니다</strong>
+    직장가입자 보수 외 소득월액·지역가입자 소득월액에 포함되는 소득은 이자·배당·사업·근로·연금·기타소득 6가지이며 양도소득은 없습니다(국민건강보험법 시행령 제41조①). 해외주식 양도차익만으로 건강보험료가 오르거나 피부양자 자격이 상실되지는 않습니다. 다만 같은 해 <strong>배당·이자</strong>가 있으면 금융소득 1,000만 원 초과분부터 보험료 산정에 반영될 수 있으므로 따로 확인하세요.
+    <br /><br />
+    <strong>연말정산 기본공제 — 부양가족 소득금액 100만 원</strong>
+    배우자·부양가족은 해당 과세기간의 소득금액 합계(종합소득금액 + 퇴직소득금액 + 양도소득금액)가 100만 원 이하여야 기본공제 대상입니다(소득세법 제50조①). 이때 <strong>양도소득금액은 250만 원 기본공제를 차감하기 전 금액</strong>입니다(국세청 상담사례). 가족 명의 계좌의 해외주식 양도차익이 100만 원을 넘으면 연말정산 기본공제에서 빠질 수 있습니다.
+    <br /><br />
+    <strong>증여받은 주식 1년 내 양도 — 이월과세</strong>
+    배우자·직계존비속에게 증여받은 주식을 1년 안에 양도하면 증여자의 취득가액을 이어받아 계산합니다(소득세법 제97조의2①). 2025년 1월 1일 이후 증여분부터 적용되며, 1년이 지나면 증여받은 때의 시가를 취득가액으로 씁니다.
+  </div>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="card faq">
+    <h3>해외주식 양도소득세 세율은 얼마인가요?</h3>
+    <p>같은 해 국내·국외 주식 양도손익을 통산해 연 250만 원을 공제한 과세표준에 국세 20%와 개인지방소득세 2%(국세의 10%)를 더한 22%를 적용합니다(소득세법 제104조제1항제12호, 지방세법 제103조의3). 국외주식은 20% 단일세율이며, 국내 대주주 주식에 있는 과세표준 3억 원 초과 25% 구간은 국외주식에는 없습니다. 중소 내국법인이 해외에 상장한 주식은 10%(지방세 포함 11%)입니다.</p>
+
+    <h3>기본공제 250만 원은 국내주식과 해외주식에서 각각 받나요?</h3>
+    <p>아니요. 국내 주식(대주주·비상장주식 등 과세대상)과 국외주식의 양도소득금액을 합산해 연 250만 원을 한 번만 공제합니다(소득세법 제103조제1항제2호). 부동산 등 다른 종류의 양도소득과는 소득별로 각각 공제합니다. 국내·국외 주식 간 손익통산과 합산 공제는 2020년 1월 1일 이후 양도분부터 적용됩니다.</p>
+
+    <h3>해외주식 양도소득세는 언제 신고·납부하나요?</h3>
+    <p>2026년 1월 1일부터 12월 31일까지 결제된 해외주식 양도손익은 2027년 5월 1일부터 5월 31일까지 확정신고·납부합니다(소득세법 제110조제1항). 해외주식은 예정신고 대상에서 제외되어(제105조제1항) 다음 해 5월에 한 번만 신고합니다. 홈택스·손택스에서 전자신고하거나 주소지 관할 세무서에 서면 제출합니다.</p>
+
+    <h3>손실이 났거나 세금이 0원이어도 신고해야 하나요?</h3>
+    <p>네. 양도소득금액이 없거나 결손금액이 있는 경우에도 확정신고 의무가 있습니다(소득세법 제110조제2항). 손익통산과 기본공제로 낼 세액이 0원이더라도 신고해 두면 나중에 국세청 안내문을 받았을 때 소명하기 쉽고, 다른 증권사 계좌의 손익을 합산했는지도 확인할 수 있습니다.</p>
+
+    <h3>2026년 연말에는 언제까지 팔아야 2026년 귀속이 되나요?</h3>
+    <p>해외주식 양도소득의 귀속연도는 주문 체결일이 아니라 결제일(대금이 계좌에 입금되는 날) 기준입니다. 미국 주식은 2024년 5월 28일부터 T+1 결제이며 시차 때문에 국내 계좌 반영은 미국 결제일 다음 한국 영업일입니다. 2026년 12월 29일(화) 미국 정규장까지 체결한 거래가 국내 반영 12월 31일(목)로 2026년 귀속이 되는 안전선이고, 12월 30일(수) 체결분은 2027년 귀속입니다. 증권사별 반영 시각과 마감 공지를 반드시 확인하세요.</p>
+
+    <h3>환율은 어느 날 기준으로 적용하나요?</h3>
+    <p>양도가액은 매도 대금이 입금(결제)되는 날의 환율, 취득가액과 필요경비는 매수·지출 대금이 출금(결제)되는 날의 환율을 적용합니다(국세청 2026년 신고안내 해외주식과 세금). 외국환거래법상 기준환율 또는 재정환율, 즉 서울외국환중개가 고시하는 매매기준율을 씁니다. 주말·공휴일이면 직전 영업일 고시 환율을 적용합니다. 2027년 1월 1일부터 달러-원 매매기준율 산출방식이 시장평균환율(MAR)에서 시간가중평균환율(TWAP)로 바뀝니다.</p>
+
+    <h3>매매수수료와 미국 SEC·TAF 수수료도 공제되나요?</h3>
+    <p>네. 양도를 위해 직접 지출한 매매수수료, 미국 SEC Section 31 수수료(2026년 4월 4일부터 매도금액 100만 달러당 20.60달러), FINRA Trading Activity Fee(2026년 주당 0.000195달러, 거래당 최대 9.79달러), 거래소 제비용 등이 필요경비로 공제됩니다. 매수 수수료는 취득가액에 산입합니다. 다만 FINRA TAF는 2026년 10월 1일부터 12월 31일 거래분까지 한시적으로 0달러이며 2027년 1월 1일부터 다시 부과됩니다. 실제 금액은 증권사 거래명세서를 확인하세요.</p>
+
+    <h3>취득가액은 선입선출법과 이동평균법 중 무엇으로 계산하나요?</h3>
+    <p>취득시기가 분명하지 않으면 먼저 취득한 주식을 먼저 양도한 것으로 보는 선입선출법이 원칙입니다(소득세법 시행령 제162조제5항). 다만 해외주식을 매매 또는 단기투자 목적으로 매입한 경우 증권사가 기업회계기준에 따라 과세연도별로 계속 적용하는 이동평균법으로 계산할 수 있습니다(기획재정부 국제세원-229, 2010.5.10). 어느 방법인지는 증권사 양도소득 계산보조자료에 표시된 평가방법을 확인하세요.</p>
+
+    <h3>해외주식 손실은 다음 해로 이월할 수 있나요?</h3>
+    <p>아니요. 해외주식 양도손실은 이월공제되지 않습니다. 같은 과세기간(1월 1일~12월 31일 결제분) 안에서 이익 종목과 손실 종목을 통산할 수만 있습니다. 따라서 연말에 보유 중인 평가손실 종목을 정리해 올해 실현 이익과 상계하는 손익통산(Tax-Loss Harvesting)이 절세의 핵심이며, 반대로 올해 손익통산 금액이 250만 원 이하이면 추가 손실을 실현해도 절세 효과가 없고 손실은 사라집니다.</p>
+
+    <h3>올해 250만 원 한도가 남았는데 얼마까지 추가로 팔아도 세금이 0원인가요?</h3>
+    <p>손익통산 금액이 250만 원보다 작으면 (250만 원 − 손익통산 금액)까지 추가 수익을 실현해도 세금이 0원입니다. 이미 순손실이 있는 해라면 손실액에 250만 원을 더한 금액까지 세금 없이 이익을 실현할 수 있습니다. 계산기 ④의 '250만 원 비과세 잔여 한도'에서 내 숫자로 바로 확인할 수 있습니다.</p>
+
+    <h3>세금이 0원이 되는 데 필요한 손실은 얼마인가요?</h3>
+    <p>손익통산 금액에서 250만 원을 뺀 금액, 즉 현재 과세표준만큼 손실을 실현하면 세금이 0원이 됩니다. 그보다 큰 손실은 세금이 이미 0원 아래로 내려가기 때문에 올해 절세 효과가 없고 다음 해로 이월되지도 않습니다. 계산기 ④에 실현할 평가손실을 입력하면 절세액과 효과 없는 손실을 나눠 보여 줍니다.</p>
+
+    <h3>매도 시점을 1년에 몰아 팔지 말고 2년에 나눠 팔면 세금을 얼마나 아낄 수 있나요?</h3>
+    <p>기본공제 250만 원은 매년 새로 적용되므로, 다른 양도소득이 없다고 가정하면 두 해에 걸쳐 나눠 팔 때 최대 250만 원 × 22% = 55만 원을 아낄 수 있습니다. 다만 2년차까지 주가가 변하면 손익 자체가 달라지고 거래비용·환율 변동 위험도 있습니다. 계산기 ⑤에서 올해 매도 비중과 내년 주가 변동률을 넣어 1년 일시 매도와 2년 분할 매도를 비교해 볼 수 있습니다.</p>
+
+    <h3>미국 주식 결제일 T+1은 무엇이고 언제부터 시행됐나요?</h3>
+    <p>미국 증권거래위원회(SEC)는 대부분의 증권 거래 표준 결제 주기를 거래일 다음 영업일(T+1)로 줄이는 규정을 2024년 5월 28일부터 시행했습니다. 이전에는 T+2(거래일 다음 두 번째 영업일)였습니다. 한국 시간 시차 때문에 미국에서 결제가 끝나는 시각이 한국의 다음 날 새벽이어서 국내 증권사 계좌에는 대개 미국 결제일의 다음 한국 영업일에 반영됩니다.</p>
+
+    <h3>국내 주식 손실과 해외주식 이익을 합칠 수 있나요?</h3>
+    <p>일부만 가능합니다. 국내 상장주식 중 대주주의 양도분과 비상장주식의 양도손익만 해외주식 손익과 통산할 수 있습니다(2020년 1월 1일 이후 양도분부터). 대주주가 아닌 일반 투자자의 국내 상장주식 매매차익은 비과세이므로 이익은 물론 손실도 통산 대상이 아닙니다. 국내 주식 손익이 있으면 계산기 ①의 '국내 과세대상 주식 양도손익'에 입력해 보세요.</p>
+
+    <h3>해외주식 배당금·예금 이자와 합산해 과세하나요?</h3>
+    <p>아니요. 해외주식 양도차익은 양도소득으로 분리 과세되며, 배당금이나 예금 이자 같은 금융소득(원천징수 15.4%, 연 2,000만 원 초과 시 금융소득종합과세)과 합산하지 않습니다. 해외주식 양도차익은 근로소득·사업소득과도 합산하지 않으므로 직장인의 연봉 수준과 관계없이 250만 원 공제 후 22%가 적용됩니다.</p>
+
+    <h3>신고 기한을 넘기면 가산세가 얼마인가요?</h3>
+    <p>기한(2027년 5월 31일)까지 신고하지 않으면 무신고 납부세액의 20%가 무신고 가산세로 붙고, 낼 세금을 늦게 낸 일수만큼 1일 0.022%의 납부지연 가산세가 더해집니다(국세청 2026년 5월 4일 보도자료). 납부할 세액이 1,000만 원을 초과하면 일부를 8월 초까지 나누어 낼 수 있습니다.</p>
+
+    <h3>세금을 한 번에 다 내야 하나요, 분납할 수 있나요?</h3>
+    <p>납부할 세액이 1,000만 원을 초과하면 납부기한이 지난 후 2개월 이내에 세액의 일부를 나누어 낼 수 있습니다(소득세법 제112조). 2026년 국세청 안내에서 2025년 귀속분(신고기한 6월 1일)의 분납 기한은 8월 3일이었습니다. 2026년 귀속분은 납부기한 2027년 5월 31일부터 2개월 되는 2027년 7월 31일(토)이 주말이어서 2027년 8월 2일(월)까지로 예상합니다. 정확한 분납 금액과 기한은 홈택스 신고 화면에서 확인하세요.</p>
+
+    <h3>해외주식 양도차익이 건강보험료나 연말정산에 영향이 있나요?</h3>
+    <p>양도소득은 건강보험료 소득월액 산정 대상 소득(이자·배당·사업·근로·연금·기타소득)에 포함되지 않으므로 해외주식 양도차익만으로 건강보험료가 오르거나 피부양자 자격이 상실되지는 않습니다(국민건강보험법 시행령 제41조). 다만 연말정산 기본공제의 부양가족 요건은 해당 과세기간 소득금액 합계(종합소득금액+퇴직소득금액+양도소득금액)가 100만 원 이하여야 하며, 이때 양도소득금액은 250만 원 기본공제를 차감하기 전 금액입니다(국세청 상담사례).</p>
+
+    <h3>증여받은 해외주식을 1년 안에 팔면 세금이 어떻게 달라지나요?</h3>
+    <p>배우자나 직계존비속에게 증여받은 주식을 1년 이내 양도하면 증여자의 취득가액을 이어받아 양도차익을 계산하는 이월과세가 적용됩니다. 2025년 1월 1일 이후 증여받은 분부터는 증여자의 취득가액을 기준으로 계산하며(소득세법 제97조의2제1항), 1년이 지나 양도하면 증여받은 때의 시가를 취득가액으로 씁니다. 증여세와 양도세를 함께 검토해야 하므로 사전에 세무 상담을 받는 것이 좋습니다.</p>
+
+    <h3>계산 결과가 실제 신고 세액과 다른 이유는 무엇인가요?</h3>
+    <p>이 계산기는 종목별 입력값으로 만든 참고용 모의 계산입니다. 실제 신고에서는 증권사가 적용한 결제일 환율·평가방법(선입선출·이동평균)·수수료 내역, 국내 대주주 주식의 별도 세율(1년 미만 30%, 3억 초과 25% 등), 외국납부세액공제, 감면, 가산세, 국내 주식과의 손익통산 순서 등이 달라질 수 있습니다. 최종 세액은 증권사 양도소득 계산보조자료와 홈택스 신고서가 우선하며, 국세청 126 또는 세무 전문가에게 확인하세요.</p>
+  </div>
+
+  <div class="ad-slot">광고 영역 (중단)</div>
+
+  <h2>근거 자료 (1차 출처 · 기준일 2026-12-30)</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table class="t-src">
+        <thead><tr><th>기관</th><th>법령 · 고시 · 안내 문서</th><th>확인 내용</th><th>확인일</th><th>URL</th></tr></thead>
+        <tbody>
+          <tr><td>법제처 국가법령정보센터</td><td>소득세법 [시행 2026. 1. 1.] [법률 제21221호, 2025. 12. 23.] 제94조</td><td>제1항 제3호 다목 — 외국법인이 발행했거나 외국에 있는 시장에 상장된 주식등(해외주식)이 양도소득에 해당. 가목·나목(국내 주식)과 구분</td><td>2026-12-30</td><td><a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=009400&amp;lsClsCd=L&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">law.go.kr 제94조</a></td></tr>
+          <tr><td>법제처</td><td>소득세법 제103조 (양도소득 기본공제)</td><td>제1항 제2호 — 제94조 제1항 제3호에 따른 주식 소득별로 해당 과세기간 양도소득금액에서 각각 연 250만 원 공제(국내·국외 주식 합산 1회). 제2항 먼저 양도한 자산부터 공제</td><td>2026-12-30</td><td><a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=010300&amp;lsClsCd=L&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">law.go.kr 제103조</a></td></tr>
+          <tr><td>법제처</td><td>소득세법 제104조 (양도소득세의 세율)</td><td>제1항 제12호 — 제94조 제1항 제3호 다목(국외주식) 세율: 가. 중소기업 주식등 10% / 나. 그 밖의 주식등 20%. 3억 원 초과 25% 구간은 같은 항 제11호(국내 대주주 주식)에만 있음</td><td>2026-12-30</td><td><a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=010400&amp;lsClsCd=L&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">law.go.kr 제104조</a></td></tr>
+          <tr><td>법제처</td><td>소득세법 제105조 (양도소득과세표준 예정신고)</td><td>제1항 단서 — 제94조 제1항 제3호 다목(국외주식)과 같은 항 제5호는 예정신고 대상에서 제외</td><td>2026-12-30</td><td><a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=010500&amp;lsClsCd=L&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">law.go.kr 제105조</a></td></tr>
+          <tr><td>법제처</td><td>소득세법 제110조 (양도소득과세표준 확정신고)</td><td>제1항 — 과세기간의 다음 연도 5월 1일부터 5월 31일까지 확정신고. 제2항 과세표준이 없거나 결손금액이 있어도 적용</td><td>2026-12-30</td><td><a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=011000&amp;lsClsCd=L&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">law.go.kr 제110조</a></td></tr>
+          <tr><td>법제처</td><td>소득세법 제118조 (준용규정)</td><td>제2항 — 제94조 제1항 제3호 다목(국외주식) 양도소득세액 계산에 제118조의2부터 제118조의4까지 및 제118조의6을 준용</td><td>2026-12-30</td><td><a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=011800&amp;lsClsCd=L&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">law.go.kr 제118조</a></td></tr>
+          <tr><td>법제처</td><td>소득세법 제118조의4 (국외자산 양도소득의 필요경비 계산)</td><td>취득가액·자본적지출액·양도비를 필요경비로 공제. 제2항 외화 환산 등 필요경비 계산은 대통령령</td><td>2026-12-30</td><td><a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=011804&amp;lsClsCd=L&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">law.go.kr 제118조의4</a></td></tr>
+          <tr><td>법제처</td><td>소득세법 제118조의6 (국외자산 양도소득에 대한 외국납부세액의 공제)</td><td>외국에서 납부(할) 양도소득세를 세액공제 또는 필요경비 산입 중 선택</td><td>2026-12-30</td><td><a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=011806&amp;lsClsCd=L&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">law.go.kr 제118조의6</a></td></tr>
+          <tr><td>법제처</td><td>소득세법 시행령 [시행 2026. 12. 29.] [대통령령 제36973호] 제162조 제5항</td><td>양도·취득 시기 적용 시 취득시기가 분명하지 않으면 먼저 취득한 자산을 먼저 양도한 것으로 봄(선입선출법)</td><td>2026-12-30</td><td><a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=016200&amp;lsClsCd=L&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95%20%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=11" target="_blank" rel="noopener">law.go.kr 시행령 제162조</a></td></tr>
+          <tr><td>법제처</td><td>지방세법 [시행 2026. 1. 1.] [법률 제21308호] 제103조의3 (세율)</td><td>제1항 제12호 — 소득세법 제94조 제1항 제3호 다목(국외주식)에 대한 개인지방소득세 표준세율 20/1000 = 2%(중소기업 주식등 10/1000)</td><td>2026-12-30</td><td><a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=010303&amp;lsClsCd=L&amp;lsNm=%EC%A7%80%EB%B0%A9%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">law.go.kr 지방세법 제103조의3</a></td></tr>
+          <tr><td>법제처</td><td>소득세법 제50조 (기본공제)</td><td>제1항 제2·3호 — 배우자·부양가족은 해당 과세기간의 소득금액 합계액이 100만 원 이하인 사람(근로소득만 있으면 총급여 500만 원 이하)</td><td>2026-12-30</td><td><a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=005000&amp;lsClsCd=L&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">law.go.kr 제50조</a></td></tr>
+          <tr><td>법제처</td><td>소득세법 제112조 (양도소득세의 분할납부)</td><td>납부할 세액이 1천만 원을 초과하면 납부기한이 지난 후 2개월 이내에 일부 분할납부 (2026. 5. 4. 국세청 안내: 2025년 귀속분 8월 3일까지)</td><td>2026-12-30</td><td><a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=011200&amp;lsClsCd=L&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">law.go.kr 제112조</a></td></tr>
+          <tr><td>국세청 국제세원담당관실</td><td>2026년 신고안내 해외주식과 세금 (개인투자자용, 2026. 5.)</td><td>과세 대상 해외주식(제94조①3호다목·시행령 제157조의3) · 국내·해외주식 통산하여 연 250만 원 · 세율 20%(해외상장 중소내국법인 10%) · 예정신고 없음 · 양도가액 매도 결제일·취득가액 매수 결제일 환율 · 선입선출·이동평균 · 외국납부세액공제 · 증여 후 1년 내 양도 이월과세</td><td>2026-12-30</td><td><a href="https://www.nts.go.kr/comm/nttFileDownload.do?fileKey=7199df9ed3ecaf4c706b8b55367b1e53" target="_blank" rel="noopener">nts.go.kr PDF</a></td></tr>
+          <tr><td>국세청</td><td>양도소득세 신고·납부 기한 (알기 쉬운 양도소득세)</td><td>주식등 확정신고 5.1~5.31, 국외주식·파생상품 예정신고 면제, 기한이 공휴일·토요일·근로자의 날이면 다음 날</td><td>2026-12-30</td><td><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7708&amp;mi=2305" target="_blank" rel="noopener">nts.go.kr</a></td></tr>
+          <tr><td>국세청</td><td>보도자료 — ’25년 귀속 양도소득세, 홈택스로 편리하게 신고하세요 (2026. 5. 4.)</td><td>국외주식 18만 2천명 신고 안내 · 무신고 가산세 20% · 납부지연 1일 0.022% · 납부세액 1,000만 원 초과 시 8월 초까지 분납 · 국외주식은 양도소득이 생기면 누구나 확정신고</td><td>2026-12-30</td><td><a href="https://nts.go.kr/nts/na/ntt/selectNttInfo.do?bbsId=1028&amp;mi=2201&amp;nttSn=1350890" target="_blank" rel="noopener">nts.go.kr 보도자료</a></td></tr>
+          <tr><td>국세청</td><td>해외주식과 세금 (2025년 신고안내)</td><td>양도가액 = 대금 입금일, 필요경비 = 대금 출금일 기준환율·재정환율(서울외국환중개) · 선입선출 원칙, 증권사가 연도별 계속 적용하는 이동평균법 허용(국제세원-229, 2010.5.10.) · 신고서식(별지 제84호 부표2)</td><td>2026-12-30</td><td><a href="https://taxlaw.nts.go.kr/downloadPDFFile.do?fleId=300000000001047678&amp;fleSn=923559" target="_blank" rel="noopener">taxlaw.nts.go.kr PDF</a></td></tr>
+          <tr><td>U.S. SEC (Investor.gov)</td><td>New “T+1” Settlement Cycle – What Investors Need To Know: Investor Bulletin (2024. 3. 27.)</td><td>거래 표준 결제 주기 T+2 → T+1, 적용일 2024. 5. 28. — 주식·채권·ETF 등 대부분의 증권 거래</td><td>2026-12-30</td><td><a href="https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/new-t1-settlement-cycle-what-investors-need-know-investor-bulletin" target="_blank" rel="noopener">investor.gov</a></td></tr>
+          <tr><td>U.S. SEC / Federal Register</td><td>Order Making Fiscal Year 2026 Annual Adjustments to Transaction Fee Rates (Release No. 34-104909, 2026. 2. 27. · 91 FR 10643)</td><td>Section 31 수수료율 $20.60 per $1,000,000 — 2026. 4. 4.부터 적용(그 전 charge date는 $0.00), FY2027 예산 법률 시행 60일 후까지 유지</td><td>2026-12-30</td><td><a href="https://www.federalregister.gov/documents/2026/03/04/2026-04233/order-making-fiscal-year-2026-annual-adjustments-to-transaction-fee-rates" target="_blank" rel="noopener">federalregister.gov</a></td></tr>
+          <tr><td>FINRA</td><td>FINRA Fee Adjustment Schedule — Trading Activity Fee (SR-FINRA-2024-019)</td><td>Covered Equity Security: 2026년 주당 $0.000195, 거래당 최대 $9.79 (2027~2028년 동일 요율)</td><td>2026-12-30</td><td><a href="https://www.finra.org/rules-guidance/rule-filings/sr-finra-2024-019/fee-adjustment-schedule" target="_blank" rel="noopener">finra.org</a></td></tr>
+          <tr><td>FINRA</td><td>SR-FINRA-2026-021 (2026. 9.) — TAF 한시 중단</td><td>2026. 10. 1.~12. 31. 거래분 TAF 요율 한시 $0.00, 2027. 1. 1. 거래분부터 기존 요율 재개</td><td>2026-12-30</td><td><a href="https://www.finra.org/sites/default/files/2026-09/SR-FINRA-2026-021.pdf" target="_blank" rel="noopener">finra.org PDF</a></td></tr>
+          <tr><td>NYSE Group (Intercontinental Exchange)</td><td>NYSE Group Announces 2026, 2027 and 2028 Holiday and Early Closings Calendar (2025. 12. 23.)</td><td>2026. 12. 24.(목) 조기 폐장 13:00 ET · 2026. 12. 25.(금) 크리스마스 휴장 · 2027. 1. 1.(금) 신년 휴장 — 2026년 연말 미국 결제·귀속 판정</td><td>2026-12-30</td><td><a href="https://ir.theice.com/press/news-details/2025/NYSE-Group-Announces-2026-2027-and-2028-Holiday-and-Early-Closings-Calendar/default.aspx" target="_blank" rel="noopener">ir.theice.com</a></td></tr>
+          <tr><td>서울외국환중개</td><td>매매기준율 (2026. 12. 30. 고시)</td><td>2026-12-30 USD 1,332.80 · 2026-12-28 고시 JPY 100엔 824.50 · EUR 1,428.81 · 2027. 1. 1.부터 달러-원 매매기준율 MAR → TWAP(16시 시간가중평균환율) 전환</td><td>2026-12-30</td><td><a href="http://www.smbs.biz/ExRate/TodayExRate.jsp" target="_blank" rel="noopener">smbs.biz</a></td></tr>
+          <tr><td>한국은행</td><td>경제통계시스템(ECOS) — 환율 통계</td><td>기준환율·시장평균환율 등 외환 통계 원천 확인용</td><td>2026-12-30</td><td><a href="https://ecos.bok.or.kr/" target="_blank" rel="noopener">ecos.bok.or.kr</a></td></tr>
+          <tr><td>법제처</td><td>국민건강보험법 시행령 [시행 2026. 12. 24.] [대통령령 제36968호] 제41조 (소득월액)</td><td>제1항 — 소득월액 산정에 포함되는 소득은 이자·배당·사업·근로·연금·기타소득 6종(양도소득은 없음). 제4항 연간 2,000만 원 공제</td><td>2026-12-30</td><td><a href="https://law.go.kr/LSW/lsLinkProc.do?joNo=004100&amp;lsNm=%EA%B5%AD%EB%AF%BC%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=11" target="_blank" rel="noopener">law.go.kr 시행령 제41조</a></td></tr>
+          <tr><td>국세청 상담사례 (국세상담센터)</td><td>기본공제 대상자 — 해외주식·부동산 양도소득이 있는 배우자</td><td>부양가족 소득금액 합계 = 종합소득금액 + 퇴직소득금액 + 양도소득금액이 100만 원 이하여야 함. 양도소득금액은 250만 원 기본공제 차감 전 금액</td><td>2026-12-30</td><td><a href="https://call.nts.go.kr/call/qna/selectQnaInfo.do?ctgId=CTG11934&amp;mi=1318" target="_blank" rel="noopener">call.nts.go.kr</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-bottom:0;font-size:13px;color:var(--muted)">
+      ※ 법령·고시·환율은 바뀔 수 있습니다. 신고 직전에 국가법령정보센터에서 시행 중인 조문과 국세청 홈택스 안내, 증권사 양도소득 계산보조자료를 다시 확인하세요. 이 페이지는 참고용 정보 제공이며 세무·투자 자문이 아닙니다.
+    </p>
+  </div>
+
+  <div class="ad-slot">광고 영역 (하단)</div>
+
+  <h2>함께 보면 좋은 계산기</h2>
+  <div class="rel">
+    <a href="/guide-capital-gains-tax.html"><strong>미국주식 양도소득세 완벽 가이드 (2026)</strong><span>과세 대상, 22% 세율 구조, 취득가액과 필요경비, 결제일 환율, 선입선출과 이동평균의 차이까지.</span></a>
+    <a href="/guide-loss-harvesting.html"><strong>연말 손익통산 절세 전략</strong><span>T+1 결제일과 귀속 기준, 손실 상계 계산 예시, 12월 마지막 매매에서 놓치기 쉬운 함정.</span></a>
+    <a href="/guide-may-tax-filing.html"><strong>5월 해외주식 양도세 신고·납부</strong><span>홈택스 셀프 신고 절차와 증권사 무료 대행 비교, 필요 서류, 분납과 가산세까지.</span></a>
+    <a href="/us-stock-tax-tracker-extension/"><strong>해외주식 양도세 &amp; 손익통산 250만원 트래커 크롬 확장프로그램 ($5)</strong><span>매매 기록을 쌓아 250만원 공제 진행률·손익통산·신고 D-day를 미리 시뮬레이션.</span></a>
+    <a href="/financial-income-tax-calculator/"><strong>2026 금융소득종합과세 계산기 — 배당·이자 2,000만원 초과</strong><span>해외 배당금은 양도소득과 따로 금융소득종합과세로 계산합니다. 건강보험료 피부양자·소득월액까지.</span></a>
+    <a href="/property-capital-gains-tax-calculator/"><strong>2026 아파트·주택 양도소득세 계산기 — 1세대 1주택 비과세·장특공</strong><span>부동산 양도소득은 주식과 손익통산·기본공제가 각각 별도입니다. 주택 양도세는 이 계산기로.</span></a>
+  </div>
+
+  <h2>함께 많이 찾는 책</h2>
+  <div class="books">
+    <a class="book-card" href="https://link.coupang.com/a/jwNBtv7N12" target="_blank" rel="noopener sponsored">
+      <span class="tag">절세·재테크</span>
+      <h3>주식 세금·절세·재테크 안내 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>해외주식 양도소득세·손익통산·기본공제와 절세 전략을 사례 중심으로 이해할 때 참고할 책을 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+    <a class="book-card" href="https://link.coupang.com/a/jwNALR9K20" target="_blank" rel="noopener sponsored">
+      <span class="tag">투자·노후</span>
+      <h3>장기투자·연금·노후자산 설계 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>해외주식 장기투자와 절세 계좌(연금저축·IRP·ISA)를 함께 설계할 때 참고할 책을 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+  </div>
+  <p class="affiliate-disclosure">
+    이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    위 링크는 특정 상품이 아닌 쿠팡 검색 결과로 연결되며, 가격·재고·배송 조건은 쿠팡에서 확인하세요.
+  </p>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="푸터 메뉴">
+      <a href="/">홈</a>
+      <a href="/overseas-stock-tax-calculator/">해외주식 양도소득세 계산기</a>
+      <a href="/guide-capital-gains-tax.html">양도소득세 가이드</a>
+      <a href="/guide-loss-harvesting.html">손익통산 전략</a>
+      <a href="/guide-may-tax-filing.html">5월 신고 안내</a>
+      <a href="/us-stock-tax-tracker-extension/">양도세·손익통산 트래커 확장</a>
+      <a href="/financial-income-tax-calculator/">금융소득종합과세 계산기</a>
+      <a href="/property-capital-gains-tax-calculator/">주택 양도소득세 계산기</a>
+      <a href="/about.html">사이트 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </nav>
+    <p>© 2026 희철리서치랩 · 생활·재테크 계산기 허브</p>
+    <p class="disclaimer">
+      이 페이지의 계산 결과는 일반적인 정보 제공을 위한 참고용 모의 계산이며, 공식 기관의 안내나 법률·세무·투자 자문이 아닙니다.
+      실제 해외주식 양도소득세는 거래별 결제일 환율·수수료·평가방법, 국내 주식 손익, 외국납부세액, 감면·가산세에 따라 달라질 수 있으므로
+      신고 전 증권사 양도소득 계산보조자료와 국세청 홈택스(또는 국세청 126, 세무 전문가)에서 확인하세요.
+      투자 판단과 그 결과에 대한 책임은 투자자 본인에게 있습니다.
+    </p>
+    <p class="disclaimer">
+      이 사이트의 글·계산기·화면은 100% 직접 작성·제작한 것이며, 다른 사이트의 코드나 문구를 복제하지 않았습니다.
+    </p>
+  </div>
+</footer>
+
+<script src="/overseas-stock-tax-calculator/calc.js"></script>
+</body>
+</html>
