@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>실업급여(구직급여) 수급기간·실업인정일·조기재취업수당 D-day 트래커 — 크롬 확장프로그램 (2026~2027 상한 68,100/하한 66,048 · 2027 하한 68,480 · 실업인정일 자동 생성 · 소정급여일수 120~270일 · 조기재취업수당)</title>
+  <meta name="description" content="실업급여(구직급여) 수급기간 12개월과 실업인정일(1차 신고일+14일, 2·3차 28일, 4차부터 담당자 지정)을 D-day로 세고, 2026~2027년 1일 구직급여(2026 상한 68,100원·하한 66,048원 / 2027 하한 68,480원·상한 70,568원 개정 산식)·소정급여일수 120~270일·조기재취업수당(잔여 일수의 1/2, 청구일 재취업+12개월)을 계산합니다. 실업인정일 자동 생성·완료 체크·메모, 체크리스트 20항목, 1차 출처 20행(고용보험법 제40·45·46·48·49·50·64조, 시행령 제68·84·85·86조, 예규 제249호 제12조, 고시 제2025-47·2026-60·2026-71호, 2026.12.29. 국무회의 시행령 개정), 툴바 배지, CSV 25열(UTF-8 BOM), JSON 백업, 한국어·영어. 5탭, 권한 storage 하나, 외부 네트워크 0건. 참고용 계산·기록 보조 도구이며 고용센터·고용24의 결정이 우선합니다." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/unemployment-benefit-dday-tracker-extension/" />
+  <meta property="og:title" content="실업급여 수급기간·실업인정일·조기재취업수당 D-day 트래커 — 크롬 확장프로그램" />
+  <meta property="og:description" content="수급기간 12개월 · 실업인정일 자동 생성(1차 14일·2차부터 28일) · 수급만료 · 조기재취업수당 청구일 · 2026~2027 1일 구직급여 상한 68,100·하한 66,048 / 2027 하한 68,480 · 소정급여일수 120~270일 · 체크리스트 20항목 · 100% 로컬." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freebunker93-lab.github.io/unemployment-benefit-dday-tracker-extension/" />
+  <meta property="og:image" content="https://freebunker93-lab.github.io/unemployment-benefit-dday-tracker-extension/img/cover-1280x720.png" />
+  <meta property="og:site_name" content="희철리서치랩 생활·재테크 계산기" />
+  <link rel="icon" href="/unemployment-benefit-dday-tracker-extension/img/icon128.png" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6977259248859342" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "실업급여(구직급여) 수급기간·실업인정일·조기재취업수당 D-day 트래커",
+  "alternateName": "Unemployment Benefit D-day Tracker",
+  "operatingSystem": "Chrome (Manifest V3) · Edge · Brave · Whale",
+  "applicationCategory": "UtilitiesApplication",
+  "softwareVersion": "1.0.0",
+  "datePublished": "2026-12-30",
+  "inLanguage": [
+    "ko",
+    "en"
+  ],
+  "offers": {
+    "@type": "Offer",
+    "price": "5",
+    "priceCurrency": "USD",
+    "url": "https://bunkerfree2.gumroad.com/l/unemployment-benefit-dday-tracker-extension"
+  },
+  "description": "실업급여(구직급여) 수급기간 12개월과 실업인정일(1차 신고일+14일, 2·3차 28일, 4차부터 담당자 지정)을 D-day로 세고, 2026~2027년 1일 구직급여(2026 상한 68,100원·하한 66,048원 / 2027 하한 68,480원·상한 70,568원 개정 산식)·소정급여일수 120~270일·조기재취업수당(잔여 일수의 1/2, 청구일 재취업+12개월)을 계산합니다. 실업인정일 자동 생성·완료 체크·메모, 체크리스트 20항목, 1차 출처 20행(고용보험법 제40·45·46·48·49·50·64조, 시행령 제68·84·85·86조, 예규 제249호 제12조, 고시 제2025-47·2026-60·2026-71호, 2026.12.29. 국무회의 시행령 개정), 툴바 배지, CSV 25열(UTF-8 BOM), JSON 백업, 한국어·영어. 5탭, 권한 storage 하나, 외부 네트워크 0건. 참고용 계산·기록 보조 도구이며 고용센터·고용24의 결정이 우선합니다.",
+  "featureList": [
+    "① D-day 대시보드 — 잔여 소정급여일수·예상 잔여 수령액·다음 실업인정일 D-day·수급만료(12개월) D-day 요약 카드 4개, 임박 배지(7·14·30일 이내 건수), 내 수급 현황(지급 진행 막대·통계 8칸), 다가오는 일정 표(다음 실업인정·다음 출석·수급만료·조기재취업수당 청구일), 예시 데이터",
+    "② 수급 계산기 — 이직일·실업 신고일·연령·장애 여부·피보험기간·1일 소정근로시간·수급자 유형·수급기간 연장, 1일 평균임금(기초일액)과 월평균임금 환산 버튼, 재취업일·재취업 월임금. 프리셋 6종, 결과 히어로(일액·하한/상한/60% 태그), 미니 카드 4개, 계산 메모·주의, 계산 내역 18행, 연도별 상·하한 표, 「이 계산을 내 대시보드에 적용」",
+    "③ 실업인정일 일정 — 실업 신고일·수급자 유형으로 1차(신고일+14일)부터 소정급여일수가 끝나는 회차까지 자동 생성 — 회차별 인정일·D-day·대상기간·지급일수(누적)·출석 방법·재취업활동 요건·완료 체크·메모, 진행 막대",
+    "④ 체크리스트 — 수급자격 신청·확인 6 · 수급자격 인정·대기기간 4 · 실업인정·재취업활동 6 · 재취업·조기재취업수당 4 = 20항목(체크 날짜 저장·진행률·초기화)",
+    "⑤ 법령·출처·백업 — 연도별 상·하한 표(2024~2027), 소정급여일수 표, 1차 출처 대조표 20행(원문 링크), 꼭 알아둘 점 10, 툴바 배지 기간 30·90·180일, CSV 25열(UTF-8 BOM) 내보내기·가져오기, JSON 백업·복원, 메모, 2단계 전체 지우기, 한국어/English",
+    "툴바 배지 — 다음 실업인정일·수급기간 만료일·조기재취업수당 청구일 중 기간 안에서 가장 가까운 일정을 D-일수(100일 이상은 개월 수)로 표시, 30·90·180일 창 설정",
+    "보안·개인정보 — Manifest V3, permissions: [\"storage\"] 하나, host 권한·콘텐츠 스크립트 없음, 외부 네트워크 요청 0건, 100% chrome.storage.local 저장",
+    "언어·백업 — 한국어·영어 화면 전환(제목·표·CSV 헤더까지), CSV 25열(UTF-8 BOM) 왕복, JSON 백업·복원"
+  ],
+  "url": "https://freebunker93-lab.github.io/unemployment-benefit-dday-tracker-extension/"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "이 확장은 무엇을 해 주나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "실업급여(구직급여)를 받는 동안 ① 수급기간 12개월(수급만료)이 끝나는 날, ② 실업인정일(1차 신고일+14일, 2·3차 28일, 4차부터 담당자 지정), ③ 수급자격증·고용24에 적힌 다음 실업인정일과 출석 회차, ④ 조기재취업수당 청구일(재취업+12개월)을 D-day로 세고, 2026~2027년 1일 구직급여(상한·하한)·소정급여일수(120~270일)·총 예상 수급액·조기재취업수당(잔여 일수의 1/2)을 계산합니다. 실업인정일은 실업 신고일과 수급자 유형으로 1차부터 마지막 회차까지 자동 생성되고, 회차별 완료 체크·메모를 저장합니다. 체크리스트 20항목, 1차 출처 20행, 툴바 배지, CSV 25열, JSON 백업, 한국어·영어를 담았습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "기초일액(평균임금)과 1일 소정근로시간은 어떻게 구하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "기초일액은 이직 전 3개월 동안 지급된 임금총액(급여·상여금·연차수당 등)을 그 기간의 총일수로 나눈 1일 평균임금입니다(고용보험법 제45조①). 통상임금보다 적으면 통상임금을 기초일액으로 하고(②), 산정이 곤란하거나 기준보수로 보험료를 낸 경우에는 기준보수를 씁니다(③). 1일 소정근로시간은 최종 이직 사업 기준으로 시행규칙 제91조의2에 따라 일 단위는 해당 시간, 주 단위는 (주 소정근로시간+유급휴일) ÷ 48 × 8, 월 단위는 ÷ 209 × 8로 환산하며 소수점은 올립니다. 예를 들어 주 20시간+유급휴일 4시간이면 (20+4)÷48×8 = 4시간입니다. 확장은 1일 평균임금을 직접 넣거나, 월평균임금만 알 때 「월평균 × 3 ÷ 92」로 환산하는 버튼을 제공합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "구직급여일액(1일 실업급여)은 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이직 전 3개월 평균임금으로 구한 기초일액의 60%입니다(고용보험법 제46조①1호). 다만 기초일액이 최저기초일액(이직 당시 최저임금 × 1일 소정근로시간)보다 낮으면 최저기초일액을 기초일액으로 보고, 그 80%를 최저구직급여일액(하한)으로 지급합니다(제45조④·제46조①2호·②). 기초일액이 시행령 상한을 넘으면 상한을 적용합니다(제45조⑤). 확장은 이 순서를 그대로 계산해 1일 구직급여일액과 하한/상한/60% 적용 여부를 보여 줍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2026년과 2027년 상한·하한액은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이직일 기준입니다. 2026년 이직자: 최저임금 10,320원(고시 제2025-47호), 기초일액 상한 113,500원(시행령 제68조①, 대통령령 제35934호) → 1일 상한 68,100원, 8시간 하한 66,048원. 2027년 이직자: 최저임금 10,700원(고시 제2026-60호) → 8시간 하한 68,480원이고, 상한액은 2026.12.29. 국무회의에서 의결된 시행령 개정(상한액을 하한액의 103%에 연동, 2027.1.1. 시행)의 산식(최저임금 × 8시간 × 1.374 × 60%)으로 계산한 70,568원입니다. 1일 소정근로시간이 8시간 미만이면 하한액은 시간에 비례합니다(7시간 57,792원·4시간 33,024원 등)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2027년 상한액 70,568원은 확정된 금액인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026.12.29. 국무회의에서 고용보험법 시행령 개정안이 의결됐고(시행 2027.1.1.), 개정안 산식에 2027년 최저임금 10,700원을 넣으면 기초일액 상한 117,614.4원 × 60% = 70,568.64원 → 70,568원입니다. 정부는 이를 '하한액의 103% 수준'으로 설명합니다(68,480원 × 103% = 70,534원과는 반올림 위치 차이). 기준일 2026-12-30 현재 관보 공포·원 단위 처리 방식이 최종 확인되지 않았으므로, 확장은 70,568원을 개정 산식 기준값으로 표시하고 계산 메모·법령표에 '공포 확인 필요'를 함께 적습니다. 최종 금액은 고용24 공지에서 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "소정급여일수는 어떻게 정해지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이직 당시 연령과 마지막 사업장의 피보험기간으로 정해집니다(고용보험법 제50조·별표 1). 50세 미만은 1년 미만 120일 · 1~3년 150일 · 3~5년 180일 · 5~10년 210일 · 10년 이상 240일이고, 50세 이상 및 장애인은 120일 · 180일 · 210일 · 240일 · 270일입니다. 피보험기간은 이직 당시 적용 사업장에서의 고용기간이 기준이며(③), 3년 이내에 재취업하면 종전 사업장의 피보험기간을 합산할 수 있습니다(④1)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "수급기간 12개월과 대기기간 7일은 어떻게 적용되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "수급기간은 이직일 다음 날부터 계산하여 12개월입니다(고용보험법 제48조①). 이 기간이 지나면 소정급여일수가 남아도 지급되지 않습니다. 임신·출산·육아 등으로 취업할 수 없는 기간을 직업안정기관에 신고하면 그 기간을 가산합니다(최대 4년, ②). 대기기간은 실업 신고일부터 계산하여 7일이며(제49조①) 이 기간에는 구직급여를 지급하지 않습니다(건설일용근로자는 예외). 확장은 수급기간 만료일과 D-day를 대시보드·툴바 배지에 표시하고, 연장 개월(최대 36개월)을 입력하면 만료일을 다시 계산합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "실업인정일은 어떻게 계산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "「실업인정 및 재취업지원규정」(고용노동부예규 제249호, 2026.9.1. 시행) 제12조②에 따라 ① 1차 실업인정일은 실업신고일부터 14일이 되는 날(신청일+14일, 15일째), ② 2차·3차는 직전 실업인정일의 다음 날부터 28일이 되는 날, ③ 4차 이후는 직전 실업인정일 다음 날부터 7~28일 범위에서 담당자가 지정하는 날입니다. 확장은 1차부터 소정급여일수가 끝나는 회차까지 자동 생성하고, 4차부터는 기본 28일로 표시합니다(실제 지정일은 수급자격증·고용24 안내 우선). 반복수급자(최근 5년 3회 이상)는 2·3차를 2주 간격으로 표시합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "1차 실업인정 때 며칠분을 받나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1차 실업인정일은 실업급여 신청일로부터 15일째(신청일+14일)이고, 신청일부터 7일은 대기기간이므로 대기기간을 뺀 8일분이 첫 지급 대상입니다(고용노동부 1350 상담 안내). 확장은 1차 대상기간을 신고일~1차 인정일(15일)로 잡아 8일분, 2차부터는 직전 인정일 다음 날~인정일(28일)로 계산합니다. 예를 들어 2026-12-07 신고라면 1차는 2026-12-21(8일), 2차는 2027-01-18(28일)입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "차수별 재취업활동 횟수와 출석 회차는 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "일반 수급자는 2·3차 4주 1회(구직·구직외 선택), 4차부터 4주 2회(구직활동 1회 이상 포함), 8차부터 주 1회 구직활동입니다. 출석 회차는 1차(집체교육)·4차·8차(소정급여일수 210일 이상)이고 2·3차는 고용24 온라인 신청도 가능합니다. 반복수급자(5년 내 3회 이상)는 2·3차 2주 주기·전 회차 출석·2차 재취업활동계획서(IAP) 제출·3차부터 구직활동만 인정됩니다. 60세 이상·장애인은 4주 1회(구직·구직외)이고 4차에 출석하며 1차는 온라인 교육으로 갈음할 수 있습니다. 취업특강 2회·직업심리검사 1회·심리안정프로그램 1회만 구직외활동으로 인정됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "실업인정 인터넷 신청은 언제 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "고용24(PC·모바일 앱) '실업급여 > 실업인정 > 실업인정 인터넷 신청'에서 실업인정일 당일 00:00~17:00에 본인 인증으로 전송합니다. 17시까지 못 보냈다면 당일 18시까지 고용센터에 방문해 실업인정서를 제출할 수 있고, 개인 사정으로 놓친 경우 수급기간 중 1회에 한해 14일 안에 출석해 변경을 신청할 수 있습니다. 대상기간 중 일한 날(아르바이트·단기소득)이 있으면 소득과 함께 신고해야 하며, 허위 신고는 부정수급입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "조기재취업수당은 언제 얼마를 받나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "실업 신고일부터 14일이 지난 후, 재취업한 날의 전날 기준으로 소정급여일수를 1/2 이상 남기고 재취업하여 12개월 이상 계속 고용되거나 12개월 이상 사업을 영위하면 받을 수 있습니다(고용보험법 제64조·시행령 제84조). 금액은 구직급여일액 × 미지급일수 × 1/2입니다(시행령 제85조①). 청구는 원칙적으로 재취업일부터 12개월이 지난 후 청구서를 제출하며(제86조②), 이직일 당시 65세 이상(65세 전부터 피보험자격 유지)은 6개월 이상 계속 고용될 것으로 인정되면 되고 청구서는 재취업일부터 제출할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "조기재취업수당 지급 제외 사유는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "최후에 이직한 사업의 사업주나 관련 사업주에게 재고용된 경우, 실업 신고일 이전에 채용을 약속한 사업주에게 고용된 경우, 공무원으로 채용된 경우(가입대상 공무원 제외), 월 300만원 이상의 임금을 받는 경우, 승선근무예비역·전문연구요원·산업기능요원으로 근무하는 경우, 외국인근로자는 지급되지 않습니다(시행령 제84조①1호 각 목). 또 재취업일 전 2년 안에 조기재취업수당을 받은 사실이 있으면 지급되지 않습니다(법 제64조②). 확장은 재취업일·재취업 월임금을 넣으면 요건 충족 여부와 예상액·청구일을 보여 주고 미충족 사유를 계산 메모에 적습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "재취업 월임금 300만원 기준은 언제부터인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "「조기재취업 수당 지급제외 대상에 해당하는 임금액 고시」(고용노동부고시 제2026-71호, 2026.11.1. 시행)에 따라 2026.11.1. 이후 구직급여 수급자격 인정을 신청한 사람은 월평균 300만원 이상의 급여가 발생하는 사업장에 취업하면 조기재취업수당이 지급되지 않습니다. 그 전(2024.1.1.~2026.10.31. 신청자)은 종전 고시의 월 574만원이 적용됩니다. 확장은 실업 신고일(수급자격 신청일) 기준으로 300만원/574만원을 자동 선택해 판정합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "수급기간 연장(임신·출산·육아)은 어떻게 반영되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "고용보험법 제48조②에 따라 수급기간 12개월 중 임신·출산·육아, 그 밖에 대통령령으로 정하는 사유로 취업할 수 없는 사람이 그 사실을 수급기간에 직업안정기관에 신고하면 12개월에 그 기간을 가산합니다(최대 4년). 확장의 '수급기간 연장(개월)'에 0~36개월을 넣으면 수급기간 만료일이 12+연장 개월로 다시 계산됩니다. 연장은 수급기간만 늘어나며 소정급여일수는 그대로입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "50세 이상과 장애인은 소정급여일수가 어떻게 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이직일 현재 50세 이상이거나 장애인인 경우 별표 1의 우대 열이 적용되어 1년 미만 120일 · 1~3년 180일 · 3~5년 210일 · 5~10년 240일 · 10년 이상 270일이 됩니다(50세 미만은 120·150·180·210·240일). 50세 이상·장애인은 온라인 신청 위주의 '60세 이상·장애인' 우대(4주 1회 재취업활동)와는 구분되므로, 확장의 수급자 유형 선택에서 '60세 이상·장애인'은 60세 이상이거나 장애인일 때 고르세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "프리셋 6종과 예시 데이터는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "기준일 2026-12-30으로 ① 40세·8년·1일 115,000원·2026-11-30 이직(68,100원·210일·14,301,000원·만료 2027-11-30) ② 52세·41개월·78,000원·2026-12-01 이직(하한 66,048원·210일) ③ 58세·132개월·120,000원·2026-12-15 이직·재취업 2027-01-11(68,100원·270일·조기재취업수당 8,546,550원·청구 2028-01-11) ④ 34세·26개월·95,000원·2026-12-20 이직(66,048원·150일) ⑤ 45세·장애·72개월·105,000원·2027-01-04 이직(2027 하한 68,480원·240일) ⑥ 49세·168개월·130,000원·2027-01-05 이직·반복수급자(2027 상한 70,568원·240일·2차부터 2주 간격)입니다. [예시 데이터]는 ①에 1차 완료 체크를 넣어 잔여 202일·잔여 수령액 13,756,200원·다음 실업인정 D-19(2027-01-18)·수급만료 D-335로 시작합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "툴바 배지는 어떻게 동작하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "백그라운드 서비스 워커가 같은 로컬 저장소만 읽어, 다음 실업인정일·수급기간 만료일·조기재취업수당 청구일 가운데 설정한 기간(30·90·180일) 안에서 가장 가까운 일정을 아이콘에 D-일수로 표시합니다. 30일 이내 오렌지(#e98a3c), 7일 이내 앰버(#f0be46), 당일 코랄(#e4572e), 기간 이내 블루(#2f6fdf)이고, 100일 이상 남으면 개월 수(예: 4M)로 줄여 표시합니다. 기간 안에 일정이 없으면 비워 둡니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "CSV·JSON 백업과 개인정보 보호는 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "설정은 법령·출처·백업 탭에 있습니다. CSV는 25열(프로필 12열 + 계산 12열 + 메모)을 UTF-8 BOM으로 내려받고 다시 가져와 이직일·신고일·연령·피보험기간·평균임금·재취업 정보를 갱신합니다. JSON 백업·복원은 수급 정보·실업인정 완료/메모·체크리스트·설정을 한 파일로 저장·복원합니다. 요청 권한은 storage 하나뿐이고 host 권한·tabs·콘텐츠 스크립트·쿠키·북마크·파일 접근이 없으며 외부 네트워크 요청은 0건입니다. 저장 키는 unemployment-benefit-dday-tracker-v1이며 주민등록번호·계좌번호·사업장명은 받지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "무료 계산기와 무엇이 다른가요? — 그리고 이 확장은 법률 자문인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "허브의 무료 「2026 실업급여(구직급여) 수급자격 & 모의계산기」는 퇴직 전 3개월 임금에서 1일 구직급여·소정급여일수·총 수급액·수급자격을 한 번에 모의계산하는 페이지이고, 이 크롬 확장은 수급기간 12개월·실업인정일·수급만료·조기재취업수당 청구일을 대시보드에서 계속 추적하고 툴바 배지로 알려 주며, 실업인정일 자동 생성·완료 체크·체크리스트 20항목·1차 출처 20행·CSV/JSON 백업까지 한 곳에서 챙기는 확장프로그램($5)입니다. 이 확장은 참고용 계산·기록 보조 도구이며 법률·노무·세무 자문이 아닙니다. 최종 수급 자격·일액·실업인정일은 고용센터·고용24의 결정이 우선합니다."
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+    .hero h1 { margin-bottom: 6px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 20px; }
+    .chips span { font-size: 13px; font-weight: 700; color: var(--text); background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 6px 13px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0 8px; }
+    .cta-row .small { font-size: 12.5px; color: var(--muted); }
+    .shot { margin: 0; }
+    .shot img { width: 100%; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 8px 24px rgba(16, 26, 60, .10); }
+    .shot.wide { margin: 18px 0 6px; }
+    .shot.wide img { max-width: 780px; }
+    .shot figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
+    .tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 700px) { .tool-grid { grid-template-columns: 1fr; } }
+    .tool-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px 17px; box-shadow: var(--shadow); }
+    .tool-card h3 { margin: 4px 0 8px; font-size: 16px; }
+    .tool-card p { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+    .tool-card .tagline { display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: .02em; color: #0a544d; background: #dff5f1; border-radius: 999px; padding: 3px 9px; }
+    .tool-card .meta { font-size: 12.5px; color: #7d879d; margin: 0; }
+    .steps { counter-reset: s; list-style: none; padding: 0; }
+    .steps li { counter-increment: s; position: relative; padding-left: 44px; margin-bottom: 14px; }
+    .steps li::before { content: counter(s); position: absolute; left: 0; top: -2px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: #e8edff; color: #1b2559; font-weight: 800; font-size: 13px; }
+    code.f { background: #f2f3f7; border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; font-size: 13px; }
+    table.calc { width: 100%; border-collapse: collapse; }
+    table.calc th, table.calc td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; font-size: 14px; vertical-align: top; }
+    table.calc th { color: var(--muted); font-size: 12.5px; }
+    table.calc td.num, table.calc th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .table-scroll { overflow-x: auto; }
+    .privacy-list { padding-left: 20px; }
+    .privacy-list li { font-size: 14.5px; }
+    .faq details { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 9px; }
+    .faq summary { cursor: pointer; font-weight: 800; font-size: 14.5px; }
+    .faq details p { margin: 9px 0 0; }
+    .rel { display: grid; gap: 10px; }
+    .rel a { display: block; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 13px 15px; }
+    .rel a strong { display: block; font-size: 14.8px; color: var(--primary); }
+    .rel a span { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+    pre.sample { background: #101a30; color: #dfe7ff; border-radius: 12px; padding: 14px 16px; font-size: 13px; overflow-x: auto; line-height: 1.55; }
+    main, p, li, td, th { word-break: keep-all; }
+    .ad-slot { margin: 18px 0; }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>희철리서치랩</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/unemployment-benefit-calculator/">실업급여 계산기</a>
+      <a href="/severance-pay-calculator/">퇴직금 계산기</a>
+      <a href="/annual-leave-pay-calculator/">연차수당 계산기</a>
+      <a href="/unemployment-benefit-dday-tracker-extension/" aria-current="page">실업급여 D-day 확장</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">Chrome 확장프로그램 · v1.0.0 · Manifest V3 · $5</span>
+    <h1>실업급여 수급기간·실업인정일·조기재취업수당을 D-day로 세고, 2026~2027 상·하한으로 계산합니다</h1>
+    <p class="lead">
+      이직일·실업 신고일·연령·피보험기간·1일 평균임금을 넣으면 <strong>수급기간 12개월(수급만료)</strong>, <strong>실업인정일(1차 신고일+14일, 2·3차 28일, 4차부터 담당자 지정)</strong>,
+      <strong>수급만료·조기재취업수당 청구일</strong>을 D-day로 세고, <strong>2026~2027년 1일 구직급여(상한 68,100·하한 66,048 / 2027 하한 68,480·상한 70,568원 개정 산식)</strong>와
+      <strong>소정급여일수 120~270일</strong>, <strong>조기재취업수당(잔여 일수의 1/2)</strong>을 계산합니다. 실업인정일은 1차부터 마지막 회차까지 자동으로 만들고 회차별 완료 체크·메모를 저장하며,
+      <strong>체크리스트 20항목</strong>, <strong>1차 출처 20행</strong>, <strong>툴바 배지</strong>, <strong>CSV 25열(UTF-8 BOM)</strong>, <strong>JSON 백업</strong>, <strong>한국어·영어</strong>까지 담았습니다.
+      요청 권한은 <strong>storage 하나</strong>, 네트워크 요청은 <strong>0건</strong>입니다.
+    </p>
+    <div class="chips">
+      <span>수급기간 12개월 · 실업인정일 · 수급만료 · 조기재취업수당 D-day · 툴바 배지(30·90·180일)</span>
+      <span>2026년 1일 66,048~68,100원 · 2027년 하한 68,480원 · 상한 70,568원(시행령 개정 산식)</span>
+      <span>소정급여일수 120~270일 (50세 이상·장애인 우대)</span>
+      <span>실업인정일 자동 생성 1차 14일 · 2·3차 28일 · 4차부터 28일(기본)</span>
+      <span>조기재취업수당 = 잔여 일수 × 1/2 · 청구일 재취업+12개월</span>
+      <span>체크리스트 20항목 · 1차 출처 20행 · 프리셋 6종</span>
+      <span>CSV 25열(UTF-8 BOM) · JSON 백업 · 한국어·영어 · 100% 로컬</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn" href="https://bunkerfree2.gumroad.com/l/unemployment-benefit-dday-tracker-extension" target="_blank" rel="noopener">Gumroad에서 내려받기 ($5)</a>
+      <a class="btn secondary" href="#install">설치 방법 보기</a>
+      <span class="small">ZIP 13파일 · 한국어/영어 UI · 설치 후 계정 로그인 없음 · 참고용 계산·기록 보조 도구</span>
+    </div>
+  </section>
+
+  <div class="note" role="note">
+    <strong>참고용 계산·기록 보조 도구이며 법률·노무·세무 자문이 아닙니다. 최종 수급 자격·일액·실업인정일은 고용센터·고용24의 결정이 우선합니다.</strong>
+    고용보험법 [시행 2026.11.27.] [법률 제21699호] 제40·45·46·48·49·50·64조, 같은 법 시행령 [시행 2026.9.18.] 제68·84·85·86조,
+    시행규칙 별표 2·제91조의2, 고용노동부고시 제2025-47호(2026년 최저임금 10,320원)·제2026-60호(2027년 최저임금 10,700원)·제2026-71호(조기재취업수당 지급제외 월 300만원, 2026.11.1. 시행),
+    「실업인정 및 재취업지원규정」 [시행 2026.9.1.] [고용노동부예규 제249호] 제12조②, 고용노동부 보도자료 2026.12.29.(시행령 개정 국무회의 의결 — 상한액 하한 연동 103%),
+    고용노동부 1350 상담(2026.9.16.·2026.1.28.·2026.3.10.), 고용24·법제처 찾기쉬운 생활법령정보를 2026-12-30 기준으로 확인해 반영했습니다.
+    2027년 상한액 70,568원은 개정 시행령 산식 기준값이며 관보 공포 후 최종 금액은 고용24에서 확인하세요.
+  </div>
+
+  <div class="ad-slot">광고 영역 (상단)</div>
+
+  <h2>화면 미리보기</h2>
+  <figure class="shot wide">
+    <img src="/unemployment-benefit-dday-tracker-extension/img/cover-1280x720.png" width="1280" height="720" loading="lazy" alt="표지 — 실업급여 수급기간·실업인정일·조기재취업수당 D-day 트래커, 잔여 202일·다음 실업인정 D-19·수급만료 D-335(예시)" />
+    <figcaption>표지 — 실업급여 수급기간·실업인정일·조기재취업수당 D-day 트래커 · 잔여 202일 · 잔여 수령액 13,756,200원 · 다음 실업인정 D-19 · 수급만료 D-335(예시) · 기준일 2026-12-30</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/unemployment-benefit-dday-tracker-extension/img/popup-dashboard.png" width="780" height="600" loading="lazy" alt="D-day 대시보드 — 요약 카드 4개와 내 수급 현황" />
+    <figcaption>① D-day 대시보드 — 잔여 소정급여일수·예상 잔여 수령액·다음 실업인정일 D-day·수급만료 D-day 요약, 지급 진행 막대와 통계 8칸.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/unemployment-benefit-dday-tracker-extension/img/popup-events.png" width="780" height="600" loading="lazy" alt="다가오는 일정 — 다음 실업인정 2차 D-19, 출석 D-75, 수급만료 D-335" />
+    <figcaption>① 다가오는 일정 — 다음 실업인정·다음 출석·수급기간 만료·조기재취업수당 청구일을 D-day 칩과 함께.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/unemployment-benefit-dday-tracker-extension/img/popup-calc-form.png" width="780" height="600" loading="lazy" alt="수급 계산기 입력 — 프리셋 6종, 이직·수급 정보, 임금·재취업" />
+    <figcaption>② 수급 계산기 입력 — 프리셋 6종, 이직일·실업 신고일·연령·피보험기간·1일 소정근로시간·수급자 유형·연장, 1일 평균임금·월평균 환산·재취업 정보.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/unemployment-benefit-dday-tracker-extension/img/popup-calc-result.png" width="780" height="600" loading="lazy" alt="계산 결과 — 68,100원/일(상한) · 270일 · 18,387,000원 · 조기재취업수당 8,546,550원" />
+    <figcaption>② 계산 결과 — 히어로(68,100원/일 · 상한 적용), 미니 카드 4개(소정급여일수·총 예상 수급액·조기재취업수당·수급기간 만료일), 계산 메모·주의.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/unemployment-benefit-dday-tracker-extension/img/popup-calc-breakdown.png" width="780" height="600" loading="lazy" alt="계산 내역 — 기초일액·최저기초일액·상한·60%·하한·소정급여일수·조기재취업수당" />
+    <figcaption>② 계산 내역 18행 — 기초일액, 최저기초일액, 상한, 60%, 최저구직급여일액, 소정급여일수, 총 예상 수급액, 수급기간, 재취업·조기재취업수당.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/unemployment-benefit-dday-tracker-extension/img/popup-calc-year.png" width="780" height="600" loading="lazy" alt="연도별 구직급여 상·하한 표 — 2024~2027" />
+    <figcaption>② 연도별 상·하한 표 — 2026년 66,048~68,100원 · 2027년 68,480~70,568원(개정 산식).</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/unemployment-benefit-dday-tracker-extension/img/popup-schedule.png" width="780" height="600" loading="lazy" alt="실업인정일 일정 — 1차 2026-12-21(완료) → 2차 2027-01-18(D-19), 출석·재취업활동 요건" />
+    <figcaption>③ 실업인정일 일정 — 차수별 인정일·D-day·대상기간·지급일수(누적)·출석 방법·재취업활동 요건·완료 체크·메모.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/unemployment-benefit-dday-tracker-extension/img/popup-schedule-rows.png" width="780" height="600" loading="lazy" alt="실업인정일 일정 아래 회차 — 4차 출석, 8차부터 주 1회 구직활동" />
+    <figcaption>③ 실업인정일 일정(아래 회차) — 4차 출석, 4차부터 4주 2회, 8차부터 주 1회 구직활동.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/unemployment-benefit-dday-tracker-extension/img/popup-checklist.png" width="780" height="600" loading="lazy" alt="체크리스트 20항목 — 9/20 45%" />
+    <figcaption>④ 체크리스트 20항목 — 신청·확인 6 · 인정·대기 4 · 실업인정 6 · 재취업·조기재취업수당 4.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/unemployment-benefit-dday-tracker-extension/img/popup-rules.png" width="780" height="600" loading="lazy" alt="연도별 상·하한 표와 소정급여일수 표 — 120~270일" />
+    <figcaption>⑤ 연도별 상·하한 표(2024~2027)와 소정급여일수 표(120~270일).</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/unemployment-benefit-dday-tracker-extension/img/popup-laws.png" width="780" height="600" loading="lazy" alt="1차 출처 대조표 20행 — 고용보험법·시행령·예규 제249호·고시·보도자료" />
+    <figcaption>⑤ 1차 출처 대조표 20행 — 법률·시행령·시행규칙·고시·예규·보도자료와 원문 링크.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/unemployment-benefit-dday-tracker-extension/img/popup-settings.png" width="780" height="600" loading="lazy" alt="툴바 배지 설정·CSV 25열(UTF-8 BOM)·JSON 백업" />
+    <figcaption>⑤ 설정·백업 — 배지 기간(30·90·180일), CSV 25열, JSON 백업·복원, 메모, 전체 지우기.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/unemployment-benefit-dday-tracker-extension/img/popup-en.png" width="780" height="600" loading="lazy" alt="한국어·영어 전환 — English dashboard" />
+    <figcaption>한국어·English — 버튼 하나로 화면·표·CSV 헤더까지 영어로 바뀌고 선택 언어가 저장됩니다.</figcaption>
+  </figure>
+  <figure class="shot wide">
+    <img src="/unemployment-benefit-dday-tracker-extension/img/inside-1280x720.png" width="1280" height="720" loading="lazy" alt="한눈에 보기 — D-day 대시보드와 체크리스트 20항목" />
+    <figcaption>한눈에 보기 — D-day 대시보드와 체크리스트 20항목.</figcaption>
+  </figure>
+  <h2>왜 만들었나 — 실업급여는 날짜가 전부인데, 그 날짜를 아무도 세어 주지 않습니다</h2>
+  <p>실업급여(구직급여)는 이직일 다음 날부터 12개월 안에 소정급여일수(120~270일)를 다 받아야 하고, 받으려면 실업인정일마다 고용24에서 재취업활동을 신고하거나 고용센터에 출석해야 합니다. 1차 실업인정일은 실업신고일+14일, 2·3차는 28일 뒤, 4차부터는 담당자가 지정한 7~28일 범위의 날이고, 일반 수급자는 4차부터 4주 2회(구직활동 1회 이상), 8차부터 주 1회 구직활동을 해야 합니다. 한 날짜를 놓치면 그 대상기간 전부가 실업인정되지 않을 수 있고, 재취업이 소정급여일수의 1/2 이상 남은 시점이면 조기재취업수당(남은 일수의 1/2)을 받을 수 있습니다.</p>
+  <p>이 확장은 이 날짜들을 한 곳에서 셉니다. <strong>대시보드</strong>에서 잔여 소정급여일수·예상 잔여 수령액·다음 실업인정일·수급만료 D-day를 보고, <strong>실업인정일 일정</strong> 탭에서 회차별 인정일·대상기간·지급일수·출석 방법·재취업활동 요건을 확인하며 완료 체크와 메모를 남깁니다. 무료 웹도구 <a href="/unemployment-benefit-calculator/">「2026 실업급여(구직급여) 수급자격 &amp; 모의계산기」</a>와 같은 계산 기준(고용보험법·시행령·고시)을 쓰며, 2026·2027년 상·하한과 조기재취업수당 기준(월 300만원)까지 맞췄습니다.</p>
+
+  <h2>무엇을 할 수 있나</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>탭</th><th>내용</th></tr></thead>
+    <tbody>
+
+      <tr><td><strong>① D-day 대시보드</strong></td><td>잔여 소정급여일수·예상 잔여 수령액·다음 실업인정일 D-day·수급만료(12개월) D-day 요약 카드 4개, 임박 배지(7·14·30일 이내 건수), 내 수급 현황(지급 진행 막대·통계 8칸), 다가오는 일정 표(다음 실업인정·다음 출석·수급만료·조기재취업수당 청구일), 예시 데이터</td></tr>
+      <tr><td><strong>② 수급 계산기</strong></td><td>이직일·실업 신고일·연령·장애 여부·피보험기간·1일 소정근로시간·수급자 유형·수급기간 연장, 1일 평균임금(기초일액)과 월평균임금 환산 버튼, 재취업일·재취업 월임금. 프리셋 6종, 결과 히어로(일액·하한/상한/60% 태그), 미니 카드 4개, 계산 메모·주의, 계산 내역 18행, 연도별 상·하한 표, 「이 계산을 내 대시보드에 적용」</td></tr>
+      <tr><td><strong>③ 실업인정일 일정</strong></td><td>실업 신고일·수급자 유형으로 1차(신고일+14일)부터 소정급여일수가 끝나는 회차까지 자동 생성 — 회차별 인정일·D-day·대상기간·지급일수(누적)·출석 방법·재취업활동 요건·완료 체크·메모, 진행 막대</td></tr>
+      <tr><td><strong>④ 체크리스트</strong></td><td>수급자격 신청·확인 6 · 수급자격 인정·대기기간 4 · 실업인정·재취업활동 6 · 재취업·조기재취업수당 4 = 20항목(체크 날짜 저장·진행률·초기화)</td></tr>
+      <tr><td><strong>⑤ 법령·출처·백업</strong></td><td>연도별 상·하한 표(2024~2027), 소정급여일수 표, 1차 출처 대조표 20행(원문 링크), 꼭 알아둘 점 10, 툴바 배지 기간 30·90·180일, CSV 25열(UTF-8 BOM) 내보내기·가져오기, JSON 백업·복원, 메모, 2단계 전체 지우기, 한국어/English</td></tr>
+      <tr><td><strong>툴바 배지</strong></td><td>다음 실업인정일·수급기간 만료일·조기재취업수당 청구일 중 기간 안에서 가장 가까운 일정을 D-일수(100일 이상은 개월 수)로 표시, 30·90·180일 창 설정</td></tr>
+      <tr><td><strong>보안·개인정보</strong></td><td>Manifest V3, permissions: [&quot;storage&quot;] 하나, host 권한·콘텐츠 스크립트 없음, 외부 네트워크 요청 0건, 100% chrome.storage.local 저장</td></tr>
+      <tr><td><strong>언어·백업</strong></td><td>한국어·영어 화면 전환(제목·표·CSV 헤더까지), CSV 25열(UTF-8 BOM) 왕복, JSON 백업·복원</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h2>프리셋 6종 — 기준일 2026-12-30 계산 결과</h2>
+  <p>계산기 탭의 프리셋 버튼을 누르면 아래 입력이 한 번에 채워지고, 결과는 확장·검증 로그(<code class="f">test-log.txt</code>)와 같은 값입니다.</p>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>프리셋</th><th class="num">1일 구직급여</th><th class="num">소정급여일수</th><th class="num">총 예상 수급액</th><th>수급기간 만료</th><th class="num">일정 회차</th><th class="num">조기재취업수당</th></tr></thead>
+    <tbody>
+
+      <tr><td><strong>1. 40세 · 8년 · 1일 115,000원 · 2026-11-30 이직</strong></td><td class="num">68,100원 (상한)</td><td class="num">210일</td><td class="num">14,301,000원</td><td>2027-11-30</td><td class="num">9회</td><td class="num">—</td></tr>
+      <tr><td><strong>2. 52세 · 3년 5개월 · 1일 78,000원 · 2026-12-01 이직</strong></td><td class="num">66,048원 (하한)</td><td class="num">210일</td><td class="num">13,870,080원</td><td>2027-12-01</td><td class="num">9회</td><td class="num">—</td></tr>
+      <tr><td><strong>3. 58세 · 11년 · 1일 120,000원 · 2026-12-15 이직 · 재취업 2027-01-11</strong></td><td class="num">68,100원 (상한)</td><td class="num">270일</td><td class="num">18,387,000원</td><td>2027-12-15</td><td class="num">11회</td><td class="num">8,546,550원 · 청구 2028-01-11</td></tr>
+      <tr><td><strong>4. 34세 · 2년 2개월 · 1일 95,000원 · 2026-12-20 이직</strong></td><td class="num">66,048원 (하한)</td><td class="num">150일</td><td class="num">9,907,200원</td><td>2027-12-20</td><td class="num">7회</td><td class="num">—</td></tr>
+      <tr><td><strong>5. 45세 · 장애 · 6년 · 1일 105,000원 · 2027-01-04 이직(2027 기준)</strong></td><td class="num">68,480원 (하한)</td><td class="num">240일</td><td class="num">16,435,200원</td><td>2028-01-04</td><td class="num">10회</td><td class="num">—</td></tr>
+      <tr><td><strong>6. 49세 · 14년 · 1일 130,000원 · 2027-01-05 이직 · 반복수급자</strong></td><td class="num">70,568원 (상한)</td><td class="num">240일</td><td class="num">16,936,320원</td><td>2028-01-05</td><td class="num">11회</td><td class="num">—</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h2>연도별 구직급여 상·하한 — 이직일 기준 · 1일 8시간</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>이직 연도</th><th class="num">최저임금(시급)</th><th class="num">1일 하한(8h)</th><th class="num">기초일액 상한</th><th class="num">1일 상한</th><th>상태·근거</th></tr></thead>
+    <tbody>
+
+      <tr><td><strong>2024</strong></td><td class="num">9,860원</td><td class="num">63,104원</td><td class="num">110,000원</td><td class="num">66,000원</td><td>확정 — 기초일액 상한 110,000원(2025.12.31. 이전 이직자)</td></tr>
+      <tr><td><strong>2025</strong></td><td class="num">10,030원</td><td class="num">64,192원</td><td class="num">110,000원</td><td class="num">66,000원</td><td>확정 — 기초일액 상한 110,000원(2025.12.31. 이전 이직자)</td></tr>
+      <tr><td><strong>2026</strong></td><td class="num">10,320원</td><td class="num">66,048원</td><td class="num">113,500원</td><td class="num">68,100원</td><td>확정 — 기초일액 상한 113,500원(시행령 제68조①, 2026.1.1. 이후 이직자)</td></tr>
+      <tr><td><strong>2027</strong></td><td class="num">10,700원</td><td class="num">68,480원</td><td class="num">117,614원</td><td class="num">70,568원</td><td>시행령 개정 의결(2026.12.29.) · 공포 확인 필요 — 상한액 = 하한액의 103% 연동(시행령 개정 국무회의 의결 2026.12.29.·시행 2027.1.1.) — 산식상 70,568원, 관보 공포 확인 필요</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>상·하한액과 최저임금은 신청일이 아니라 이직일(마지막 근무일) 기준입니다. 2026년 12월 31일 이직과 2027년 1월 1일 이직은 하루 차이로 8시간 하한이 66,048원 vs 68,480원으로 갈립니다. 2027년 상한액 70,568원은 2026.12.29. 국무회의에서 의결된 시행령 개정(상한액 = 하한액의 103% 연동, 2027.1.1. 시행)의 산식(최저임금 × 8시간 × 1.374 × 60%)으로 계산한 값이고, 하한액의 103%(68,480원 × 103% = 70,534원)와는 반올림 위치 차이가 있습니다. 1일 소정근로시간이 8시간 미만이면 하한액은 시간에 비례합니다.</p>
+
+  <h2>소정급여일수 표 — 고용보험법 제50조·별표 1 (120~270일)</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>이직일 현재 연령</th><th class="num">1년 미만</th><th class="num">1년 이상 3년 미만</th><th class="num">3년 이상 5년 미만</th><th class="num">5년 이상 10년 미만</th><th class="num">10년 이상</th></tr></thead>
+    <tbody>
+
+      <tr><td><strong>50세 미만</strong></td><td class="num">120일</td><td class="num">150일</td><td class="num">180일</td><td class="num">210일</td><td class="num">240일</td></tr>
+      <tr><td><strong>50세 이상 및 장애인</strong></td><td class="num">120일</td><td class="num">180일</td><td class="num">210일</td><td class="num">240일</td><td class="num">270일</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>실업인정일 주기와 차수별 의무 — 실업인정 및 재취업지원규정 제12조② (2026.9.1. 시행)</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>수급자 유형</th><th>실업인정일 주기</th><th>출석 회차</th><th>재취업활동</th></tr></thead>
+    <tbody>
+
+      <tr><td><strong>일반 수급자</strong></td><td>1차 14일 · 2·3차 28일 · 4차부터 28일(담당자 7~28일)</td><td>1차·4차·8차(소정급여일수 210일 이상) — 2·3차 온라인 가능</td><td>2·3차 4주 1회, 4차부터 4주 2회(구직활동 1회 이상), 8차부터 주 1회</td></tr>
+      <tr><td><strong>반복수급자(5년 내 3회 이상)</strong></td><td>1차 14일 · 2·3차 14일 · 4차부터 28일</td><td>전 회차 출석</td><td>2차 IAP 제출, 3차 구직활동 1회, 4차부터 4주 2회, 8차부터 주 1회</td></tr>
+      <tr><td><strong>60세 이상·장애인</strong></td><td>1차 14일 · 2·3차 28일 · 4차부터 28일</td><td>4차 출석(1차는 온라인 교육 가능)</td><td>4주 1회(구직·구직외 선택)</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>1차 실업인정일은 실업신고일부터 14일이 되는 날(신청일+14일, 15일째)이고, 대기기간 7일을 뺀 8일분이 첫 지급입니다. 4차 이후 인정일은 관할 고용센터 담당자가 7~28일 범위에서 지정하며, 이 확장은 기본 28일로 표시합니다. 실업인정은 당일 17시까지 고용24 인터넷 신청(본인 인증) 또는 고용센터 출석입니다.</p>
+
+  <h2>1차 출처 대조표 20행 (2026-12-30 확인)</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>구분</th><th>출처</th><th>핵심 내용</th></tr></thead>
+    <tbody>
+
+      <tr><td>법률</td><td><strong>고용보험법 [시행 2026.11.27.] [법률 제21699호] 제40조 (구직급여의 수급 요건)</strong><br /><a href="https://www.law.go.kr/법령/고용보험법" target="_blank" rel="noopener">https://www.law.go.kr/법령/고용보험법</a></td><td>이직 전 18개월 피보험단위기간 180일 이상, 근로의사·능력에도 취업 못 한 상태, 수급자격 제한사유 아님, 적극적 재취업활동</td></tr>
+      <tr><td>법률</td><td><strong>고용보험법 제45조 (급여의 기초가 되는 임금일액)</strong><br /><a href="https://www.law.go.kr/법령/고용보험법" target="_blank" rel="noopener">https://www.law.go.kr/법령/고용보험법</a></td><td>이직 전 3개월 평균임금(통상임금보다 적으면 통상임금) → 최저기초일액(최저임금 × 1일 소정근로시간) → 시행령 상한. 2028.1.1.부터 이직 전 1년 월 보수 기준으로 변경(법률 제21473호, 2027년 이직자까지 종전 규정)</td></tr>
+      <tr><td>법률</td><td><strong>고용보험법 제46조 (구직급여일액)</strong><br /><a href="https://www.law.go.kr/법령/고용보험법" target="_blank" rel="noopener">https://www.law.go.kr/법령/고용보험법</a></td><td>기초일액 × 60%. 최저구직급여일액 = 최저기초일액 × 80%. 60% 금액이 최저구직급여일액보다 낮으면 최저구직급여일액을 지급(②)</td></tr>
+      <tr><td>법률</td><td><strong>고용보험법 제48조 (수급기간 및 수급일수)</strong><br /><a href="https://www.law.go.kr/법령/고용보험법" target="_blank" rel="noopener">https://www.law.go.kr/법령/고용보험법</a></td><td>이직일 다음 날부터 12개월 내에 소정급여일수 한도로 지급. 임신·출산·육아 등 취업할 수 없는 기간을 신고하면 가산(최대 4년)</td></tr>
+      <tr><td>법률</td><td><strong>고용보험법 제49조 (대기기간)</strong><br /><a href="https://www.law.go.kr/법령/고용보험법" target="_blank" rel="noopener">https://www.law.go.kr/법령/고용보험법</a></td><td>실업의 신고일부터 계산하여 7일간 대기기간(건설일용근로자 예외). 제2항 사유(재취업 후 짧은 재이직 등)는 4주 범위 대기</td></tr>
+      <tr><td>법률</td><td><strong>고용보험법 제50조·별표 1 (소정급여일수)</strong><br /><a href="https://www.law.go.kr/법령/고용보험법" target="_blank" rel="noopener">https://www.law.go.kr/법령/고용보험법</a></td><td>피보험기간(1년 미만 / 1~3년 / 3~5년 / 5~10년 / 10년 이상) × 이직 당시 연령(50세 미만 120~240일, 50세 이상 및 장애인 120~270일)</td></tr>
+      <tr><td>법률</td><td><strong>고용보험법 제64조 (조기재취업수당)</strong><br /><a href="https://www.law.go.kr/법령/고용보험법" target="_blank" rel="noopener">https://www.law.go.kr/법령/고용보험법</a></td><td>안정된 직업에 재취직하거나 스스로 영리를 목적으로 사업을 영위하면 대통령령 기준에 따라 지급. 재취업일 전 2년 내 받은 사실이 있으면 지급하지 않음(②)</td></tr>
+      <tr><td>시행령</td><td><strong>고용보험법 시행령 제68조① (급여기초 임금일액의 상한액) — 대통령령 제35934호(2025.12.23. 개정)</strong><br /><a href="https://www.law.go.kr/법령/고용보험법시행령" target="_blank" rel="noopener">https://www.law.go.kr/법령/고용보험법시행령</a></td><td>2026.1.1. 이후 이직자 113,500원 → 1일 상한 68,100원. 2026.12.29. 국무회의 개정 의결: 상한액을 하한액의 103%에 연동(최저임금 × 8시간 × 1.374, 2027.1.1. 시행) → 8시간 기준 산식상 70,568원</td></tr>
+      <tr><td>시행령</td><td><strong>고용보험법 시행령 제84조 (조기재취업 수당의 지급기준)</strong><br /><a href="https://www.law.go.kr/법령/고용보험법시행령" target="_blank" rel="noopener">https://www.law.go.kr/법령/고용보험법시행령</a></td><td>실업 신고일부터 14일 지난 후, 재취업한 날의 전날 기준 소정급여일수 1/2 이상 남기고 재취업 + 12개월 이상 계속 고용(이직일 당시 65세 이상·65세 전부터 피보험자격 유지자는 6개월 인정) 또는 12개월 이상 사업 영위. 재고용·실업신고 전 채용약속·공무원·월 300만원 이상·외국인근로자 등 제외</td></tr>
+      <tr><td>시행령</td><td><strong>고용보험법 시행령 제85조 (조기재취업 수당의 금액)</strong><br /><a href="https://www.law.go.kr/법령/고용보험법시행령" target="_blank" rel="noopener">https://www.law.go.kr/법령/고용보험법시행령</a></td><td>구직급여일액 × 미지급일수 × 1/2</td></tr>
+      <tr><td>시행령</td><td><strong>고용보험법 시행령 제86조 (조기재취업 수당의 청구)</strong><br /><a href="https://www.law.go.kr/법령/고용보험법시행령" target="_blank" rel="noopener">https://www.law.go.kr/법령/고용보험법시행령</a></td><td>원칙적으로 재취직·사업 시작일부터 12개월이 지난 후 청구서 제출(65세 이상은 재취직일부터). 2027.1.1. 이후 수급자격 신청자부터 청구권 발생일로부터 12개월 내 신청 근거 신설(2026.12.29. 시행령 개정)</td></tr>
+      <tr><td>시행규칙</td><td><strong>고용보험법 시행규칙 별표 2·제91조의2</strong><br /><a href="https://www.law.go.kr/법령/고용보험법시행규칙" target="_blank" rel="noopener">https://www.law.go.kr/법령/고용보험법시행규칙</a></td><td>정당한 이직사유(권고사직·계약만료·임금체불·직장 내 괴롭힘 등), 1일 소정근로시간 산정(주 단위 (주 소정근로시간+유급휴일) ÷ 48 × 8, 소수점 올림)</td></tr>
+      <tr><td>고시</td><td><strong>고용노동부고시 제2025-47호 — 2026년 적용 최저임금</strong><br /><a href="https://www.minimumwage.go.kr" target="_blank" rel="noopener">https://www.minimumwage.go.kr</a></td><td>시간급 10,320원(월 환산 2,156,880원) → 8시간 하한 66,048원</td></tr>
+      <tr><td>고시</td><td><strong>고용노동부고시 제2026-60호 — 2027년 적용 최저임금(2026.8.5.)</strong><br /><a href="https://www.moel.go.kr/news/cardinfo/view.do?bbs_seq=20260800283" target="_blank" rel="noopener">https://www.moel.go.kr/news/cardinfo/view.do?bbs_seq=20260800283</a></td><td>시간급 10,700원(월 환산 2,236,300원, 3.7% 인상) → 8시간 하한 68,480원</td></tr>
+      <tr><td>고시</td><td><strong>고용노동부고시 제2026-71호 — 조기재취업 수당 지급제외 대상 임금액(2026.11.1. 시행)</strong><br /><a href="https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000287094" target="_blank" rel="noopener">https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000287094</a></td><td>월 3,000,000원(2026.11.1. 이후 수급자격 인정 신청자부터, 그 전은 월 5,740,000원) 이상이면 조기재취업수당 미지급</td></tr>
+      <tr><td>예규</td><td><strong>실업인정 및 재취업지원규정 [시행 2026.9.1.] [고용노동부예규 제249호] 제12조②</strong><br /><a href="https://www.law.go.kr/행정규칙/실업인정및재취업지원규정" target="_blank" rel="noopener">https://www.law.go.kr/행정규칙/실업인정및재취업지원규정</a></td><td>1차 실업인정일 = 실업신고일부터 14일이 되는 날(15일째), 2·3차 = 직전 실업인정일 다음 날부터 28일, 4차 이후 = 직전 인정일 다음 날부터 7~28일 범위에서 담당자 지정</td></tr>
+      <tr><td>보도자료</td><td><strong>고용노동부 보도자료 2026.12.29. — 「고용보험법 시행령」 등 국무회의 심의·의결</strong><br /><a href="https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20490" target="_blank" rel="noopener">https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20490</a></td><td>구직급여 상한액을 하한액의 103%에 연동(2027.1.1. 시행), 실업급여 보험료율 1.8%→2.0%(노사 각 1.0%), 고용보험 가입기준 월 보수 80만원 이상</td></tr>
+      <tr><td>상담</td><td><strong>고용노동부 1350 상담(2026.9.16.·2026.1.28.·2026.3.10.)</strong><br /><a href="https://1350.moel.go.kr" target="_blank" rel="noopener">https://1350.moel.go.kr</a></td><td>2026.1.1. 이후 이직자 상한 68,100원(기초일액 113,500원), 1일 소정근로시간별 하한(8h 66,048 · 7h 57,792 · 4h 33,024). 1차 실업인정일은 신청일+14일(15일째) — 대기기간 7일을 제외한 8일분 첫 지급</td></tr>
+      <tr><td>안내</td><td><strong>고용24 — 실업급여 제도 안내 · 실업인정 인터넷 신청</strong><br /><a href="https://www.work24.go.kr" target="_blank" rel="noopener">https://www.work24.go.kr</a></td><td>실업인정일 당일 00:00~17:00 온라인 신청(본인 인증). 일반 2·3차 4주 1회, 4차부터 4주 2회(구직활동 1회 이상), 8차부터 주 1회. 반복수급자(5년 3회 이상) 2·3차 2주 주기·전 회차 출석, 60세 이상·장애인은 4주 1회</td></tr>
+      <tr><td>안내</td><td><strong>법제처 찾기쉬운 생활법령정보 — 실업급여(2026.11.30. 기준)</strong><br /><a href="https://www.easylaw.go.kr/CSP/CsmInfoRetrieve.laf?ccfNo=3&amp;cciNo=1&amp;cnpClsNo=1&amp;csmSeq=722" target="_blank" rel="noopener">https://www.easylaw.go.kr/CSP/CsmInfoRetrieve.laf?ccfNo=3&amp;cciNo=1&amp;cnpClsNo=1&amp;csmSeq=722</a></td><td>수급 요건·실업의 인정·구직급여 수급일수·조기재취업수당 신청 절차 종합 안내</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h2>체크리스트 20항목</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>구분</th><th>항목</th></tr></thead>
+    <tbody>
+
+      <tr><td>① 수급자격 신청·확인</td><td>이직일(마지막 근무일)과 실업 신고일을 확인해 기록했다</td></tr>
+      <tr><td>① 수급자격 신청·확인</td><td>사업주에게 이직확인서 제출을 요청했다(고용24에서 확인)</td></tr>
+      <tr><td>① 수급자격 신청·확인</td><td>이직 전 18개월 동안 피보험단위기간이 180일 이상이다</td></tr>
+      <tr><td>① 수급자격 신청·확인</td><td>비자발적 이직(권고사직·계약만료·정리해고·임금체불 등)에 해당한다</td></tr>
+      <tr><td>① 수급자격 신청·확인</td><td>고용24에서 구직신청을 하고 수급자격 인정신청서를 접수했다</td></tr>
+      <tr><td>① 수급자격 신청·확인</td><td>신분증을 지참해 거주지 관할 고용센터를 방문했다(집체교육 포함)</td></tr>
+      <tr><td>② 수급자격 인정·대기기간</td><td>실업 신고일부터 7일간 대기기간이 있다는 안내를 확인했다</td></tr>
+      <tr><td>② 수급자격 인정·대기기간</td><td>수급자격증·1차 실업인정일(신고일+14일)을 확인했다</td></tr>
+      <tr><td>② 수급자격 인정·대기기간</td><td>1차 집체교육(또는 온라인 교육)을 수강했다</td></tr>
+      <tr><td>② 수급자격 인정·대기기간</td><td>내 수급자 유형(일반·반복수급자·60세 이상·장애인)과 인정 주기를 확인했다</td></tr>
+      <tr><td>③ 실업인정·재취업활동</td><td>실업인정일 당일 17시 전에 고용24 인터넷 신청 또는 고용센터 출석을 마쳤다</td></tr>
+      <tr><td>③ 실업인정·재취업활동</td><td>차수별 재취업활동 횟수(4차부터 4주 2회·구직활동 1회 이상)를 채웠다</td></tr>
+      <tr><td>③ 실업인정·재취업활동</td><td>입사지원·면접 증빙(회사명·날짜·방법)을 활동한 날 바로 보관했다</td></tr>
+      <tr><td>③ 실업인정·재취업활동</td><td>구직외활동 한도(취업특강 2회·직업심리검사 1회·심리안정 1회)를 지켰다</td></tr>
+      <tr><td>③ 실업인정·재취업활동</td><td>아르바이트·단기소득 등 일한 날과 소득을 실업인정 신청 때 신고했다</td></tr>
+      <tr><td>③ 실업인정·재취업활동</td><td>실업인정일 변경 사유(면접·시험·결혼·경조사 등)와 기한을 확인했다</td></tr>
+      <tr><td>④ 재취업·조기재취업수당</td><td>재취업이 소정급여일수 1/2 이상 남은 시점(신고일+14일 이후)인지 확인했다</td></tr>
+      <tr><td>④ 재취업·조기재취업수당</td><td>재취업 월평균 임금이 300만원 미만이다(2026.11.1. 이후 신청자 기준)</td></tr>
+      <tr><td>④ 재취업·조기재취업수당</td><td>재취업 후 12개월 이상 계속 고용(또는 사업 영위) 중이다(65세 이상은 6개월 인정 가능)</td></tr>
+      <tr><td>④ 재취업·조기재취업수당</td><td>조기재취업수당 청구서에 재직증명서·임금명세서를 첨부해 청구일(재취업+12개월)에 신청했다</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h2>D-day 배지 기준 — 30 · 90 · 180일 설정</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>표시</th><th>색</th><th>색상 코드</th><th>의미</th></tr></thead>
+    <tbody>
+
+      <tr><td><strong>D-30 ~ D-8</strong></td><td>오렌지</td><td>#e98a3c</td><td>일정까지 8~30일 남음</td></tr>
+      <tr><td><strong>D-7 ~ D-1</strong></td><td>앰버</td><td>#f0be46</td><td>일정까지 7일 이내</td></tr>
+      <tr><td><strong>당일(D0)</strong></td><td>코랄</td><td>#e4572e</td><td>오늘이 실업인정일 등</td></tr>
+      <tr><td><strong>기간 이내(31~180일)</strong></td><td>블루</td><td>#2f6fdf</td><td>100일 이상은 개월 수(예: 4M)로 표시</td></tr>
+      <tr><td><strong>창 밖·초과·진행 전</strong></td><td>없음</td><td>—</td><td>배지 비움 (툴바 설명에만 표시)</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h2>예시 숫자 (검증된 값, 가상의 샘플)</h2>
+  <div class="table-scroll">
+  <table class="calc">
+    <thead><tr><th>프로필(가상)</th><th>1일 구직급여 · 소정급여일수</th><th>총액 · 만료 · 일정 · 조기재취업수당</th></tr></thead>
+    <tbody>
+
+      <tr><td><strong>40세 · 8년 · 1일 115,000원 · 2026-11-30 이직</strong></td><td>68,100원 (상한) · 소정급여일수 210일</td><td>총 14,301,000원 · 만료 2027-11-30 · 일정 9회(1차 2026-12-21, 2차 2027-01-18)</td></tr>
+      <tr><td><strong>52세 · 3년 5개월 · 1일 78,000원 · 2026-12-01 이직</strong></td><td>66,048원 (하한) · 210일</td><td>총 13,870,080원 · 만료 2027-12-01</td></tr>
+      <tr><td><strong>58세 · 11년 · 1일 120,000원 · 2026-12-15 이직 · 재취업 2027-01-11</strong></td><td>68,100원 (상한) · 270일</td><td>총 18,387,000원 · 만료 2027-12-15 · 조기재취업수당 8,546,550원 (잔여 251일, 청구 2028-01-11)</td></tr>
+      <tr><td><strong>34세 · 2년 2개월 · 1일 95,000원 · 2026-12-20 이직</strong></td><td>66,048원 (하한) · 150일</td><td>총 9,907,200원 · 만료 2027-12-20 · 일정 7회</td></tr>
+      <tr><td><strong>45세 · 장애 · 6년 · 1일 105,000원 · 2027-01-04 이직(2027 기준)</strong></td><td>68,480원 (2027 하한) · 240일</td><td>총 16,435,200원 · 만료 2028-01-04</td></tr>
+      <tr><td><strong>49세 · 14년 · 1일 130,000원 · 2027-01-05 이직 · 반복수급자</strong></td><td>70,568원 (2027 상한) · 240일</td><td>총 16,936,320원 · 만료 2028-01-05 · 2차 2027-02-09·3차 2027-02-23 (2주 간격)</td></tr>
+      <tr><td><strong>예시 데이터 (① + 1차 완료 체크)</strong></td><td>잔여 202일 · 예상 잔여 수령액 13,756,200원</td><td>다음 실업인정 2차 2027-01-18 (D-19) · 수급만료 2027-11-30 (D-335) · 완료 1/9회</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h2 id="install">설치 방법 (2분)</h2>
+  <ol class="steps">
+    <li>Gumroad에서 ZIP을 내려받아 압축을 풉니다. unemployment-benefit-dday-tracker/ 폴더가 나옵니다.</li>
+    <li>크롬(엣지·브레이브·웨일 포함) 주소창에 chrome://extensions 를 입력하고 오른쪽 위 개발자 모드를 켭니다.</li>
+    <li>압축해제된 확장 프로그램을 로드 → manifest.json이 있는 unemployment-benefit-dday-tracker 폴더를 선택합니다.</li>
+    <li>툴바 퍼즐 아이콘에서 압정을 눌러 고정한 뒤 클릭 → [예시 데이터]로 가상 샘플을 불러와 화면을 확인합니다.</li>
+    <li>내 수급 정보는 [수급 정보 입력·수정]에서 넣습니다. 실업 신고일을 넣으면 실업인정일이 자동으로 만들어집니다.</li>
+  </ol>
+  <h2>개인정보·보안</h2>
+  <ul class="privacy-list">
+    <li>권한은 storage 하나뿐입니다. host 권한·tabs·콘텐츠 스크립트·쿠키·북마크·파일 접근이 없습니다.</li>
+    <li>외부 네트워크 요청 0건 — 계정·서버·광고·분석·원격 설정이 없습니다.</li>
+    <li>이직일·신고일·연령·피보험기간·평균임금·재취업 정보·체크 기록·메모만 이 브라우저의 chrome.storage.local(키 unemployment-benefit-dday-tracker-v1)에 저장됩니다.</li>
+    <li>주민등록번호·계좌번호·사업장 실명·급여명세서는 요청하거나 저장하지 않습니다.</li>
+    <li>CSV·JSON 파일은 브라우저 안에서 만들어져 다운로드 폴더에 저장될 뿐 어디로도 업로드되지 않습니다.</li>
+    <li>법령·출처·백업 탭의 '전체 지우기'(두 번 누름) 또는 확장 삭제로 저장된 데이터가 모두 사라집니다.</li>
+  </ul>
+  <h2>자주 묻는 질문</h2>
+  <div class="faq">
+    <details><summary>이 확장은 무엇을 해 주나요?</summary><p>실업급여(구직급여)를 받는 동안 ① 수급기간 12개월(수급만료)이 끝나는 날, ② 실업인정일(1차 신고일+14일, 2·3차 28일, 4차부터 담당자 지정), ③ 수급자격증·고용24에 적힌 다음 실업인정일과 출석 회차, ④ 조기재취업수당 청구일(재취업+12개월)을 D-day로 세고, 2026~2027년 1일 구직급여(상한·하한)·소정급여일수(120~270일)·총 예상 수급액·조기재취업수당(잔여 일수의 1/2)을 계산합니다. 실업인정일은 실업 신고일과 수급자 유형으로 1차부터 마지막 회차까지 자동 생성되고, 회차별 완료 체크·메모를 저장합니다. 체크리스트 20항목, 1차 출처 20행, 툴바 배지, CSV 25열, JSON 백업, 한국어·영어를 담았습니다.</p></details>
+    <details><summary>기초일액(평균임금)과 1일 소정근로시간은 어떻게 구하나요?</summary><p>기초일액은 이직 전 3개월 동안 지급된 임금총액(급여·상여금·연차수당 등)을 그 기간의 총일수로 나눈 1일 평균임금입니다(고용보험법 제45조①). 통상임금보다 적으면 통상임금을 기초일액으로 하고(②), 산정이 곤란하거나 기준보수로 보험료를 낸 경우에는 기준보수를 씁니다(③). 1일 소정근로시간은 최종 이직 사업 기준으로 시행규칙 제91조의2에 따라 일 단위는 해당 시간, 주 단위는 (주 소정근로시간+유급휴일) ÷ 48 × 8, 월 단위는 ÷ 209 × 8로 환산하며 소수점은 올립니다. 예를 들어 주 20시간+유급휴일 4시간이면 (20+4)÷48×8 = 4시간입니다. 확장은 1일 평균임금을 직접 넣거나, 월평균임금만 알 때 「월평균 × 3 ÷ 92」로 환산하는 버튼을 제공합니다.</p></details>
+    <details><summary>구직급여일액(1일 실업급여)은 어떻게 계산하나요?</summary><p>이직 전 3개월 평균임금으로 구한 기초일액의 60%입니다(고용보험법 제46조①1호). 다만 기초일액이 최저기초일액(이직 당시 최저임금 × 1일 소정근로시간)보다 낮으면 최저기초일액을 기초일액으로 보고, 그 80%를 최저구직급여일액(하한)으로 지급합니다(제45조④·제46조①2호·②). 기초일액이 시행령 상한을 넘으면 상한을 적용합니다(제45조⑤). 확장은 이 순서를 그대로 계산해 1일 구직급여일액과 하한/상한/60% 적용 여부를 보여 줍니다.</p></details>
+    <details><summary>2026년과 2027년 상한·하한액은 얼마인가요?</summary><p>이직일 기준입니다. 2026년 이직자: 최저임금 10,320원(고시 제2025-47호), 기초일액 상한 113,500원(시행령 제68조①, 대통령령 제35934호) → 1일 상한 68,100원, 8시간 하한 66,048원. 2027년 이직자: 최저임금 10,700원(고시 제2026-60호) → 8시간 하한 68,480원이고, 상한액은 2026.12.29. 국무회의에서 의결된 시행령 개정(상한액을 하한액의 103%에 연동, 2027.1.1. 시행)의 산식(최저임금 × 8시간 × 1.374 × 60%)으로 계산한 70,568원입니다. 1일 소정근로시간이 8시간 미만이면 하한액은 시간에 비례합니다(7시간 57,792원·4시간 33,024원 등).</p></details>
+    <details><summary>2027년 상한액 70,568원은 확정된 금액인가요?</summary><p>2026.12.29. 국무회의에서 고용보험법 시행령 개정안이 의결됐고(시행 2027.1.1.), 개정안 산식에 2027년 최저임금 10,700원을 넣으면 기초일액 상한 117,614.4원 × 60% = 70,568.64원 → 70,568원입니다. 정부는 이를 '하한액의 103% 수준'으로 설명합니다(68,480원 × 103% = 70,534원과는 반올림 위치 차이). 기준일 2026-12-30 현재 관보 공포·원 단위 처리 방식이 최종 확인되지 않았으므로, 확장은 70,568원을 개정 산식 기준값으로 표시하고 계산 메모·법령표에 '공포 확인 필요'를 함께 적습니다. 최종 금액은 고용24 공지에서 확인하세요.</p></details>
+    <details><summary>소정급여일수는 어떻게 정해지나요?</summary><p>이직 당시 연령과 마지막 사업장의 피보험기간으로 정해집니다(고용보험법 제50조·별표 1). 50세 미만은 1년 미만 120일 · 1~3년 150일 · 3~5년 180일 · 5~10년 210일 · 10년 이상 240일이고, 50세 이상 및 장애인은 120일 · 180일 · 210일 · 240일 · 270일입니다. 피보험기간은 이직 당시 적용 사업장에서의 고용기간이 기준이며(③), 3년 이내에 재취업하면 종전 사업장의 피보험기간을 합산할 수 있습니다(④1).</p></details>
+    <details><summary>수급기간 12개월과 대기기간 7일은 어떻게 적용되나요?</summary><p>수급기간은 이직일 다음 날부터 계산하여 12개월입니다(고용보험법 제48조①). 이 기간이 지나면 소정급여일수가 남아도 지급되지 않습니다. 임신·출산·육아 등으로 취업할 수 없는 기간을 직업안정기관에 신고하면 그 기간을 가산합니다(최대 4년, ②). 대기기간은 실업 신고일부터 계산하여 7일이며(제49조①) 이 기간에는 구직급여를 지급하지 않습니다(건설일용근로자는 예외). 확장은 수급기간 만료일과 D-day를 대시보드·툴바 배지에 표시하고, 연장 개월(최대 36개월)을 입력하면 만료일을 다시 계산합니다.</p></details>
+    <details><summary>실업인정일은 어떻게 계산되나요?</summary><p>「실업인정 및 재취업지원규정」(고용노동부예규 제249호, 2026.9.1. 시행) 제12조②에 따라 ① 1차 실업인정일은 실업신고일부터 14일이 되는 날(신청일+14일, 15일째), ② 2차·3차는 직전 실업인정일의 다음 날부터 28일이 되는 날, ③ 4차 이후는 직전 실업인정일 다음 날부터 7~28일 범위에서 담당자가 지정하는 날입니다. 확장은 1차부터 소정급여일수가 끝나는 회차까지 자동 생성하고, 4차부터는 기본 28일로 표시합니다(실제 지정일은 수급자격증·고용24 안내 우선). 반복수급자(최근 5년 3회 이상)는 2·3차를 2주 간격으로 표시합니다.</p></details>
+    <details><summary>1차 실업인정 때 며칠분을 받나요?</summary><p>1차 실업인정일은 실업급여 신청일로부터 15일째(신청일+14일)이고, 신청일부터 7일은 대기기간이므로 대기기간을 뺀 8일분이 첫 지급 대상입니다(고용노동부 1350 상담 안내). 확장은 1차 대상기간을 신고일~1차 인정일(15일)로 잡아 8일분, 2차부터는 직전 인정일 다음 날~인정일(28일)로 계산합니다. 예를 들어 2026-12-07 신고라면 1차는 2026-12-21(8일), 2차는 2027-01-18(28일)입니다.</p></details>
+    <details><summary>차수별 재취업활동 횟수와 출석 회차는 어떻게 되나요?</summary><p>일반 수급자는 2·3차 4주 1회(구직·구직외 선택), 4차부터 4주 2회(구직활동 1회 이상 포함), 8차부터 주 1회 구직활동입니다. 출석 회차는 1차(집체교육)·4차·8차(소정급여일수 210일 이상)이고 2·3차는 고용24 온라인 신청도 가능합니다. 반복수급자(5년 내 3회 이상)는 2·3차 2주 주기·전 회차 출석·2차 재취업활동계획서(IAP) 제출·3차부터 구직활동만 인정됩니다. 60세 이상·장애인은 4주 1회(구직·구직외)이고 4차에 출석하며 1차는 온라인 교육으로 갈음할 수 있습니다. 취업특강 2회·직업심리검사 1회·심리안정프로그램 1회만 구직외활동으로 인정됩니다.</p></details>
+    <details><summary>실업인정 인터넷 신청은 언제 하나요?</summary><p>고용24(PC·모바일 앱) '실업급여 &gt; 실업인정 &gt; 실업인정 인터넷 신청'에서 실업인정일 당일 00:00~17:00에 본인 인증으로 전송합니다. 17시까지 못 보냈다면 당일 18시까지 고용센터에 방문해 실업인정서를 제출할 수 있고, 개인 사정으로 놓친 경우 수급기간 중 1회에 한해 14일 안에 출석해 변경을 신청할 수 있습니다. 대상기간 중 일한 날(아르바이트·단기소득)이 있으면 소득과 함께 신고해야 하며, 허위 신고는 부정수급입니다.</p></details>
+    <details><summary>조기재취업수당은 언제 얼마를 받나요?</summary><p>실업 신고일부터 14일이 지난 후, 재취업한 날의 전날 기준으로 소정급여일수를 1/2 이상 남기고 재취업하여 12개월 이상 계속 고용되거나 12개월 이상 사업을 영위하면 받을 수 있습니다(고용보험법 제64조·시행령 제84조). 금액은 구직급여일액 × 미지급일수 × 1/2입니다(시행령 제85조①). 청구는 원칙적으로 재취업일부터 12개월이 지난 후 청구서를 제출하며(제86조②), 이직일 당시 65세 이상(65세 전부터 피보험자격 유지)은 6개월 이상 계속 고용될 것으로 인정되면 되고 청구서는 재취업일부터 제출할 수 있습니다.</p></details>
+    <details><summary>조기재취업수당 지급 제외 사유는 무엇인가요?</summary><p>최후에 이직한 사업의 사업주나 관련 사업주에게 재고용된 경우, 실업 신고일 이전에 채용을 약속한 사업주에게 고용된 경우, 공무원으로 채용된 경우(가입대상 공무원 제외), 월 300만원 이상의 임금을 받는 경우, 승선근무예비역·전문연구요원·산업기능요원으로 근무하는 경우, 외국인근로자는 지급되지 않습니다(시행령 제84조①1호 각 목). 또 재취업일 전 2년 안에 조기재취업수당을 받은 사실이 있으면 지급되지 않습니다(법 제64조②). 확장은 재취업일·재취업 월임금을 넣으면 요건 충족 여부와 예상액·청구일을 보여 주고 미충족 사유를 계산 메모에 적습니다.</p></details>
+    <details><summary>재취업 월임금 300만원 기준은 언제부터인가요?</summary><p>「조기재취업 수당 지급제외 대상에 해당하는 임금액 고시」(고용노동부고시 제2026-71호, 2026.11.1. 시행)에 따라 2026.11.1. 이후 구직급여 수급자격 인정을 신청한 사람은 월평균 300만원 이상의 급여가 발생하는 사업장에 취업하면 조기재취업수당이 지급되지 않습니다. 그 전(2024.1.1.~2026.10.31. 신청자)은 종전 고시의 월 574만원이 적용됩니다. 확장은 실업 신고일(수급자격 신청일) 기준으로 300만원/574만원을 자동 선택해 판정합니다.</p></details>
+    <details><summary>수급기간 연장(임신·출산·육아)은 어떻게 반영되나요?</summary><p>고용보험법 제48조②에 따라 수급기간 12개월 중 임신·출산·육아, 그 밖에 대통령령으로 정하는 사유로 취업할 수 없는 사람이 그 사실을 수급기간에 직업안정기관에 신고하면 12개월에 그 기간을 가산합니다(최대 4년). 확장의 '수급기간 연장(개월)'에 0~36개월을 넣으면 수급기간 만료일이 12+연장 개월로 다시 계산됩니다. 연장은 수급기간만 늘어나며 소정급여일수는 그대로입니다.</p></details>
+    <details><summary>50세 이상과 장애인은 소정급여일수가 어떻게 다른가요?</summary><p>이직일 현재 50세 이상이거나 장애인인 경우 별표 1의 우대 열이 적용되어 1년 미만 120일 · 1~3년 180일 · 3~5년 210일 · 5~10년 240일 · 10년 이상 270일이 됩니다(50세 미만은 120·150·180·210·240일). 50세 이상·장애인은 온라인 신청 위주의 '60세 이상·장애인' 우대(4주 1회 재취업활동)와는 구분되므로, 확장의 수급자 유형 선택에서 '60세 이상·장애인'은 60세 이상이거나 장애인일 때 고르세요.</p></details>
+    <details><summary>프리셋 6종과 예시 데이터는 무엇인가요?</summary><p>기준일 2026-12-30으로 ① 40세·8년·1일 115,000원·2026-11-30 이직(68,100원·210일·14,301,000원·만료 2027-11-30) ② 52세·41개월·78,000원·2026-12-01 이직(하한 66,048원·210일) ③ 58세·132개월·120,000원·2026-12-15 이직·재취업 2027-01-11(68,100원·270일·조기재취업수당 8,546,550원·청구 2028-01-11) ④ 34세·26개월·95,000원·2026-12-20 이직(66,048원·150일) ⑤ 45세·장애·72개월·105,000원·2027-01-04 이직(2027 하한 68,480원·240일) ⑥ 49세·168개월·130,000원·2027-01-05 이직·반복수급자(2027 상한 70,568원·240일·2차부터 2주 간격)입니다. [예시 데이터]는 ①에 1차 완료 체크를 넣어 잔여 202일·잔여 수령액 13,756,200원·다음 실업인정 D-19(2027-01-18)·수급만료 D-335로 시작합니다.</p></details>
+    <details><summary>툴바 배지는 어떻게 동작하나요?</summary><p>백그라운드 서비스 워커가 같은 로컬 저장소만 읽어, 다음 실업인정일·수급기간 만료일·조기재취업수당 청구일 가운데 설정한 기간(30·90·180일) 안에서 가장 가까운 일정을 아이콘에 D-일수로 표시합니다. 30일 이내 오렌지(#e98a3c), 7일 이내 앰버(#f0be46), 당일 코랄(#e4572e), 기간 이내 블루(#2f6fdf)이고, 100일 이상 남으면 개월 수(예: 4M)로 줄여 표시합니다. 기간 안에 일정이 없으면 비워 둡니다.</p></details>
+    <details><summary>CSV·JSON 백업과 개인정보 보호는 어떻게 되나요?</summary><p>설정은 법령·출처·백업 탭에 있습니다. CSV는 25열(프로필 12열 + 계산 12열 + 메모)을 UTF-8 BOM으로 내려받고 다시 가져와 이직일·신고일·연령·피보험기간·평균임금·재취업 정보를 갱신합니다. JSON 백업·복원은 수급 정보·실업인정 완료/메모·체크리스트·설정을 한 파일로 저장·복원합니다. 요청 권한은 storage 하나뿐이고 host 권한·tabs·콘텐츠 스크립트·쿠키·북마크·파일 접근이 없으며 외부 네트워크 요청은 0건입니다. 저장 키는 unemployment-benefit-dday-tracker-v1이며 주민등록번호·계좌번호·사업장명은 받지 않습니다.</p></details>
+    <details><summary>무료 계산기와 무엇이 다른가요? — 그리고 이 확장은 법률 자문인가요?</summary><p>허브의 무료 「2026 실업급여(구직급여) 수급자격 &amp; 모의계산기」는 퇴직 전 3개월 임금에서 1일 구직급여·소정급여일수·총 수급액·수급자격을 한 번에 모의계산하는 페이지이고, 이 크롬 확장은 수급기간 12개월·실업인정일·수급만료·조기재취업수당 청구일을 대시보드에서 계속 추적하고 툴바 배지로 알려 주며, 실업인정일 자동 생성·완료 체크·체크리스트 20항목·1차 출처 20행·CSV/JSON 백업까지 한 곳에서 챙기는 확장프로그램($5)입니다. 이 확장은 참고용 계산·기록 보조 도구이며 법률·노무·세무 자문이 아닙니다. 최종 수급 자격·일액·실업인정일은 고용센터·고용24의 결정이 우선합니다.</p></details>
+  </div>
+  <h2>함께 보면 좋은 것</h2>
+  <div class="rel">
+    <a href="/unemployment-benefit-calculator/"><strong>2026 실업급여(구직급여) 수급자격 &amp; 모의계산기 (무료 웹도구)</strong><span>퇴직 전 3개월 임금으로 1일 구직급여·소정급여일수·총 수급액·수급자격을 모의계산 — 이 확장과 같은 계산 기준.</span></a>
+    <a href="/severance-pay-calculator/"><strong>2026 퇴직금·실업급여 계산기 (무료)</strong><span>평균임금 × 30일 × 재직일수/365 · 구직급여 수령액 확인.</span></a>
+    <a href="/annual-leave-pay-calculator/"><strong>2026 연차수당 계산기 (무료)</strong><span>미사용 연차수당 — 실업급여 평균임금에도 들어가는 수당.</span></a>
+    <a href="/salary-calculator/"><strong>연봉 실수령액 계산기 (무료)</strong><span>2026년 4대보험료율과 소득세를 반영한 월 실수령액.</span></a>
+    <a href="/job-tracker-extension/"><strong>Job Hunt Tracker — 구직활동·지원 현황 트래커 확장 ($5)</strong><span>실업인정 때 필요한 입사지원·면접 내역을 기록·관리하는 자매 확장.</span></a>
+    <a href="/parental-leave-benefit-dday-tracker-extension/"><strong>육아휴직·출산휴가·부모급여·아동수당 D-day 트래커 확장 ($5)</strong><span>임신·출산·육아로 수급기간을 연장할 때 함께 확인.</span></a>
+    <a href="/"><strong>희철리서치랩 생활·재테크 계산기 허브</strong><span>실업급여·퇴직·연차·연말정산 등 계산기 48종과 확장프로그램 33종.</span></a>
+  </div>
+  <p class="small" style="color:var(--muted)">위 확장프로그램·계산기 링크는 이 사이트 운영자가 직접 제작·판매하는 자체 상품이며 제휴 링크가 아닙니다.</p>
+
+  <h2>함께 많이 찾는 책</h2>
+  <div class="books">
+    <a class="book-card" href="https://link.coupang.com/a/jwFhJ48H1O" target="_blank" rel="noopener sponsored">
+      <span class="tag">취업·재취업</span>
+      <h3>실업급여·취업 준비 안내 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>구직활동·이력서·면접·재취업 준비를 정리할 때 참고할 책을 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+    <a class="book-card" href="https://link.coupang.com/a/jwNBtv7N12" target="_blank" rel="noopener sponsored">
+      <span class="tag">절세·가계부</span>
+      <h3>절세·가계부·소비 관리 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>소득이 끊긴 기간의 고정비·생활비·가계부 관리 도서를 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+  </div>
+  <p class="affiliate-disclosure">
+    이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    위 링크는 특정 상품이 아닌 쿠팡 검색 결과로 연결되며, 가격·재고·배송 조건은 쿠팡에서 확인하세요.
+  </p>
+
+  <section class="tool-grid" style="margin-top:18px">
+    <div class="tool-card">
+      <span class="tagline">v1.0.0 · 2026-12-30</span>
+      <h3>이 버전에서 확인한 것</h3>
+      <p>실제 크로미움에 확장을 로드해 팝업 자동 검사 100개 항목 + ZIP 패키지 32개 항목을 통과했습니다.
+      구직급여일액·소정급여일수·실업인정일 일정·조기재취업수당 엔진은 독립 파이썬 모델과 프리셋 6종 전체 필드(1일 구직급여·기초일액·하한/상한·소정급여일수·총액·만료일·회차별 인정일/대상기간/지급일수·출석/재취업활동 요건·조기재취업수당)를 대조했고,
+      2025/2026/2027 경계(12-31 vs 1-1), 4시간 단시간 하한, 110,000원 vs 110,100원 경계, 기초일액 상한, 배지 경계(5·20·60·120·200일), CSV 25열 왕복까지 확인했습니다.</p>
+      <p class="meta">외부 요청 0건, 콘솔 오류 0건, 저장 후 새로고침 유지까지 확인했습니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">만든 방식</span>
+      <h3>100% 자체 제작</h3>
+      <p>화면·계산 엔진·실업인정일 생성기·체크리스트·CSV 변환기·아이콘·커버를 모두 직접 만들었습니다. 외부 이미지·아이콘 세트·타사 코드·생성형 AI 이미지나 음원을 쓰지 않았습니다.</p>
+      <p class="meta">수록된 예시 프로필·금액·날짜는 기능을 보여 주기 위한 가상의 샘플이며 실제 수급 자격·일액·실업인정일 기준이 아닙니다.</p>
+    </div>
+  </section>
+
+  <div class="ad-slot">광고 영역 (하단)</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><strong>희철리서치랩</strong> · 생활·재테크 계산기와 직접 만든 디지털 상품</p>
+    <p><a href="/">홈</a> · <a href="/about.html">소개</a> · <a href="/privacy.html">개인정보처리방침</a> · <a href="https://bunkerfree2.gumroad.com/l/unemployment-benefit-dday-tracker-extension" target="_blank" rel="noopener">Gumroad 상품 페이지</a></p>
+    <p class="small">실업급여(구직급여) 수급기간·실업인정일·조기재취업수당 D-day 트래커 v1.0.0 · 2026-12-30 · 참고용 계산·기록 보조 도구 · 법률·노무·세무 자문 아님</p>
+  </div>
+</footer>
+
+</body>
+</html>
