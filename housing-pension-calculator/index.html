@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026~2027 주택연금 예상 월지급금 계산기 | 나이·집값별 HF 일람표 · 우대형 · 종신혼합·초기증액 비교</title>
+  <meta name="description" content="2026~2027 주택연금 예상 월지급금 계산기. 한국주택금융공사 「월수령액 및 인출한도 일람표(2026.6.1. 신청접수분)」의 일반주택·주거목적 오피스텔 값과 우대형(기초연금 수급권자·부부합산 1주택·시가 2.5억 원 미만, 1.8억 미만 우대 확대) 월지급금을 부부 중 연소자 나이(만 55~100세)와 주택가격으로 조회합니다. 가입요건 자가진단(공시가격 12억 원 이하·만 55세 이상·실거주 2026.6.1. 예외), 지급방식 7종(종신지급·종신혼합·확정기간혼합·대출상환·우대지급)과 지급유형 3종(정액형·초기증액형·정기증가형) 비교, 초기보증료 1.0%·연보증료 0.95%·대출금리 가정의 추정 총보증잔액과 누적 수령액, 주택 처분 시 비소구 정산 구조 SVG 차트, CSV·인쇄·프리셋 8종·FAQ 20문항·1차 출처 22행." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/housing-pension-calculator/" />
+  <meta property="og:title" content="2026~2027 주택연금 예상 월지급금 계산기 — 나이·집값별 HF 일람표·우대형·지급방식 비교" />
+  <meta property="og:description" content="부부 중 연소자 나이와 시세로 주택연금 월지급금을 조회합니다. 70세·4억 123.1만 원, 80세·10억 406만 원(6억 대출한도 상한), 우대형 77세·1.3억 65.4만 원. 초기보증료 1.0%·연보증료 0.95%·비소구 정산까지." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freebunker93-lab.github.io/housing-pension-calculator/" />
+  <meta property="og:site_name" content="희철리서치랩 생활·재테크 계산기" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Cpath d='M16 6l10 9h-3v11h-5v-6h-4v6H9V15H6z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6977259248859342" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2026~2027 주택연금 예상 월지급금 & 총수령액 비교 계산기",
+    "url": "https://freebunker93-lab.github.io/housing-pension-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko",
+    "description": "한국주택금융공사 「월수령액 및 인출한도 일람표(2026.6.1. 신청접수분)」와 금융위원회·공사 「'26년도 주택연금 개선방안」(2026-02-05), 한국주택금융공사법·시행령을 기준으로 부부 중 연소자 나이(만 55~100세)와 주택가격(시세·공시가격 12억 원 이하)으로 주택연금 예상 월지급금을 계산합니다. 우대형 자격 자가진단, 종신지급·종신혼합·확정기간혼합·대출상환·우대지급 방식 비교, 정액형·초기증액형·정기증가형 비교, 초기보증료 1.0%·연보증료 0.95%·대출금리 가정 추정 총보증잔액과 누적 수령액, 비소구 정산 구조 차트, CSV·인쇄·프리셋 8종.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "publisher": { "@type": "Organization", "name": "희철리서치랩" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "주택연금 가입 조건은 어떻게 되나요?", "acceptedAnswer": { "@type": "Answer", "text": "주택소유자 또는 배우자 중 1인이 만 55세 이상이고 부부 중 1명이 대한민국 국민이어야 하며, 부부 기준 보유주택의 공시가격 등 합산금액이 12억 원 이하여야 합니다(한국주택금융공사법 시행령 제3조의2, 제28조의9). 담보주택에 가입자나 배우자가 실제 거주(주민등록 전입)해야 하고, 주택법상 주택·지자체에 신고된 노인복지주택·주거목적 오피스텔이 대상입니다. 2026년 6월 1일 신규 신청분부터는 부부 합산 1주택자가 입원·요양, 자녀 봉양, 노인주거복지시설 입주 등 불가피한 사유가 있으면 실거주하지 않아도 가입할 수 있습니다. 가입은 부부 중 1명이 55세 이상이면 되지만 월지급금은 부부 중 연소자(나이가 적은 사람)의 만 나이로 계산합니다." } },
+      { "@type": "Question", "name": "주택연금 월지급금은 어떻게 정해지나요?", "acceptedAnswer": { "@type": "Answer", "text": "부부 중 연소자의 만 나이와 공사가 인정하는 주택가격(시세 또는 감정평가액)으로 정해집니다. 2026년 6월 1일 신청접수분부터 적용되는 공사 「월수령액 및 인출한도 일람표」 기준으로 일반주택·종신지급방식 정액형은 70세·시가 4억 원이면 월 1,231,000원, 75세·9억 원이면 월 3,431,000원, 80세·9억 원 이상은 월 4,060,000원(상한)입니다. 공사 산정식은 공개되지 않았으므로 이 계산기는 일람표 칸은 공사 공개 값을 그대로 쓰고, 칸 사이 가격은 같은 나이 행의 공개 값으로 선형 보간해 참고치로 표시합니다." } },
+      { "@type": "Question", "name": "공시가격 12억 원과 시세 12억 원은 어떻게 다른가요?", "acceptedAnswer": { "@type": "Answer", "text": "가입 가능 여부는 부부 기준 공시가격 등의 합산금액 12억 원 이하로 판정하고(공사법 시행령 제28조의9), 매월 받는 금액은 공사가 인정하는 시세(한국부동산원 인터넷시세 → KB국민은행 인터넷시세 → 공시가격 → 감정평가액 순)로 산정합니다. 시세가 12억 원을 초과하면 주택가격을 12억 원으로 보고 지급금액을 정합니다(공사법 제43조의11 제2항, 소득세법 제89조 제1항 제3호 고가주택 기준가액). 그래서 공시가격 11억 원·시세 15억 원인 아파트는 가입은 되지만 월지급금은 12억 원 기준으로 끊어 계산합니다." } },
+      { "@type": "Question", "name": "2026년 3월 1일부터 주택연금이 어떻게 바뀌었나요?", "acceptedAnswer": { "@type": "Answer", "text": "금융위원회·한국주택금융공사 「'26년도 주택연금 개선방안」(2026-02-05)에 따라 2026년 3월 1일 이후 신규 신청자부터 ① 계리모형 재설계로 월지급금이 인상되어 평균 가입자(72세·주택가격 4억 원) 기준 월 129.7만 원에서 133.8만 원(+3.13%)이 됩니다. ② 초기보증료가 주택가격의 1.5%에서 1.0%로 인하되고(4억 원 주택 600만 원→400만 원), ③ 연보증료는 대출잔액의 0.75%에서 0.95%로 인상되며, ④ 초기보증료 환급 가능 기간이 3년에서 5년으로 늘어납니다(가입 즉시 전액, 1년 후 4/5, 2년 후 3/5 등 슬라이딩). 이미 가입한 사람에게는 소급 적용되지 않습니다." } },
+      { "@type": "Question", "name": "초기보증료와 연보증료는 얼마인가요?", "acceptedAnswer": { "@type": "Answer", "text": "초기보증료는 주택가격의 1.0%를 보증서 발급 후 처음 대출이 지급되는 날 한 번 납부하고(주택가격이 높고 나이가 많으면 1.0% 미만일 수 있음), 연보증료는 보증잔액의 연 0.95%를 일할 계산해 매월 납부합니다. 대출상환방식·대출상환우대방식은 연보증료가 1.0%입니다(공사 「주택연금 설명서」 개정 2026.5.18.). 두 보증료 모두 별도 현금으로 내지 않고 연금지급총액에 자동으로 가산됩니다. 이 밖에 근저당 설정 법무사 비용, 등록면허세·지방교육세, 대출기관 인지세, 감정평가 비용(인터넷 시세가 없거나 요청한 경우)이 있습니다." } },
+      { "@type": "Question", "name": "우대형 주택연금 자격 요건은 무엇인가요?", "acceptedAnswer": { "@type": "Answer", "text": "부부 중 1인 이상이 기초연금 수급권자(65세 이상)이고, 부부 합산 1주택자이며, 주택가격(시가)이 2억 5천만 원 미만이면 우대형 주택연금(우대지급방식·우대혼합방식·대출상환우대방식)을 이용할 수 있습니다. 2026년 6월 1일 신규 신청분부터는 시가 1억 8천만 원 미만 저가주택의 우대 폭이 확대되어, 77세·시가 1억 3천만 원 일반주택 기준 일반형 월 54.3만 원 대비 우대형 월 65.4만 원(20.5% 우대)을 받습니다. 우대형을 선택하면 가입 후에도 보유주택 수를 조사해 우대 자격을 검증합니다." } },
+      { "@type": "Question", "name": "우대형은 일반형보다 얼마나 더 받나요?", "acceptedAnswer": { "@type": "Answer", "text": "공사 일람표 우대형(우대지급방식 정액형) 공개 칸 기준으로 70세·시가 1억 원은 일반형 307,000원 대비 우대형 363,000원, 80세·1억 원은 483,000원 대비 590,000원입니다. 공사 발표 사례는 77세·1.3억 원 일반형 54.3만 원 → 우대형 65.4만 원(월 12.4만 원 우대), 84세·1.3억 원 일반형 77.8만 원 → 우대형 96.9만 원입니다. 우대 폭은 연령·주택가격·주택유형(일반주택·노인복지주택·주거목적 오피스텔)에 따라 다릅니다." } },
+      { "@type": "Question", "name": "주택연금 지급방식에는 어떤 것들이 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "공사 안내 기준으로 ① 종신지급방식(인출한도 없이 평생 매월 지급) ② 종신혼합방식(대출한도의 50%, 재건축 등 분담금은 70% 안에서 수시 인출 + 나머지 평생 지급) ③ 확정기간혼합방식(인출한도 안에서 수시 인출 + 10·15·20·25·30년 중 고른 기간만 매월 지급, 대출한도의 5%는 지급 종료 후 관리비·의료비용 의무설정인출한도) ④ 대출상환방식(대출한도의 50% 초과 90% 이하로 기존 주택담보대출 상환 + 나머지 평생 지급) ⑤ 대출상환우대방식 ⑥ 우대지급방식 ⑦ 우대혼합방식이 있습니다. 인출한도를 설정한 만큼 월지급금은 줄어듭니다." } },
+      { "@type": "Question", "name": "초기증액형과 정기증가형은 어떤 차이가 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "지급유형은 종신지급(혼합)방식에서 정액형·초기증액형·정기증가형 중 고릅니다. 초기증액형은 가입자가 고른 3·5·7·10년 동안 월지급금이 정액형보다 많고, 그 기간이 끝나면 초기 월지급금의 70%로 줄어듭니다. 정기증가형은 처음에는 정액형보다 적게 받지만 매 3년마다 월지급금이 4.5%씩 증가합니다. 2026년 12월 공사 예상연금 조회 예시(70세·3억 원)로는 정액형 923,590원, 초기증액형(10년) 1,075,750원, 정기증가형 795,960원이었습니다. 이 계산기의 유형 전환 값은 이 예시에 맞춘 현재가치 모형(연 5.5% 할인 가정)으로 계산한 추정치입니다." } },
+      { "@type": "Question", "name": "확정기간혼합방식은 누가 얼마 동안 받을 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "확정기간혼합방식의 지급기간 대상연령은 부부 중 연소자 기준으로 10년형 65~74세, 15년형 60~74세, 20년형 55~68세, 25년형 55~63세, 30년형 55~57세입니다. 지급기간이 끝나면 월지급금은 나오지 않으며, 인출한도 중 대출한도의 5%에 해당하는 의무설정인출한도는 지급 종료 후 담보주택관리비·의료비 용도로만 사용할 수 있습니다. 노인복지주택은 확정기간혼합방식을 선택할 수 없습니다." } },
+      { "@type": "Question", "name": "주택연금 대출한도 6억 원은 무엇인가요?", "acceptedAnswer": { "@type": "Answer", "text": "대출한도는 부부 중 나이가 적은 사람을 기준으로 100세까지 지급받게 되는 월지급금 총액을 현재가치로 환산한 금액이며 최대 6억 원입니다(2023년 10월 12일부터 5억 원에서 상향). 그래서 나이가 많고 집값이 높으면 대출한도 6억 원 상한에 먼저 닿아, 집값이 더 올라도 월지급금이 늘지 않는 구간이 생깁니다. 일람표에서 75세는 10억 원 이상이 월 3,666,000원, 80세는 9억 원 이상이 월 4,060,000원, 85세는 8억 원 이상이 월 4,734,000원, 90세는 7억 원 이상이 월 6,072,000원으로 같습니다." } },
+      { "@type": "Question", "name": "집값이 오르면 월지급금도 오르나요?", "acceptedAnswer": { "@type": "Answer", "text": "아니요. 월지급금은 가입하는 시점의 나이와 공사가 평가한 주택가격으로 정해져 대출이 끝날 때까지 그대로 갑니다. 가입 후 집값이 오르거나 내려도 월지급금은 바뀌지 않으며, 계리모형 주요변수의 연 1회 이상 재산정 결과도 재산정일 이후 새로 계약하는 사람의 연금지급액에만 반영됩니다(한국주택금융공사법 제9조 제5항). 그래서 가입 시점 선택은 되돌릴 수 없는 결정입니다." } },
+      { "@type": "Question", "name": "2주택자도 주택연금에 가입할 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "부부 기준 보유주택의 공시가격 등 합산금액이 12억 원 이하이면 다주택자도 거주하는 1주택을 담보로 가입할 수 있습니다. 합산금액이 12억 원을 넘는 2주택자는 거주하지 않는 1주택을 최초 대출 실행일부터 3년 이내에 처분하는 조건으로 가입할 수 있고, 기한 내에 처분하지 않으면 처분할 때까지 월지급금과 인출금 지급이 정지됩니다. 다만 우대형(우대지급·우대혼합·대출상환우대)은 부부 합산 1주택자만 선택할 수 있습니다." } },
+      { "@type": "Question", "name": "2026년 6월 1일부터 달라진 실거주 예외와 세대이음 주택연금은 무엇인가요?", "acceptedAnswer": { "@type": "Answer", "text": "2026년 6월 1일 신규 신청분부터 부부 합산 1주택자가 질병치료를 위한 입원·요양시설 입소, 자녀 봉양을 위한 장기 체류, 노인주거복지시설 입주 등 불가피한 사유로 담보주택에 실거주하기 어려우면 실거주하지 않아도 가입할 수 있고, 이 경우 담보주택 전체를 임대하는 것도 허용됩니다. 또 「세대이음 주택연금」이 도입되어 주택연금 가입자가 사망한 뒤 만 55세 이상 자녀가 같은 주택을 담보로 주택연금에 가입할 때 개별인출(한도가 대출한도의 50%에서 최대 90%로 확대)로 부모의 주택연금 채무를 상환할 수 있습니다." } },
+      { "@type": "Question", "name": "주택연금을 받다가 집을 팔거나 물려주면 어떻게 되나요?", "acceptedAnswer": { "@type": "Answer", "text": "주택연금은 담보주택에 근저당권을 설정하는 비소구 방식의 대출입니다. 본인과 배우자가 모두 사망했거나 중도에 해지·처분하면 그때까지 받은 연금 원리금과 보증료(보증잔액)를 매각대금으로 상환합니다. 상환액이 주택가격을 넘더라도 초과분을 상속인에게 청구하지 않으며(공사가 보증으로 부담), 반대로 집값이 남으면 남는 부분은 상속인에게 돌아갑니다. 중도 해지 시에는 초기보증료를 가입 후 5년 이내 슬라이딩 방식으로 일부 환급받을 수 있습니다." } },
+      { "@type": "Question", "name": "부부 중 한 명이 사망하면 연금은 어떻게 되나요?", "acceptedAnswer": { "@type": "Answer", "text": "주택연금 가입자와 배우자 중 한 사람이 사망해도 연금감액 없이 100% 같은 금액의 지급이 보장됩니다. 부부 중 연소자 나이를 기준으로 월지급금이 정해지고 두 사람 모두 사망할 때까지 지급되기 때문입니다. 근저당권 방식은 가입자 사망 시 배우자에게 수급권을 이전하려면 자녀 등 상속권이 있는 사람들의 동의가 필요하지만, 신탁방식(2021년 6월 도입)은 배우자에게 자동 승계됩니다." } },
+      { "@type": "Question", "name": "주택연금을 받으면 세금 혜택이 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "첫째, 연금소득이 있는 거주자가 주택연금을 받으면 해당 과세기간 이자비용 상당액을 연금소득금액에서 연 200만 원 한도로 공제받을 수 있습니다(소득세법 제51조의4, 신청한 경우). 둘째, 주택연금을 위해 담보로 제공된 1가구 1주택은 2027년 12월 31일까지 재산세의 25%를 감면받고(시가표준액 5억 원 초과 시 5억 원 해당 재산세액의 25% 공제), 등록면허세도 감면받습니다(지방세특례제한법 제35조). 저당권 설정 시 농어촌특별세와 국민주택채권 매입의무는 면제됩니다. 셋째, 매월 받는 주택연금은 대출금이므로 소득세 과세대상 소득이 아닙니다." } },
+      { "@type": "Question", "name": "주택연금 중도 해지나 신청 철회는 어떻게 하나요?", "acceptedAnswer": { "@type": "Answer", "text": "2026년 3월 1일 이후 신규 신청자부터 최초 주택연금 수령일로부터 5년 이내에 해지하면 초기보증료를 슬라이딩 방식으로 돌려받습니다(가입 직후 전액, 1년 후 4/5, 2년 후 3/5 등 이용기간에 비례해 차감). 그 밖에 대출 실행일부터 14일 이내 대출계약 철회가 가능하고, 계약 체결 전 설명을 듣고 철회·해지 절차를 확인할 수 있습니다. 해지 시에는 그때까지 받은 원리금과 보증료를 상환해야 하므로, 중도 상환 자금 계획을 함께 검토해야 합니다." } },
+      { "@type": "Question", "name": "노인복지주택이나 주거목적 오피스텔도 주택연금을 받을 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 지방자치단체에 신고된 노인복지주택과 주거목적으로 사용되는 오피스텔(준주택)은 주택연금 대상 주택에 포함됩니다(한국주택금융공사법 제43조의11 제1항). 다만 일반주택과 같은 조건이어도 월지급금 일람표가 따로 있고 금액이 더 낮습니다. 2026년 6월 1일 신청접수분 일람표 기준으로 70세·시가 3억 원일 때 일반주택은 월 923,000원이지만 주거목적 오피스텔은 월 746,000원으로 월 177,000원 적습니다. 오피스텔은 한국부동산원 인터넷 시세를 적용할 수 없어 감정평가를 받아야 하고, 노인복지주택은 확정기간혼합방식을 선택할 수 없습니다. 이 계산기는 일반주택과 주거목적 오피스텔 두 가지 표를 반영했습니다." } },
+      { "@type": "Question", "name": "주택연금 계산 결과가 실제 금액과 다른 이유는 무엇인가요?", "acceptedAnswer": { "@type": "Answer", "text": "이 계산기는 참고용 모의 계산입니다. ① 공사 일람표가 천 원 단위로 공개되어 있고, 일람표에 없는 나이·가격은 선형 보간한 참고치이기 때문입니다. ② 초기증액형·정기증가형, 종신혼합·확정기간혼합·대출상환·우대방식의 월지급금은 공사가 공개한 예시에 맞춘 현재가치 모형으로 추정했습니다. ③ 실제 월지급금은 신청 시점의 공사 인정 시세·감정평가액, 평가일, 신청 시점의 일람표와 대출금리, 부부 연령·생년월일 월 단위 산정에 따라 달라집니다. 정확한 금액은 한국주택금융공사 예상연금 조회 또는 고객센터 1688-8114, 인근 공사 지사에서 확인하세요." } }
+    ]
+  }
+  </script>
+  <style>
+    .tool, .card { word-break: keep-all; }
+    h1, h2, h3, .hero .lead, .faq p, .card li, .card p { word-break: keep-all; overflow-wrap: break-word; }
+    [hidden] { display: none !important; }
+    .tool { background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow); margin-bottom:18px; }
+    .tool h2 { margin-top:0; }
+    .field { margin-bottom:16px; }
+    .field label.lbl { display:block; font-size:13px; font-weight:700; color:#374151; margin-bottom:6px; }
+    .hint { font-size:12px; color:var(--muted); margin-top:5px; line-height:1.55; }
+    input[type="text"], input[type="number"], input[type="date"], input[type="month"], select { width:100%; padding:11px 12px; border:1px solid #d1d5db; border-radius:11px; font-size:15px; background:#fff; color:var(--text); }
+    input:focus, select:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(29,78,216,.12); }
+    .chips { display:flex; gap:8px; flex-wrap:wrap; margin-top:9px; }
+    .hero .chips { margin-top:14px; }
+    .hero .chips span { background:#fff; border:1px solid #c7d5ee; color:#1d4ed8; font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:999px; }
+    .chip { border:1px solid #c7d5ee; background:#fff; color:var(--primary); font-size:12.5px; font-weight:700; padding:7px 12px; border-radius:999px; cursor:pointer; font-family:inherit; }
+    .chip:hover { background:var(--primary-soft); }
+    .chip.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+    .chip.ghost { color:#6b7280; border-color:#d1d5db; }
+    .chip.ghost:hover { background:#f3f4f6; }
+    .grid2 { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; }
+    .grid3 { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; }
+    .grid4 { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:14px; }
+    @media (max-width:720px){ .grid2, .grid3, .grid4 { grid-template-columns:1fr; } }
+    .preset-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+    .btn-row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:8px; }
+    .result-hero { background:linear-gradient(135deg,#1e3a8a,#2563eb); color:#fff; border-radius:16px; padding:24px; margin-bottom:16px; }
+    .result-hero .cap { font-size:13px; opacity:.85; }
+    .result-hero .big { font-size:36px; font-weight:800; letter-spacing:-0.035em; line-height:1.15; margin:2px 0 6px; white-space:nowrap; }
+    .result-hero .sub { font-size:13.5px; opacity:.92; }
+    .result-hero .mini { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:18px; }
+    .result-hero .mini div { background:rgba(255,255,255,.13); border-radius:11px; padding:10px 12px; }
+    .result-hero .mini .k { font-size:11.5px; opacity:.85; }
+    .result-hero .mini .v { font-size:15.5px; font-weight:800; margin-top:2px; }
+    @media (max-width:620px){
+      .result-hero { padding:18px; }
+      .result-hero .big { font-size:25px; }
+      .result-hero .mini { grid-template-columns:1fr 1fr; }
+      .result-hero .mini .v { font-size:14px; }
+    }
+    table.detail th:first-child, table.detail td:first-child { width:44%; }
+    table.detail td.num { text-align:right; font-weight:700; white-space:nowrap; }
+    table.detail td.per { font-size:12.5px; color:var(--muted); }
+    table td.num, table th.num { white-space:nowrap; font-variant-numeric:tabular-nums; }
+    tr.total-row th, tr.total-row td { background:#f3f6fb; font-weight:800; }
+    .muted-cell { color:var(--muted); font-size:12px; font-weight:400; }
+    .ok-txt { color:#047857; font-weight:700; }
+    .no-txt { color:#b91c1c; font-weight:700; }
+    .note-mini { font-size:12.5px; color:var(--muted); margin-top:12px; word-break:keep-all; }
+    .faq h3 { font-size:15.5px; margin:18px 0 5px; }
+    .faq p { font-size:14px; color:#4b5563; margin:0; }
+    .rel { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    @media (max-width:620px){ .rel { grid-template-columns:1fr; } }
+    .rel a { display:block; background:#fff; border:1px solid var(--border); border-radius:14px; padding:16px; }
+    .rel a:hover { border-color:#c7d5ee; text-decoration:none; }
+    .rel strong { display:block; font-size:15px; margin-bottom:3px; }
+    .rel span { font-size:13px; color:var(--muted); }
+    .disclaimer-box {
+      word-break: keep-all;
+      border:1px solid #f3d9a4; border-left:5px solid var(--warn); background:var(--warn-soft);
+      border-radius:0 12px 12px 0; padding:14px 16px; margin:0 0 18px; font-size:13.5px; color:#5b4a20;
+    }
+    .disclaimer-box strong { display:block; color:#8a5a06; font-size:14px; margin-bottom:3px; }
+    .disclaimer-box span { display:block; margin-top:6px; font-size:12.5px; color:#7a6a45; }
+    .info-box {
+      word-break: keep-all;
+      border:1px solid #c7d5ee; border-left:5px solid var(--primary); background:#f5f8ff;
+      border-radius:0 12px 12px 0; padding:14px 16px; margin:0 0 16px; font-size:13.5px; color:#1e3a6e;
+    }
+    .info-box strong { display:block; color:#1e3a8a; font-size:14px; margin-bottom:3px; }
+    .info-box span { display:block; margin-top:5px; }
+    .warnbox { border:1px solid #f5c2c7; background:#fdf2f3; border-radius:12px; padding:13px 15px; font-size:13.5px; color:#8a1c26; margin:0 0 14px; }
+    .warnbox strong { display:block; margin-bottom:3px; }
+    .stat-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:16px; }
+    .stat-row.three { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    @media (max-width:620px){ .stat-row, .stat-row.three { grid-template-columns:1fr 1fr; } }
+    .stat { background:#fff; border:1px solid var(--border); border-radius:12px; padding:12px 14px; }
+    .stat .k { font-size:11.5px; color:var(--muted); font-weight:700; }
+    .stat .v { font-size:17px; font-weight:800; margin-top:3px; letter-spacing:-0.02em; }
+    .stat.hl { background:#f0f7ff; border-color:#bfdbfe; }
+    .stat.hl2 { background:#f0fdf4; border-color:#bbf7d0; }
+    .chart-wrap { background:#fff; border:1px solid var(--border); border-radius:14px; padding:8px 6px 2px; margin:0 0 10px; overflow:hidden; }
+    .chart-wrap svg { display:block; width:100%; height:auto; }
+    .chart-cap { font-size:12.5px; color:var(--muted); margin:0 0 12px; }
+    .pill { display:inline-block; font-size:11.5px; font-weight:800; padding:2px 8px; border-radius:999px; margin-right:4px; }
+    .pill.ok { background:#e7f6ee; color:#065f46; border:1px solid #b7e4c9; }
+    .pill.pre { background:#eef2ff; color:#3730a3; border:1px solid #c7d5ee; }
+    .pill.no { background:#fdecec; color:#b91c1c; border:1px solid #f5c2c7; }
+    .formula { font-family:inherit; background:#f3f6fb; border:1px solid #dbe4f3; border-radius:9px; padding:2px 7px; font-weight:700; color:#1e3a8a; white-space:nowrap; }
+    a, .formula { overflow-wrap:break-word; }
+    .elig-list { list-style:none; margin:0 0 14px; padding:0; display:grid; gap:8px; }
+    .elig-list li { display:flex; gap:10px; align-items:flex-start; border:1px solid var(--border); border-radius:12px; padding:11px 13px; font-size:13.5px; }
+    .elig-list li .mark { font-weight:800; font-size:15px; line-height:1.3; }
+    .elig-list li.ok .mark { color:#047857; }
+    .elig-list li.no { border-color:#f5c2c7; background:#fdf2f3; }
+    .elig-list li.no .mark { color:#b91c1c; }
+    .elig-list li strong { display:block; font-size:13.5px; }
+    .elig-list li span:not(.mark) { display:block; font-size:12.5px; color:var(--muted); margin-top:2px; }
+    .t-method { min-width:760px; }
+    .t-type { min-width:680px; }
+    .t-sim { min-width:860px; }
+    .t-settle { min-width:640px; }
+    .t-rule { min-width:720px; }
+    .t-change { min-width:640px; }
+    .t-grid { min-width:820px; }
+    .t-pref { min-width:520px; }
+    .t-src { min-width:680px; }
+    @media (max-width:620px){
+      table th, table td { padding:8px 6px; font-size:12.5px; }
+      .tool { padding:16px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>희철리서치랩</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/housing-pension-calculator/" aria-current="page">주택연금</a>
+      <a href="/national-pension-calculator/">국민연금</a>
+      <a href="/pension-tax-credit-calculator/">연금저축 세액공제</a>
+      <a href="/comprehensive-real-estate-tax-calculator/">종부세</a>
+      <a href="/housing-property-tax-calculator/">재산세</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">2026-12-31 기준 · HF 일람표 2026-06-01 신청접수분 · 무료</span>
+    <h1>주택연금 예상 월지급금 계산기<br class="pc-only" /> 2026~2027</h1>
+    <p class="lead">
+      부부 중 <strong>연소자 나이(만 55~100세)</strong>와 <strong>주택가격</strong>으로 주택연금 예상 월지급금을 조회합니다.
+      한국주택금융공사 「월수령액 및 인출한도 일람표(2026.6.1. 신청접수분)」 값은 그대로 쓰고 —
+      70세·4억 원 <strong>123.1만 원</strong>, 75세·9억 원 <strong>343.1만 원</strong>, 80세·9억 원 이상 <strong>406만 원</strong>(대출한도 6억 원 상한) —
+      <strong>우대형 자격 자가진단</strong>, <strong>지급방식 7종·지급유형 3종 비교</strong>,
+      초기보증료 <strong>1.0%</strong>·연보증료 <strong>0.95%</strong>·대출금리 가정의 <strong>추정 총보증잔액</strong>과
+      <strong>주택 처분 시 비소구 정산</strong>까지 한 화면에서 보여 줍니다.
+    </p>
+    <div class="chips">
+      <span>만 55세 이상 · 공시가격 12억 이하</span>
+      <span>월지급금은 시세 12억 상한</span>
+      <span>HF 일람표 1:1 + 보간 표시</span>
+      <span>우대형 자가진단</span>
+      <span>초기보증료 1.0%·연보증료 0.95%</span>
+      <span>대출한도 6억 원 상한</span>
+      <span>비소구 정산 차트</span>
+      <span>CSV·복사·로컬 저장</span>
+    </div>
+  </section>
+
+  <div class="disclaimer-box" role="note">
+    <strong>⚠ 참고용 모의 계산입니다 · 한국주택금융공사 공식 조회가 아닙니다</strong>
+    이 계산기는 <strong style="display:inline">2026년 12월 31일 기준</strong> 공개된 한국주택금융공사 「월수령액 및 인출한도 일람표(2026.6.1. 신청접수분)」와
+    금융위원회·공사 「'26년도 주택연금 개선방안」(2026-02-05), 공사 「주택연금 설명서」(개정 2026.5.18.), 한국주택금융공사법·시행령으로 만든 추정치이며
+    <strong style="display:inline">금융상품 권유·세무·법률 자문이 아닙니다</strong>.
+    공사 산정식은 공개되지 않아, 일람표에 있는 칸은 공사 공개 값을 그대로 쓰고 일람표에 없는 나이·가격은 선형 보간한 참고치로 표시합니다.
+    초기증액형·정기증가형, 종신혼합·확정기간혼합·대출상환·우대방식 월지급금과 보증잔액은 연 5.5% 할인·대출금리·보증료율 가정의 모형 추정치입니다.
+    <span>실제 월지급금·인출한도·가입 가능 여부는 신청 시점의 공사 인정 시세·감정평가액, 심사 결과로 정해집니다. 한국주택금융공사 예상연금 조회·고객센터 1688-8114·인근 공사 지사에서 확인하세요.</span>
+  </div>
+
+  <div class="ad-slot">광고 영역 (상단)</div>
+
+  <div class="stat-row">
+    <div class="stat"><div class="k">가입연령 (부부 중 1인)</div><div class="v">만 55세 이상</div></div>
+    <div class="stat"><div class="k">가입 주택가격 (공시가격 등 합산)</div><div class="v">12억 원 이하</div></div>
+    <div class="stat"><div class="k">월지급금 산정가격 (시세, 12억 상한)</div><div class="v">부부 중 연소자 기준</div></div>
+    <div class="stat"><div class="k">총대출한도 상한 (100세 현재가치)</div><div class="v">6억 원</div></div>
+  </div>
+
+  <!-- ① 입력 -->
+  <section class="tool" id="calcTool">
+    <h2 style="margin-top:0"><span class="badge">①</span> 가입자·주택·지급방식 입력</h2>
+
+    <div class="preset-row" id="presetRow">
+      <button type="button" class="chip btn-preset" data-preset="p1">70세 · 4억 · 종신 정액형</button>
+      <button type="button" class="chip btn-preset" data-preset="p2">65세+62세 부부 · 6억</button>
+      <button type="button" class="chip btn-preset" data-preset="p3">75세 · 9억 · 한도 근접</button>
+      <button type="button" class="chip btn-preset" data-preset="p4">60세+58세 부부 · 12억</button>
+      <button type="button" class="chip btn-preset" data-preset="p5">80세 · 10억 · 상한 도달</button>
+      <button type="button" class="chip btn-preset" data-preset="p6">77세 · 1.3억 · 우대형</button>
+      <button type="button" class="chip btn-preset" data-preset="p7">68세 · 5억 · 초기증액형</button>
+      <button type="button" class="chip btn-preset" data-preset="p8">72세 · 3.5억 오피스텔 · 종신혼합</button>
+    </div>
+
+    <div class="grid3">
+      <div class="field">
+        <label class="lbl" for="ageInput">본인 만 나이 (세)</label>
+        <input id="ageInput" type="number" min="55" max="100" step="1" value="70" />
+        <div class="hint">가입은 부부 중 1인 55세 이상. 월지급금은 배우자가 있으면 <strong>연소자(어린 쪽) 나이</strong> 기준입니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="spouseInput">배우자 만 나이 (선택 · 없으면 비움)</label>
+        <input id="spouseInput" type="number" min="19" max="110" step="1" value="" />
+        <div class="hint">배우자 나이를 넣으면 둘 중 어린 나이를 자동으로 씁니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="houseType">담보주택 유형</label>
+        <select id="houseType">
+          <option value="general">일반주택 (아파트·단독·연립·다세대)</option>
+          <option value="office">주거목적 오피스텔</option>
+        </select>
+        <div class="hint">노인복지주택은 별도 일람표를 쓰므로 이 계산기 범위 밖입니다.</div>
+      </div>
+    </div>
+
+    <div class="grid3">
+      <div class="field">
+        <label class="lbl" for="priceInput">주택 시세 · 평가액 (원) — 월지급금 산정가격</label>
+        <input id="priceInput" type="number" min="0" step="1000000" value="400000000" />
+        <div class="hint">공시가격이 아니라 <strong>공사가 인정하는 시세</strong>(한국부동산원 → KB → 공시가격 → 감정평가 순)입니다. <strong>12억 원 초과 시 12억 원 기준</strong>으로 산정합니다(공사법 제43조의11②).</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="officialInput">부부 합산 공시가격 등 (원) — 가입 판정용</label>
+        <input id="officialInput" type="number" min="0" step="1000000" value="240000000" />
+        <div class="hint">가입 가능 여부는 부부 기준 공시가격 등 합산 <strong>12억 원 이하</strong>로 판정합니다(시행령 제28조의9).</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="houseCount">부부 기준 보유주택 수</label>
+        <select id="houseCount">
+          <option value="one">1주택</option>
+          <option value="twoUnder">다주택 · 공시가격 합산 12억 원 이하</option>
+          <option value="twoOver">2주택 · 합산 12억 원 초과 (3년 내 1주택 처분 조건)</option>
+        </select>
+        <div class="hint">합산 12억 원 이하면 다주택자도 거주 1주택으로 가입할 수 있습니다.</div>
+      </div>
+    </div>
+
+    <div class="grid4">
+      <div class="field">
+        <label class="lbl" for="resideSel">실거주(주민등록 전입)</label>
+        <select id="resideSel">
+          <option value="yes">실거주</option>
+          <option value="exception">입원·요양·자녀 봉양·복지시설 (2026.6.1. 예외)</option>
+          <option value="no">실거주 아님 (예외 사유 없음)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="lbl" for="natSel">부부 중 대한민국 국민</label>
+        <select id="natSel">
+          <option value="yes">있음</option>
+          <option value="no">없음</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="lbl" for="pensionSel">부부 중 기초연금 수급권자 (65세 이상)</label>
+        <select id="pensionSel">
+          <option value="no">아니오</option>
+          <option value="yes">예 (우대형 자격 검토)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="lbl" for="growth">주택가격 상승률 가정 (연 %, 선택)</label>
+        <input id="growth" type="number" min="-10" max="15" step="0.5" value="0" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="lbl">지급방식 (7종 중 선택)</label>
+      <div class="chips" style="margin-top:0">
+        <button type="button" class="chip btn-method active" data-method="lifelong">종신지급방식</button>
+        <button type="button" class="chip btn-method" data-method="lifeMixed">종신혼합방식 (한도 50%)</button>
+        <button type="button" class="chip btn-method" data-method="fixedMixed">확정기간혼합방식 (10~30년)</button>
+        <button type="button" class="chip btn-method" data-method="repay">대출상환방식 (한도 50~90%)</button>
+        <button type="button" class="chip btn-method" data-method="repayPref">대출상환우대방식</button>
+        <button type="button" class="chip btn-method" data-method="pref">우대지급방식</button>
+        <button type="button" class="chip btn-method" data-method="prefMixed">우대혼합방식</button>
+      </div>
+      <div class="hint">우대형(우대지급·우대혼합·대출상환우대)은 기초연금 수급권자 + 부부 합산 1주택 + 시가 2.5억 원 미만일 때만 쓸 수 있습니다. 인출한도를 설정한 만큼 월지급금은 줄어듭니다.</div>
+    </div>
+
+    <div class="grid3">
+      <div class="field" id="drawRateWrap" hidden>
+        <label class="lbl" for="drawRate">인출한도 비율 (대출한도 대비 %)</label>
+        <input id="drawRate" type="number" min="0" max="90" step="5" value="0" />
+        <div class="hint" id="drawRateNote">종신혼합·확정기간혼합·우대혼합은 대출한도의 50%(재건축 등 분담금 70%) 이내.</div>
+      </div>
+      <div class="field" id="fixedYearsWrap" hidden>
+        <label class="lbl" for="fixedYears">확정기간 지급기간</label>
+        <select id="fixedYears">
+          <option value="10">10년형 (연소자 65~74세)</option>
+          <option value="15">15년형 (연소자 60~74세)</option>
+          <option value="20">20년형 (연소자 55~68세)</option>
+          <option value="25">25년형 (연소자 55~63세)</option>
+          <option value="30">30년형 (연소자 55~57세)</option>
+        </select>
+        <div class="hint">대출한도의 5%는 지급 종료 후 관리비·의료비용 의무설정인출한도입니다.</div>
+      </div>
+      <div class="field" id="earlyYearsWrap" hidden>
+        <label class="lbl" for="earlyYears">초기증액형 증액기간</label>
+        <select id="earlyYears">
+          <option value="3">3년</option>
+          <option value="5">5년</option>
+          <option value="7">7년</option>
+          <option value="10" selected>10년</option>
+        </select>
+        <div class="hint">증액기간 후에는 초기 월지급금의 70%로 줄어듭니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="loanRate">대출금리 가정 (연 %, 보증잔액용)</label>
+        <input id="loanRate" type="number" min="0" max="15" step="0.1" value="4.0" />
+        <div class="hint">실제 적용금리는 가입 시점의 공사 고시 변동금리입니다 — 추정 가정값.</div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="lbl">지급유형 (종신지급·종신혼합방식에서 선택)</label>
+      <div class="chips" style="margin-top:0">
+        <button type="button" class="chip btn-type active" data-type="level">정액형</button>
+        <button type="button" class="chip btn-type" data-type="early">초기증액형 (3·5·7·10년)</button>
+        <button type="button" class="chip btn-type" data-type="step">정기증가형 (3년마다 4.5%)</button>
+      </div>
+      <div class="hint" id="ageNote">공사 일람표의 정확한 칸입니다.</div>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="chip ghost" id="resetBtn">처음 예시(70세·4억)로 되돌리기</button>
+      <span class="note-mini" style="margin-top:0">입력값은 이 브라우저에 자동 저장됩니다.</span>
+    </div>
+
+    <div class="warnbox" id="warnBox" hidden></div>
+
+    <p class="note-mini" style="margin-top:14px">
+      ※ 월지급금은 <strong>부부 중 연소자</strong>의 만 나이와 공사 인정 시세로 정해집니다. 2026년 3월 1일 신청접수분부터 계리모형 재설계로 월지급금이 인상되었고
+      (평균 72세·4억 원 월 129.7만 → 133.8만, +3.13%), 초기보증료는 주택가격의 1.0%, 연보증료는 보증잔액의 연 0.95%(대출상환·대출상환우대 1.0%)입니다.
+    </p>
+  </section>
+
+  <!-- 결과 히어로 -->
+  <section class="result-hero" id="resHero" aria-live="polite">
+    <div class="cap">예상 월지급금 (2026.6.1. 신청접수분 HF 일람표 · 부부 중 연소자 기준) <span id="resBadge" class="pill ok">공사 일람표 값 그대로</span></div>
+    <div class="big" id="resBig">1,231,000원</div>
+    <div class="sub" id="resSub">-</div>
+    <div class="mini">
+      <div><div class="k">연간 수령액</div><div class="v" id="resAnnual">-</div></div>
+      <div><div class="k">초기보증료 (주택가격 1.0% 추정)</div><div class="v" id="resFee">-</div></div>
+      <div><div class="k">연보증료율 (보증잔액 기준)</div><div class="v" id="resFeeRate">-</div></div>
+      <div><div class="k">추정 대출한도 (100세 현재가치 · 상한 6억)</div><div class="v" id="resLimit">-</div></div>
+      <div><div class="k">인출한도 (목돈으로 찾을 수 있는 한도)</div><div class="v" id="resDraw">-</div></div>
+      <div><div class="k">100세까지 누적 수령액 (추정)</div><div class="v" id="resCum">-</div></div>
+    </div>
+  </section>
+
+  <!-- ② 지급방식·지급유형 비교 -->
+  <section class="tool" id="compareTool">
+    <h2 style="margin-top:0"><span class="badge">②</span> 지급방식 5종 · 지급유형 3종 비교</h2>
+    <div class="table-scroll">
+      <table class="t-method">
+        <thead><tr><th>지급방식</th><th class="num">예상 월지급금</th><th class="num">인출한도 (목돈)</th><th class="num">지급기간</th><th class="num">연보증료율</th><th>특징</th></tr></thead>
+        <tbody id="methodBody"></tbody>
+      </table>
+    </div>
+    <div class="chart-wrap" id="methodChart" aria-label="지급방식별 월지급금 비교 막대 차트"></div>
+    <p class="note-mini">※ 같은 나이·같은 시세에서 지급방식별 월지급금을 비교한 값입니다. 인출한도 비율을 입력하면 그 값을, 입력하지 않으면 각 방식의 최대 한도(종신혼합·확정기간혼합 50%, 대출상환 60%)를 적용해 계산했습니다. 확정기간혼합은 연소자 나이에 따라 선택 가능한 기간이 다릅니다(10년형 65~74세·15년형 60~74세·20년형 55~68세·25년형 55~63세·30년형 55~57세).</p>
+
+    <h2 style="margin-top:24px"><span class="badge">③</span> 지급유형 비교 (정액형 · 초기증액형 · 정기증가형)</h2>
+    <div class="table-scroll">
+      <table class="t-type">
+        <thead><tr><th>지급유형</th><th class="num">조정계수 (정액형=1)</th><th class="num">초기 월지급금</th><th class="num">증액기간 후 월지급금</th><th>변동 방식</th></tr></thead>
+        <tbody id="typeBody"></tbody>
+      </table>
+    </div>
+    <div class="chart-wrap" id="typeChart" aria-label="지급유형별 월지급금 추이 차트"></div>
+    <p class="chart-cap" id="typeCap">초기증액형은 처음 선택 기간 동안 정액형보다 많이 받고, 이후 초기 월지급금의 70%로 줄어듭니다. 정기증가형은 처음에 적게 받고 매 3년마다 4.5%씩 늘어납니다.</p>
+    <p class="note-mini">※ 지급유형 전환은 100세 만기·연 5.5% 할인 가정의 현재가치 중립 모형으로 계산한 추정치입니다. 2026년 12월 공사 예상연금 조회 예시(70세·3억 원: 정액형 923,590원 · 초기증액형 10년 1,075,750원 · 정기증가형 795,960원 / 70세·5억 원: 초기증액형 3년 2,030,000원)와 ±0.5% 이내로 맞췄습니다.</p>
+  </section>
+
+  <!-- ④ 누적 수령액·정산 시뮬레이션 -->
+  <section class="tool" id="simTool">
+    <h2 style="margin-top:0"><span class="badge">④</span> 연령·수령기간별 누적 수령액 &amp; 추정 총보증잔액 · 주택 처분 시 정산 구조</h2>
+    <div class="chart-wrap" id="simChart" aria-label="누적 수령액과 추정 총보증잔액 차트"></div>
+    <p class="chart-cap" id="simCap">-</p>
+
+    <div class="table-scroll">
+      <table class="t-sim">
+        <thead><tr><th>나이</th><th class="num">경과</th><th class="num">월지급금</th><th class="num">연간 수령액</th><th class="num">누적 수령액</th><th class="num">추정 총보증잔액</th><th class="num">주택가치 (가정)</th><th class="num">정산 잔여액 / 부족분</th></tr></thead>
+        <tbody id="simBody"></tbody>
+      </table>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn secondary" id="csvBtn">CSV 내려받기 (Excel · UTF-8 BOM)</button>
+      <button type="button" class="btn secondary" id="copyBtn">결과 복사</button>
+      <button type="button" class="btn secondary" id="printBtn">인쇄</button>
+      <span class="note-mini" id="copyMsg" style="margin-top:0"></span>
+    </div>
+    <p class="note-mini">
+      ※ 추정 총보증잔액 = 초기보증료(주택가격의 1.0%, 첫 지급일에 원금에 가산) + 매월 지급한 연금 + 연보증료(보증잔액의 0.95%, 대출상환·대출상환우대는 1.0%, 매월 일할 가산) + 대출이자(연 4.0% 가정, 월 복리).
+      주택가치는 입력한 시세에 가정 상승률(기본 0%)을 적용했습니다. 보증잔액이 주택가치를 넘으면 그 초과분은 비소구로 공사가 부담하고 상속인에게 청구하지 않으며, 주택가치가 남으면 잔여액이 상속인에게 돌아갑니다.
+    </p>
+
+    <h2 style="margin-top:24px"><span class="badge">⑤</span> 주택 처분(해지·사망) 시 정산 구조 — 비소구 대출</h2>
+    <div class="info-box">
+      <strong>주택연금은 집을 담보로 한 '비소구' 대출입니다</strong>
+      가입자가 받은 돈은 증여가 아니라 <strong>대출</strong>입니다. 그래서 처분·해지 시 그때까지 받은 원금 + 이자 + 보증료(보증잔액)를 매각대금으로 먼저 상환합니다.
+      <span>① 상환 후 매각대금이 남으면 → 잔여액은 가입자(또는 상속인)의 몫입니다.</span>
+      <span>② 보증잔액이 매각대금보다 크면 → 초과분은 상속인에게 청구하지 않고 한국주택금융공사가 보증으로 부담합니다(비소구). 담보주택이 경매 등으로 처분돼도 마찬가지입니다.</span>
+      <span>③ 부부 중 한 명이 사망해도 연금은 감액 없이 100% 계속 지급되고, 두 사람 모두 사망한 뒤 정산합니다.</span>
+      <span>④ 5년 이내 중도 해지 시에는 초기보증료를 슬라이딩 방식으로 일부 환급받습니다(가입 즉시 전액, 1년 후 4/5, 2년 후 3/5 등).</span>
+    </div>
+    <div class="table-scroll">
+      <table class="t-settle">
+        <thead><tr><th>처분 시점</th><th class="num">누적 수령액</th><th class="num">추정 보증잔액</th><th class="num">주택가치 (가정)</th><th>정산 결과</th></tr></thead>
+        <tbody id="settleBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ⑥ 우대형 자가진단 -->
+  <section class="tool" id="eligTool">
+    <h2 style="margin-top:0"><span class="badge">⑥</span> 가입·우대형 자격 자가진단 — 공시 기준 vs 우대형</h2>
+    <p class="note-mini" style="margin-top:0">위 ①의 나이·공시가격·보유주택·실거주·국적·기초연금 입력값으로 자동 판정합니다.</p>
+    <div style="margin-bottom:10px"><span id="eligVerdict" class="pill ok">가입 요건 충족</span></div>
+    <ul class="elig-list" id="eligList"></ul>
+    <div class="info-box" id="prefResult"></div>
+    <div class="table-scroll">
+      <table class="t-pref">
+        <thead><tr><th>구분</th><th class="num">월지급금</th><th>비고</th></tr></thead>
+        <tbody id="prefCompare"></tbody>
+      </table>
+    </div>
+    <p class="note-mini">
+      ※ 우대형 요건(공사 「주택연금 설명서」): 본인 또는 배우자가 기초연금 수급권자(65세 이상), 부부 기준 2억 5천만 원 미만의 1주택 보유.
+      2026년 6월 1일 신규 신청분부터 시가 1억 8천만 원 미만 저가주택은 우대 폭이 확대되었습니다. 우대형을 선택해도 해당 연령·2.5억 원 기준 일반형 한도를 넘지 않습니다. 우대형 금액은 공개된 1억·2억 원 칸(5세 단위)을 보간한 참고치이며, 공사 예시(77세·1.3억 원 우대 654,000원)와는 수천 원 차이가 날 수 있습니다.
+    </p>
+  </section>
+
+  <!-- 기준표 -->
+  <h2>2026~2027 주택연금 한 표</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table class="t-rule">
+        <thead><tr><th>항목</th><th>2026년 기준 (2026-12-31 확인)</th><th>근거</th></tr></thead>
+        <tbody>
+          <tr><td>가입연령</td><td>주택소유자 또는 배우자 중 1인이 <strong>만 55세 이상</strong> (부부 중 1명이 대한민국 국민). 월지급금은 <strong>부부 중 연소자</strong> 나이 기준</td><td>공사법 시행령 제3조의2, 시행규칙·공사 안내</td></tr>
+          <tr><td>가입 주택가격</td><td>부부 기준 보유주택의 <strong>공시가격 등 합산 12억 원 이하</strong> (2023.10.12.부터 9억 → 12억). 다주택자도 합산 12억 원 이하면 가능, 12억 원 초과 2주택자는 3년 이내 1주택 처분 조건부</td><td>공사법 제43조의11①, 시행령 제28조의9, 찾기쉬운 생활법령</td></tr>
+          <tr><td>대상 주택</td><td>주택법상 주택, 지자체에 신고된 노인복지주택, 주거목적 오피스텔, 주택면적 1/2 이상 복합용도주택</td><td>공사법 제43조의11①, 공사 안내</td></tr>
+          <tr><td>거주 요건</td><td>가입자 또는 배우자 <strong>실거주(주민등록 전입)</strong>. 2026.6.1.부터 부부 합산 1주택자는 입원·요양, 자녀 봉양, 노인주거복지시설 입주 등 불가피한 사유 시 예외(전체 임대도 허용)</td><td>FSC 보도자료 2026-02-05, 공사 발표 2026-05-11</td></tr>
+          <tr><td>월지급금 산정가격</td><td>공사가 인정하는 <strong>시세·감정평가액</strong>(한국부동산원 인터넷시세 → KB 시세 → 공시가격 → 감정평가액 순). <strong>시세 12억 원 초과 시 12억 원으로 보고</strong> 산정</td><td>공사법 제43조의11②, 공사 「주택연금 설명서」</td></tr>
+          <tr><td>총대출한도</td><td>100세까지 받을 월지급금의 현재가치, <strong>최대 6억 원</strong>(2023.10.12.부터 5억 → 6억) — 상한에 닿으면 집값이 더 높아도 월지급금이 늘지 않음</td><td>공사 안내(2023.10.12.), 일람표 상한 구간</td></tr>
+          <tr><td>지급방식 7종</td><td>종신지급 · 종신혼합(대출한도 50% 인출, 분담금 70%) · 확정기간혼합(10~30년, 의무설정 5%) · 대출상환(대출한도 50% 초과 90% 이하) · 대출상환우대 · 우대지급 · 우대혼합</td><td>공사법 시행령 제3조의2①, 「주택연금 설명서」</td></tr>
+          <tr><td>지급유형 3종</td><td>정액형 · <strong>초기증액형</strong>(3·5·7·10년 증액 후 초기 월지급금의 70%) · <strong>정기증가형</strong>(매 3년마다 4.5% 증가) — 종신지급(혼합)방식에서 선택</td><td>공사 「주택연금 설명서」</td></tr>
+          <tr><td>초기보증료</td><td>주택가격의 <strong>1.0%</strong> (2026.3.1. 신규 신청부터 1.5% → 1.0%). 고가·고령 시 1.0% 미만 가능. 첫 지급일에 연금지급총액에 가산</td><td>FSC 보도자료·개선방안 2026-02-05, 공사 설명서</td></tr>
+          <tr><td>연보증료</td><td>보증잔액의 연 <strong>0.95%</strong> 일할 계산·매월 가산 (2026.3.1. 0.75% → 0.95%). 대출상환·대출상환우대방식은 <strong>1.0%</strong></td><td>FSC 보도자료, 공사 설명서, 찾기쉬운 생활법령</td></tr>
+          <tr><td>초기보증료 환급</td><td>2026.3.1.부터 최초 수령일로부터 <strong>5년 이내 해지 시</strong> 슬라이딩 환급(가입 즉시 전액, 1년 후 4/5, 2년 후 3/5 등)</td><td>FSC 보도자료 2026-02-05</td></tr>
+          <tr><td>우대형 (2026.6.1. 확대)</td><td>기초연금 수급권자(부부 중 1인, 65세 이상) + 부부 합산 1주택 + 시가 <strong>2억 5천만 원 미만</strong>. 시가 <strong>1억 8천만 원 미만</strong>은 우대 폭 확대(77세·1.3억 원 54.3만 → 65.4만, 20.5% 우대)</td><td>FSC 보도자료·개선방안, 공사 발표 2026-05-11</td></tr>
+          <tr><td>2026.3.1. 월지급금 인상</td><td>계리모형 재설계로 평균 가입자(72세·4억 원) 월 129.7만 → <strong>133.8만 원(+3.13%)</strong> — 기존 가입자 소급 없음</td><td>FSC 보도자료 2026-02-05</td></tr>
+          <tr><td>세대이음 주택연금</td><td>2026.6.1. 신규 — 사망한 부모의 주택연금 채무를 만 55세 이상 자녀가 개별인출(대출한도 50% → 최대 90%)로 상환하고 같은 주택으로 가입</td><td>FSC 보도자료, 공사 발표 2026-05-11</td></tr>
+          <tr><td>세제</td><td>연금소득자의 주택담보노후연금 <strong>이자비용공제 연 200만 원</strong>(소득세법 제51조의4) · 1가구 1주택 <strong>재산세 25% 감면</strong>·등록면허세 감면(2027.12.31.까지, 지방세특례제한법 제35조) · 농어촌특별세·국민주택채권 매입의무 면제</td><td>소득세법 제51조의4, 지방세특례제한법 제35조, 찾기쉬운 생활법령</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2>2026년 달라진 점 (3월 1일 · 6월 1일 신규 신청분)</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table class="t-change">
+        <thead><tr><th>시행일</th><th>항목</th><th>이전</th><th>2026년 이후</th></tr></thead>
+        <tbody>
+          <tr><td>2026-03-01</td><td>월지급금 수준</td><td>평균 가입자(72세·4억) 월 129.7만 원</td><td><strong>월 133.8만 원</strong> (+3.13%, 계리모형 재설계)</td></tr>
+          <tr><td>2026-03-01</td><td>초기보증료율</td><td>주택가격의 1.5%</td><td><strong>주택가격의 1.0%</strong> (4억 원 주택 600만 → 400만 원)</td></tr>
+          <tr><td>2026-03-01</td><td>연보증료율</td><td>대출잔액의 0.75%</td><td><strong>대출잔액의 0.95%</strong> (대출상환·대출상환우대 1.0%)</td></tr>
+          <tr><td>2026-03-01</td><td>초기보증료 환급기간</td><td>3년 이내 해지 시</td><td><strong>5년 이내 해지 시</strong> (슬라이딩 환급)</td></tr>
+          <tr><td>2026-06-01</td><td>우대형 (시가 1.8억 미만)</td><td>77세·1.3억 원 일반형 53.0만 대비 우대 62.3만 (+9.3만)</td><td><strong>우대 65.4만 원</strong> (+12.4만, 20.5% 우대 폭)</td></tr>
+          <tr><td>2026-06-01</td><td>실거주 의무</td><td>가입 시점에 반드시 실거주</td><td>부부 합산 1주택자는 입원·요양·자녀 봉양·노인주거복지시설 입주 시 <strong>예외</strong>(임대 허용)</td></tr>
+          <tr><td>2026-06-01</td><td>세대이음 주택연금</td><td>자녀가 별도 자금으로 부모 채무 전액 상환 후 가입</td><td>55세 이상 자녀가 개별인출(한도 최대 90%)로 부모 채무 상환</td></tr>
+          <tr><td>2026-06-01</td><td>월수령액·인출한도 일람표</td><td>2026.3.1. 기준(웹 예시표와 동일 값)</td><td>1세 단위·우대형 1억·2억 칸 포함 개정 일람표 적용</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">※ 모든 변경은 시행일 이후 <strong>신규 신청자</strong>에게만 적용되고 기존 가입자에게는 소급되지 않습니다(FSC FAQ).</p>
+  </div>
+
+  <h2>월지급금 일람표 — 일반주택·종신지급방식 정액형 (2026.6.1. 신청접수분, 5세 단위 · 단위: 만 원/월)</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table class="t-grid">
+        <thead><tr><th>연소자 나이</th><th class="num">1억</th><th class="num">2억</th><th class="num">3억</th><th class="num">4억</th><th class="num">5억</th><th class="num">6억</th><th class="num">7억</th><th class="num">8억</th><th class="num">9억</th><th class="num">10억</th><th class="num">11억</th><th class="num">12억</th></tr></thead>
+        <tbody>
+          <tr><td>55세</td><td class="num">15.6</td><td class="num">31.2</td><td class="num">46.8</td><td class="num">62.4</td><td class="num">78.0</td><td class="num">93.6</td><td class="num">109.2</td><td class="num">124.8</td><td class="num">140.4</td><td class="num">156.0</td><td class="num">171.6</td><td class="num">187.2</td></tr>
+          <tr><td>60세</td><td class="num">21.0</td><td class="num">42.1</td><td class="num">63.2</td><td class="num">84.2</td><td class="num">105.3</td><td class="num">126.4</td><td class="num">147.5</td><td class="num">168.5</td><td class="num">189.6</td><td class="num">210.7</td><td class="num">231.8</td><td class="num">252.8</td></tr>
+          <tr><td>65세</td><td class="num">25.2</td><td class="num">50.5</td><td class="num">75.8</td><td class="num">101.1</td><td class="num">126.4</td><td class="num">151.7</td><td class="num">177.0</td><td class="num">202.3</td><td class="num">227.6</td><td class="num">252.9</td><td class="num">278.2</td><td class="num">303.5</td></tr>
+          <tr><td>70세</td><td class="num">30.7</td><td class="num">61.5</td><td class="num">92.3</td><td class="num">123.1</td><td class="num">153.9</td><td class="num">184.7</td><td class="num">215.5</td><td class="num">246.2</td><td class="num">277.0</td><td class="num">307.8</td><td class="num">338.6</td><td class="num">341.4</td></tr>
+          <tr><td>75세</td><td class="num">38.1</td><td class="num">76.2</td><td class="num">114.3</td><td class="num">152.5</td><td class="num">190.6</td><td class="num">228.7</td><td class="num">266.9</td><td class="num">305.0</td><td class="num">343.1</td><td class="num">366.6</td><td class="num">366.6</td><td class="num">366.6</td></tr>
+          <tr><td>80세</td><td class="num">48.3</td><td class="num">96.6</td><td class="num">144.9</td><td class="num">193.2</td><td class="num">241.6</td><td class="num">289.9</td><td class="num">338.2</td><td class="num">386.5</td><td class="num">406.0</td><td class="num">406.0</td><td class="num">406.0</td><td class="num">406.0</td></tr>
+          <tr><td>85세</td><td class="num">63.5</td><td class="num">127.0</td><td class="num">190.5</td><td class="num">254.0</td><td class="num">317.6</td><td class="num">381.1</td><td class="num">444.6</td><td class="num">473.4</td><td class="num">473.4</td><td class="num">473.4</td><td class="num">473.4</td><td class="num">473.4</td></tr>
+          <tr><td>90세</td><td class="num">88.2</td><td class="num">176.4</td><td class="num">264.7</td><td class="num">352.9</td><td class="num">441.2</td><td class="num">529.4</td><td class="num">607.2</td><td class="num">607.2</td><td class="num">607.2</td><td class="num">607.2</td><td class="num">607.2</td><td class="num">607.2</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">
+      ※ 출처: 한국주택금융공사 「월수령액 및 인출한도 일람표('26.6월)」(2026.6.1. 신청접수분, 종신지급방식 정액형, 부부 중 연소자 기준). 1세 단위 값(55~90세)도 계산기에 반영했습니다.
+      같은 금액이 이어지는 칸은 6억 원 대출한도 상한에 닿은 구간입니다(75세 10억 원 이상 366.6만, 80세 9억 원 이상 406.0만, 85세 8억 원 이상 473.4만, 90세 7억 원 이상 607.2만). 주거목적 오피스텔은 별도 표로 금액이 더 낮습니다(예: 70세·3억 원 일반주택 92.3만, 오피스텔 74.6만). 노인복지주택은 이 표에 없습니다.
+    </p>
+  </div>
+
+  <h2>우대형 주택연금 일람표 (2026.6.1. 신청접수분 · 5세 단위 · 단위: 만 원/월)</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table class="t-grid">
+        <thead><tr><th>연소자 나이</th><th class="num">1억 원 일반형</th><th class="num">1억 원 우대형</th><th class="num">2억 원 일반형</th><th class="num">2억 원 우대형</th></tr></thead>
+        <tbody>
+          <tr><td>55세</td><td class="num">15.6</td><td class="num">18.2</td><td class="num">31.2</td><td class="num">34.8</td></tr>
+          <tr><td>60세</td><td class="num">21.0</td><td class="num">24.8</td><td class="num">42.1</td><td class="num">47.3</td></tr>
+          <tr><td>65세</td><td class="num">25.2</td><td class="num">29.7</td><td class="num">50.5</td><td class="num">56.8</td></tr>
+          <tr><td>70세</td><td class="num">30.7</td><td class="num">36.3</td><td class="num">61.5</td><td class="num">69.4</td></tr>
+          <tr><td>75세</td><td class="num">38.1</td><td class="num">45.5</td><td class="num">76.2</td><td class="num">86.9</td></tr>
+          <tr><td>80세</td><td class="num">48.3</td><td class="num">59.0</td><td class="num">96.6</td><td class="num">112.0</td></tr>
+          <tr><td>85세</td><td class="num">63.5</td><td class="num">79.1</td><td class="num">127.0</td><td class="num">150.2</td></tr>
+          <tr><td>90세</td><td class="num">88.2</td><td class="num">101.3</td><td class="num">176.4</td><td class="num">202.7</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">※ 우대형(우대지급방식 정액형)은 공사 일람표에 <strong>1억·2억 원 칸만</strong> 공개되어 있습니다. 그 사이 가격은 선형 보간한 참고치이며, 공사 예시(77세·시가 1.3억 원 일반형 54.3만 → 우대형 65.4만)와 ±1% 안팎 차이가 날 수 있습니다. 우대형 자격은 기초연금 수급권자 + 부부 합산 1주택 + 시가 2.5억 원 미만이고, 1.8억 원 미만은 2026.6.1.부터 우대 폭이 확대되었습니다.</p>
+  </div>
+
+  <h2>자주 틀리는 계산 6가지</h2>
+  <div class="card">
+    <ol>
+      <li><strong>본인 나이로만 계산하기</strong> — 가입은 부부 중 1명이 55세 이상이면 되지만, 월지급금은 <strong>부부 중 연소자(어린 쪽) 나이</strong>로 계산합니다. 남편 70세·아내 62세라면 62세 행을 봐야 합니다.</li>
+      <li><strong>공시가격으로 월지급금 계산하기</strong> — 공시가격 12억 원은 <strong>가입 가능 여부</strong> 기준이고, 월지급금은 공사가 인정하는 <strong>시세(또는 감정평가액)</strong>로 산정합니다. 시세가 12억 원을 넘으면 12억 원 기준으로 끊습니다.</li>
+      <li><strong>집값이 오르면 연금도 오른다고 생각하기</strong> — 월지급금은 가입 시점에 고정되어 대출이 끝날 때까지 바뀌지 않습니다(재산정은 새 계약자에게만 반영, 공사법 제9조⑤).</li>
+      <li><strong>6억 원 상한을 모르고 12억 칸만 보기</strong> — 대출한도 6억 원 상한 때문에 75세는 10억 원 이상, 80세는 9억 원 이상에서 월지급금이 더 늘지 않습니다. 집값이 크면 표 오른쪽 값이 평평해집니다.</li>
+      <li><strong>우대형을 모든 저가주택에 적용하기</strong> — 우대형은 기초연금 수급권자(65세 이상, 부부 중 1인) + 부부 합산 1주택 + 시가 2.5억 원 미만이어야 하고, 1.8억 원 미만은 우대 폭이 더 큽니다. 세 조건 중 하나라도 빠지면 일반형입니다.</li>
+      <li><strong>초기증액형 금액을 평생 받는다고 보기</strong> — 초기증액형은 3·5·7·10년 동안만 증액되고 그 뒤에는 초기 월지급금의 <strong>70%</strong>로 줄어듭니다. 정기증가형은 반대로 처음에 적게 받고 3년마다 4.5%씩 늘어납니다.</li>
+    </ol>
+  </div>
+
+  <h2>가입 절차 5단계 (공사 안내)</h2>
+  <div class="card">
+    <ol>
+      <li><strong>상담·예상연금 조회</strong> — 한국주택금융공사 홈페이지(예상연금 조회) 또는 고객센터 1688-8114, 가까운 공사 지사에서 생년월일·주택가격으로 예상 월지급금을 확인합니다.</li>
+      <li><strong>가입 신청·보증심사</strong> — 신청 후 담당자가 담보주택을 방문해 실물·등기 일치, 거주 여부, 임대차 현황을 조사하고 시세·감정가로 가격을 평가합니다(통상 1개월 이내 승인 여부 결정).</li>
+      <li><strong>보증약정·근저당 설정(또는 신탁등기)</strong> — 공사를 근저당권자로 하는 근저당권을 설정합니다(설정금액은 최초보증기한 예상주택가격, 요청 시 예상보증총액의 120%).</li>
+      <li><strong>보증서 발급</strong> — 공사가 금융기관에 전자 보증서를 발급합니다.</li>
+      <li><strong>대출약정·연금 수령</strong> — 지정한 은행에서 대출약정을 체결하면 다음 달부터 매월 연금이 입금됩니다. 첫 지급일에 초기보증료가 연금지급총액에 가산됩니다.</li>
+    </ol>
+  </div>
+
+  <h2>참고 주의사항 — 우대형 검증 · 등기 비용 · 상속 정산</h2>
+  <div class="info-box">
+    <strong>우대형은 가입 후에도 자격을 검증합니다</strong>
+    우대지급(혼합)방식·대출상환우대방식을 선택하면 가입 후에도 보유주택 수를 조사해 우대 자격 여부를 검증합니다(최초 월지급금 실행일부터 1년 경과 후부터 연 1회). 자격이 바뀌면 우대가 중단될 수 있습니다.
+    <br /><br />
+    <strong>초기 비용은 현금이 아니라 연금지급총액에 가산</strong>
+    초기보증료·연보증료는 별도 현금으로 내지 않고 대출원금에 더해집니다. 그 밖에 근저당 설정 법무사 비용, 등록면허세·지방교육세(감면), 인지세, 감정평가 비용(인터넷 시세가 없거나 요청 시)이 현금으로 발생합니다.
+    <br /><br />
+    <strong>정산은 두 사람 모두 사망한 뒤</strong>
+    부부 중 한 명이 사망하면 배우자에게 감액 없이 100% 지급이 이어집니다. 두 사람 모두 사망하면 상속인에게 소유권이 넘어가고, 상속인은 매각대금으로 보증잔액을 상환하거나 주택을 취득(채무 인수)합니다. 보증잔액이 집값을 넘으면 초과분은 공사가 부담합니다.
+  </div>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="card faq">
+    <h3>주택연금 가입 조건은 어떻게 되나요?</h3>
+    <p>주택소유자 또는 배우자 중 1인이 만 55세 이상이고 부부 중 1명이 대한민국 국민이어야 하며, 부부 기준 보유주택의 공시가격 등 합산금액이 12억 원 이하여야 합니다(한국주택금융공사법 시행령 제3조의2, 제28조의9). 담보주택에 가입자나 배우자가 실제 거주(주민등록 전입)해야 하고, 주택법상 주택·지자체에 신고된 노인복지주택·주거목적 오피스텔이 대상입니다. 2026년 6월 1일 신규 신청분부터는 부부 합산 1주택자가 입원·요양, 자녀 봉양, 노인주거복지시설 입주 등 불가피한 사유가 있으면 실거주하지 않아도 가입할 수 있습니다. 가입은 부부 중 1명이 55세 이상이면 되지만 월지급금은 부부 중 연소자(나이가 적은 사람)의 만 나이로 계산합니다.</p>
+
+    <h3>주택연금 월지급금은 어떻게 정해지나요?</h3>
+    <p>부부 중 연소자의 만 나이와 공사가 인정하는 주택가격(시세 또는 감정평가액)으로 정해집니다. 2026년 6월 1일 신청접수분부터 적용되는 공사 「월수령액 및 인출한도 일람표」 기준으로 일반주택·종신지급방식 정액형은 70세·시가 4억 원이면 월 1,231,000원, 75세·9억 원이면 월 3,431,000원, 80세·9억 원 이상은 월 4,060,000원(상한)입니다. 공사 산정식은 공개되지 않았으므로 이 계산기는 일람표 칸은 공사 공개 값을 그대로 쓰고, 칸 사이 가격은 같은 나이 행의 공개 값으로 선형 보간해 참고치로 표시합니다.</p>
+
+    <h3>공시가격 12억 원과 시세 12억 원은 어떻게 다른가요?</h3>
+    <p>가입 가능 여부는 부부 기준 공시가격 등의 합산금액 12억 원 이하로 판정하고(공사법 시행령 제28조의9), 매월 받는 금액은 공사가 인정하는 시세(한국부동산원 인터넷시세 → KB국민은행 인터넷시세 → 공시가격 → 감정평가액 순)로 산정합니다. 시세가 12억 원을 초과하면 주택가격을 12억 원으로 보고 지급금액을 정합니다(공사법 제43조의11 제2항, 소득세법 제89조 제1항 제3호 고가주택 기준가액). 그래서 공시가격 11억 원·시세 15억 원인 아파트는 가입은 되지만 월지급금은 12억 원 기준으로 끊어 계산합니다.</p>
+
+    <h3>2026년 3월 1일부터 주택연금이 어떻게 바뀌었나요?</h3>
+    <p>금융위원회·한국주택금융공사 「'26년도 주택연금 개선방안」(2026-02-05)에 따라 2026년 3월 1일 이후 신규 신청자부터 ① 계리모형 재설계로 월지급금이 인상되어 평균 가입자(72세·주택가격 4억 원) 기준 월 129.7만 원에서 133.8만 원(+3.13%)이 됩니다. ② 초기보증료가 주택가격의 1.5%에서 1.0%로 인하되고(4억 원 주택 600만 원→400만 원), ③ 연보증료는 대출잔액의 0.75%에서 0.95%로 인상되며, ④ 초기보증료 환급 가능 기간이 3년에서 5년으로 늘어납니다(가입 즉시 전액, 1년 후 4/5, 2년 후 3/5 등 슬라이딩). 이미 가입한 사람에게는 소급 적용되지 않습니다.</p>
+
+    <h3>초기보증료와 연보증료는 얼마인가요?</h3>
+    <p>초기보증료는 주택가격의 1.0%를 보증서 발급 후 처음 대출이 지급되는 날 한 번 납부하고(주택가격이 높고 나이가 많으면 1.0% 미만일 수 있음), 연보증료는 보증잔액의 연 0.95%를 일할 계산해 매월 납부합니다. 대출상환방식·대출상환우대방식은 연보증료가 1.0%입니다(공사 「주택연금 설명서」 개정 2026.5.18.). 두 보증료 모두 별도 현금으로 내지 않고 연금지급총액에 자동으로 가산됩니다. 이 밖에 근저당 설정 법무사 비용, 등록면허세·지방교육세, 대출기관 인지세, 감정평가 비용(인터넷 시세가 없거나 요청한 경우)이 있습니다.</p>
+
+    <h3>우대형 주택연금 자격 요건은 무엇인가요?</h3>
+    <p>부부 중 1인 이상이 기초연금 수급권자(65세 이상)이고, 부부 합산 1주택자이며, 주택가격(시가)이 2억 5천만 원 미만이면 우대형 주택연금(우대지급방식·우대혼합방식·대출상환우대방식)을 이용할 수 있습니다. 2026년 6월 1일 신규 신청분부터는 시가 1억 8천만 원 미만 저가주택의 우대 폭이 확대되어, 77세·시가 1억 3천만 원 일반주택 기준 일반형 월 54.3만 원 대비 우대형 월 65.4만 원(20.5% 우대)을 받습니다. 우대형을 선택하면 가입 후에도 보유주택 수를 조사해 우대 자격을 검증합니다.</p>
+
+    <h3>우대형은 일반형보다 얼마나 더 받나요?</h3>
+    <p>공사 일람표 우대형(우대지급방식 정액형) 공개 칸 기준으로 70세·시가 1억 원은 일반형 307,000원 대비 우대형 363,000원, 80세·1억 원은 483,000원 대비 590,000원입니다. 공사 발표 사례는 77세·1.3억 원 일반형 54.3만 원 → 우대형 65.4만 원(월 12.4만 원 우대), 84세·1.3억 원 일반형 77.8만 원 → 우대형 96.9만 원입니다. 우대 폭은 연령·주택가격·주택유형(일반주택·노인복지주택·주거목적 오피스텔)에 따라 다릅니다.</p>
+
+    <h3>주택연금 지급방식에는 어떤 것들이 있나요?</h3>
+    <p>공사 안내 기준으로 ① 종신지급방식(인출한도 없이 평생 매월 지급) ② 종신혼합방식(대출한도의 50%, 재건축 등 분담금은 70% 안에서 수시 인출 + 나머지 평생 지급) ③ 확정기간혼합방식(인출한도 안에서 수시 인출 + 10·15·20·25·30년 중 고른 기간만 매월 지급, 대출한도의 5%는 지급 종료 후 관리비·의료비용 의무설정인출한도) ④ 대출상환방식(대출한도의 50% 초과 90% 이하로 기존 주택담보대출 상환 + 나머지 평생 지급) ⑤ 대출상환우대방식 ⑥ 우대지급방식 ⑦ 우대혼합방식이 있습니다. 인출한도를 설정한 만큼 월지급금은 줄어듭니다.</p>
+
+    <h3>초기증액형과 정기증가형은 어떤 차이가 있나요?</h3>
+    <p>지급유형은 종신지급(혼합)방식에서 정액형·초기증액형·정기증가형 중 고릅니다. 초기증액형은 가입자가 고른 3·5·7·10년 동안 월지급금이 정액형보다 많고, 그 기간이 끝나면 초기 월지급금의 70%로 줄어듭니다. 정기증가형은 처음에는 정액형보다 적게 받지만 매 3년마다 월지급금이 4.5%씩 증가합니다. 2026년 12월 공사 예상연금 조회 예시(70세·3억 원)로는 정액형 923,590원, 초기증액형(10년) 1,075,750원, 정기증가형 795,960원이었습니다. 이 계산기의 유형 전환 값은 이 예시에 맞춘 현재가치 모형(연 5.5% 할인 가정)으로 계산한 추정치입니다.</p>
+
+    <h3>확정기간혼합방식은 누가 얼마 동안 받을 수 있나요?</h3>
+    <p>확정기간혼합방식의 지급기간 대상연령은 부부 중 연소자 기준으로 10년형 65~74세, 15년형 60~74세, 20년형 55~68세, 25년형 55~63세, 30년형 55~57세입니다. 지급기간이 끝나면 월지급금은 나오지 않으며, 인출한도 중 대출한도의 5%에 해당하는 의무설정인출한도는 지급 종료 후 담보주택관리비·의료비 용도로만 사용할 수 있습니다. 노인복지주택은 확정기간혼합방식을 선택할 수 없습니다.</p>
+
+    <h3>주택연금 대출한도 6억 원은 무엇인가요?</h3>
+    <p>대출한도는 부부 중 나이가 적은 사람을 기준으로 100세까지 지급받게 되는 월지급금 총액을 현재가치로 환산한 금액이며 최대 6억 원입니다(2023년 10월 12일부터 5억 원에서 상향). 그래서 나이가 많고 집값이 높으면 대출한도 6억 원 상한에 먼저 닿아, 집값이 더 올라도 월지급금이 늘지 않는 구간이 생깁니다. 일람표에서 75세는 10억 원 이상이 월 3,666,000원, 80세는 9억 원 이상이 월 4,060,000원, 85세는 8억 원 이상이 월 4,734,000원, 90세는 7억 원 이상이 월 6,072,000원으로 같습니다.</p>
+
+    <h3>집값이 오르면 월지급금도 오르나요?</h3>
+    <p>아니요. 월지급금은 가입하는 시점의 나이와 공사가 평가한 주택가격으로 정해져 대출이 끝날 때까지 그대로 갑니다. 가입 후 집값이 오르거나 내려도 월지급금은 바뀌지 않으며, 계리모형 주요변수의 연 1회 이상 재산정 결과도 재산정일 이후 새로 계약하는 사람의 연금지급액에만 반영됩니다(한국주택금융공사법 제9조 제5항). 그래서 가입 시점 선택은 되돌릴 수 없는 결정입니다.</p>
+
+    <h3>2주택자도 주택연금에 가입할 수 있나요?</h3>
+    <p>부부 기준 보유주택의 공시가격 등 합산금액이 12억 원 이하이면 다주택자도 거주하는 1주택을 담보로 가입할 수 있습니다. 합산금액이 12억 원을 넘는 2주택자는 거주하지 않는 1주택을 최초 대출 실행일부터 3년 이내에 처분하는 조건으로 가입할 수 있고, 기한 내에 처분하지 않으면 처분할 때까지 월지급금과 인출금 지급이 정지됩니다. 다만 우대형(우대지급·우대혼합·대출상환우대)은 부부 합산 1주택자만 선택할 수 있습니다.</p>
+
+    <h3>2026년 6월 1일부터 달라진 실거주 예외와 세대이음 주택연금은 무엇인가요?</h3>
+    <p>2026년 6월 1일 신규 신청분부터 부부 합산 1주택자가 질병치료를 위한 입원·요양시설 입소, 자녀 봉양을 위한 장기 체류, 노인주거복지시설 입주 등 불가피한 사유로 담보주택에 실거주하기 어려우면 실거주하지 않아도 가입할 수 있고, 이 경우 담보주택 전체를 임대하는 것도 허용됩니다. 또 「세대이음 주택연금」이 도입되어 주택연금 가입자가 사망한 뒤 만 55세 이상 자녀가 같은 주택을 담보로 주택연금에 가입할 때 개별인출(한도가 대출한도의 50%에서 최대 90%로 확대)로 부모의 주택연금 채무를 상환할 수 있습니다.</p>
+
+    <h3>주택연금을 받다가 집을 팔거나 물려주면 어떻게 되나요?</h3>
+    <p>주택연금은 담보주택에 근저당권을 설정하는 비소구 방식의 대출입니다. 본인과 배우자가 모두 사망했거나 중도에 해지·처분하면 그때까지 받은 연금 원리금과 보증료(보증잔액)를 매각대금으로 상환합니다. 상환액이 주택가격을 넘더라도 초과분을 상속인에게 청구하지 않으며(공사가 보증으로 부담), 반대로 집값이 남으면 남는 부분은 상속인에게 돌아갑니다. 중도 해지 시에는 초기보증료를 가입 후 5년 이내 슬라이딩 방식으로 일부 환급받을 수 있습니다.</p>
+
+    <h3>부부 중 한 명이 사망하면 연금은 어떻게 되나요?</h3>
+    <p>주택연금 가입자와 배우자 중 한 사람이 사망해도 연금감액 없이 100% 같은 금액의 지급이 보장됩니다. 부부 중 연소자 나이를 기준으로 월지급금이 정해지고 두 사람 모두 사망할 때까지 지급되기 때문입니다. 근저당권 방식은 가입자 사망 시 배우자에게 수급권을 이전하려면 자녀 등 상속권이 있는 사람들의 동의가 필요하지만, 신탁방식(2021년 6월 도입)은 배우자에게 자동 승계됩니다.</p>
+
+    <h3>주택연금을 받으면 세금 혜택이 있나요?</h3>
+    <p>첫째, 연금소득이 있는 거주자가 주택연금을 받으면 해당 과세기간 이자비용 상당액을 연금소득금액에서 연 200만 원 한도로 공제받을 수 있습니다(소득세법 제51조의4, 신청한 경우). 둘째, 주택연금을 위해 담보로 제공된 1가구 1주택은 2027년 12월 31일까지 재산세의 25%를 감면받고(시가표준액 5억 원 초과 시 5억 원 해당 재산세액의 25% 공제), 등록면허세도 감면받습니다(지방세특례제한법 제35조). 저당권 설정 시 농어촌특별세와 국민주택채권 매입의무는 면제됩니다. 셋째, 매월 받는 주택연금은 대출금이므로 소득세 과세대상 소득이 아닙니다.</p>
+
+    <h3>주택연금 중도 해지나 신청 철회는 어떻게 하나요?</h3>
+    <p>2026년 3월 1일 이후 신규 신청자부터 최초 주택연금 수령일로부터 5년 이내에 해지하면 초기보증료를 슬라이딩 방식으로 돌려받습니다(가입 직후 전액, 1년 후 4/5, 2년 후 3/5 등 이용기간에 비례해 차감). 그 밖에 대출 실행일부터 14일 이내 대출계약 철회가 가능하고, 계약 체결 전 설명을 듣고 철회·해지 절차를 확인할 수 있습니다. 해지 시에는 그때까지 받은 원리금과 보증료를 상환해야 하므로, 중도 상환 자금 계획을 함께 검토해야 합니다.</p>
+
+    <h3>노인복지주택이나 주거목적 오피스텔도 주택연금을 받을 수 있나요?</h3>
+    <p>네. 지방자치단체에 신고된 노인복지주택과 주거목적으로 사용되는 오피스텔(준주택)은 주택연금 대상 주택에 포함됩니다(한국주택금융공사법 제43조의11 제1항). 다만 일반주택과 같은 조건이어도 월지급금 일람표가 따로 있고 금액이 더 낮습니다. 2026년 6월 1일 신청접수분 일람표 기준으로 70세·시가 3억 원일 때 일반주택은 월 923,000원이지만 주거목적 오피스텔은 월 746,000원으로 월 177,000원 적습니다. 오피스텔은 한국부동산원 인터넷 시세를 적용할 수 없어 감정평가를 받아야 하고, 노인복지주택은 확정기간혼합방식을 선택할 수 없습니다. 이 계산기는 일반주택과 주거목적 오피스텔 두 가지 표를 반영했습니다.</p>
+
+    <h3>주택연금 계산 결과가 실제 금액과 다른 이유는 무엇인가요?</h3>
+    <p>이 계산기는 참고용 모의 계산입니다. ① 공사 일람표가 천 원 단위로 공개되어 있고, 일람표에 없는 나이·가격은 선형 보간한 참고치이기 때문입니다. ② 초기증액형·정기증가형, 종신혼합·확정기간혼합·대출상환·우대방식의 월지급금은 공사가 공개한 예시에 맞춘 현재가치 모형으로 추정했습니다. ③ 실제 월지급금은 신청 시점의 공사 인정 시세·감정평가액, 평가일, 신청 시점의 일람표와 대출금리, 부부 연령·생년월일 월 단위 산정에 따라 달라집니다. 정확한 금액은 한국주택금융공사 예상연금 조회 또는 고객센터 1688-8114, 인근 공사 지사에서 확인하세요.</p>
+  </div>
+
+  <div class="ad-slot">광고 영역 (중단)</div>
+
+  <h2>근거 자료 (1차 출처 · 기준일 2026-12-31)</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table class="t-src">
+        <thead><tr><th>기관</th><th>법령 · 고시 · 안내 문서</th><th>확인 내용</th><th>확인일</th><th>URL</th></tr></thead>
+        <tbody>
+          <tr><td>금융위원회</td><td>보도자료 「100세 시대, 주택연금 보장을 확대하고 편의성을 제고하겠습니다」(2026-02-05)</td><td>계리모형 재설계 월지급금 인상(72세·4억 129.7만→133.8만, +3.13%, 2026.3.1.) · 초기보증료 1.5%→1.0% · 연보증료 0.75%→0.95% · 초기보증료 환급 3년→5년(슬라이딩) · 우대형 1.8억 미만 확대(2026.6.1.) · 실거주 예외 · 세대이음 주택연금</td><td>2026-12-31</td><td><a href="https://www.fsc.go.kr/no010101/86211" target="_blank" rel="noopener">fsc.go.kr 보도자료</a></td></tr>
+          <tr><td>금융위원회 · 한국주택금융공사</td><td>「'26년도 주택연금 개선방안」(2026. 2.)</td><td>월지급금 인상·보증료 개편·실거주 예외·세대이음 추진계획, 가입요건 개요(부부 중 1인 만 55세 이상, 보유주택 공시가격 합산 12억 원 이하, 다주택 합산 12억 초과 시 2주택 3년 처분 조건, 실거주·주민등록 전입, 일반주택·노인복지주택·주거목적 오피스텔)</td><td>2026-12-31</td><td><a href="https://www.fsc.go.kr/comm/getFile?fileNo=4&amp;fileTy=ATTACH&amp;srvcId=BBSTY1&amp;upperNo=86247" target="_blank" rel="noopener">fsc.go.kr PDF</a></td></tr>
+          <tr><td>금융위원회</td><td>「'26년도 주택연금 개선방안 FAQ」(2026. 2.)</td><td>계리모형 개편은 2026.3.1. 이후 신규신청자부터, 기존 가입자 소급 없음 · 수령액은 기록·연령·가격에 따라 상이</td><td>2026-12-31</td><td><a href="https://www.fsc.go.kr/comm/getFile?fileNo=6&amp;fileTy=ATTACH&amp;srvcId=BBSTY1&amp;upperNo=86247" target="_blank" rel="noopener">fsc.go.kr FAQ</a></td></tr>
+          <tr><td>법제처 찾기쉬운 생활법령</td><td>주택연금 (2026-12-15 기준)</td><td>개념(만 55세 이상, 근저당·신탁방식) · 부부 중 1인 사망 시 감액 없이 100% 지급 · 연금수령액이 집값을 초과해도 부족분을 상속인에게 청구하지 않음(비소구) · 잔여액은 상속인에게</td><td>2026-12-31</td><td><a href="https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldClsfSeq=4&amp;csmfldSeq=730&amp;lang=ko" target="_blank" rel="noopener">easylaw.go.kr</a></td></tr>
+          <tr><td>법제처 찾기쉬운 생활법령</td><td>주택연금 — 가입자격 (2026-12-15 기준)</td><td>주택소유자 또는 배우자 55세 이상 · 대한민국 국민 · 공시가격 12억 원 이하 · 실거주</td><td>2026-12-31</td><td><a href="https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=730&amp;csmfldClsfSeq=4&amp;itrfldNo=2&amp;itritmNo=1&amp;itrrlNo=1" target="_blank" rel="noopener">easylaw 가입자격</a></td></tr>
+          <tr><td>법제처 찾기쉬운 생활법령</td><td>주택연금 — 보유주택수 (2026-12-15 기준)</td><td>보유주택 공시가격 등 합산 12억 원 이하이면 다주택도 거주 1주택으로 가입 · 일시적 2주택 처분 조건 · 보유주택수 판정(부부 합산, 공동소유 1주택)</td><td>2026-12-31</td><td><a href="https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=730&amp;csmfldClsfSeq=4&amp;itrfldNo=2&amp;itritmNo=1&amp;itrrlNo=3" target="_blank" rel="noopener">easylaw 보유주택수</a></td></tr>
+          <tr><td>법제처 찾기쉬운 생활법령</td><td>주택연금 — 가입비용 (2026-12-15 기준)</td><td>초기보증료 주택가격의 1.0% · 연보증료 대출잔액의 0.95% · 연금지급총액에 자동 가산 · 법무사 비용·등록면허세·지방교육세·인지세·감정평가 비용 · 농어촌특별세와 국민주택채권 매입의무 면제</td><td>2026-12-31</td><td><a href="https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=730&amp;csmfldClsfSeq=4&amp;itrfldNo=2&amp;itritmNo=2&amp;itrrlNo=2" target="_blank" rel="noopener">easylaw 가입비용</a></td></tr>
+          <tr><td>법제처 찾기쉬운 생활법령</td><td>주택연금 — 지급방식 (2026-12-15 기준)</td><td>지급방식 7종(종신지급·종신혼합·확정기간혼합·대출상환·대출상환우대·우대지급·우대혼합) · 인출한도 50%(분담금 70%)·50% 초과 90% 이하 · 확정기간 대상연령(10년 65~74, 15년 60~74, 20년 55~68, 25년 55~63, 30년 55~57) · 의무설정인출한도 5% · 우대형 요건(기초연금 수급권자 65세 이상, 부부 2.5억 미만 1주택)</td><td>2026-12-31</td><td><a href="https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=730&amp;csmfldClsfSeq=4&amp;itrfldNo=3&amp;itritmNo=1&amp;itrrlNo=1" target="_blank" rel="noopener">easylaw 지급방식</a></td></tr>
+          <tr><td>법제처 찾기쉬운 생활법령</td><td>주택연금 — 세제혜택 등 (2026-12-15 기준)</td><td>등록면허세·재산세 감면, 주택담보노후연금 이자비용공제(연 200만 원), 연금소득금액 공제 요건</td><td>2026-12-31</td><td><a href="https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=730&amp;csmfldClsfSeq=4&amp;itrfldNo=2&amp;itritmNo=3&amp;itrrlNo=1" target="_blank" rel="noopener">easylaw 세제혜택</a></td></tr>
+          <tr><td>한국주택금융공사</td><td>「주택연금 설명서 및 체크리스트(저당권방식)」 [서식2] (개정 2026.5.18., 시행 2026.6.1.) — 한국주택금융공사법 제43조의2 제1항 설명의무 서식</td><td>지급방식 7종 상세 · 초기증액형 증액기간 후 월지급금 70% · 정기증가형 매 3년 4.5% 증가 · 초기보증료 주택가격의 1.0%(고가·고령 시 1.0% 미만 가능) · 연보증료 0.95%, 대출상환(우대) 1.0% · 주택가격 12억 원 초과 시 12억 원으로 산정 · 주택가격 평가 순서 · 우대형 요건 · 근저당 설정금액</td><td>2026-12-31</td><td><a href="https://www.easylaw.go.kr/CSP/FlDownload.do?flSeq=1782742903188" target="_blank" rel="noopener">easylaw PDF (공사 서식)</a></td></tr>
+          <tr><td>법제처 국가법령정보센터</td><td>한국주택금융공사법 [시행 2026. 1. 2.] [법률 제21065호] 제2조 제8호의2, 제9조 제4·5항, 제43조의2, 제43조의8, 제43조의11</td><td>주택담보노후연금보증 정의(배우자 포함 연령 이상) · 보증기준(보유주택 수, 대출한도, 가격평가, 주택가격상승률 등) · 연 1회 이상 재산정은 새 계약자에 반영 · 설명의무 · 초기보증료·보증료 상한 · 고가주택 기준가액을 담보주택 가격으로</td><td>2026-12-31</td><td><a href="https://www.law.go.kr/LSW/lsInfoR.do?efYd=20260102&amp;lsiSeq=277275" target="_blank" rel="noopener">law.go.kr 공사법</a></td></tr>
+          <tr><td>법제처 국가법령정보센터</td><td>한국주택금융공사법 시행령 제3조의2(주택담보노후연금보증의 대상 등)</td><td>지급방식(살아 있는 동안 매월, 정한 기간 매월, 제1호+수시 인출(70% 이내, 일부 용도 합계 50% 이내), 대출한도 90% 이내 상환용, 제1호·제2호+인출) · 2025.3.19. 개정(대통령령 제35278호)</td><td>2026-12-31</td><td><a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%ED%95%9C%EA%B5%AD%EC%A3%BC%ED%83%9D%EA%B8%88%EC%9C%B5%EA%B3%B5%EC%82%AC%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9" target="_blank" rel="noopener">law.go.kr 시행령</a></td></tr>
+          <tr><td>법제처 국가법령정보센터</td><td>한국주택금융공사법 시행령 제28조의9(주택담보노후연금보증 대상주택의 가격)</td><td>"대통령령으로 정하는 가격"이란 12억 원 — 2023.10.12. 신설(대통령령 제33785호), 2026.10.1. 시행 개정(대통령령, 2026.9.29. 공포)</td><td>2026-12-31</td><td><a href="https://govbrief.kr/scan/009656/28%EC%9D%989/" target="_blank" rel="noopener">시행령 제28조의9 원문</a></td></tr>
+          <tr><td>한국주택금융공사</td><td>「월수령액 및 인출한도 일람표('26.6월)」 — 2026.6.1. 신청접수분, 종신지급방식 정액형, 부부 중 연소자 기준, 일반주택·주거목적 오피스텔(55~90세·1~12억)·우대형(1억·2억)</td><td>계산기 내장 일람표: 일반주택 1세×2·3·4·5·6·7·9·12억 칸(288칸), 일반주택 5세×1~12억(96칸), 오피스텔 5세×1~12억(96칸), 우대형 5세×1억·2억(16칸). 공사 예시 72세·4억 1,338,000원·77세·1.3억 우대 654,000원과 교차 확인</td><td>2026-12-31</td><td><a href="https://www.hf.go.kr/ko/sub03/sub03_01_01_02.do" target="_blank" rel="noopener">hf.go.kr 월지급금 예시</a></td></tr>
+          <tr><td>한국주택금융공사</td><td>주택연금이란 — 가입요건·우대형·금리·보증료 (공사 누리집)</td><td>부부 중 1인 만 55세 이상 · 공시가격 12억 원 이하 · 실거주 · 우대형(기초연금 수급권자, 부부합산 1주택, 시가 2.5억 원 미만) · 대출한도(100세까지 월지급금 현재가치, 최대 6억 원) — 2026-12-31 기준 공사 누리집이 은행 앱(bank.hf.go.kr)으로 개편되어 링크가 홈으로 연결됨</td><td>2026-12-31</td><td><a href="https://www.hf.go.kr/ko/sub03/sub03_01_01_01.do" target="_blank" rel="noopener">hf.go.kr 주택연금</a></td></tr>
+          <tr><td>한국주택금융공사 (보도)</td><td>「주택연금, 6월 1일부터 더 든든하고 더 편리해집니다」(2026-05-11) — 파이낸셜뉴스·뉴스1 보도</td><td>2026.6.1. 신규 신청건부터: 시가 1.8억 원 미만 우대형 우대 폭 14.8%→20.5%(77세·1.3억 62.3만→65.4만) · 입원·요양·자녀 봉양·노인복지시설 실거주 예외(전체 임대 허용) · 세대이음 주택연금 개별인출 한도 최대 90%</td><td>2026-12-31</td><td><a href="https://www.fnnews.com/news/202605111041092067" target="_blank" rel="noopener">fnnews.com 보도</a></td></tr>
+          <tr><td>한국주택금융공사 (보도)</td><td>「주택연금 가입대상 공시가격 9→12억 원, 총대출한도 5→6억 원」(2023-08-29) — 파이낸셜뉴스 보도</td><td>2023.10.12. 신규 신청자부터 대상주택 공시가격 12억 원 이하, 총대출한도 6억 원(100세까지 월지급금 현재가치와 초기보증료 합산) 상향 — 75~90세 상한 구간의 근거</td><td>2026-12-31</td><td><a href="https://www.fnnews.com/news/202308291049281396" target="_blank" rel="noopener">fnnews.com 보도</a></td></tr>
+          <tr><td>한국주택금융공사 (보도)</td><td>「1.8억 미만 주택도 매달 97만 원 '따박따박'…6월부터 바뀌는 주택연금」(2026-05-11) — 한국일보 보도</td><td>시가 1.8억 원 미만 우대형 평균 가입자(77세·1.3억 원) 우대율 14.8%→20.5% · 84세·1.3억 원 일반형 77.8만 원 → 우대형 96.9만 원 · 부부 합산 1주택자 실거주 의무 완화 및 전체 임대 허용</td><td>2026-12-31</td><td><a href="https://www.hankookilbo.com/news/article/A2026051111240002471" target="_blank" rel="noopener">hankookilbo.com 보도</a></td></tr>
+          <tr><td>법제처 국가법령정보센터</td><td>지방세특례제한법 [시행 2026. 6. 2.] [법률 제21738호] 제35조(주택담보노후연금보증 대상 주택에 대한 감면)</td><td>제1항 등록면허세 감면(시가표준액 5억 원 이하 1가구 1주택 50% 경감, 그 외 300만 원 이하 50% 경감·초과 시 150만 원 공제, 2027.12.31.까지) · 제2항 1가구 1주택 재산세 25% 감면(5억 원 초과 시 5억 원 해당 재산세액의 25% 공제, 2027.12.31.까지)</td><td>2026-12-31</td><td><a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%A7%80%EB%B0%A9%EC%84%B8%ED%8A%B9%EB%A1%80%EC%A0%9C%ED%95%9C%EB%B2%95" target="_blank" rel="noopener">law.go.kr 지방세특례제한법</a></td></tr>
+          <tr><td>법제처 국가법령정보센터</td><td>소득세법 제51조의4(주택담보노후연금 이자비용공제)</td><td>연금소득이 있는 거주자가 주택연금을 받으면 해당 과세기간 이자비용 상당액을 연금소득금액에서 공제(연 200만 원 한도, 연금소득금액 초과분은 없는 것으로), 거주자가 신청한 경우 적용</td><td>2026-12-31</td><td><a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95" target="_blank" rel="noopener">law.go.kr 소득세법</a></td></tr>
+          <tr><td>한국주택금융공사</td><td>예상연금 조회 (공사 누리집·bank.hf.go.kr) — 상담 1688-8114</td><td>2026-12-15 조회 예시(70세·3억 원 일반주택 종신 정액형 923,590원, 초기증액형 10년 1,075,750원, 정기증가형 795,960원) — 지급유형 전환 모형 보정에 사용(±0.5% 이내). 개인별 정확한 금액은 공사 조회로 확인</td><td>2026-12-31</td><td><a href="https://bank.hf.go.kr/" target="_blank" rel="noopener">bank.hf.go.kr</a></td></tr>
+          <tr><td>법제처 국가법령정보센터</td><td>소득세법 제89조 제1항 제3호(고가주택 기준 12억 원) · 한국주택금융공사법 제43조의11 제2항</td><td>고가주택 기준에 해당하는 주택의 주택연금 지급금액 결정 시 고가주택 기준가액(12억 원)을 담보주택 가격으로 봄</td><td>2026-12-31</td><td><a href="https://www.law.go.kr/LSW/lsLinkProc.do?lsClsCd=L&amp;lsNm=%ED%95%9C%EA%B5%AD%EC%A3%BC%ED%83%9D%EA%B8%88%EC%9C%B5%EA%B3%B5%EC%82%AC%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">law.go.kr 공사법</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-bottom:0;font-size:13px;color:var(--muted)">
+      ※ 법령·고시·일람표는 바뀔 수 있습니다. 신청 직전에 국가법령정보센터에서 시행 중인 조문과 한국주택금융공사 예상연금 조회·고객센터(1688-8114) 안내를 다시 확인하세요. 이 페이지는 참고용 정보 제공이며 금융상품 권유·세무·법률 자문이 아닙니다.
+    </p>
+  </div>
+
+  <div class="ad-slot">광고 영역 (하단)</div>
+
+  <h2>함께 보면 좋은 계산기</h2>
+  <div class="rel">
+    <a href="/national-pension-calculator/"><strong>2026~2027 국민연금 예상 수령액 · 조기/연기연금 손익분기점 계산기</strong><span>주택연금과 함께 노후 소득의 두 축 — 국민연금 조기 5년 −30%·연기 5년 +36% 비교.</span></a>
+    <a href="/pension-tax-credit-calculator/"><strong>2026 연금저축·IRP 세액공제 계산기</strong><span>연금저축 600만 원·IRP 포함 900만 원 한도 세액공제와 환급액.</span></a>
+    <a href="/comprehensive-real-estate-tax-calculator/"><strong>2026 종합부동산세(종부세) 계산기 — 1세대 1주택·고령자·장기보유 공제</strong><span>주택연금 가입 후에도 남는 재산세·종부세 부담과 고령자 세액공제 확인.</span></a>
+    <a href="/housing-property-tax-calculator/"><strong>2026 주택 재산세 계산기</strong><span>주택연금 담보주택의 재산세 25% 감면 전후 부담 비교(지방세특례제한법 제35조).</span></a>
+    <a href="/inheritance-tax-calculator/"><strong>2026 상속세 면제한도 &amp; 일괄공제·배우자상속공제 계산기</strong><span>주택연금 잔여액·채무 인수 시 상속재산과 공제 구조 확인.</span></a>
+    <a href="/gift-tax-calculator/"><strong>2026 증여세 면제한도 &amp; 혼인·출산 증여재산 공제 계산기</strong><span>집을 물려주기 전 증여·상속과 주택연금 정산을 함께 비교.</span></a>
+  </div>
+
+  <h2>함께 많이 찾는 책</h2>
+  <div class="books">
+    <a class="book-card" href="https://link.coupang.com/a/jwNBtv7N12" target="_blank" rel="noopener sponsored">
+      <span class="tag">연금·노후</span>
+      <h3>국민연금·노후 준비 안내 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>국민연금·퇴직연금·주택연금으로 노후 소득을 설계할 때 참고할 책을 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+    <a class="book-card" href="https://link.coupang.com/a/jwNALR9K20" target="_blank" rel="noopener sponsored">
+      <span class="tag">노후자금·은퇴</span>
+      <h3>노후자금·연금 설계 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>집 한 채로 노후 생활비를 만드는 주택연금과 은퇴 자산 인출 전략을 다룬 책을 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+  </div>
+  <p class="affiliate-disclosure">
+    이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    위 링크는 특정 상품이 아닌 쿠팡 검색 결과로 연결되며, 가격·재고·배송 조건은 쿠팡에서 확인하세요.
+  </p>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="푸터 메뉴">
+      <a href="/">홈</a>
+      <a href="/housing-pension-calculator/">주택연금 계산기</a>
+      <a href="/national-pension-calculator/">국민연금 계산기</a>
+      <a href="/pension-tax-credit-calculator/">연금저축 세액공제 계산기</a>
+      <a href="/comprehensive-real-estate-tax-calculator/">종부세 계산기</a>
+      <a href="/housing-property-tax-calculator/">재산세 계산기</a>
+      <a href="/inheritance-tax-calculator/">상속세 계산기</a>
+      <a href="/gift-tax-calculator/">증여세 계산기</a>
+      <a href="/about.html">사이트 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </nav>
+    <p>© 2026 희철리서치랩 · 생활·재테크 계산기 허브</p>
+    <p class="disclaimer">
+      이 페이지의 계산 결과는 일반적인 정보 제공을 위한 참고용 모의 계산이며, 한국주택금융공사 공식 조회나 법률·세무·금융상품 자문이 아닙니다.
+      실제 월지급금·인출한도·가입 가능 여부는 신청 시점의 공사 인정 시세·감정평가액과 심사 결과로 정해지므로, 신청 전 한국주택금융공사 예상연금 조회(고객센터 1688-8114)에서 확인하세요.
+    </p>
+    <p class="disclaimer">
+      이 사이트의 글·계산기·화면은 100% 직접 작성·제작한 것이며, 다른 사이트의 코드나 문구를 복제하지 않았습니다.
+    </p>
+  </div>
+</footer>
+
+<script src="/housing-pension-calculator/calc.js"></script>
+</body>
+</html>
