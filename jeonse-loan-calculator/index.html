@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026~2027 전세자금대출 한도·이자 &amp; 보증료(HF·HUG·SGI) 비교 계산기 | 버팀목·청년·신혼·신생아 특례 자가진단</title>
+  <meta name="description" content="2026년 12월 31일 기준 HF 한국주택금융공사 일반전세자금보증, HUG 주택도시보증공사 전세금안심대출보증, SGI 서울보증(은행 공시)의 전세자금대출 한도·보증료·월 이자를 나란히 비교합니다. 전세보증금 수도권 7억·그 외 5억, HF 4억·보증금 80%·상환능력별(연간인정소득 소득×4)·수도권 8/9·보증료율 0.06~0.20%, HUG 수도권 4억·그 외 3.2억(신혼·청년 4.5억·3.6억)·이자 40%·반환보증료 0.097~0.211%+대출특약 0.031%, SGI 최대 5억·보험료 은행 부담(0원), 보증비율 80/90%와 2027.1.1. 1주택자 70/80%·비거주 1주택자 제한, 금리 ±0.5%p 시나리오, 전세대출 vs 월세 전환(전월세전환율 5.25%), 2026~2027 정책금융 4종(버팀목·청년전용 1.5억·신혼부부전용 2.5억·신생아 특례 2.4억) 자가진단, 프리셋 8종·FAQ 20문항." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/jeonse-loan-calculator/" />
+  <meta property="og:title" content="2026~2027 전세자금대출 한도·이자 &amp; 보증료(HF·HUG·SGI) 비교 계산기 — 버팀목·청년·신혼·신생아 특례 자가진단" />
+  <meta property="og:description" content="HF·HUG·SGI 전세자금대출 보증의 한도·보증료·월 이자를 나란히 비교합니다. HF 4억·80%·8/9·0.06~0.20%, HUG 4억(신혼·청년 4.5억)·0.097~0.211%+0.031%, SGI 5억·보험료 은행 부담. 보증비율 80/90%, 2027년 1주택 70/80%, 버팀목·청년·신혼·신생아 특례 자가진단, 전세대출 vs 월세 전환까지." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freebunker93-lab.github.io/jeonse-loan-calculator/" />
+  <meta property="og:site_name" content="희철리서치랩 생활·재테크 계산기" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Cpath d='M6 17l10-9 10 9v8h-7v-5h-6v5H6z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6977259248859342" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2026~2027 전세자금대출 한도·이자 & 보증료(HF·HUG·SGI) 비교 계산기",
+    "url": "https://freebunker93-lab.github.io/jeonse-loan-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko",
+    "description": "한국주택금융공사(HF) 일반전세자금보증, 주택도시보증공사(HUG) 전세금안심대출보증, 서울보증(SGI, 은행 공시)의 전세자금대출 한도·보증료·월 이자를 비교하는 무료 계산기. 전세보증금 수도권 7억·그 외 5억, HF 4억·보증금 80%·상환능력별(연간인정소득)·8/9·보증료율 0.06~0.20%, HUG 4억·3.2억(신혼·청년 4.5억·3.6억)·반환보증료 0.097~0.211%+대출특약 0.031%, SGI 최대 5억·보험료 은행 부담, 보증비율 80/90%·2027년 1주택 70/80%·비거주 1주택자 제한, 금리 ±0.5%p 시나리오, 전세대출 vs 월세 전환(전월세전환율 5.25%), 2026~2027 정책금융 4종 자가진단, 프리셋 8종.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "publisher": { "@type": "Organization", "name": "희철리서치랩" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "전세자금대출에서 HF·HUG·SGI 보증은 각각 무엇이 다른가요?", "acceptedAnswer": { "@type": "Answer", "text": "HF 한국주택금융공사 일반전세자금보증은 은행 전세대출의 대출 상환을 보증하는 상품으로, 전세보증금 반환보증은 HF 전세지킴보증 등을 따로 가입해야 합니다. 보증금 수도권 7억 원·그 외 5억 원 이하, 한도는 4억 원·보증금의 80%·상환능력별 한도 중 가장 작은 금액(수도권·규제지역은 8/9)이고 기준보증료율은 연 0.06~0.20%(우대 반영 최소 0.02%)입니다. HUG 주택도시보증공사 전세금안심대출보증(전세안심보증)은 대출보증과 전세보증금반환보증을 한 상품으로 묶어 반환보증료(연 0.097~0.211%)와 전세자금대출특약보증료(연 0.031%)를 함께 냅니다. 수도권 4억 원·그 외 3.2억 원(신혼부부·청년가구 4.5억·3.6억, 보증금의 90%), 연간 인정소득 대비 이자 40% 한도가 있습니다. SGI 서울보증은 은행이 공시한 상품 기준으로 최대 5억 원·보증금의 80%, KCB·NICE 신용평점별 한도가 걸리고 보험료는 KB국민은행 공시 기준 은행이 부담(고객 0원, 질권설정 통지비 약 3만 원)합니다. 단독·다가구는 취급하지 않고 전세보증금 반환보증은 별도로 가입해야 합니다." } },
+      { "@type": "Question", "name": "전세대출 한도는 은행이 정하나요, 보증기관이 정하나요?", "acceptedAnswer": { "@type": "Answer", "text": "은행 전세대출의 담보는 집이 아니라 보증기관의 보증서입니다. 그래서 같은 보증금·같은 소득이라도 HF·HUG·SGI 중 어느 보증서를 발급받느냐에 따라 한도와 보증료가 달라집니다. 보증기관이 보증한도(보증 가능 금액)를 정하고, 은행은 그 보증서를 담보로 대출 여부와 금액을 심사합니다. 실제 대출금액은 보증서 발급 가능금액과 은행의 개인신용평가·우대금리 심사 결과 중 작은 쪽으로 정해집니다." } },
+      { "@type": "Question", "name": "HF 일반전세자금보증 한도는 어떻게 계산하나요?", "acceptedAnswer": { "@type": "Answer", "text": "① 보증과목별 한도: 4억 원에서 기 이용 전세자금보증 잔액을 뺀 금액(부부 합산 1주택자는 수도권·규제지역 1억 8,000만 원, 그 외 2억 원) ② 소요자금별 한도: 임차보증금×80%에서 기 이용 잔액을 뺀 금액 ③ 상환능력별 한도: 연간인정소득 − 연간부채상환 예상액 + 상환방식별 우대금액 − 기 이용 전세자금보증 잔액 중 가장 작은 금액이 보증한도이고, 수도권·규제지역은 여기에 8/9를 곱합니다. 예를 들어 수도권 3억 원 전세·무주택·부부합산 소득 4,000만 원(다른 부채 없음)이면 연간인정소득 1억 6,000만 원이 상환능력별 한도가 되어 1억 6,000만 원×8/9≈1억 4,222만 원이 됩니다." } },
+      { "@type": "Question", "name": "HF 연간인정소득은 무엇이고 소득에 4배수를 곱하는 이유는 무엇인가요?", "acceptedAnswer": { "@type": "Answer", "text": "HF 보증의 상환능력별 한도에 쓰는 '연간인정소득'은 연봉을 그대로 쓰지 않고 다음 표로 환산합니다. 무소득자(연소득 1,500만 원 이하 포함)는 4,500만 원, 1,500만 원 초과~2,000만 원 이하는 연소득×3.5, 2,000만 원 초과는 연소득×4.0입니다. 연소득 3,000만 원이면 연간인정소득이 1억 2,000만 원이 됩니다. 여기서 기존 신용대출·주담대의 연간 원리금 상환 예상액과 기존 전세자금보증 잔액을 뺀 금액이 상환능력별 한도가 됩니다. 이 계산기는 기존 대출 월 상환액×12를 연간부채상환 예상액으로 단순 계산했고, 상환방식별 우대금액은 반영하지 않았습니다." } },
+      { "@type": "Question", "name": "HUG 전세금안심대출보증 한도와 이자 40% 기준은 어떻게 되나요?", "acceptedAnswer": { "@type": "Answer", "text": "HUG 전세금안심대출보증(전세안심보증)의 대출 한도는 다음 중 가장 작은 금액입니다. ① 전세보증금의 80%(신혼부부·청년가구 90%) ② 전세보증금 반환보증금액의 80%(90%) ③ 상품별 한도: 수도권 4억 원·그 외 3.2억 원(신혼부부·청년가구 4.5억·3.6억 원), 부부 합산 1주택자는 2억 원 ④ 연간 인정소득 대비 연간 이자비용이 40% 이내인 금액. 2025년 6월 19일 이후 신규보증 신청분부터 은행재원과 버팀목을 포함한 HUG 보증부 전세대출 전체에 이자 40% 심사가 적용됩니다. 대출금을 늘리지 않고 갱신하면 재심사하지 않지만, 이사하거나 대출은행을 바꾸면 신규보증으로 다시 심사합니다." } },
+      { "@type": "Question", "name": "HUG 보증료는 왜 반환보증료와 대출특약보증료 두 가지인가요?", "acceptedAnswer": { "@type": "Answer", "text": "HUG 전세금안심대출보증은 전세보증금 반환보증과 전세자금대출특약보증을 한 상품으로 묶어 분리할 수 없기 때문입니다. 보증료 = 전세보증금반환보증료(전세보증금×보증료율×전세계약기간÷365) + 전세자금대출특약보증료(전세자금대출특약보증금액×연 0.031%×보증기간 총일수÷365)입니다. 대출특약보증금액은 보증부대출 예정금액에 보증비율(수도권·규제지역 80%, 그 외 90%)을 곱한 금액이고, 보증기간은 대출실행일부터 전세계약기간 만료일 후 1개월까지입니다. 예를 들어 수도권 3억 원 아파트 전세·대출 2억 4,000만 원·2년이면 반환보증료 약 78만 원(할인 전)과 특약보증료 약 12만 4,000원이 붙습니다." } },
+      { "@type": "Question", "name": "HUG 사회배려계층 할인·전자계약 3% 할인·선순위채권 10% 할증은 어떻게 적용되나요?", "acceptedAnswer": { "@type": "Answer", "text": "HUG 전세보증금반환보증의 임차인용 보증료 할인은 무주택 개인 임차인을 대상으로 합니다. 피보증인(배우자 포함) 연소득 5,000만 원 이하, 만 65세 이상 단독 세대주, 신혼부부(합산 연소득 6,000만 원 이하·혼인기간 7년 이내)는 보증료율의 60%를, 다자녀(미성년 자녀 3인 이상)·장애인·고령자·노인부양·한부모·다문화·국가유공자·의사상자 등은 40%를 할인합니다. 중복 할인은 되지 않습니다. 국토교통부 부동산거래 전자계약시스템으로 계약하면 보증료의 3%를 추가로 할인하고, 주택가액(주택가격×90%) 대비 선순위채권금액이 50%를 초과하면 산출 보증료의 10%를 할증합니다. 이 계산기는 이 할인·할증을 전세보증금반환보증료 부분에만 반영합니다." } },
+      { "@type": "Question", "name": "SGI 서울보증 전세대출 보증은 왜 고객 보증료가 0원인가요?", "acceptedAnswer": { "@type": "Answer", "text": "KB국민은행이 공시한 KB스타 전세자금대출(SGI_서울보증보험) 상품은 서울보증보험의 개인금융신용보험 보험료를 은행이 부담한다고 안내합니다. 그래서 고객이 별도로 내는 보증료는 없고, 임차보증금반환채권 질권설정 통지비 약 3만 원만 고객이 부담합니다. 다만 은행·상품에 따라 보험료 부담 주체가 다를 수 있고, 은행이 부담한 보험료는 대출금리에 반영될 수 있으므로 이 계산기는 같은 대출금액에서 금리와 보증료를 합친 총비용으로 비교합니다. SGI 대출보증은 대출 상환만 보증하므로 전세보증금 반환보증은 별도로 가입해야 합니다." } },
+      { "@type": "Question", "name": "보증비율 80%·90%는 대출 한도를 줄이는 비율인가요?", "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 보증비율은 대출금 중 보증기관이 책임지는 몫입니다. 2026년 12월 현재 무주택자는 수도권·규제지역 80%, 그 외 지역 90%이고(2025년 6월 27일 대책으로 90%에서 인하, 7월 21일 시행), 2027년 1월 1일부터 1주택자는 수도권·규제지역 70%, 그 외 80%로 낮아집니다. 보증비율이 낮아지면 보증기관이 책임지는 금액이 줄고 은행이 떠안는 몫이 커집니다. HF는 보증비율 인하를 반영해 수도권·규제지역에서 산출 한도의 8/9만 인정하는 조항을 따로 두고 있습니다." } },
+      { "@type": "Question", "name": "2027년 1월 1일부터 1주택자 보증비율과 비거주 1주택자 제한은 어떻게 바뀌나요?", "acceptedAnswer": { "@type": "Answer", "text": "금융위원회 「부동산 시장 안정을 위한 금융 종합대책」(2026년 8월 13일)에 따라 2027년 1월 1일부터 ① 1주택자의 전세대출 보증비율이 수도권·규제지역 80%→70%, 그 외 90%→80%로 낮아지고(무주택자는 현행과 동일) ② 수도권·규제지역 아파트를 보유한 1주택자로서 해당 주택을 임대 중이고 본인·배우자 모두 실거주한 적이 없는 '투기적 목적의 비거주 1주택자'는 전세대출보증 신규취급·만기연장이 원칙적으로 금지됩니다. 2026년 12월 31일까지 임대차계약을 체결하고 계약금을 납부한 사실을 증명하거나 금융회사가 대출 신청접수를 완료한 경우에는 종전 규정이 적용되는 경과조치가 있습니다." } },
+      { "@type": "Question", "name": "1주택자 전세대출 한도 2억 원 규정은 지금도 유효한가요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 금융위원회 「긴급 가계부채 점검회의」(2025년 9월 7일)가 기관별로 달랐던 1주택자의 수도권·규제지역 전세대출 한도(SGI 3억 원, HF 2억 2,000만 원, HUG 2억 원)를 2억 원으로 일원화했고, 2025년 9월 8일부터 신규 신청분에 적용됩니다. 보유 주택 소재지와 무관하게 1주택자가 수도권·규제지역에서 전세대출을 받을 때 적용됩니다. 기존 주택에 계속 거주하며 만기 연장하는 경우 최초 임대차계약이 2025년 9월 7일까지 체결됐다면 종전 한도까지 유지되지만, 대출금액을 증액하면 변경된 규정이 적용됩니다." } },
+      { "@type": "Question", "name": "전세보증금이 7억 원을 넘으면 어느 기관에서 받을 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "HF 일반전세자금보증과 HUG 전세금안심대출보증은 임차보증금이 수도권 7억 원(서울·경기·인천), 그 외 지역 5억 원을 넘으면 보증 대상이 아닙니다. 이 경우 SGI 서울보증의 은행 전세대출 상품(최대 5억 원, 보증금의 80% 이내)이 남습니다. 다만 KCB·NICE 신용평점별 한도, 소득 대비 금융비용부담률 40%, 임대인의 질권설정 동의가 필요하고 단독·다가구는 취급하지 않으며, 전세보증금 반환보증은 별도로 가입해야 합니다. 이 계산기의 프리셋 ⑧(보증금 7억 5,000만 원 수도권)에서 SGI만 적격으로 나오는 사례를 확인할 수 있습니다." } },
+      { "@type": "Question", "name": "신혼부부·청년은 어느 보증기관이 유리한가요?", "acceptedAnswer": { "@type": "Answer", "text": "HUG는 신혼부부(합산 연소득 6,000만 원 이하·혼인 7년 이내)와 청년가구(배우자 포함 연소득 5,000만 원 이하·만 19~34세)에게 보증금의 80% 대신 90%, 상품별 한도도 수도권 4억 5,000만 원·그 외 3.6억 원으로 올려 줍니다. HF 일반전세자금보증은 소득과 무관하게 보증금의 80%·4억 원·상환능력별 한도 중 최소값(수도권은 8/9)이고, 신혼부부·다자녀 협약보증이나 무주택 청년 특례 같은 별도 특례 상품이 있습니다. SGI는 최대 5억 원·보증금의 80%입니다. 그래서 신혼부부·청년이 수도권에서 4억 원 안팎 전세를 구하면 HUG가 더 큰 한도를 내주는 경우가 많지만, 소득이 낮으면 HF의 상환능력별 한도가나 HUG의 이자 40% 한도가 먼저 걸릴 수 있어 3사를 함께 비교해야 합니다." } },
+      { "@type": "Question", "name": "버팀목 전세자금대출 자격과 한도·금리는 어떻게 되나요?", "acceptedAnswer": { "@type": "Answer", "text": "만 19세 이상 무주택 세대주(세대원 전원 무주택)가 대상이고, 부부합산 연소득 5,000만 원 이하(2자녀 이상 6,000만 원, 신혼가구 7,500만 원 이하), 부부합산 순자산 3억 4,500만 원 이하(2027년 1월 1일 접수분부터 3억 7,400만 원 이하), 임차 전용면적 85㎡ 이하(수도권 외 읍·면 100㎡), 임차보증금 수도권 3억 원·그 외 2억 원 이하(신혼·2자녀 이상 4억·3억 원 이하)가 요건입니다. 한도는 보증금의 70%(신혼·2자녀 이상 80%) 이내에서 수도권 1억 2,000만 원·그 외 8,000만 원(신혼·2자녀 이상 수도권 2억 5,000만 원·그 외 1억 6,000만 원)입니다. 금리는 2026년 10월 19일 고시 기본금리 연 2.5~3.5%(지방 −0.2%p)이고 우대금리에 따라 최저 연 1.3%까지 내려갑니다." } },
+      { "@type": "Question", "name": "청년전용 버팀목과 신혼부부전용 버팀목은 조건이 어떻게 다른가요?", "acceptedAnswer": { "@type": "Answer", "text": "청년전용 버팀목은 만 19~34세 무주택 세대주(중소·중견기업 재직자, 창업 관련 보증·자금 지원자, 병역을 이행한 경우 최대 만 39세까지)가 대상이고, 부부합산 소득 5,000만 원 이하, 임차보증금 3억 원 이하(지역 무관), 전용 85㎡ 이하(만 25세 미만 단독세대주 60㎡ 이하)입니다. 한도는 보증금의 80% 이내에서 최대 1억 5,000만 원(만 25세 미만 단독세대주 1억 2,000만 원), 금리는 연 2.2~3.3%입니다. 신혼부부전용 버팀목은 혼인 7년 이내(3개월 내 결혼 예정 포함) 무주택 세대주가 대상이고, 부부합산 소득 7,500만 원 이하(초과해도 신청인 본인 소득이 5,000만 원 이하면 가능, 이 경우 최고금리+0.3%p), 임차보증금 수도권 4억 원·그 외 3억 원 이하, 한도 보증금의 80% 이내에서 수도권 2억 5,000만 원·그 외 1억 6,000만 원, 금리 연 1.9~3.3%입니다." } },
+      { "@type": "Question", "name": "신생아 특례 버팀목 전세자금대출은 어떻게 받나요?", "acceptedAnswer": { "@type": "Answer", "text": "대출 접수일 기준 2년 내 자녀를 출산·입양(2023년 1월 1일 이후 출생아, 입양아는 만 2세 미만)한 무주택 세대주가 대상입니다. 부부합산 소득 1억 3,000만 원 이하(맞벌이는 합산 2억 원 이하이면서 각자 1억 3,000만 원 이하), 순자산 3억 4,500만 원 이하(2027년 1월 1일 접수분부터 3억 7,400만 원), 임차보증금 수도권 5억 원·그 외 4억 원 이하, 전용 85㎡ 이하입니다. 한도는 보증금의 80% 이내에서 최대 2억 4,000만 원, 특례금리는 연 1.3~4.3%(2026년 11월 26일 고시, 지방 −0.2%p)이며 기본 4년간 적용되고 추가 출산 자녀가 있으면 1명당 4년씩 최대 12년까지 연장됩니다." } },
+      { "@type": "Question", "name": "2027년 순자산 기준 3억 7,400만 원은 무엇이 바뀌는 건가요?", "acceptedAnswer": { "@type": "Answer", "text": "주택도시기금의 버팀목 계열(버팀목·청년전용·신혼부부전용·신생아 특례) 자산 심사 기준인 '부부합산 순자산가액'이 2026년 접수분까지 3억 4,500만 원이었는데, 2026년 12월 15일 변경 안내에 따라 2027년 1월 1일 접수분부터 3억 7,400만 원 이하로 완화됩니다. 소득 기준(일반 5,000만 원, 2자녀 6,000만 원, 신혼 7,500만 원, 신생아 1억 3,000만 원)은 그대로입니다. 이 계산기는 계약·신청 시점 선택이 '2027'이면 3억 7,400만 원, '2026'이면 3억 4,500만 원으로 자가진단합니다." } },
+      { "@type": "Question", "name": "전세자금대출도 스트레스 DSR·DSR 한도가 적용되나요?", "acceptedAnswer": { "@type": "Answer", "text": "전세자금대출은 DSR(총부채원리금상환비율) 산정 시 원금을 포함하지 않고 이자만 반영합니다. 다만 2025년 10월 29일부터 1주택자가 수도권·규제지역에서 받는 전세대출은 이자상환분이 차주의 DSR에 반영됩니다. 무주택자 전세대출은 DSR 산정에서 원금·이자 모두 빠지고, 분양 중도금대출·디딤돌·보금자리론 같은 정책대출도 DSR 적용 제외입니다. 대신 HUG·SGI는 연간 소득 대비 이자 부담 40%를 자체 심사 기준으로 적용합니다. 새 대출을 받을 때 기존 DSR 제외 대출이 부채로 다시 잡히는 경우가 있으므로 거래 은행에서 확인하세요." } },
+      { "@type": "Question", "name": "전세대출과 월세 전환 중 무엇이 유리한가요?", "acceptedAnswer": { "@type": "Answer", "text": "주택임대차보호법 제7조의2와 시행령 제9조가 정한 전월세전환율 상한은 연 1할(10%)과 한국은행 기준금리+2% 중 낮은 비율입니다. 2026년 11월 26일 기준금리가 3.25%이므로 상한은 연 5.25%입니다. 같은 금액을 전세대출로 빌리면 연 이자율과 보증료·부대비용을 합친 실효비용률이 나오는데, 이 값이 전환율보다 낮으면 전세대출이, 높으면 월세 전환이 유리합니다. 예를 들어 금리 4.9%에 보증료·부대비용을 더해 연 약 4.9~5.0%면 상한 5.25%보다 낮아 전세대출이 조금 유리합니다. 실제 계약에서 쓰는 전환율은 이 상한보다 낮을 수 있으므로 계약 조건을 넣어 비교하세요." } },
+      { "@type": "Question", "name": "이 계산 결과와 실제 한도·보증료가 다른 이유는 무엇인가요?", "acceptedAnswer": { "@type": "Answer", "text": "이 계산기는 2026년 12월 31일 공개된 기관 안내·은행 공시를 바탕으로 한 참고용 모의 계산입니다. ① HF의 연간인정소득·연간부채상환 예상액·상환방식별 우대금액은 공사 심사에서 정해지며, 이 계산기는 소득×4배수와 기존 대출 월 상환액×12로 단순화했습니다. ② SGI의 KCB·NICE 신용평점별 한도, 은행별 우대금리, HUG의 인정소득 산정 방식은 반영하지 못했습니다. ③ HF·HUG의 특례·협약 보증(무주택 청년 특례, 신혼부부·다자녀 협약 등)과 임대인 법인 시 80% 기준, 주택가격 산정 방식은 일부만 반영했습니다. ④ 보증료 할인·할증은 공개된 주요 항목만 계산했고, 은행 인지세·부대비용은 표준 금액을 썼습니다. 실제 한도·금리·보증료는 신청 시점에 취급 은행과 HF(1688-8114)·HUG(1566-9009)·SGI(1670-7000)에서 확인하세요." } }
+    ]
+  }
+  </script>
+  <style>
+    .tool, .card { word-break: keep-all; }
+    h1, h2, h3, .hero .lead, .faq p, .card li, .card p { word-break: keep-all; overflow-wrap: break-word; }
+    [hidden] { display: none !important; }
+    .tool { background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow); margin-bottom:18px; }
+    .tool h2 { margin-top:0; }
+    .field { margin-bottom:16px; }
+    .field label.lbl { display:block; font-size:13px; font-weight:700; color:#374151; margin-bottom:6px; }
+    .hint { font-size:12px; color:var(--muted); margin-top:5px; line-height:1.55; }
+    input[type="text"], input[type="number"], input[type="date"], input[type="month"], select { width:100%; padding:11px 12px; border:1px solid #d1d5db; border-radius:11px; font-size:15px; background:#fff; color:var(--text); }
+    input:focus, select:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(29,78,216,.12); }
+    .chk { display:flex; gap:8px; align-items:center; border:1px solid #d1d5db; border-radius:11px; padding:10px 12px; font-size:14px; background:#fff; cursor:pointer; }
+    .chk input { width:18px; height:18px; margin:0; }
+    .chips { display:flex; gap:8px; flex-wrap:wrap; margin-top:9px; }
+    .hero .chips { margin-top:14px; }
+    .hero .chips span { background:#fff; border:1px solid #c7d5ee; color:#1d4ed8; font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:999px; }
+    .chip { border:1px solid #c7d5ee; background:#fff; color:var(--primary); font-size:12.5px; font-weight:700; padding:7px 12px; border-radius:999px; cursor:pointer; font-family:inherit; }
+    .chip:hover { background:var(--primary-soft); }
+    .chip.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+    .chip.ghost { color:#6b7280; border-color:#d1d5db; }
+    .chip.ghost:hover { background:#f3f4f6; }
+    .grid2 { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; }
+    .grid3 { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; }
+    .grid4 { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:14px; }
+    @media (max-width:720px){ .grid2, .grid3, .grid4 { grid-template-columns:1fr; } }
+    .grid2 > *, .grid3 > *, .grid4 > *, .cards > *, .pol-grid > * { min-width: 0; }
+    .card, .tool { min-width: 0; max-width: 100%; }
+    .hero, .disclaimer-box, .result-hero { overflow-wrap: break-word; }
+    .hero h1 { font-size: clamp(20px, 5.2vw, 32px); line-height: 1.25; }
+    .preset-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+    .btn-row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:8px; }
+    .subhead { margin:22px 0 10px; font-size:15px; font-weight:800; color:#1e3a8a; display:flex; align-items:center; gap:8px; }
+    .subhead .no { display:inline-flex; width:22px; height:22px; align-items:center; justify-content:center; border-radius:50%; background:#dbeafe; color:#1d4ed8; font-size:12px; font-weight:800; }
+    .result-hero { background:linear-gradient(135deg,#1e3a8a,#2563eb); color:#fff; border-radius:16px; padding:24px; margin-bottom:16px; }
+    .result-hero .cap { font-size:13px; opacity:.85; }
+    .result-hero .big { font-size:34px; font-weight:800; letter-spacing:-0.035em; line-height:1.15; margin:2px 0 6px; white-space:nowrap; }
+    .result-hero .sub { font-size:13.5px; opacity:.92; }
+    .result-hero .mini { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-top:18px; }
+    .result-hero .mini div { background:rgba(255,255,255,.13); border-radius:11px; padding:10px 12px; }
+    .result-hero .mini .k { font-size:11.5px; opacity:.85; }
+    .result-hero .mini .v { font-size:15.5px; font-weight:800; margin-top:2px; }
+    @media (max-width:620px){
+      .result-hero { padding:18px; }
+      .result-hero .big { font-size:24px; }
+      .result-hero .mini { grid-template-columns:1fr 1fr; }
+      .result-hero .mini .v { font-size:14px; }
+    }
+    .cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:14px 0 18px; }
+    @media (max-width:860px){ .cards { grid-template-columns:1fr; } }
+    .ic { border:1px solid var(--border); border-radius:14px; padding:14px 15px; background:#fff; }
+    .ic-top { display:flex; justify-content:space-between; align-items:center; gap:6px; }
+    .ic-top strong { font-size:16px; color:#111827; }
+    .ic-name { font-size:12px; color:var(--muted); margin-top:2px; }
+    .ic-cap { font-size:23px; font-weight:800; letter-spacing:-0.03em; color:#111827; margin:6px 0 2px; }
+    .ic-sub { font-size:11.5px; color:var(--muted); margin-bottom:10px; line-height:1.5; }
+    .ic-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 10px; font-size:12.5px; }
+    .ic-kv { display:flex; flex-direction:column; }
+    .ic-kv span { color:var(--muted); font-size:11.5px; font-weight:700; }
+    .ic-kv strong { font-size:13px; color:#111827; }
+    .ic-total { margin-top:10px; padding-top:9px; border-top:1px dashed #d1d5db; font-size:12.5px; color:#374151; }
+    .ic-total strong { font-size:15px; color:#1d4ed8; }
+    .ic-reasons { margin:8px 0 0; padding-left:17px; font-size:12.5px; line-height:1.6; color:#991b1b; }
+    .ic-cautions { margin:10px 0 0; padding-left:17px; font-size:11.5px; line-height:1.6; color:#6b7280; }
+    .badge2 { display:inline-block; font-size:11px; font-weight:800; border-radius:999px; padding:2px 8px; white-space:nowrap; }
+    .badge2.best { background:#059669; color:#fff; }
+    .badge2.ok { background:#dbeafe; color:#1d4ed8; }
+    .badge2.warn { background:#fef3c7; color:#92400e; }
+    .badge2.bad { background:#fee2e2; color:#b91c1c; }
+    .chart-card { border:1px solid var(--border); border-radius:12px; padding:12px 14px; background:#fff; margin-top:12px; }
+    .chart-card h3 { margin:0 0 6px; font-size:15px; }
+    .verdict { font-weight:800; font-size:15px; }
+    .verdict.win { color:#047857; }
+    .verdict.lose { color:#b45309; }
+    .t-cmp { min-width:760px; }
+    .t-pl { min-width:840px; }
+    .t-hf { min-width:560px; }
+    .t-hug { min-width:760px; }
+    .t-rate { min-width:680px; }
+    .t-policy { min-width:900px; }
+    .t-change { min-width:680px; }
+    .t-src { min-width:760px; }
+    table th, table td { vertical-align:top; }
+    .num { text-align:right; white-space:nowrap; font-variant-numeric: tabular-nums; }
+    .no { color:#b91c1c; font-weight:700; }
+    .pol-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    @media (max-width:820px){ .pol-grid { grid-template-columns:1fr; } }
+    .pol { border:1px solid var(--border); border-radius:14px; padding:14px 15px; background:#fff; }
+    .pol.ok { border-color:#86efac; background:#f0fdf4; }
+    .pol-top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .pol-top strong { font-size:14.5px; color:#111827; }
+    .pol-main { margin-top:8px; display:flex; align-items:baseline; gap:8px; }
+    .pol-k { font-size:11.5px; color:var(--muted); font-weight:700; }
+    .pol-main strong { font-size:20px; letter-spacing:-0.02em; color:#111827; }
+    .pol-sub { font-size:12.5px; color:#374151; margin:4px 0 8px; }
+    .pol-checks { list-style:none; margin:0; padding:0; font-size:12.5px; line-height:1.7; }
+    .pol-checks li { display:flex; gap:6px; align-items:flex-start; }
+    .pol-checks li .mark { font-weight:800; width:14px; flex:none; }
+    .pol-checks li.y .mark { color:#047857; }
+    .pol-checks li.n { color:#6b7280; }
+    .pol-checks li.n .mark { color:#b91c1c; }
+    .pol-note { font-size:11.5px; color:var(--muted); margin:8px 0 0; line-height:1.55; }
+    .copy-msg { font-size:12.5px; color:#047857; margin-left:8px; font-weight:700; }
+    .warn-box { border:1px solid #fcd34d; background:#fffbeb; border-radius:12px; padding:12px 14px; font-size:13px; color:#78350f; margin-bottom:12px; }
+    .warn-box ul { margin:6px 0 0; padding-left:18px; }
+    .note-mini { font-size:11.5px; color:var(--muted); line-height:1.6; }
+    @media (max-width:620px){
+      table th, table td { padding:8px 6px; font-size:12.5px; }
+      .tool { padding:16px; }
+    }
+    @media print {
+      .site-header, .site-footer, .ad-slot, .rel, .books, .affiliate-disclosure, .preset-row, #resetBtn, .btn-act, .copy-msg { display:none !important; }
+      body { background:#fff; }
+      .wrap { max-width:none; padding:0; }
+      .tool, .card { box-shadow:none; break-inside:avoid; }
+      .result-hero { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>희철리서치랩</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/jeonse-loan-calculator/" aria-current="page">전세대출 한도·보증료</a>
+      <a href="/jeonse-deposit-guarantee-calculator/">전세보증 반환보증</a>
+      <a href="/jeonse-wolse-conversion-calculator/">전월세 전환율</a>
+      <a href="/stress-dsr-calculator/">스트레스 DSR</a>
+      <a href="/loan-refinance-fee-calculator/">중도상환·대환</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">2026-12-31 기준 · HF 일반전세자금보증 · HUG 전세금안심대출보증 · SGI 서울보증(은행 공시) · 버팀목·청년·신혼·신생아 특례 · 무료</span>
+    <h1>2026~2027 전세자금대출 한도·이자 &amp; 보증료(HF·HUG·SGI) 비교 계산기</h1>
+    <p class="lead">
+      전세보증금·시세·선순위채권·소득·가구 조건을 넣으면 <strong>HF 일반전세자금보증 · HUG 전세금안심대출보증 · SGI 서울보증 전세자금대출보증</strong>의
+      <strong>대출 한도(보증기관별 산식)</strong>와 <strong>보증비율·보증금액</strong>, <strong>보증료율 구간과 예상 보증료</strong>,
+      <strong>월 이자(−0.5%p / 기준 / +0.5%p)</strong>, <strong>보증료를 포함한 기간 총 금융비용</strong>을 나란히 비교합니다.
+      <strong>HF 4억·보증금 80%·연간인정소득(소득×4) 상환능력·수도권 8/9</strong>, <strong>HUG 수도권 4억·그 외 3.2억(신혼·청년 4.5억·3.6억)·이자 40%·반환보증료 0.097~0.211%+대출특약 0.031%</strong>,
+      <strong>SGI 최대 5억·보험료 은행 부담</strong>, <strong>보증비율 80/90%와 2027년 1주택자 70/80%·비거주 1주택자 제한</strong>,
+      <strong>전세대출 vs 월세 전환(전월세전환율 5.25%)</strong>, <strong>2026~2027 정책금융 4종 자가진단</strong>까지 한 화면에서 보여 줍니다.
+    </p>
+    <div class="chips">
+      <span>보증금 수도권 7억 · 그 외 5억</span>
+      <span>HF 4억 · 80% · 8/9</span>
+      <span>HF 보증료 0.06~0.20%</span>
+      <span>HUG 4억 · 3.2억 (신혼·청년 4.5억)</span>
+      <span>HUG 0.097~0.211% + 0.031%</span>
+      <span>SGI 5억 · 보험료 은행 부담</span>
+      <span>보증비율 80/90%</span>
+      <span>2027 1주택 70/80%</span>
+      <span>3사 한도·보증료 막대 차트</span>
+      <span>금리 민감도 차트</span>
+      <span>전세대출 vs 월세 전환</span>
+      <span>버팀목 1.2억 · 청년 1.5억 · 신혼 2.5억 · 신생아 2.4억</span>
+      <span>프리셋 8종</span>
+    </div>
+  </section>
+
+  <div class="disclaimer-box" role="note">
+    <strong>⚠ 참고용 모의 계산기입니다 · 대출 승인·보증 심사·금융 자문이 아닙니다</strong>
+    이 계산기는 <strong style="display:inline">2026년 12월 31일</strong> 기준 한국주택금융공사(HF) 일반전세자금보증 안내, 주택도시보증공사(HUG) 전세금안심대출보증 상품개요·FAQ(전세자금대출특약보증 연 0.031%, 반환보증료 24칸 표 0.097~0.211%, 이자 40% 심사), KB국민은행 상품공시(KB스타 전세자금대출 HF·HUG·SGI, 2026.12.31 금리, 준법감시인 심의필 제2026-4738-8호·제2026-4738-10호), 주택도시기금 버팀목·청년전용·신혼부부전용·신생아 특례 대출안내(2026.10.19·11.26 고시), 금융위원회 2025.6.27·2025.9.7·2025.10.15·2026.8.13 대책을 반영한 <strong style="display:inline">참고용 추정치</strong>입니다.
+    <strong style="display:inline">실제 한도·금리·보증료는 보증기관과 취급 은행의 심사(연간인정소득, 부채·신용평점 산정, 주택가격 평가, 임대인 협조, 우대·할인 증빙)와 신청 시점의 기준에 따라 달라집니다.</strong> HF·HUG의 특례·협약 보증과 임대인 법인 시 기준(주택가격 80%)은 일부만 반영했습니다. 신청 전 HF(1688-8114)·HUG(1566-9009)·SGI(1670-7000)와 취급 은행의 최신 안내를 확인하세요.
+    <span>기준일 2026-12-31 · 월 이자 = 대출금 × 금리 ÷ 12(만기일시상환 가정) · 보증료 = 보증금액 × 요율 × 기간 ÷ 365(1원 단위 반올림) · HUG 대출특약보증료 기간 = 계약기간 + 1개월 · 인지세 고객 50% 부담(5천만 원 이하 면제, 1억 원 이하 3만 5,000원, 10억 원 이하 7만 5,000원).</span>
+  </div>
+
+  <div class="ad-slot">광고 영역 (상단)</div>
+
+  <div class="stat-row">
+    <div class="stat"><div class="k">HF 일반전세자금보증</div><div class="v sm">4억 · 보증금 80% · 상환능력 · 수도권 8/9 · 0.06~0.20%</div></div>
+    <div class="stat"><div class="k">HUG 전세금안심대출보증</div><div class="v sm">수도권 4억·그 외 3.2억(신혼·청년 4.5억·3.6억) · 0.097~0.211% + 0.031%</div></div>
+    <div class="stat"><div class="k">SGI 서울보증 (은행 공시)</div><div class="v sm">최대 5억 · 보증금 80% · 보험료 은행 부담(고객 0원)</div></div>
+    <div class="stat"><div class="k">정책금융 4종</div><div class="v sm">버팀목 1.2억 · 청년 1.5억 · 신혼 2.5억 · 신생아 2.4억</div></div>
+  </div>
+
+  <!-- ① 입력 -->
+  <section class="tool" id="calcTool">
+    <h2 style="margin-top:0"><span class="badge">①</span> 전세보증금·집·소득·가구 조건 입력 → HF·HUG·SGI 한도·보증료·이자 비교</h2>
+
+    <div class="preset-row" id="presetRow">
+      <button type="button" class="chip btn-preset" data-preset="p1">① 수도권 아파트 3억 · 무주택 · 소득 4,000만</button>
+      <button type="button" class="chip btn-preset" data-preset="p2">② 수도권 빌라 2억 · 청년 33세 · 소득 3,000만</button>
+      <button type="button" class="chip btn-preset" data-preset="p3">③ 비수도권 아파트 2.5억 · 2년 내 출산</button>
+      <button type="button" class="chip btn-preset" data-preset="p4">④ 신혼부부 수도권 4억 · 합산 6,000만</button>
+      <button type="button" class="chip btn-preset" data-preset="p5">⑤ 청년 28세 수도권 오피스텔 1.8억</button>
+      <button type="button" class="chip btn-preset" data-preset="p6">⑥ 1주택자 수도권 3.2억 · 2027년 계약</button>
+      <button type="button" class="chip btn-preset" data-preset="p7">⑦ 고액 전세 6억 · 소득 8,000만</button>
+      <button type="button" class="chip btn-preset" data-preset="p8">⑧ 보증금 7.5억 수도권 → SGI만 가능</button>
+      <button type="button" class="chip ghost" id="resetBtn">초기 예시로 되돌리기</button>
+    </div>
+
+    <div class="subhead"><span class="no">1</span> 전세 · 집 · 계약 조건</div>
+    <div class="grid3">
+      <div class="field">
+        <label class="lbl" for="deposit">전세보증금 (만원)</label>
+        <input id="deposit" type="number" min="1000" max="200000" step="100" value="30000" />
+        <div class="hint">30,000 = 3억 원. 보증금 상한은 HF·HUG 모두 수도권 7억 원(그 외 5억 원)입니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="market">주택가격(시세·매매가, 만원)</label>
+        <input id="market" type="number" min="0" max="300000" step="100" value="42000" />
+        <div class="hint">HUG 반환보증료(부채비율)·반환보증금액, SGI 시세×80% 기준, 선순위채권 60%·90% 조건 판정에 씁니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="senior">선순위채권(근저당 등, 만원)</label>
+        <input id="senior" type="number" min="0" max="300000" step="100" value="0" />
+        <div class="hint">등기부 을구의 근저당 채권최고액 등. HUG는 주택가격 60% 이내, HF·HUG는 선순위+보증금 ≤ 주택가격×90%.</div>
+      </div>
+    </div>
+
+    <div class="grid4">
+      <div class="field">
+        <label class="lbl" for="region">지역</label>
+        <select id="region">
+          <option value="cap">수도권·규제지역</option>
+          <option value="other">그 외 지역</option>
+        </select>
+        <div class="hint">수도권 = 서울·경기·인천. 수도권·규제지역이면 보증비율 80%·HF 8/9가 적용됩니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="houseType">주택 유형</label>
+        <select id="houseType">
+          <option value="apt">아파트</option>
+          <option value="nonapt">아파트 외 (빌라·오피스텔·단독 등)</option>
+        </select>
+        <div class="hint">HUG 반환보증료 24칸 표에서 아파트/기타 구간이 갈립니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="term">임대차 기간 (보증·이자 기간)</label>
+        <select id="term">
+          <option value="2">2년</option>
+          <option value="1">1년</option>
+        </select>
+        <div class="hint">보증료 기간 = 계약기간(1년 365일·2년 730일). HUG 특약보증료는 여기에 1개월을 더합니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="contract">계약·신청 시점</label>
+        <select id="contract">
+          <option value="2027">2027.1.1. 이후 (신규 기준)</option>
+          <option value="2026">2026.12.31. 이전 (경과조치)</option>
+        </select>
+        <div class="hint">2027.1.1.부터 1주택자 보증비율 70/80%·비거주 1주택자 보증 제한(금융위 2026.8.13).</div>
+      </div>
+    </div>
+
+    <div class="subhead"><span class="no">2</span> 가구 · 소득 · 주택 보유 조건</div>
+    <div class="grid4">
+      <div class="field">
+        <label class="lbl" for="age">만 나이 (세)</label>
+        <input id="age" type="number" min="19" max="100" step="1" value="31" />
+        <div class="hint">HUG 청년가구(19~34세), 청년전용 버팀목(19~34세), 고령자 할인(65세 이상) 판정.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="married7">혼인 7년 이내 (예정 포함)</label>
+        <label class="chk"><input id="married7" type="checkbox" /> 해당 (신혼부부)</label>
+        <div class="hint">HUG 신혼 90%·할인 40%, 신혼부부전용 버팀목, 버팀목 소득 7,500만 기준.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="children">미성년 자녀 수</label>
+        <select id="children">
+          <option value="0">0명</option>
+          <option value="1">1명</option>
+          <option value="2">2명</option>
+          <option value="3">3명 이상</option>
+        </select>
+        <div class="hint">2명 이상이면 버팀목 한도·소득 완화(2.5억·6,000만), 3명 이상이면 HUG 할인 40%.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="newborn">2년 내 출산·입양</label>
+        <label class="chk"><input id="newborn" type="checkbox" /> 해당 (신생아 특례)</label>
+        <div class="hint">신생아 특례 버팀목(2.4억·1.3~4.3%) 자가진단에 씁니다.</div>
+      </div>
+    </div>
+
+    <div class="grid4">
+      <div class="field">
+        <label class="lbl" for="houseCount">보유 주택 수 (부부 합산)</label>
+        <select id="houseCount">
+          <option value="0">무주택</option>
+          <option value="1">1주택 (자가·기타)</option>
+          <option value="nr">1주택 — 수도권·규제지역 아파트 임대 중·실거주 이력 없음</option>
+        </select>
+        <div class="hint">2027.1.1.부터 '비거주 1주택자'는 전세대출보증이 원칙적으로 제한됩니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="incomeSelf">본인 연소득 (만원)</label>
+        <input id="incomeSelf" type="number" min="0" max="300000" step="100" value="3500" />
+        <div class="hint">SGI는 본인 소득만으로 한도·금융비용부담률 40%를 봅니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="incomeSpouse">배우자 연소득 (만원)</label>
+        <input id="incomeSpouse" type="number" min="0" max="300000" step="100" value="0" />
+        <div class="hint">부부합산 소득 = 본인 + 배우자. HF·HUG·버팀목 소득 판정에 씁니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="netWorth">부부합산 순자산 (만원)</label>
+        <input id="netWorth" type="number" min="0" max="500000" step="500" value="20000" />
+        <div class="hint">버팀목 계열: 2026년 3억 4,500만 원 / 2027.1.1. 접수분부터 3억 7,400만 원 이하.</div>
+      </div>
+    </div>
+
+    <div class="grid4">
+      <div class="field">
+        <label class="lbl" for="area">임차 전용면적 (㎡)</label>
+        <input id="area" type="number" min="10" max="300" step="1" value="60" />
+        <div class="hint">버팀목 계열 85㎡ 이하(수도권 외 읍·면 100㎡·25세 미만 단독 60㎡).</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="debtMonthly">기존 신용대출·주담대 월 상환액 (만원)</label>
+        <input id="debtMonthly" type="number" min="0" max="5000" step="5" value="0" />
+        <div class="hint">HF 연간부채상환 예상액 = 월 상환액×12로 단순 계산합니다(실제는 상품·잔액별 산정).</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="prevGuarantee">기존 전세자금보증 잔액 (만원)</label>
+        <input id="prevGuarantee" type="number" min="0" max="50000" step="100" value="0" />
+        <div class="hint">HF 세 한도 모두에서 차감, HUG 상환능력 산정에도 반영(이 계산기는 HF만 반영).</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="hfPref">HF 보증료 우대 (하나만)</label>
+        <select id="hfPref">
+          <option value="none">해당 없음 (기준요율)</option>
+          <option value="gen">우대가구 −0.10%p (신혼·다문화·장애인·한부모·고령자 등)</option>
+          <option value="low">저소득·재난피해 −0.20%p</option>
+          <option value="c1">자녀양육 1자녀 −0.05%p</option>
+          <option value="c2">자녀양육 2자녀 −0.10%p</option>
+          <option value="c3">자녀양육 3자녀 이상 −0.20%p</option>
+        </select>
+        <div class="hint">차감 후 최저 연 0.02% 적용. 실제 우대 요건은 공사·은행 심사로 정해집니다.</div>
+      </div>
+    </div>
+
+    <div class="subhead"><span class="no">3</span> 금리 · 월세 전환 비교 · HUG 전자계약</div>
+    <div class="grid4">
+      <div class="field">
+        <label class="lbl" for="bankRate">은행 전세대출 금리 (연 %)</label>
+        <input id="bankRate" type="number" min="0" max="20" step="0.01" value="4.9" />
+        <div class="hint">2026-12-31 KB국민은행 공시(신용 3등급·2년 만기일시): HF 4.85~5.20%, HUG 4.91~5.20%, SGI 5.21~5.29%.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="convRate">전월세 전환율 (연 %)</label>
+        <input id="convRate" type="number" min="0" max="20" step="0.01" value="5.25" />
+        <div class="hint">법정 상한 = 기준금리 3.25%(2026.11.26) + 2% = 5.25%. 실제 계약 전환율은 더 낮을 수 있습니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="wolseAmount">월세 전환 비교 금액 (만원 · 0 = 최대 한도 자동)</label>
+        <input id="wolseAmount" type="number" min="0" max="100000" step="100" value="0" />
+        <div class="hint">이 금액을 전세대출로 빌리는 비용과 같은 금액을 월세로 돌릴 때의 월세 총액을 비교합니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="eContract">HUG 부동산 전자계약</label>
+        <label class="chk"><input id="eContract" type="checkbox" /> 전자계약 체결 (보증료 3% 할인)</label>
+        <div class="hint">국토부 부동산거래 전자계약시스템으로 체결하면 HUG 반환보증료 3% 할인.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ② 결과 -->
+  <section class="tool" id="resultTool">
+    <h2 style="margin-top:0"><span class="badge">②</span> 비교 결과 — 최대 한도 · 보증료 · 월 이자 · 기간 총 금융비용</h2>
+
+    <div class="result-hero">
+      <div class="cap">최대 대출 가능액 (HF·HUG·SGI 중 가장 큰 한도)</div>
+      <div class="big" id="resBig">—</div>
+      <div id="resBadge" style="font-weight:800;font-size:14px;margin-bottom:2px">—</div>
+      <div class="sub" id="resSub">—</div>
+      <div class="mini">
+        <div><div class="k">최저 비용 기관</div><div class="v" id="resBestName">—</div></div>
+        <div><div class="k">예상 보증료</div><div class="v" id="resBestFee">—</div></div>
+        <div><div class="k">월 이자</div><div class="v" id="resBestMonthly">—</div></div>
+        <div><div class="k">총 금융비용(보증료 포함)</div><div class="v" id="resBestTotal">—</div></div>
+      </div>
+    </div>
+
+    <div class="warn-box" id="warnBox" hidden><strong>⚠ 확인이 필요한 입력입니다</strong><ul id="warnList"></ul></div>
+
+    <div class="btn-row btn-act" style="margin-bottom:12px">
+      <button type="button" class="chip" id="csvBtn">CSV 저장</button>
+      <button type="button" class="chip" id="copyBtn">결과 복사</button>
+      <button type="button" class="chip" id="printBtn">인쇄 / PDF</button>
+      <span class="copy-msg" id="copyMsg"></span>
+    </div>
+
+    <div class="cards" id="cards"></div>
+
+    <h3>HF vs HUG vs SGI 상세 비교</h3>
+    <div class="table-scroll">
+      <table class="t-cmp" id="cmpTable">
+        <tbody id="cmpBody"></tbody>
+      </table>
+    </div>
+    <p class="note-mini">※ 실제 대출가능액은 각 기관의 보증한도(보증서 발급 가능금액)와 취급 은행의 대출한도(임차보증금 80% 이내, 최고 2억 2,200만 원~5억 원, 신용평가 등) 중 작은 금액입니다. 이 계산기는 기관 공개 산식의 '대출 한도(보증비율 곱하기 전 기준액)'를 표시하고, 보증료 계산에는 보증비율을 곱한 보증금액을 사용합니다.</p>
+
+    <div class="chart-card">
+      <h3>HF·HUG·SGI 한도·보증료 비교</h3>
+      <div class="chart-wrap" id="chartBars"></div>
+    </div>
+    <div class="chart-card">
+      <h3>금리별 월 이자 민감도 (기준 ±1.0%p · 0.25%p 간격)</h3>
+      <div class="chart-wrap" id="chartSens"></div>
+    </div>
+  </section>
+
+  <!-- ③ 시나리오 · 월세 전환 -->
+  <section class="tool" id="scenTool">
+    <h2 style="margin-top:0"><span class="badge">③</span> 월 이자 시나리오(금리 ±0.5%p) &amp; 전세자금대출 vs 월세 전환</h2>
+    <p class="note-mini" style="margin-top:0">최저 비용 기관 <strong id="scenName">—</strong> 기준 · 만기일시상환(원금은 만기에 일시 상환) 가정.</p>
+    <div class="table-scroll">
+      <table class="t-rate">
+        <thead><tr><th>금리 시나리오</th><th class="num">적용 금리</th><th class="num">월 이자</th><th class="num">기간 이자</th><th class="num">보증료 포함 총 금융비용</th></tr></thead>
+        <tbody id="scenBody"></tbody>
+      </table>
+    </div>
+
+    <div id="wlBox" style="margin-top:18px" hidden>
+      <h3 style="margin-bottom:6px">전세자금대출 vs 월세 전환 (전월세 전환율 <span id="wlConvRate">—</span>)</h3>
+      <p class="note-mini" style="margin-top:0">같은 금액 <strong id="wlAmount">—</strong>을(를) 전세대출로 빌리는 비용과, 그 금액만큼 보증금을 낮추고 월세로 전환했을 때의 월세를 <strong>같은 기간</strong>으로 비교합니다.</p>
+      <div class="table-scroll">
+        <table class="t-rate">
+          <thead><tr><th>구분</th><th class="num">월 금액</th><th class="num">기간 총액</th></tr></thead>
+          <tbody>
+            <tr><th>전세대출 (이자 + 보증료 + 부대비용)</th><td class="num"><strong id="wlLoanMonthly">—</strong></td><td class="num"><strong id="wlLoanCost">—</strong></td></tr>
+            <tr><th>월세 전환 (전환율 적용)</th><td class="num"><strong id="wlRent">—</strong></td><td class="num"><strong id="wlRentTerm">—</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:10px;font-size:13.5px">결과: <span class="verdict" id="wlVerdict">—</span> <span style="color:var(--muted)">· 차이 <strong id="wlDiff">—</strong></span></p>
+      <p class="note-mini" id="wlDetail">—</p>
+      <p class="note-mini">※ 대출의 연 실효비용률(이자+보증료+부대비용)은 <strong id="wlBreakeven">—</strong>입니다. 이 값이 전월세 전환율보다 낮으면 전세대출이, 높으면 월세 전환이 유리합니다. 전월세 전환율 상한은 주택임대차보호법 제7조의2·시행령 제9조에 따라 min(10%, 한국은행 기준금리 + 2%)로 정해집니다(2026.11.26 기준금리 3.25% → 5.25%).</p>
+    </div>
+  </section>
+
+  <!-- ④ 정책금융 자가진단 -->
+  <section class="tool" id="policyTool">
+    <h2 style="margin-top:0"><span class="badge">④</span> 2026~2027 정책금융 자가진단 — 버팀목 · 청년전용 · 신혼부부전용 · 신생아 특례</h2>
+    <p class="note-mini" style="margin-top:0">주택도시기금 대출안내(금리 2026.10.19 고시, 신생아 특례 2026.11.26 고시) 기준 기본금리·기본 한도입니다. 우대금리(최대 0.5%p, 수급·차상위·한부모 1.0%p, 다자녀 0.7%p)·기한연장 가산·자산심사 후 가산금리는 반영하지 않았습니다.</p>
+    <div class="pol-grid" id="policyCards"></div>
+  </section>
+
+  <!-- 기준표 -->
+  <h2>HF·HUG·SGI 전세자금대출 보증 3사 비교 (2026-12-31 기준)</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table class="t-pl">
+        <thead><tr><th>구분</th><th>HF 일반전세자금보증</th><th>HUG 전세금안심대출보증</th><th>SGI 서울보증 (KB국민은행 공시)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>보증하는 범위</strong></td><td>대출 상환 보증 (반환보증은 HF 전세지킴보증 별도)</td><td>대출 상환 + 전세보증금 반환보증 결합 (분리 불가)</td><td>대출 상환 (서울보증보험 개인금융신용보험)</td></tr>
+          <tr><td><strong>임차보증금 상한</strong></td><td>수도권 7억 원 · 그 외 5억 원</td><td>수도권 7억 원 · 그 외 5억 원</td><td>보증기관 상한 없음 · 은행 상품 최대 5억 원</td></tr>
+          <tr><td><strong>대출 한도 산식</strong></td><td>min(4억 원, 보증금×80%, 상환능력별) × 수도권·규제지역 8/9</td><td>min(보증금×80%[신혼·청년 90%], 반환보증금액×80%, 수도권 4억·그 외 3.2억[신혼·청년 4.5억·3.6억], 1주택 2억, 이자 40%)</td><td>min(5억 원, 보증금×80%, 시세×80% − 선순위채권, 신용평점별 한도, 1주택 3억·수도권·규제 2억, 본인 소득 40%)</td></tr>
+          <tr><td><strong>1주택자 한도</strong></td><td>보증과목별 수도권·규제지역 1억 8,000만 원 · 그 외 2억 원(2025.9.8. 계약분부터 수도권·규제지역 최대 2억 원 제한 적용)</td><td>2억 원</td><td>3억 원 · 수도권·규제지역 2억 원(2025.9.8. 계약분부터)</td></tr>
+          <tr><td><strong>소득 기준</strong></td><td>소득 상한 없음 — 연간인정소득으로 상환능력별 한도에 반영</td><td>연간 인정소득 대비 이자비용 40% 이내(2025.6.19. 이후 신규보증)</td><td>금융비용부담률 40% 이내 · 본인 소득만(배우자 합산 불가)</td></tr>
+          <tr><td><strong>보증비율</strong></td><td>90% (수도권·규제지역 80%) · 1주택 2027년 70/80%</td><td>수도권·규제지역 80%, 그 외 90% · 1주택 2027년 70/80%</td><td>수도권·규제지역 80%, 그 외 90% · 1주택 2027년 70/80%</td></tr>
+          <tr><td><strong>보증료 (고객 부담)</strong></td><td>기준보증료율 0.06~0.20%(6구간), 우대 반영 0.02~0.40%</td><td>전세보증금반환보증료 0.097~0.211%(24칸) + 전세자금대출특약보증료 0.031%</td><td>은행 부담(고객 0원) + 질권설정 통지비 약 3만 원</td></tr>
+          <tr><td><strong>집주인(임대인) 협조</strong></td><td>질권설정·채권양도·전세권 근저당 중 하나 (통지 방식)</td><td>채권양도 통지서 수령 또는 승낙 + 유선 확인 (법인 임대인은 취급 제한)</td><td>임차보증금반환채권 질권설정 통지에 대한 동의</td></tr>
+          <tr><td><strong>대상 주택</strong></td><td>등기상 주택·오피스텔·노인복지주택(실제 주거용)</td><td>단독·다중·다가구, 연립·다세대, 주거용 오피스텔, 아파트</td><td>아파트·연립·다세대·주거용 오피스텔 (단독·다가구 미취급)</td></tr>
+          <tr><td><strong>전세보증금 반환보증</strong></td><td>별도 (HF 전세지킴보증)</td><td>결합 (전세금안심대출보증에 포함)</td><td>별도 (전세금보장신용보험 등)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">※ 보증한도는 기관 공개 산식상의 '대출 한도(보증비율 곱하기 전 기준액)'이고, 실제 대출금액은 보증서 발급 가능금액과 취급 은행 심사 결과로 정해집니다. HF 보증비율 90%·80%는 은행이 대출금의 나머지(10%·20%)를 부담한다는 뜻이며, 수도권·규제지역 한도 8/9는 보증비율 인하를 한도에 반영한 조항입니다.</p>
+  </div>
+
+  <h2>HF 일반전세자금보증 기준보증료율 6구간 · 우대</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3 style="margin-top:0">임차보증금 구간별 기준보증료율 (연)</h3>
+      <div class="table-scroll">
+        <table class="t-hf">
+          <thead><tr><th>임차보증금</th><th class="num">기준보증료율</th><th class="num">보증금 3억·보증금액 2억 1,333만 원 2년 보증료</th></tr></thead>
+          <tbody>
+            <tr><td>1억 원 이하</td><td class="num">0.06%</td><td class="num">가정 예시</td></tr>
+            <tr><td>1억 원 초과 ~ 2억 원 이하</td><td class="num">0.08%</td><td class="num">—</td></tr>
+            <tr><td>2억 원 초과 ~ 3억 원 이하</td><td class="num">0.10%</td><td class="num">426,660원</td></tr>
+            <tr><td>3억 원 초과 ~ 4억 원 이하</td><td class="num">0.12%</td><td class="num">—</td></tr>
+            <tr><td>4억 원 초과 ~ 5억 원 이하</td><td class="num">0.14%</td><td class="num">—</td></tr>
+            <tr><td>5억 원 초과</td><td class="num">0.20%</td><td class="num">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note-mini">기준보증료율(한국주택금융공사 일반전세자금보증)에서 우대가구·저소득·자녀양육 등 조정 항목을 가감해 최종 요율을 정하며, 가감 후 연 0.02% 미만이면 0.02%를 적용합니다. 우대·할증을 반영한 최종 요율 범위는 연 0.02~0.40%입니다. 보증료 = 보증금액 × 보증료율 × 기간 일수 ÷ 365. 3억·보증금액 2억 1,333만 원·0.10%·2년이면 426,660원입니다.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">HF 보증료 우대 (하나만 적용)</h3>
+      <ul style="font-size:13px;line-height:1.7;margin:0;padding-left:18px">
+        <li>우대가구(신혼·다문화·장애인·한부모·고령자·노부모부양·국가유공자·의사상자 등): −0.10%p</li>
+        <li>저소득·재난피해 가구: −0.20%p</li>
+        <li>자녀양육 가구: 1자녀 −0.05%p, 2자녀 −0.10%p, 3자녀 이상 −0.20%p</li>
+        <li>신혼부부·다자녀 협약전세자금보증: 0.2%p(3자녀 0.3%p) 우대 (별도 협약 상품)</li>
+        <li>HF전세ON(하나은행) 신청: 보증료율·대출금리 각 0.1%p 우대</li>
+        <li>가감 후 최저 연 0.02% / 최종 요율 범위 연 0.02~0.40%</li>
+      </ul>
+      <p class="note-mini">우대 요건·가감폭은 공사 「보증료 등의 운용규정」과 취급 은행 안내에 따르며, 이 계산기는 우대 항목 하나만 선택해 반영합니다.</p>
+    </div>
+  </div>
+
+  <h2>HUG 전세금안심대출보증 보증료율 24칸 표 (연 %)</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table class="t-hug">
+        <thead>
+          <tr><th rowspan="2">보증금액 구간</th><th colspan="3">아파트 — 부채비율</th><th colspan="3">아파트 이외 — 부채비율</th></tr>
+          <tr><th class="num">70% 이하</th><th class="num">80% 이하</th><th class="num">80% 초과</th><th class="num">70% 이하</th><th class="num">80% 이하</th><th class="num">80% 초과</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1억 원 이하</td><td class="num">0.097%</td><td class="num">0.117%</td><td class="num">0.137%</td><td class="num">0.111%</td><td class="num">0.142%</td><td class="num">0.172%</td></tr>
+          <tr><td>1억 원 초과 ~ 2억 원 이하</td><td class="num">0.102%</td><td class="num">0.124%</td><td class="num">0.146%</td><td class="num">0.117%</td><td class="num">0.151%</td><td class="num">0.184%</td></tr>
+          <tr><td>2억 원 초과 ~ 5억 원 이하</td><td class="num">0.107%</td><td class="num">0.131%</td><td class="num">0.154%</td><td class="num">0.124%</td><td class="num">0.161%</td><td class="num">0.197%</td></tr>
+          <tr><td>5억 원 초과</td><td class="num">0.113%</td><td class="num">0.138%</td><td class="num">0.164%</td><td class="num">0.132%</td><td class="num">0.172%</td><td class="num">0.211%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">부채비율 = (선순위채권 + 전세보증금) ÷ (주택가격 × 90%). 전세보증금반환보증료 = 전세보증금 × 요율 × 전세계약기간 ÷ 365. 여기에 전세자금대출특약보증료(특약보증금액 = 대출금 × 보증비율 × 연 0.031% × 보증기간 총일수(계약기간 + 1개월) ÷ 365)가 더해집니다. 사회배려계층 할인(60%·40%)·전자계약 3% 할인·선순위채권 50% 초과 시 10% 할증은 반환보증료에 적용합니다.</p>
+  </div>
+
+  <h2>2026-12-31 은행 전세대출 금리 — KB국민은행 공시 (신용등급 3등급 · 2년 만기일시상환)</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table class="t-rate">
+        <thead><tr><th>기준금리</th><th class="num">KB스타 전세자금대출 (HF)</th><th class="num">KB스타 전세자금대출 (HUG)</th><th class="num">KB스타 전세자금대출 (SGI)</th></tr></thead>
+        <tbody>
+          <tr><td>금융채 24개월</td><td class="num">4.85%</td><td class="num">4.91%</td><td class="num">5.21%</td></tr>
+          <tr><td>신잔액 COFIX 6개월</td><td class="num">5.20%</td><td class="num">5.20%</td><td class="num">5.29%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">KB국민은행 상품공시 기준일 2026-12-31. HF 4.85%(금융채 24개월)·5.20%(신잔액 COFIX 6개월), HUG 4.91%·5.20%, SGI 5.21%·5.29%. HUG는 우대금리로 부동산 전자계약 0.2%p·취약차주 0.3%p, HF는 다둥이 4.80%·5.15% 등이 있습니다. 실제 적용금리는 은행·신용등급·우대 실적에 따라 달라집니다. 이 계산기 기본금리 4.9%는 HF·HUG 공시의 금융채 기준과 비슷한 참고값입니다.</p>
+  </div>
+
+  <h2>2027년 1월 1일부터 바뀌는 전세대출 보증 — 1주택자 보증비율 70/80% · 비거주 1주택자 제한</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table class="t-change">
+        <thead><tr><th>구분</th><th>현행 (2026-12-31까지)</th><th>2027-01-01부터</th></tr></thead>
+        <tbody>
+          <tr><td>1주택자 전세대출 보증비율</td><td>수도권·규제지역 80% · 그 외 90%</td><td><strong>수도권·규제지역 70% · 그 외 80%</strong></td></tr>
+          <tr><td>무주택자 보증비율</td><td>수도권·규제지역 80% · 그 외 90%</td><td>현행과 동일</td></tr>
+          <tr><td>투기적 비거주 1주택자</td><td>제한 없음(다주택자·투기지역 3억 초과 아파트 취득자만 제한)</td><td><strong>전세대출보증 신규취급·만기연장 원칙 금지</strong> — ① 수도권·규제지역 아파트 보유 1주택자(부부합산) ② 해당 주택 임대 중(가족 제외) ③ 본인·배우자 실거주 이력 없음 모두 해당</td></tr>
+          <tr><td>경과조치</td><td>—</td><td>2026-12-31까지 임대차계약 체결 + 계약금 납부 사실 증명, 또는 금융회사 대출 신청접수 완료 시 종전 규정 적용(계약 시점 2026년이면 종전 보증비율 80/90%)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">근거: 금융위원회 「부동산 시장 안정을 위한 금융 종합대책」(2026-08-13) 및 「주택담보대출에 대한 리스크 관리 기준」 행정지도(2026-08-13, 시행 2027-01-01). 2025-09-08부터는 1주택자(보유 주택 소재지 무관)가 수도권·규제지역에서 전세대출을 받을 때 한도가 2억 원으로 일원화되어 있습니다(금융위 2025-09-07).</p>
+  </div>
+
+  <h2>2026~2027 정책금융 4종 한도·금리 비교 (주택도시기금)</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table class="t-policy">
+        <thead><tr><th>상품</th><th>대상 · 소득</th><th>임차보증금 상한</th><th>대출 한도</th><th>금리(기본, 지방 −0.2%p)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>버팀목 (일반)</strong></td><td>만 19세 이상 무주택 세대주 · 부부합산 5,000만 원(2자녀 6,000만·신혼 7,500만) · 순자산 3.45억(2027년 3.74억)</td><td>수도권 3억 · 그 외 2억 (신혼·2자녀 4억·3억)</td><td>보증금 70%(신혼·2자녀 80%) · 수도권 1억 2,000만·그 외 8,000만 (신혼·2자녀 2억 5,000만·1억 6,000만)</td><td>연 2.5~3.5%</td></tr>
+          <tr><td><strong>청년전용 버팀목</strong></td><td>만 19~34세 무주택 세대주(중소·중견기업 재직·병역 이행 최대 39세) · 소득 5,000만 원</td><td>3억 원 (지역 무관)</td><td>보증금 80% · 최대 1억 5,000만 (만 25세 미만 단독 1억 2,000만)</td><td>연 2.2~3.3%</td></tr>
+          <tr><td><strong>신혼부부전용 버팀목</strong></td><td>혼인 7년 이내 무주택 세대주 · 부부합산 7,500만 원(초과 시 신청인 5,000만 이하, +0.3%p)</td><td>수도권 4억 · 그 외 3억</td><td>보증금 80% · 수도권 2억 5,000만·그 외 1억 6,000만 (HF 보증 시 2억 2,200만)</td><td>연 1.9~3.3%</td></tr>
+          <tr><td><strong>신생아 특례 버팀목</strong></td><td>접수일 기준 2년 내 출산·입양(2023.1.1. 이후 출생아) · 소득 1.3억(맞벌이 2억·각자 1.3억)</td><td>수도권 5억 · 그 외 4억</td><td>보증금 80% · 최대 2억 4,000만</td><td>연 1.3~4.3% (특례 4년, 최대 12년)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">공통: 세대원 전원 무주택, 임차 전용면적 85㎡ 이하(수도권 외 읍·면 100㎡), 임차보증금의 5% 이상 지급, 순자산 3억 4,500만 원 이하(2027-01-01 접수분부터 3억 7,400만 원). 금리는 국토교통부 고시 변동금리(버팀목·청년·신혼 2026-10-19, 신생아 특례 2026-11-26 기준)이고 우대금리(최대 0.5%p, 기초생활수급·차상위·한부모 1.0%p, 다자녀 0.7%p)·최저 연 1.0~1.3%는 별도입니다.</p>
+  </div>
+
+  <h2>버팀목·청년·신생아 특례 기본금리표 (연 %, 2026년 고시)</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3 style="margin-top:0">버팀목 일반 (부부합산 소득 × 임차보증금)</h3>
+      <div class="table-scroll">
+        <table class="t-rate">
+          <thead><tr><th>부부합산 소득</th><th class="num">5,000만 이하</th><th class="num">5,000만 초과~1억</th><th class="num">1억 초과</th></tr></thead>
+          <tbody>
+            <tr><td>2,000만 원 이하</td><td class="num">2.5%</td><td class="num">2.6%</td><td class="num">2.7%</td></tr>
+            <tr><td>2,000만 초과~4,000만</td><td class="num">2.7%</td><td class="num">2.8%</td><td class="num">2.9%</td></tr>
+            <tr><td>4,000만 초과~6,000만</td><td class="num">3.0%</td><td class="num">3.1%</td><td class="num">3.2%</td></tr>
+            <tr><td>6,000만 초과~7,500만 (신혼)</td><td class="num">3.3%</td><td class="num">3.4%</td><td class="num">3.5%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">신혼부부전용 (부부합산 소득 × 임차보증금)</h3>
+      <div class="table-scroll">
+        <table class="t-rate">
+          <thead><tr><th>부부합산 소득</th><th class="num">5,000만 이하</th><th class="num">~1억</th><th class="num">~1억 5,000만</th><th class="num">1억 5,000만 초과</th></tr></thead>
+          <tbody>
+            <tr><td>2,000만 원 이하</td><td class="num">1.9%</td><td class="num">2.0%</td><td class="num">2.1%</td><td class="num">2.2%</td></tr>
+            <tr><td>2,000만 초과~4,000만</td><td class="num">2.2%</td><td class="num">2.3%</td><td class="num">2.4%</td><td class="num">2.5%</td></tr>
+            <tr><td>4,000만 초과~6,000만</td><td class="num">2.6%</td><td class="num">2.7%</td><td class="num">2.8%</td><td class="num">2.9%</td></tr>
+            <tr><td>6,000만 초과~7,500만</td><td class="num">3.0%</td><td class="num">3.1%</td><td class="num">3.2%</td><td class="num">3.3%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note-mini">청년전용: 소득 2,000만 이하 2.2% · 4,000만 이하 2.5% · 6,000만 이하 2.9% · 7,500만 이하 3.3%. 신생아 특례는 1.3~4.3%(9개 소득구간 × 4개 보증금 구간, 소득 1.3억 초과는 맞벌이 구간)로 계산기 금리 조회에 반영되어 있습니다.</p>
+    </div>
+  </div>
+
+  <h2>스트레스 DSR과 전세자금대출 — 이자만 반영 · 1주택자 수도권 전세대출은 이자 DSR</h2>
+  <div class="card">
+    <ul style="font-size:13.5px;line-height:1.75;margin:0;padding-left:18px">
+      <li><strong>전세자금대출은 DSR 산정 시 원금을 포함하지 않고 이자만 반영</strong>합니다. 무주택자 전세대출은 DSR 산정에서 원금·이자 모두 빠집니다.</li>
+      <li><strong>2025년 10월 29일부터 1주택자가 수도권·규제지역에서 받는 전세대출은 이자상환분이 차주 DSR에 반영</strong>됩니다(금융위 2025.10.15 「주택시장 안정화 대책」).</li>
+      <li>분양 주택 중도금대출, 재건축·재개발 이주비대출, 디딤돌·보금자리론 등 정책대출, 300만 원 이하 소액대출은 DSR 적용 제외입니다.</li>
+      <li>스트레스 DSR 3단계(2025.7.1. 시행)는 주담대·신용대출에 스트레스 금리를 더해 한도를 심사하는 제도로, 전세대출에는 스트레스 금리를 직접 더하지 않지만 보증기관·은행의 <strong>이자 40% 심사</strong>(HUG·SGI)가 별도로 적용됩니다.</li>
+      <li>2027년 상반기 스트레스 금리 수치는 2026년 12월 말 은행연합회 고시 예정으로, 전세대출 한도와는 별개입니다.</li>
+    </ul>
+  </div>
+
+  <h2>2026~2027 전세자금대출 꼭 알아둘 점</h2>
+  <div class="card">
+    <ul style="font-size:13.5px;line-height:1.75;margin:0;padding-left:18px">
+      <li><strong>보증금 상한은 HF·HUG 모두 수도권 7억 원·그 외 5억 원</strong> — 넘으면 SGI 은행 상품(최대 5억 원)만 남습니다.</li>
+      <li><strong>HF는 소득이 한도를 좌우</strong> — 연간인정소득(연소득 2,000만 원 초과 시 ×4.0)에서 연간부채상환·기존 보증잔액을 뺀 금액이 4억·보증금 80%보다 작으면 그 금액이 한도가 되고, 수도권·규제지역은 8/9로 줄어듭니다.</li>
+      <li><strong>HUG는 이자 40% 심사</strong> — 연간 인정소득 대비 연간 이자비용이 40%를 넘으면 보증하지 않습니다(2025.6.19. 이후 신규보증). 소득이 낮고 대출이 크면 한도가 먼저 줄어듭니다.</li>
+      <li><strong>신혼부부·청년가구는 HUG가 90%·4억 5,000만 원</strong> — 신혼부부는 합산 소득 6,000만 원 이하·혼인 7년 이내, 청년가구는 배우자 포함 5,000만 원 이하·만 19~34세.</li>
+      <li><strong>1주택자는 2025.9.8.부터 수도권·규제지역 한도 2억 원</strong>, <strong>2027.1.1.부터 보증비율 70/80%</strong>이고 비거주 1주택자는 보증이 제한됩니다.</li>
+      <li><strong>SGI는 보험료를 은행이 부담</strong>하지만 질권설정 동의·신용평점·본인 소득만 인정 등 조건이 좁고, 반환보증은 별도입니다.</li>
+      <li><strong>보증료는 대출 이자에 더해지는 비용</strong> — HUG는 반환보증료(0.097~0.211%)와 특약보증료(0.031%)가 함께 들고, HF는 0.06~0.20% 기준요율입니다.</li>
+      <li><strong>보증료 할인은 본인이 챙겨야</strong> — HUG 사회배려계층 60%·40%, 전자계약 3%, HF 우대가구·자녀양육·HF전세ON 0.1%p 등은 신청·증빙이 필요합니다.</li>
+      <li><strong>전세대출 vs 월세 전환</strong> — 전월세전환율 상한(기준금리 3.25%+2%=5.25%)보다 대출의 연 실효비용률(금리+보증료+부대비용)이 낮으면 전세대출이 유리합니다.</li>
+      <li><strong>버팀목 계열은 순자산 3.45억 → 2027.1.1. 접수분부터 3.74억</strong> — 소득 기준은 그대로입니다.</li>
+      <li><strong>보증금반환보증과 대출보증은 다릅니다</strong> — HUG만 결합 상품이고 HF·SGI는 반환보증을 따로 가입해야 합니다(전세보증금 반환보증 계산기 참고).</li>
+    </ul>
+  </div>
+
+  <h2>자주 틀리는 계산 7가지</h2>
+  <div class="card">
+    <ol style="font-size:13.5px;line-height:1.75;margin:0;padding-left:20px">
+      <li><strong>“3억 전세면 2억 4,000만 원”으로 똑같이 보기</strong> — HUG·SGI는 2억 4,000만 원이지만 HF는 4억·80%와 함께 <strong>상환능력별 한도(연간인정소득)</strong>가 먼저 걸려 소득 4,000만 원이면 1억 4,222만 원으로 줄어듭니다(수도권 8/9 포함).</li>
+      <li><strong>보증비율 80%를 대출 한도 80%로 착각</strong> — 보증비율은 보증기관이 책임지는 몫입니다. 대출금액 2억 4,000만 원 × 80% = 보증금액 1억 9,200만 원이 되어, HUG 특약보증료는 이 보증금액에 붙습니다.</li>
+      <li><strong>HF 8/9를 빼먹기</strong> — 수도권·규제지역은 min(4억, 보증금×80%, 상환능력)에 8/9를 곱합니다. 지방과 같은 보증금이어도 한도가 11.1% 적습니다.</li>
+      <li><strong>HUG 보증료를 반환보증료만 보기</strong> — 대출특약보증료(보증금액×0.031%×(계약기간+1개월)÷365)가 따로 붙습니다. 3억·2년이면 약 12만 4,000원입니다.</li>
+      <li><strong>SGI를 “보증료 0원”으로만 보기</strong> — 보험료는 은행 부담이지만 질권설정 통지비 약 3만 원이 들고, 은행이 부담한 보험료가 금리에 반영될 수 있어 금리와 함께 비교해야 합니다.</li>
+      <li><strong>1주택자 한도를 3억 원으로 보기</strong> — 2025.9.8. 계약분부터 수도권·규제지역 1주택자는 2억 원으로 일원화됐고, 2027년부터는 보증비율도 70%로 낮아집니다.</li>
+      <li><strong>전월세전환율을 10%로 계산</strong> — 법정 상한은 min(10%, 기준금리+2%)입니다. 2026.11.26. 기준금리 3.25% → 5.25%가 상한입니다.</li>
+    </ol>
+  </div>
+
+  <h2>전세자금대출 계산 예시 8가지 (기준일 2026-12-31 · 금리 4.9% · 2년)</h2>
+  <div class="card" id="examples">
+    <div class="ex" style="border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:10px">
+      <h3 style="margin:0 0 4px;font-size:15px">① 수도권 아파트 3억 · 무주택 · 소득 4,000만 원</h3>
+      <p style="margin:0 0 6px;font-size:12.5px;color:var(--muted)">보증금 3억 원 · 시세 4억 2,000만 원 · 수도권·규제지역 · 아파트 · 2년 · 금리 4.9% · 최대 한도 2억 4,000만 원 — 최저 비용(최대 한도 도달 기관 중) <strong>SGI 서울보증 전세자금대출보증</strong> · 총 23,625,000원.</p>
+      <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.65">
+      <li><strong>HF 일반전세자금보증</strong>: 한도 <strong>1억 4,222만 원</strong> · 보증비율 80% · 보증금액 1억 1,377만 원 · 보증료율 0.100% · 보증료 <strong>227,552원</strong> · 월 이자 580,732원 · 총비용 14,240,112원 <span style='color:#6b7280'>(한도 기준: 상환능력별 한도 × 8/9)</span></li>
+      <li><strong>HUG 전세금안심대출보증</strong>: 한도 <strong>2억 4,000만 원</strong> · 보증비율 80% · 보증금액 1억 9,200만 원 · 보증료율 0.131% · 보증료 <strong>438,495원</strong> · 월 이자 980,000원 · 총비용 24,033,495원 <span style='color:#6b7280'>(한도 기준: 소요자금별(보증금×80%))</span></li>
+      <li><strong>SGI 서울보증 전세자금대출보증</strong>: 한도 <strong>2억 4,000만 원</strong> · 보증비율 80% · 보증금액 1억 9,200만 원 · 보증료율 0.000% · 보증료 <strong>0원</strong> · 월 이자 980,000원 · 총비용 23,625,000원 <span style='color:#6b7280'>(한도 기준: 보증금×80%)</span></li>
+      </ul>
+      <p style='font-size:13px;margin:8px 0 0'><strong>월세 전환 비교</strong>(2억 4,000만 원): 월세 1,050,000원 × 24개월 = 25,200,000원 vs 대출 비용 23,625,000원 → 전세대출이 유리 1,575,000원 (대출 연 실효비용률 4.92%, 전환율 5.25%)</p>
+      <p style="font-size:12px;margin:8px 0 0;color:var(--muted)">정책금융 자가진단: 버팀목 충족, 청년전용 미달, 신혼부부전용 미달, 신생아 미달</p>
+    </div>
+    <div class="ex" style="border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:10px">
+      <h3 style="margin:0 0 4px;font-size:15px">② 수도권 빌라(아파트 외) 2억 · 청년 33세 · 소득 3,000만 원</h3>
+      <p style="margin:0 0 6px;font-size:12.5px;color:var(--muted)">보증금 2억 원 · 시세 2억 6,000만 원 · 수도권·규제지역 · 아파트 외 · 2년 · 금리 4.9% · 최대 한도 1억 8,000만 원 — 최저 비용(최대 한도 도달 기관 중) <strong>HUG 전세금안심대출보증</strong> · 총 18,102,471원.</p>
+      <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.65">
+      <li><strong>HF 일반전세자금보증</strong>: 한도 <strong>1억 666만 원</strong> · 보증비율 80% · 보증금액 8,532만 원 · 보증료율 0.080% · 보증료 <strong>136,525원</strong> · 월 이자 435,528원 · 총비용 10,664,205원 <span style='color:#6b7280'>(한도 기준: 상환능력별 한도 × 8/9)</span></li>
+      <li><strong>HUG 전세금안심대출보증</strong>: 한도 <strong>1억 8,000만 원</strong> · 보증비율 80% · 보증금액 1억 4,400만 원 · 보증료율 0.184% · 보증료 <strong>387,471원</strong> · 월 이자 735,000원 · 총비용 18,102,471원 <span style='color:#6b7280'>(한도 기준: 소요자금별(보증금×90%))</span></li>
+      <li><strong>SGI 서울보증 전세자금대출보증</strong>: 한도 <strong>1억 6,000만 원</strong> · 보증비율 80% · 보증금액 1억 2,800만 원 · 보증료율 0.000% · 보증료 <strong>0원</strong> · 월 이자 653,333원 · 총비용 15,785,000원 <span style='color:#6b7280'>(한도 기준: 보증금×80%)</span></li>
+      </ul>
+      <p style='font-size:13px;margin:8px 0 0'><strong>월세 전환 비교</strong>(1억 8,000만 원): 월세 787,500원 × 24개월 = 18,900,000원 vs 대출 비용 18,102,471원 → 전세대출이 유리 797,529원 (대출 연 실효비용률 5.03%, 전환율 5.25%)</p>
+      <p style="font-size:12px;margin:8px 0 0;color:var(--muted)">정책금융 자가진단: 버팀목 충족, 청년전용 충족, 신혼부부전용 미달, 신생아 미달</p>
+    </div>
+    <div class="ex" style="border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:10px">
+      <h3 style="margin:0 0 4px;font-size:15px">③ 비수도권 아파트 2.5억 · 2년 내 출산(신생아 특례) · 소득 4,500+2,000만 원</h3>
+      <p style="margin:0 0 6px;font-size:12.5px;color:var(--muted)">보증금 2억 5,000만 원 · 시세 3억 2,000만 원 · 그 외 지역 · 아파트 · 2년 · 금리 4.9% · 최대 한도 2억 원 — 최저 비용(최대 한도 도달 기관 중) <strong>SGI 서울보증 전세자금대출보증</strong> · 총 19,705,000원.</p>
+      <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.65">
+      <li><strong>HF 일반전세자금보증</strong>: 한도 <strong>2억 원</strong> · 보증비율 90% · 보증금액 1억 8,000만 원 · 보증료율 0.100% · 보증료 <strong>360,000원</strong> · 월 이자 816,667원 · 총비용 20,035,000원 <span style='color:#6b7280'>(한도 기준: 소요자금별 한도(보증금×80%))</span></li>
+      <li><strong>HUG 전세금안심대출보증</strong>: 한도 <strong>2억 원</strong> · 보증비율 90% · 보증금액 1억 8,000만 원 · 보증료율 0.154% · 보증료 <strong>886,339원</strong> · 월 이자 816,667원 · 총비용 20,561,339원 <span style='color:#6b7280'>(한도 기준: 소요자금별(보증금×80%))</span></li>
+      <li><strong>SGI 서울보증 전세자금대출보증</strong>: 한도 <strong>2억 원</strong> · 보증비율 90% · 보증금액 1억 8,000만 원 · 보증료율 0.000% · 보증료 <strong>0원</strong> · 월 이자 816,667원 · 총비용 19,705,000원 <span style='color:#6b7280'>(한도 기준: 보증금×80%)</span></li>
+      </ul>
+      <p style='font-size:13px;margin:8px 0 0'><strong>월세 전환 비교</strong>(2억 원): 월세 875,000원 × 24개월 = 21,000,000원 vs 대출 비용 19,705,000원 → 전세대출이 유리 1,295,000원 (대출 연 실효비용률 4.93%, 전환율 5.25%)</p>
+      <p style="font-size:12px;margin:8px 0 0;color:var(--muted)">정책금융 자가진단: 버팀목 미달, 청년전용 미달, 신혼부부전용 미달, 신생아 충족</p>
+    </div>
+    <div class="ex" style="border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:10px">
+      <h3 style="margin:0 0 4px;font-size:15px">④ 신혼부부 수도권 아파트 4억 · 합산 소득 6,000만 원</h3>
+      <p style="margin:0 0 6px;font-size:12.5px;color:var(--muted)">보증금 4억 원 · 시세 5억 원 · 수도권·규제지역 · 아파트 · 2년 · 금리 4.9% · 최대 한도 3억 6,000만 원 — 최저 비용(최대 한도 도달 기관 중) <strong>HUG 전세금안심대출보증</strong> · 총 36,280,343원.</p>
+      <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.65">
+      <li><strong>HF 일반전세자금보증</strong>: 한도 <strong>2억 1,333만 원</strong> · 보증비율 80% · 보증금액 1억 7,066만 원 · 보증료율 0.120% · 보증료 <strong>409,594원</strong> · 월 이자 871,098원 · 총비용 21,390,934원 <span style='color:#6b7280'>(한도 기준: 상환능력별 한도 × 8/9)</span></li>
+      <li><strong>HUG 전세금안심대출보증</strong>: 한도 <strong>3억 6,000만 원</strong> · 보증비율 80% · 보증금액 2억 8,800만 원 · 보증료율 0.154% · 보증료 <strong>925,343원</strong> · 월 이자 1,470,000원 · 총비용 36,280,343원 <span style='color:#6b7280'>(한도 기준: 소요자금별(보증금×90%))</span></li>
+      <li><strong>SGI 서울보증 전세자금대출보증</strong>: 한도 <strong>3억 2,000만 원</strong> · 보증비율 80% · 보증금액 2억 5,600만 원 · 보증료율 0.000% · 보증료 <strong>0원</strong> · 월 이자 1,306,667원 · 총비용 31,465,000원 <span style='color:#6b7280'>(한도 기준: 보증금×80%)</span></li>
+      </ul>
+      <p style='font-size:13px;margin:8px 0 0'><strong>월세 전환 비교</strong>(3억 6,000만 원): 월세 1,575,000원 × 24개월 = 37,800,000원 vs 대출 비용 36,280,343원 → 전세대출이 유리 1,519,657원 (대출 연 실효비용률 5.04%, 전환율 5.25%)</p>
+      <p style="font-size:12px;margin:8px 0 0;color:var(--muted)">정책금융 자가진단: 버팀목 충족, 청년전용 미달, 신혼부부전용 충족, 신생아 미달</p>
+    </div>
+    <div class="ex" style="border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:10px">
+      <h3 style="margin:0 0 4px;font-size:15px">⑤ 청년 28세 수도권 오피스텔 1.8억 · 소득 3,200만 원</h3>
+      <p style="margin:0 0 6px;font-size:12.5px;color:var(--muted)">보증금 1억 8,000만 원 · 시세 2억 4,000만 원 · 수도권·규제지역 · 아파트 외 · 2년 · 금리 4.9% · 최대 한도 1억 6,200만 원 — 최저 비용(최대 한도 도달 기관 중) <strong>HUG 전세금안심대출보증</strong> · 총 16,299,724원.</p>
+      <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.65">
+      <li><strong>HF 일반전세자금보증</strong>: 한도 <strong>1억 1,377만 원</strong> · 보증비율 80% · 보증금액 9,101만 원 · 보증료율 0.080% · 보증료 <strong>145,626원</strong> · 월 이자 464,561원 · 총비용 11,370,086원 <span style='color:#6b7280'>(한도 기준: 상환능력별 한도 × 8/9)</span></li>
+      <li><strong>HUG 전세금안심대출보증</strong>: 한도 <strong>1억 6,200만 원</strong> · 보증비율 80% · 보증금액 1억 2,960만 원 · 보증료율 0.184% · 보증료 <strong>348,724원</strong> · 월 이자 661,500원 · 총비용 16,299,724원 <span style='color:#6b7280'>(한도 기준: 소요자금별(보증금×90%))</span></li>
+      <li><strong>SGI 서울보증 전세자금대출보증</strong>: 한도 <strong>1억 4,400만 원</strong> · 보증비율 80% · 보증금액 1억 1,520만 원 · 보증료율 0.000% · 보증료 <strong>0원</strong> · 월 이자 588,000원 · 총비용 14,217,000원 <span style='color:#6b7280'>(한도 기준: 보증금×80%)</span></li>
+      </ul>
+      <p style='font-size:13px;margin:8px 0 0'><strong>월세 전환 비교</strong>(1억 6,200만 원): 월세 708,750원 × 24개월 = 17,010,000원 vs 대출 비용 16,299,724원 → 전세대출이 유리 710,276원 (대출 연 실효비용률 5.03%, 전환율 5.25%)</p>
+      <p style="font-size:12px;margin:8px 0 0;color:var(--muted)">정책금융 자가진단: 버팀목 충족, 청년전용 충족, 신혼부부전용 미달, 신생아 미달</p>
+    </div>
+    <div class="ex" style="border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:10px">
+      <h3 style="margin:0 0 4px;font-size:15px">⑥ 1주택자 수도권 아파트 3.2억 · 2027년 계약 · 소득 6,000만 원</h3>
+      <p style="margin:0 0 6px;font-size:12.5px;color:var(--muted)">보증금 3억 2,000만 원 · 시세 4억 5,000만 원 · 수도권·규제지역 · 아파트 · 2년 · 금리 4.9% · 최대 한도 2억 원 — 최저 비용(최대 한도 도달 기관 중) <strong>SGI 서울보증 전세자금대출보증</strong> · 총 19,705,000원.</p>
+      <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.65">
+      <li><strong>HF 일반전세자금보증</strong>: 한도 <strong>1억 6,000만 원</strong> · 보증비율 70% · 보증금액 1억 1,200만 원 · 보증료율 0.120% · 보증료 <strong>268,800원</strong> · 월 이자 653,333원 · 총비용 16,023,800원 <span style='color:#6b7280'>(한도 기준: 보증과목별 한도 × 8/9)</span></li>
+      <li><strong>HUG 전세금안심대출보증</strong>: 한도 <strong>2억 원</strong> · 보증비율 70% · 보증금액 1억 4,000만 원 · 보증료율 0.131% · 보증료 <strong>928,886원</strong> · 월 이자 816,667원 · 총비용 20,603,886원 <span style='color:#6b7280'>(한도 기준: 상품별 한도)</span></li>
+      <li><strong>SGI 서울보증 전세자금대출보증</strong>: 한도 <strong>2억 원</strong> · 보증비율 70% · 보증금액 1억 4,000만 원 · 보증료율 0.000% · 보증료 <strong>0원</strong> · 월 이자 816,667원 · 총비용 19,705,000원 <span style='color:#6b7280'>(한도 기준: 1주택 한도)</span></li>
+      </ul>
+      <p style='font-size:13px;margin:8px 0 0'><strong>월세 전환 비교</strong>(2억 원): 월세 875,000원 × 24개월 = 21,000,000원 vs 대출 비용 19,705,000원 → 전세대출이 유리 1,295,000원 (대출 연 실효비용률 4.93%, 전환율 5.25%)</p>
+      <p style="font-size:12px;margin:8px 0 0;color:var(--muted)">정책금융 자가진단: 버팀목 미달, 청년전용 미달, 신혼부부전용 미달, 신생아 미달</p>
+    </div>
+    <div class="ex" style="border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:10px">
+      <h3 style="margin:0 0 4px;font-size:15px">⑦ 고액 전세 6억 수도권 아파트 · 소득 8,000만 원</h3>
+      <p style="margin:0 0 6px;font-size:12.5px;color:var(--muted)">보증금 6억 원 · 시세 8억 원 · 수도권·규제지역 · 아파트 · 2년 · 금리 4.9% · 최대 한도 4억 8,000만 원 — 최저 비용(최대 한도 도달 기관 중) <strong>SGI 서울보증 전세자금대출보증</strong> · 총 47,145,000원.</p>
+      <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.65">
+      <li><strong>HF 일반전세자금보증</strong>: 한도 <strong>2억 8,444만 원</strong> · 보증비율 80% · 보증금액 2억 2,755만 원 · 보증료율 0.200% · 보증료 <strong>910,208원</strong> · 월 이자 1,161,463원 · 총비용 28,860,328원 <span style='color:#6b7280'>(한도 기준: 상환능력별 한도 × 8/9)</span></li>
+      <li><strong>HUG 전세금안심대출보증</strong>: 한도 <strong>4억 원</strong> · 보증비율 80% · 보증금액 3억 2,000만 원 · 보증료율 0.154% · 보증료 <strong>2,054,825원</strong> · 월 이자 1,633,333원 · 총비용 41,329,825원 <span style='color:#6b7280'>(한도 기준: 상품별 한도)</span></li>
+      <li><strong>SGI 서울보증 전세자금대출보증</strong>: 한도 <strong>4억 8,000만 원</strong> · 보증비율 80% · 보증금액 3억 8,400만 원 · 보증료율 0.000% · 보증료 <strong>0원</strong> · 월 이자 1,960,000원 · 총비용 47,145,000원 <span style='color:#6b7280'>(한도 기준: 보증금×80%)</span></li>
+      </ul>
+      <p style='font-size:13px;margin:8px 0 0'><strong>월세 전환 비교</strong>(4억 8,000만 원): 월세 2,100,000원 × 24개월 = 50,400,000원 vs 대출 비용 47,145,000원 → 전세대출이 유리 3,255,000원 (대출 연 실효비용률 4.91%, 전환율 5.25%)</p>
+      <p style="font-size:12px;margin:8px 0 0;color:var(--muted)">정책금융 자가진단: 버팀목 미달, 청년전용 미달, 신혼부부전용 미달, 신생아 미달</p>
+    </div>
+    <div class="ex" style="border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:10px">
+      <h3 style="margin:0 0 4px;font-size:15px">⑧ 한도 경계: 보증금 7.5억 수도권 아파트 · 소득 9,000만 원</h3>
+      <p style="margin:0 0 6px;font-size:12.5px;color:var(--muted)">보증금 7억 5,000만 원 · 시세 10억 원 · 수도권·규제지역 · 아파트 · 2년 · 금리 4.9% · 최대 한도 5억 원 — 최저 비용(최대 한도 도달 기관 중) <strong>SGI 서울보증 전세자금대출보증</strong> · 총 49,105,000원.</p>
+      <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.65">
+      <li><strong>HF 일반전세자금보증</strong>: 부적격 — 임차보증금이 수도권·규제지역 70,000 초과(수도권 7억·그 외 5억)</li>
+      <li><strong>HUG 전세금안심대출보증</strong>: 부적격 — 임차보증금이 수도권·규제지역 70,000 초과</li>
+      <li><strong>SGI 서울보증 전세자금대출보증</strong>: 한도 <strong>5억 원</strong> · 보증비율 80% · 보증금액 4억 원 · 보증료율 0.000% · 보증료 <strong>0원</strong> · 월 이자 2,041,667원 · 총비용 49,105,000원 <span style='color:#6b7280'>(한도 기준: 상품 한도 5억)</span></li>
+      </ul>
+      <p style='font-size:13px;margin:8px 0 0'><strong>월세 전환 비교</strong>(5억 원): 월세 2,187,500원 × 24개월 = 52,500,000원 vs 대출 비용 49,105,000원 → 전세대출이 유리 3,395,000원 (대출 연 실효비용률 4.91%, 전환율 5.25%)</p>
+      <p style="font-size:12px;margin:8px 0 0;color:var(--muted)">정책금융 자가진단: 버팀목 미달, 청년전용 미달, 신혼부부전용 미달, 신생아 미달</p>
+    </div>
+  </div>
+
+  <div class="ad-slot">광고 영역 (중단)</div>
+
+  <h2>근거 자료 (1차 출처 · 기준일 2026-12-31)</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table class="t-src">
+        <thead><tr><th>#</th><th>자료</th><th>내용</th><th>원문</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><strong>HUG 전세금안심대출보증 FAQ</strong></td><td>전세자금대출특약보증 연 0.031%, 전세보증금반환보증 0.097~0.211%, 연간 인정소득 대비 이자 40% 심사(2025.6.19. 이후 신규보증), 사회배려계층 할인 60%/40%, 전자계약 3%, 선순위채권 50% 초과 10% 할증, 선순위채권 60%(단독·다가구 80%)</td><td><a href="https://www.khug.or.kr/khmb/m/hg/gg/relax/relaxsub3.jsp" target="_blank" rel="noopener">khug.or.kr</a></td></tr>
+          <tr><td>2</td><td><strong>HUG 2026 업무안내서(기업금융실) PDF</strong></td><td>전세금안심대출보증 보증한도: 상품별(수도권 4억·그 외 3.2억) · 소요자금별(전세보증금 80%와 반환보증금액 80%) · 상환능력별(연간 금융비용부담률 40%) 중 적은 금액 × 보증비율 80%(수도권·규제지역)/90%(그 외), 대출특약보증료 0.031%</td><td><a href="https://www.khug.or.kr/ebook_2026/catImage/3/khug_2026.pdf" target="_blank" rel="noopener">khug.or.kr PDF</a></td></tr>
+          <tr><td>3</td><td><strong>HUG 전세금안심대출보증 상품안내</strong></td><td>전세보증금반환보증과 전세자금대출특약보증 결합(분리 불가), 대상 주택(단독·다중·다가구·연립·다세대·주거용 오피스텔·아파트), 신청 기한(잔금일·전입일 중 빠른 날부터 3개월)</td><td><a href="https://www.khug.or.kr/hug/web/ig/dr/igdr000001.jsp" target="_blank" rel="noopener">khug.or.kr</a></td></tr>
+          <tr><td>4</td><td><strong>HF 일반전세자금보증 상품안내</strong></td><td>보증대상(임차보증금 7억·서울·경기·인천 외 5억 이하, 보증금 5% 이상 지급 세대주, 부부합산 1주택 이내), 보증한도(4억 원·임차보증금×80%·상환능력별 중 최소, 수도권·규제지역 8/9), 보증비율 90%(수도권·규제 80%), 기준보증료율 0.06~0.20%(우대 반영 0.02~0.40%)</td><td><a href="https://www.hf.go.kr/ko/sub02/sub02_01_02.do" target="_blank" rel="noopener">hf.go.kr</a></td></tr>
+          <tr><td>5</td><td><strong>HF HF전세ON(With.하나은행) 안내</strong></td><td>일반전세자금보증·신혼부부·다자녀 협약전세자금보증 보증한도 조회·신청, 보증료율과 금리 0.1%p 우대, 신혼부부·다자녀 협약보증 0.2%p(3자녀 0.3%p) 우대</td><td><a href="https://www.hf.go.kr/ko/sub02/sub02_01_10.do" target="_blank" rel="noopener">hf.go.kr</a></td></tr>
+          <tr><td>6</td><td><strong>KB국민은행 KB스타 전세자금대출(HF) 상품공시</strong></td><td>대출한도 임차보증금의 80% 이내 최대 2억 2,200만 원(신혼부부·다둥이 90%·최대 2억 원), 2025.9.8. 이후 계약 1주택자 수도권·규제지역 최대 2억 원, 금리 2026.12.31 금융채 24개월 4.85%·신잔액 COFIX 6개월 5.20%, 보증료 임차보증금의 0.02~0.4% 고객 부담, 준법감시인 심의필 제2026-4738-8호</td><td><a href="https://obank.kbstar.com/quics?QSL=F&amp;cc=b028364%3Ab061618&amp;page=C060283&amp;%EB%B8%8C%EB%9E%9C%EB%93%9C%EC%83%81%ED%92%88%EC%BD%94%EB%93%9C=LN20001362" target="_blank" rel="noopener">obank.kbstar.com</a></td></tr>
+          <tr><td>7</td><td><strong>KB국민은행 KB스타 전세자금대출(HUG) 상품공시</strong></td><td>대출한도 최대 4억 원(1주택 2억 원) 이내, 임차보증금 80%·전세보증금 반환보증금액 80%, 금리 4.91%·5.20%, 보증료 전세보증금반환보증금액 연 0.115~0.154% + 대출금 연 0.031%, 반환보증 보증한도 주택가액×90% − 선순위채권</td><td><a href="https://obank.kbstar.com/quics?QSL=F&amp;cc=b028364%3Ab061618&amp;page=C060283&amp;%EB%B8%8C%EB%9E%9C%EB%93%9C%EC%83%81%ED%92%88%EC%BD%94%EB%93%9C=LN20001364" target="_blank" rel="noopener">obank.kbstar.com</a></td></tr>
+          <tr><td>8</td><td><strong>KB국민은행 KB스타 전세자금대출(SGI) 상품공시</strong></td><td>대출한도 최대 5억 원, KCB·NICE 신용평점별 한도·임차보증금 80%·선순위 설정최고액+전세대출금 ≤ 시세 80%·부부합산 1주택 3억 원(2025.9.8. 이후 수도권·규제지역 2억 원), 금리 5.21%·5.29%, 서울보증보험 보험료 은행 부담, 질권설정 통지, 단독·다가구 미취급</td><td><a href="https://obank.kbstar.com/quics?QSL=F&amp;cc=b028364%3Ab061618&amp;page=C060283&amp;%EB%B8%8C%EB%9E%9C%EB%93%9C%EC%83%81%ED%92%88%EC%BD%94%EB%93%9C=LN20001363" target="_blank" rel="noopener">obank.kbstar.com</a></td></tr>
+          <tr><td>9</td><td><strong>KB국민은행 버팀목 전세자금대출 상품안내</strong></td><td>소득 5,000만 원(2자녀 이상 6,000만·신혼 7,500만), 한도 보증금 70%·수도권 1억 2,000만 원·수도권 외 8,000만 원(신혼·2자녀 80%·2억 5,000만·1억 6,000만), 보증금 수도권 3억·2억(신혼·2자녀 4억·3억), 기본금리 2026.10.19 기준 2.5~3.5%(지방 −0.2%p), 우대 최대 0.5%p(수급·차상위·한부모 1.0%p, 다자녀 0.7%p)</td><td><a href="https://obank.kbstar.com/quics?cc=b032425%3Ab033525&amp;isNew=N&amp;page=C020709&amp;prcode=LN20000313" target="_blank" rel="noopener">obank.kbstar.com</a></td></tr>
+          <tr><td>10</td><td><strong>KB국민은행 청년전용 버팀목전세자금대출 상품안내</strong></td><td>만 19~34세(중소·중견기업 재직·병역 이행 최대 39세), 보증금 3억 원 이하, 한도 보증금 80%·최대 1억 5,000만 원(만 25세 미만 단독 1억 2,000만 원), 기본금리 2026.10.19 기준 2.2~3.3%</td><td><a href="https://obank.kbstar.com/quics?QSL=F&amp;cc=b028364%3Ab032033&amp;page=C028099&amp;%EB%B8%8C%EB%9E%9C%EB%93%9C%EC%83%81%ED%92%88%EC%BD%94%EB%93%9C=LN02000003" target="_blank" rel="noopener">obank.kbstar.com</a></td></tr>
+          <tr><td>11</td><td><strong>KB국민은행 신생아 특례 버팀목전세대출 상품안내</strong></td><td>접수일 기준 2년 내 출산·입양, 소득 1억 3,000만 원(맞벌이 2억 원), 보증금 수도권 5억·4억 원 이하, 한도 보증금 80%·최대 2억 4,000만 원, 특례금리 2026.11.26 기준 1.3~4.3%</td><td><a href="https://obank.kbstar.com/quics?cc=b032425%3Ab033525&amp;isNew=N&amp;page=C020709&amp;prcode=LN40001045" target="_blank" rel="noopener">obank.kbstar.com</a></td></tr>
+          <tr><td>12</td><td><strong>금융위원회 「긴급 가계부채 점검회의 — 수도권 중심 가계부채 관리 강화 방안」(2025.6.27)</strong></td><td>전세대출 보증비율 90% → 수도권·규제지역 80%(주금공·HUG·SGI, 2025.7.21. 시행), 버팀목·신혼 등 정책대출 최대 한도 축소(청년 2억→1.5억·신혼 수도권 3억→2.5억·신생아 3억→2.4억)</td><td><a href="https://www.fsc.go.kr/po010101/84824" target="_blank" rel="noopener">fsc.go.kr</a></td></tr>
+          <tr><td>13</td><td><strong>금융위원회 「긴급 가계부채 점검회의」(2025.9.7)</strong></td><td>1주택자의 수도권·규제지역 전세대출 한도를 2억 원으로 일원화(SGI 3억·HF 2.2억·HUG 2억 → 2억, 2025.9.8. 시행), 보유 주택 소재지 무관, 기존 계약 갱신 경과조치</td><td><a href="https://www.fsc.go.kr/no010101/85253" target="_blank" rel="noopener">fsc.go.kr</a></td></tr>
+          <tr><td>14</td><td><strong>금융위원회 「주택시장 안정화 대책」 긴급 가계부채 점검회의(2025.10.15)</strong></td><td>수도권·규제지역 주담대 스트레스 금리 하한 3.0% 상향(10.16.), 1주택자 수도권·규제지역 전세대출 이자상환분 DSR 반영(10.29.)</td><td><a href="https://www.fsc.go.kr/no010101/85432" target="_blank" rel="noopener">fsc.go.kr</a></td></tr>
+          <tr><td>15</td><td><strong>금융위원회 「대출수요 관리 방안 FAQ」(2025.10.15)</strong></td><td>1주택자 전세대출 이자 DSR 반영, 전세대출 보증비율 연혁(HF 90%·HUG·SGI 100% → 2025.6. 90% → 2025.7. 수도권·규제 80%·그 외 90%), 다주택자 보증 제한</td><td><a href="https://www.fsc.go.kr/po020201/85518" target="_blank" rel="noopener">fsc.go.kr</a></td></tr>
+          <tr><td>16</td><td><strong>금융위원회 「부동산 시장 안정을 위한 금융 종합대책」(2026.8.13)</strong></td><td>2027.1.1.부터 ① 1주택자 전세대출 보증비율 수도권·규제 70%·그 외 80% ② 투기적 비거주 1주택자(수도권·규제지역 아파트 보유·임대 중·본인·배우자 실거주 이력 없음) 전세대출보증 신규·만기연장 원칙 금지, 2026.12.31.까지 계약금 납부·대출 접수 경과조치</td><td><a href="https://www.fsc.go.kr/po010101/87517" target="_blank" rel="noopener">fsc.go.kr</a> · <a href="https://www.fsc.go.kr/comm/getFile?fileNo=3&amp;fileTy=ATTACH&amp;srvcId=BBSTY1&amp;upperNo=87542" target="_blank" rel="noopener">대책 PDF</a></td></tr>
+          <tr><td>17</td><td><strong>금융위원회 「3단계 스트레스 DSR 시행방안」(2025.5.20)</strong></td><td>3단계 스트레스 DSR 2025.7.1. 시행, 스트레스 금리 1.50%, 지방 주담대 0.75%, 신용대출 잔액 1억 원 초과 시 적용, 전세자금대출 DSR 처리(원금 제외·이자 반영)</td><td><a href="https://www.fsc.go.kr/po010101/84617" target="_blank" rel="noopener">fsc.go.kr</a></td></tr>
+          <tr><td>18</td><td><strong>한국은행 「통화정책방향」(2026.11.26)</strong></td><td>한국은행 기준금리 3.00% → 3.25% 인상(0.25%p) — 전월세전환율 법정 상한 3.25% + 2% = 5.25%의 근거</td><td><a href="https://www.bok.or.kr/portal/bbs/P0000559/view.do?menuNo=200690&amp;nttId=11067084" target="_blank" rel="noopener">bok.or.kr</a></td></tr>
+          <tr><td>19</td><td><strong>법제처 국가법령정보센터 「주택임대차보호법」 제7조의2 · 시행령 제9조</strong></td><td>전월세전환율 상한 = min(시행령이 정한 연 1할, 한국은행 기준금리 + 연 2%)</td><td><a href="https://www.law.go.kr/법령/주택임대차보호법" target="_blank" rel="noopener">law.go.kr</a> · <a href="https://www.law.go.kr/법령/주택임대차보호법시행령" target="_blank" rel="noopener">시행령</a></td></tr>
+          <tr><td>20</td><td><strong>대한민국 정책브리핑 「수도권·규제지역 주담대 조인다…」 (2025.6.27)</strong></td><td>전세대출 보증비율 90% → 80% 보도, 시행 7월 21일, 경과규정</td><td><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148945077" target="_blank" rel="noopener">korea.kr</a></td></tr>
+          <tr><td>21</td><td><strong>대한민국 정책브리핑 「긴급 가계부채 점검회의 — 가계부채 관리 강화 방안」 (2025.6.27)</strong></td><td>정책대출 한도 조정표: 청년(버팀목) 2억→1.5억, 신혼 등 수도권 3억→2.5억·지방 2억→1.6억, 신생아 3억→2.4억</td><td><a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156723376" target="_blank" rel="noopener">korea.kr</a></td></tr>
+          <tr><td>22</td><td><strong>HUG 개인보증상품 안내</strong></td><td>전세보증금반환보증·전세금안심대출보증(전세보증금 반환 보장 및 전세 자금 대출원리금 상환 보장) 상품 구분</td><td><a href="https://www.khug.or.kr/khmb/m/hg/gg/privacyGuarantyProduct.jsp" target="_blank" rel="noopener">khug.or.kr</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">※ 주택도시기금 포털(nhuf.molit.go.kr)의 버팀목·청년전용·신혼부부전용·신생아 특례 대출안내는 해외 IP 접속 차단(HTTP 406)으로 직접 열람 대신 KB국민은행·하나은행 상품공시(동일 기준 전재)와 금융위원회 대책 자료로 대조했습니다. HF 누리집(hf.go.kr)의 전세보증 상품 페이지는 bank.hf.go.kr로 이동하며 목록을 동적으로 불러옵니다. 요율·한도·제도는 기관 공지로 바뀔 수 있으므로 신청 직전에 다시 확인하세요.</p>
+  </div>
+
+  <div class="ad-slot">광고 영역 (하단)</div>
+
+  <h2>함께 보면 좋은 계산기</h2>
+  <div class="rel">
+    <a href="/jeonse-deposit-guarantee-calculator/"><strong>2026~2027 전세보증금 반환보증 계산기 (HUG·HF·SGI 가입 가능 여부 · 보증료 비교 · 공시가 126% · 선순위채권 60%)</strong><span>HUG 수도권 7억·그 외 5억, 주택가격×90% − 선순위채권, 보증료율 0.097~0.211%, HF 0.04~0.18%, SGI 0.229%·0.260%, 보증료 지원 최대 40만원</span></a>
+    <a href="/jeonse-wolse-conversion-calculator/"><strong>전월세 전환율 계산기</strong><span>법정 상한 기준금리 3.25% + 2% = 5.25% — 보증금·월세 전환과 갱신 5% 상한</span></a>
+    <a href="/stress-dsr-calculator/"><strong>2026 스트레스 DSR(3단계) 주담대·신용대출 한도 계산기</strong><span>수도권·규제지역 3.0% · 지방 0.75% · 은행 40%·2금융권 50% · 전세대출 DSR 처리</span></a>
+    <a href="/loan-refinance-fee-calculator/"><strong>2026~2027 중도상환수수료 &amp; 대출 갈아타기(대환) 손익분기 계산기</strong><span>3년 면제 일할 계산 · 인지세 50% · 대환 부대비용 vs 금리 인하 이자 절감 → 손익분기</span></a>
+    <a href="/housing-subscription-score-calculator/"><strong>2026~2027 주택청약 가점·특별공급 자격 계산기</strong><span>무주택기간 32점·부양가족 35점·통장 17점(84점) · 특별공급 5종</span></a>
+    <a href="/loan-calculator/"><strong>대출 이자 계산기</strong><span>원리금균등·원금균등·만기일시상환 월 상환액 — 전세자금대출 만기일시 이자 확인</span></a>
+    <a href="/lease-deposit-tracker-extension/"><strong>전월세 보증금·만기 D-day 트래커 (크롬 확장)</strong><span>보증금 반환일·계약 만기·전입신고 기한 관리</span></a>
+    <a href="/deposit-savings-interest-calculator/"><strong>예금·적금 이자 계산기</strong><span>보증금·대출 비교 — 세전·세후 15.4%</span></a>
+    <a href="/"><strong>희철리서치랩 생활·재테크 계산기 허브</strong><span>전세대출·전세보증 반환보증·전월세 전환율·중개보수·취득세 등 계산기 51종을 한곳에서.</span></a>
+  </div>
+
+  <h2>함께 보면 좋은 것 — 직접 만든 디지털 상품</h2>
+  <div class="rel">
+    <a href="https://kmong.com/gig/915895" target="_blank" rel="noopener"><strong>2026 자동화 가계부 월말결산 엑셀 템플릿 (크몽 19,000원)</strong><span>보증금·월세·생활비를 월별로 정리 — 이 사이트 운영자 직접 제작(제휴 링크 아님).</span></a>
+    <a href="https://kmong.com/gig/914716" target="_blank" rel="noopener"><strong>미국주식 포트폴리오 양도세 자동계산 엑셀 템플릿 (크몽 19,000원)</strong><span>해외주식 양도세 250만원 공제·환율·물타기 — 이 사이트 운영자 직접 제작(제휴 링크 아님).</span></a>
+    <a href="https://bunkerfree2.gumroad.com/l/2027-home-inventory-emergency-binder-kit" target="_blank" rel="noopener"><strong>2027 Home Inventory, Important Documents &amp; Emergency Binder Kit ($9)</strong><span>계약서·영수증·보증 문서 보관 — 이 사이트 운영자 직접 제작(검로드).</span></a>
+    <a href="https://bunkerfree2.gumroad.com/l/2027-side-hustle-tax-bookkeeping-kit" target="_blank" rel="noopener"><strong>2027 Side Hustle, Digital Seller &amp; Tax Tracker Kit ($9)</strong><span>부업·임대 수입·경비·세금 준비장부 — 이 사이트 운영자 직접 제작(검로드).</span></a>
+  </div>
+  <p class="affiliate-disclosure" style="margin-top:10px">
+    위 검로드·크몽 상품은 이 사이트 운영자가 직접 제작·판매하는 상품이며 제휴 링크가 아닙니다. 가격·구성·환불 조건은 각 판매 페이지의 최신 안내를 확인하세요.
+  </p>
+
+  <h2>함께 많이 찾는 책</h2>
+  <div class="books">
+    <a class="book-card" href="https://link.coupang.com/a/jwFhJ48H1O" target="_blank" rel="noopener sponsored">
+      <span class="tag">전세·주거</span>
+      <h3>전세사기 예방·전세보증금 반환보증 안내 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>전세대출 한도와 전세보증금 반환보증, 임대차 계약 점검을 다룬 책을 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+    <a class="book-card" href="https://link.coupang.com/a/jwNBtv7N12" target="_blank" rel="noopener sponsored">
+      <span class="tag">절세·소비</span>
+      <h3>절세·가계부·소비 관리 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>월세 세액공제·대출 관리·가계부 관리 도서를 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+  </div>
+  <p class="affiliate-disclosure">
+    이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    위 링크는 특정 상품이 아닌 쿠팡 검색 결과로 연결되며, 가격·재고·배송 조건은 쿠팡에서 확인하세요.
+  </p>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="card faq" id="faq">
+    <h3>전세자금대출에서 HF·HUG·SGI 보증은 각각 무엇이 다른가요?</h3>
+    <p>HF 한국주택금융공사 일반전세자금보증은 은행 전세대출의 대출 상환을 보증하는 상품으로, 전세보증금 반환보증은 HF 전세지킴보증 등을 따로 가입해야 합니다. 보증금 수도권 7억 원·그 외 5억 원 이하, 한도는 4억 원·보증금의 80%·상환능력별 한도 중 가장 작은 금액(수도권·규제지역은 8/9)이고 기준보증료율은 연 0.06~0.20%(우대 반영 최소 0.02%)입니다. HUG 주택도시보증공사 전세금안심대출보증(전세안심보증)은 대출보증과 전세보증금반환보증을 한 상품으로 묶어 반환보증료(연 0.097~0.211%)와 전세자금대출특약보증료(연 0.031%)를 함께 냅니다. 수도권 4억 원·그 외 3.2억 원(신혼부부·청년가구 4.5억·3.6억, 보증금의 90%), 연간 인정소득 대비 이자 40% 한도가 있습니다. SGI 서울보증은 은행이 공시한 상품 기준으로 최대 5억 원·보증금의 80%, KCB·NICE 신용평점별 한도가 걸리고 보험료는 KB국민은행 공시 기준 은행이 부담(고객 0원, 질권설정 통지비 약 3만 원)합니다. 단독·다가구는 취급하지 않고 전세보증금 반환보증은 별도로 가입해야 합니다.</p>
+
+    <h3>전세대출 한도는 은행이 정하나요, 보증기관이 정하나요?</h3>
+    <p>은행 전세대출의 담보는 집이 아니라 보증기관의 보증서입니다. 그래서 같은 보증금·같은 소득이라도 HF·HUG·SGI 중 어느 보증서를 발급받느냐에 따라 한도와 보증료가 달라집니다. 보증기관이 보증한도(보증 가능 금액)를 정하고, 은행은 그 보증서를 담보로 대출 여부와 금액을 심사합니다. 실제 대출금액은 보증서 발급 가능금액과 은행의 개인신용평가·우대금리 심사 결과 중 작은 쪽으로 정해집니다.</p>
+
+    <h3>HF 일반전세자금보증 한도는 어떻게 계산하나요?</h3>
+    <p>① 보증과목별 한도: 4억 원에서 기 이용 전세자금보증 잔액을 뺀 금액(부부 합산 1주택자는 수도권·규제지역 1억 8,000만 원, 그 외 2억 원) ② 소요자금별 한도: 임차보증금×80%에서 기 이용 잔액을 뺀 금액 ③ 상환능력별 한도: 연간인정소득 − 연간부채상환 예상액 + 상환방식별 우대금액 − 기 이용 전세자금보증 잔액 중 가장 작은 금액이 보증한도이고, 수도권·규제지역은 여기에 8/9를 곱합니다. 예를 들어 수도권 3억 원 전세·무주택·부부합산 소득 4,000만 원(다른 부채 없음)이면 연간인정소득 1억 6,000만 원이 상환능력별 한도가 되어 1억 6,000만 원×8/9≈1억 4,222만 원이 됩니다.</p>
+
+    <h3>HF 연간인정소득은 무엇이고 소득에 4배수를 곱하는 이유는 무엇인가요?</h3>
+    <p>HF 보증의 상환능력별 한도에 쓰는 '연간인정소득'은 연봉을 그대로 쓰지 않고 다음 표로 환산합니다. 무소득자(연소득 1,500만 원 이하 포함)는 4,500만 원, 1,500만 원 초과~2,000만 원 이하는 연소득×3.5, 2,000만 원 초과는 연소득×4.0입니다. 연소득 3,000만 원이면 연간인정소득이 1억 2,000만 원이 됩니다. 여기서 기존 신용대출·주담대의 연간 원리금 상환 예상액과 기존 전세자금보증 잔액을 뺀 금액이 상환능력별 한도가 됩니다. 이 계산기는 기존 대출 월 상환액×12를 연간부채상환 예상액으로 단순 계산했고, 상환방식별 우대금액은 반영하지 않았습니다.</p>
+
+    <h3>HUG 전세금안심대출보증 한도와 이자 40% 기준은 어떻게 되나요?</h3>
+    <p>HUG 전세금안심대출보증(전세안심보증)의 대출 한도는 다음 중 가장 작은 금액입니다. ① 전세보증금의 80%(신혼부부·청년가구 90%) ② 전세보증금 반환보증금액의 80%(90%) ③ 상품별 한도: 수도권 4억 원·그 외 3.2억 원(신혼부부·청년가구 4.5억·3.6억 원), 부부 합산 1주택자는 2억 원 ④ 연간 인정소득 대비 연간 이자비용이 40% 이내인 금액. 2025년 6월 19일 이후 신규보증 신청분부터 은행재원과 버팀목을 포함한 HUG 보증부 전세대출 전체에 이자 40% 심사가 적용됩니다. 대출금을 늘리지 않고 갱신하면 재심사하지 않지만, 이사하거나 대출은행을 바꾸면 신규보증으로 다시 심사합니다.</p>
+
+    <h3>HUG 보증료는 왜 반환보증료와 대출특약보증료 두 가지인가요?</h3>
+    <p>HUG 전세금안심대출보증은 전세보증금 반환보증과 전세자금대출특약보증을 한 상품으로 묶어 분리할 수 없기 때문입니다. 보증료 = 전세보증금반환보증료(전세보증금×보증료율×전세계약기간÷365) + 전세자금대출특약보증료(전세자금대출특약보증금액×연 0.031%×보증기간 총일수÷365)입니다. 대출특약보증금액은 보증부대출 예정금액에 보증비율(수도권·규제지역 80%, 그 외 90%)을 곱한 금액이고, 보증기간은 대출실행일부터 전세계약기간 만료일 후 1개월까지입니다. 예를 들어 수도권 3억 원 아파트 전세·대출 2억 4,000만 원·2년이면 반환보증료 약 78만 원(할인 전)과 특약보증료 약 12만 4,000원이 붙습니다.</p>
+
+    <h3>HUG 사회배려계층 할인·전자계약 3% 할인·선순위채권 10% 할증은 어떻게 적용되나요?</h3>
+    <p>HUG 전세보증금반환보증의 임차인용 보증료 할인은 무주택 개인 임차인을 대상으로 합니다. 피보증인(배우자 포함) 연소득 5,000만 원 이하, 만 65세 이상 단독 세대주, 신혼부부(합산 연소득 6,000만 원 이하·혼인기간 7년 이내)는 보증료율의 60%를, 다자녀(미성년 자녀 3인 이상)·장애인·고령자·노인부양·한부모·다문화·국가유공자·의사상자 등은 40%를 할인합니다. 중복 할인은 되지 않습니다. 국토교통부 부동산거래 전자계약시스템으로 계약하면 보증료의 3%를 추가로 할인하고, 주택가액(주택가격×90%) 대비 선순위채권금액이 50%를 초과하면 산출 보증료의 10%를 할증합니다. 이 계산기는 이 할인·할증을 전세보증금반환보증료 부분에만 반영합니다.</p>
+
+    <h3>SGI 서울보증 전세대출 보증은 왜 고객 보증료가 0원인가요?</h3>
+    <p>KB국민은행이 공시한 KB스타 전세자금대출(SGI_서울보증보험) 상품은 서울보증보험의 개인금융신용보험 보험료를 은행이 부담한다고 안내합니다. 그래서 고객이 별도로 내는 보증료는 없고, 임차보증금반환채권 질권설정 통지비 약 3만 원만 고객이 부담합니다. 다만 은행·상품에 따라 보험료 부담 주체가 다를 수 있고, 은행이 부담한 보험료는 대출금리에 반영될 수 있으므로 이 계산기는 같은 대출금액에서 금리와 보증료를 합친 총비용으로 비교합니다. SGI 대출보증은 대출 상환만 보증하므로 전세보증금 반환보증은 별도로 가입해야 합니다.</p>
+
+    <h3>보증비율 80%·90%는 대출 한도를 줄이는 비율인가요?</h3>
+    <p>아닙니다. 보증비율은 대출금 중 보증기관이 책임지는 몫입니다. 2026년 12월 현재 무주택자는 수도권·규제지역 80%, 그 외 지역 90%이고(2025년 6월 27일 대책으로 90%에서 인하, 7월 21일 시행), 2027년 1월 1일부터 1주택자는 수도권·규제지역 70%, 그 외 80%로 낮아집니다. 보증비율이 낮아지면 보증기관이 책임지는 금액이 줄고 은행이 떠안는 몫이 커집니다. HF는 보증비율 인하를 반영해 수도권·규제지역에서 산출 한도의 8/9만 인정하는 조항을 따로 두고 있습니다.</p>
+
+    <h3>2027년 1월 1일부터 1주택자 보증비율과 비거주 1주택자 제한은 어떻게 바뀌나요?</h3>
+    <p>금융위원회 「부동산 시장 안정을 위한 금융 종합대책」(2026년 8월 13일)에 따라 2027년 1월 1일부터 ① 1주택자의 전세대출 보증비율이 수도권·규제지역 80%→70%, 그 외 90%→80%로 낮아지고(무주택자는 현행과 동일) ② 수도권·규제지역 아파트를 보유한 1주택자로서 해당 주택을 임대 중이고 본인·배우자 모두 실거주한 적이 없는 '투기적 목적의 비거주 1주택자'는 전세대출보증 신규취급·만기연장이 원칙적으로 금지됩니다. 2026년 12월 31일까지 임대차계약을 체결하고 계약금을 납부한 사실을 증명하거나 금융회사가 대출 신청접수를 완료한 경우에는 종전 규정이 적용되는 경과조치가 있습니다.</p>
+
+    <h3>1주택자 전세대출 한도 2억 원 규정은 지금도 유효한가요?</h3>
+    <p>네. 금융위원회 「긴급 가계부채 점검회의」(2025년 9월 7일)가 기관별로 달랐던 1주택자의 수도권·규제지역 전세대출 한도(SGI 3억 원, HF 2억 2,000만 원, HUG 2억 원)를 2억 원으로 일원화했고, 2025년 9월 8일부터 신규 신청분에 적용됩니다. 보유 주택 소재지와 무관하게 1주택자가 수도권·규제지역에서 전세대출을 받을 때 적용됩니다. 기존 주택에 계속 거주하며 만기 연장하는 경우 최초 임대차계약이 2025년 9월 7일까지 체결됐다면 종전 한도까지 유지되지만, 대출금액을 증액하면 변경된 규정이 적용됩니다.</p>
+
+    <h3>전세보증금이 7억 원을 넘으면 어느 기관에서 받을 수 있나요?</h3>
+    <p>HF 일반전세자금보증과 HUG 전세금안심대출보증은 임차보증금이 수도권 7억 원(서울·경기·인천), 그 외 지역 5억 원을 넘으면 보증 대상이 아닙니다. 이 경우 SGI 서울보증의 은행 전세대출 상품(최대 5억 원, 보증금의 80% 이내)이 남습니다. 다만 KCB·NICE 신용평점별 한도, 소득 대비 금융비용부담률 40%, 임대인의 질권설정 동의가 필요하고 단독·다가구는 취급하지 않으며, 전세보증금 반환보증은 별도로 가입해야 합니다. 이 계산기의 프리셋 ⑧(보증금 7억 5,000만 원 수도권)에서 SGI만 적격으로 나오는 사례를 확인할 수 있습니다.</p>
+
+    <h3>신혼부부·청년은 어느 보증기관이 유리한가요?</h3>
+    <p>HUG는 신혼부부(합산 연소득 6,000만 원 이하·혼인 7년 이내)와 청년가구(배우자 포함 연소득 5,000만 원 이하·만 19~34세)에게 보증금의 80% 대신 90%, 상품별 한도도 수도권 4억 5,000만 원·그 외 3.6억 원으로 올려 줍니다. HF 일반전세자금보증은 소득과 무관하게 보증금의 80%·4억 원·상환능력별 한도 중 최소값(수도권은 8/9)이고, 신혼부부·다자녀 협약보증이나 무주택 청년 특례 같은 별도 특례 상품이 있습니다. SGI는 최대 5억 원·보증금의 80%입니다. 그래서 신혼부부·청년이 수도권에서 4억 원 안팎 전세를 구하면 HUG가 더 큰 한도를 내주는 경우가 많지만, 소득이 낮으면 HF의 상환능력별 한도가나 HUG의 이자 40% 한도가 먼저 걸릴 수 있어 3사를 함께 비교해야 합니다.</p>
+
+    <h3>버팀목 전세자금대출 자격과 한도·금리는 어떻게 되나요?</h3>
+    <p>만 19세 이상 무주택 세대주(세대원 전원 무주택)가 대상이고, 부부합산 연소득 5,000만 원 이하(2자녀 이상 6,000만 원, 신혼가구 7,500만 원 이하), 부부합산 순자산 3억 4,500만 원 이하(2027년 1월 1일 접수분부터 3억 7,400만 원 이하), 임차 전용면적 85㎡ 이하(수도권 외 읍·면 100㎡), 임차보증금 수도권 3억 원·그 외 2억 원 이하(신혼·2자녀 이상 4억·3억 원 이하)가 요건입니다. 한도는 보증금의 70%(신혼·2자녀 이상 80%) 이내에서 수도권 1억 2,000만 원·그 외 8,000만 원(신혼·2자녀 이상 수도권 2억 5,000만 원·그 외 1억 6,000만 원)입니다. 금리는 2026년 10월 19일 고시 기본금리 연 2.5~3.5%(지방 −0.2%p)이고 우대금리에 따라 최저 연 1.3%까지 내려갑니다.</p>
+
+    <h3>청년전용 버팀목과 신혼부부전용 버팀목은 조건이 어떻게 다른가요?</h3>
+    <p>청년전용 버팀목은 만 19~34세 무주택 세대주(중소·중견기업 재직자, 창업 관련 보증·자금 지원자, 병역을 이행한 경우 최대 만 39세까지)가 대상이고, 부부합산 소득 5,000만 원 이하, 임차보증금 3억 원 이하(지역 무관), 전용 85㎡ 이하(만 25세 미만 단독세대주 60㎡ 이하)입니다. 한도는 보증금의 80% 이내에서 최대 1억 5,000만 원(만 25세 미만 단독세대주 1억 2,000만 원), 금리는 연 2.2~3.3%입니다. 신혼부부전용 버팀목은 혼인 7년 이내(3개월 내 결혼 예정 포함) 무주택 세대주가 대상이고, 부부합산 소득 7,500만 원 이하(초과해도 신청인 본인 소득이 5,000만 원 이하면 가능, 이 경우 최고금리+0.3%p), 임차보증금 수도권 4억 원·그 외 3억 원 이하, 한도 보증금의 80% 이내에서 수도권 2억 5,000만 원·그 외 1억 6,000만 원, 금리 연 1.9~3.3%입니다.</p>
+
+    <h3>신생아 특례 버팀목 전세자금대출은 어떻게 받나요?</h3>
+    <p>대출 접수일 기준 2년 내 자녀를 출산·입양(2023년 1월 1일 이후 출생아, 입양아는 만 2세 미만)한 무주택 세대주가 대상입니다. 부부합산 소득 1억 3,000만 원 이하(맞벌이는 합산 2억 원 이하이면서 각자 1억 3,000만 원 이하), 순자산 3억 4,500만 원 이하(2027년 1월 1일 접수분부터 3억 7,400만 원), 임차보증금 수도권 5억 원·그 외 4억 원 이하, 전용 85㎡ 이하입니다. 한도는 보증금의 80% 이내에서 최대 2억 4,000만 원, 특례금리는 연 1.3~4.3%(2026년 11월 26일 고시, 지방 −0.2%p)이며 기본 4년간 적용되고 추가 출산 자녀가 있으면 1명당 4년씩 최대 12년까지 연장됩니다.</p>
+
+    <h3>2027년 순자산 기준 3억 7,400만 원은 무엇이 바뀌는 건가요?</h3>
+    <p>주택도시기금의 버팀목 계열(버팀목·청년전용·신혼부부전용·신생아 특례) 자산 심사 기준인 '부부합산 순자산가액'이 2026년 접수분까지 3억 4,500만 원이었는데, 2026년 12월 15일 변경 안내에 따라 2027년 1월 1일 접수분부터 3억 7,400만 원 이하로 완화됩니다. 소득 기준(일반 5,000만 원, 2자녀 6,000만 원, 신혼 7,500만 원, 신생아 1억 3,000만 원)은 그대로입니다. 이 계산기는 계약·신청 시점 선택이 '2027'이면 3억 7,400만 원, '2026'이면 3억 4,500만 원으로 자가진단합니다.</p>
+
+    <h3>전세자금대출도 스트레스 DSR·DSR 한도가 적용되나요?</h3>
+    <p>전세자금대출은 DSR(총부채원리금상환비율) 산정 시 원금을 포함하지 않고 이자만 반영합니다. 다만 2025년 10월 29일부터 1주택자가 수도권·규제지역에서 받는 전세대출은 이자상환분이 차주의 DSR에 반영됩니다. 무주택자 전세대출은 DSR 산정에서 원금·이자 모두 빠지고, 분양 중도금대출·디딤돌·보금자리론 같은 정책대출도 DSR 적용 제외입니다. 대신 HUG·SGI는 연간 소득 대비 이자 부담 40%를 자체 심사 기준으로 적용합니다. 새 대출을 받을 때 기존 DSR 제외 대출이 부채로 다시 잡히는 경우가 있으므로 거래 은행에서 확인하세요.</p>
+
+    <h3>전세대출과 월세 전환 중 무엇이 유리한가요?</h3>
+    <p>주택임대차보호법 제7조의2와 시행령 제9조가 정한 전월세전환율 상한은 연 1할(10%)과 한국은행 기준금리+2% 중 낮은 비율입니다. 2026년 11월 26일 기준금리가 3.25%이므로 상한은 연 5.25%입니다. 같은 금액을 전세대출로 빌리면 연 이자율과 보증료·부대비용을 합친 실효비용률이 나오는데, 이 값이 전환율보다 낮으면 전세대출이, 높으면 월세 전환이 유리합니다. 예를 들어 금리 4.9%에 보증료·부대비용을 더해 연 약 4.9~5.0%면 상한 5.25%보다 낮아 전세대출이 조금 유리합니다. 실제 계약에서 쓰는 전환율은 이 상한보다 낮을 수 있으므로 계약 조건을 넣어 비교하세요.</p>
+
+    <h3>이 계산 결과와 실제 한도·보증료가 다른 이유는 무엇인가요?</h3>
+    <p>이 계산기는 2026년 12월 31일 공개된 기관 안내·은행 공시를 바탕으로 한 참고용 모의 계산입니다. ① HF의 연간인정소득·연간부채상환 예상액·상환방식별 우대금액은 공사 심사에서 정해지며, 이 계산기는 소득×4배수와 기존 대출 월 상환액×12로 단순화했습니다. ② SGI의 KCB·NICE 신용평점별 한도, 은행별 우대금리, HUG의 인정소득 산정 방식은 반영하지 못했습니다. ③ HF·HUG의 특례·협약 보증(무주택 청년 특례, 신혼부부·다자녀 협약 등)과 임대인 법인 시 80% 기준, 주택가격 산정 방식은 일부만 반영했습니다. ④ 보증료 할인·할증은 공개된 주요 항목만 계산했고, 은행 인지세·부대비용은 표준 금액을 썼습니다. 실제 한도·금리·보증료는 신청 시점에 취급 은행과 HF(1688-8114)·HUG(1566-9009)·SGI(1670-7000)에서 확인하세요.</p>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="푸터 메뉴">
+      <a href="/">홈</a>
+      <a href="/jeonse-loan-calculator/">전세대출 한도·보증료 계산기</a>
+      <a href="/jeonse-deposit-guarantee-calculator/">전세보증금 반환보증 계산기</a>
+      <a href="/jeonse-wolse-conversion-calculator/">전월세 전환율 계산기</a>
+      <a href="/stress-dsr-calculator/">스트레스 DSR 계산기</a>
+      <a href="/loan-refinance-fee-calculator/">중도상환·대환 계산기</a>
+      <a href="/about.html">사이트 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </nav>
+    <p>© 2026 희철리서치랩 · 생활·재테크 계산기 허브</p>
+    <p class="disclaimer">
+      이 페이지의 계산 결과는 일반적인 정보 제공을 위한 참고용 모의 계산이며, 금융상품 권유나 법률·세무·금융 자문이 아닙니다.
+      실제 대출 한도·금리·보증료는 보증기관과 취급 은행의 심사 결과 및 신청 시점의 기준에 따라 달라지므로, 신청 전 한국주택금융공사(1688-8114)·주택도시보증공사(1566-9009)·서울보증(1670-7000)과 취급 은행에서 확인하세요.
+    </p>
+    <p class="disclaimer">
+      이 사이트의 글·계산기·화면은 100% 직접 작성·제작한 것이며, 다른 사이트의 코드나 문구를 복제하지 않았습니다.
+    </p>
+  </div>
+</footer>
+
+<script src="/jeonse-loan-calculator/calc.js"></script>
+</body>
+</html>
