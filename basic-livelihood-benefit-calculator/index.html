@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026~2027 기준 중위소득 기초생활보장(생계·의료·주거·교육급여) 수급자격·예상 급여 계산기 | 2027 4인 6,929,885원·생계 2,217,563원</title>
+  <meta name="description" content="2027년 1월 1일 시행 확정 고시(보건복지부고시 제2026-157호·국토교통부고시 제2026-455호·교육부고시 제2026-21호)로 2026년·2027년 기준 중위소득과 기초생활보장 4대 급여(생계 32%·의료 40%·주거 48%·교육 50%) 수급자격, 소득인정액(근로·사업소득 30% 공제, 주거용 1.04%·일반 4.17%·금융 6.26% 환산, 기본재산액 서울 9,900만·경기 8,000만·광역세종창원 7,700만·그 외 5,300만), 예상 급여액을 계산합니다. 2027 기준 중위소득 1인 2,736,042원·4인 6,929,885원, 생계급여 선정기준 1인 875,533원·4인 2,217,563원, 기준임대료 1급지 1인 381,000원~6인 731,000원, 수선유지급여 경 590만·중 1,095만·대 1,601만, 교육활동지원비 초 513,000·중 714,000·고 945,000원. 생계급여액·임차급여(자기부담분 30%)·수선유지급여·교육급여를 계산하고 4대 급여 가능성 배지, 기준 중위소득 대비 위치 SVG 차트, 프리셋 8종·CSV·복사·인쇄·FAQ 12문항." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/basic-livelihood-benefit-calculator/" />
+  <meta property="og:title" content="2026~2027 기준 중위소득 기초생활보장(생계·의료·주거·교육급여) 수급자격·예상 급여 계산기 — 2027 4인 6,929,885원" />
+  <meta property="og:description" content="소득·재산·가구원 수·급지·주거형태·취학 자녀를 넣으면 소득인정액과 4대 급여(생계·의료·주거·교육) 수급 가능성, 생계급여·임차급여·수선유지급여·교육급여 예상액을 계산합니다. 2026년·2027년 확정 고시를 모두 반영합니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freebunker93-lab.github.io/basic-livelihood-benefit-calculator/" />
+  <meta property="og:site_name" content="희철리서치랩 생활·재테크 계산기" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Cpath d='M6 17l10-9 10 9v8h-7v-5h-6v5H6z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6977259248859342" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2026~2027 기준 중위소득 기초생활보장(생계·의료·주거·교육급여) 수급자격·예상 급여 계산기",
+    "url": "https://freebunker93-lab.github.io/basic-livelihood-benefit-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko",
+    "description": "보건복지부고시 제2026-157호(2027 기준 중위소득·생계·의료급여), 국토교통부고시 제2026-455호(2027 주거급여), 교육부고시 제2026-21호(2027 교육급여)와 2026년 고시·2026년 국민기초생활보장 사업안내로 소득인정액과 4대 급여 수급자격·예상 급여를 계산하는 무료 계산기. 2027 기준 중위소득 1인 2,736,042원·4인 6,929,885원, 생계급여 32%·의료급여 40%·주거급여 48%·교육급여 50%, 근로·사업소득 30% 공제(청년 60만·노인 20만 먼저 공제), 기본재산액 서울 9,900만·경기 8,000만·광역세종창원 7,700만·그 외 5,300만, 재산 소득환산율 주거용 1.04%·일반 4.17%·금융 6.26%·자동차 100%, 임차급여 기준임대료·자기부담분 30%·5배 초과 1만 원, 수선유지급여 경 590만·중 1,095만·대 1,601만, 교육활동지원비 초 513,000·중 714,000·고 945,000원.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "publisher": { "@type": "Organization", "name": "희철리서치랩" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "기초생활보장 4대 급여(생계·의료·주거·교육)는 어떻게 다른가요?", "acceptedAnswer": { "@type": "Answer", "text": "수급자격은 하나의 기준이 아니라 네 개의 선으로 나뉩니다. 소득인정액이 기준 중위소득의 32% 이하이면 생계급여(현금), 40% 이하이면 의료급여(의료비 본인부담 경감), 48% 이하이면 주거급여(임차급여 또는 자가 수선유지급여), 50% 이하이면 교육급여(교육활동지원비)를 받을 수 있습니다. 소득인정액이 낮을수록 더 많은 급여가 겹칩니다. 생계급여·의료급여는 부양의무자 기준이 함께 적용되지만 주거급여·교육급여는 부양의무자 기준이 없습니다." } },
+      { "@type": "Question", "name": "2027년 기준 중위소득과 선정기준은 얼마인가요?", "acceptedAnswer": { "@type": "Answer", "text": "보건복지부고시 제2026-157호(2026-07-29, 시행 2027-01-01)에 따라 2027년 기준 중위소득은 1인 2,736,042원, 2인 4,480,645원, 3인 5,718,091원, 4인 6,929,885원, 5인 8,063,019원, 6인 9,129,201원, 7인 10,152,665원입니다(4인 기준 2026년 6,494,738원에서 6.70% 인상). 생계급여 선정기준(32%)은 1인 875,533원·4인 2,217,563원, 의료급여(40%)는 1인 1,094,417원·4인 2,771,954원, 주거급여(48%)는 1인 1,313,300원·4인 3,326,345원, 교육급여(50%)는 1인 1,368,021원·4인 3,464,943원입니다." } },
+      { "@type": "Question", "name": "소득인정액은 어떻게 계산하나요?", "acceptedAnswer": { "@type": "Answer", "text": "소득인정액 = 소득평가액 + 재산의 월 소득환산액입니다. 소득평가액은 실제소득(근로·사업소득, 재산소득, 이전소득)에서 가구특성별 지출비용과 근로소득공제를 뺀 금액이고, 재산의 월 소득환산액은 (재산가액 − 기본재산액 − 부채) × 소득환산율로 계산합니다. 재산은 주거용재산(월 1.04%), 일반재산(월 4.17%), 금융재산(월 6.26%), 자동차(원칙 월 100%)로 나뉩니다." } },
+      { "@type": "Question", "name": "근로소득 공제(30%·청년 60만 원·노인 20만 원)는 어떻게 적용되나요?", "acceptedAnswer": { "@type": "Answer", "text": "생계·주거·교육급여 수급(권)자의 근로·사업소득은 30%를 기본 공제합니다. 34세 이하 수급(권)자·대학생은 60만 원을 먼저 뺀 뒤 남은 금액의 30%를 추가 공제하고(예: 월 100만 원 → 0.7 × 40만 원 = 28만 원), 65세 이상 노인·등록장애인·북한이탈주민 등은 20만 원을 먼저 뺀 뒤 30%를 추가 공제합니다. 중복되면 가장 유리한 하나만 적용하며, 의료급여 수급(권)자에게는 이 30% 공제가 적용되지 않습니다." } },
+      { "@type": "Question", "name": "기본재산액과 주거용재산 한도액, 재산의 소득환산율은 어떻게 되나요?", "acceptedAnswer": { "@type": "Answer", "text": "기본재산액은 서울 9,900만 원, 경기 8,000만 원, 광역시·세종·창원 7,700만 원, 그 외 지역 5,300만 원입니다(가구원 수와 관계없음). 주거용재산 인정 한도액은 서울 1억 7,200만 원, 경기 1억 5,100만 원, 광역·세종·창원 1억 4,600만 원, 그 외 1억 1,200만 원이고, 한도를 넘는 주택 가액은 일반재산으로 옮겨 4.17%를 적용합니다. 소득환산율은 주거용재산 월 1.04%, 일반재산 월 4.17%, 금융재산 월 6.26%, 자동차 월 100%(일부 완화 4.17%)입니다. 금융재산은 생활준비금 500만 원을 공제합니다." } },
+      { "@type": "Question", "name": "임차보증금(전세·월세 보증금)은 재산으로 어떻게 반영되나요?", "acceptedAnswer": { "@type": "Answer", "text": "실제 거주하는 주택의 임차보증금은 주거용재산으로 보아 계약서 보증금의 95%(원 미만 버림)를 재산가액으로 잡고, 기본재산액 공제 후 한도 내 금액에 월 1.04%를 적용합니다. 한도를 넘는 금액은 일반재산(4.17%)으로 넘어갑니다. 2026년 국민기초생활보장 사업안내 140쪽 기준입니다. 다만 임차급여 계산에 쓰는 실제임차료는 보증금 전액을 연 4%로 월 환산(보증금 × 4% ÷ 12)해 더합니다." } },
+      { "@type": "Question", "name": "생계급여는 얼마를 받나요?", "acceptedAnswer": { "@type": "Answer", "text": "생계급여액 = 생계급여 선정기준(기준 중위소득 32%) − 소득인정액입니다. 2027년 1인 가구 선정기준은 875,533원으로, 소득인정액이 0원이면 최대 875,533원, 소득인정액이 300,000원이면 575,533원을 받습니다. 소득인정액이 선정기준을 넘으면 생계급여 대상이 아닙니다. 생계급여는 소득인정액이 늘면 지급액이 줄어드는 보충급여 구조입니다." } },
+      { "@type": "Question", "name": "주거급여 임차급여는 어떻게 계산하나요?", "acceptedAnswer": { "@type": "Answer", "text": "실제임차료 = 월차임 + (보증금 × 4% ÷ 12, 10원 미만 버림)입니다. 기준임대료와 실제임차료 중 낮은 금액에서, 소득인정액이 생계급여 선정기준을 넘으면 자기부담분[(소득인정액 − 생계급여 선정기준) × 30%, 10원 미만 버림]을 뺍니다. 지급액은 10원 단위로 올리고, 1만 원보다 작으면 1만 원을 지급합니다. 실제임차료가 기준임대료의 5배를 넘으면 소득인정액과 관계없이 월 1만 원만 지급합니다." } },
+      { "@type": "Question", "name": "자가가구 수선유지급여는 얼마인가요?", "acceptedAnswer": { "@type": "Answer", "text": "자기 집에 사는 주거급여 수급자는 주택 노후도·상태 조사로 정해지는 보수 범위에 따라 경보수 590만 원(주기 3년), 중보수 1,095만 원(주기 5년), 대보수 1,601만 원(주기 7년) 한도로 1회 지원받습니다. 소득인정액이 생계급여 선정기준 이하이면 수선비용의 100%, 생계급여 선정기준 초과~중위소득 40% 이하이면 90%, 40% 초과~48% 이하이면 80%를 지원합니다." } },
+      { "@type": "Question", "name": "교육급여는 얼마를 받나요?", "acceptedAnswer": { "@type": "Answer", "text": "교육급여는 기준 중위소득 50% 이하 가구의 초·중·고 학생에게 지급합니다. 2027년 교육활동지원비는 초등학생 연 513,000원, 중학생 연 714,000원, 고등학생 연 945,000원으로(교육부고시 제2026-21호, 최저보장수준은 2027-03-01 시행) 2026년(초 502,000원·중 699,000원·고 860,000원)보다 인상됐습니다. 연 1회 바우처로 지급하고, 무상교육 제외 고등학교의 교과서대·입학금·수업료는 별도 실비로 지원합니다." } },
+      { "@type": "Question", "name": "부양의무자 기준은 어떻게 적용되나요?", "acceptedAnswer": { "@type": "Answer", "text": "생계급여·의료급여는 수급권자와 생계·주거를 달리하는 1촌 직계혈족 및 그 배우자(부양의무자)의 연 소득이 1억 3,000만 원을 넘거나 일반재산이 12억 원을 넘으면 수급 대상에서 제외됩니다. 주거급여·교육급여에는 부양의무자 기준이 없습니다. 제4차 기초생활보장 종합계획에 따라 2027년 하반기부터 중증장애인이 포함된 가구의 생계·의료급여 부양의무자 기준을 전면 폐지할 예정입니다(시행 시기·세부 기준은 후속 안내 확인 필요)." } },
+      { "@type": "Question", "name": "이 계산 결과와 실제 수급자격·지급액이 다른 이유는 무엇인가요?", "acceptedAnswer": { "@type": "Answer", "text": "이 계산기는 2027년 1월 1일 기준 확정 고시와 2026년 국민기초생활보장 사업안내를 반영한 참고용 모의 계산입니다. 첫째, 가구특성별 지출비용(장애수당·아동양육비·만성질환 의료비 등)과 장기금융저축 공제(연 500만 원·총 1,500만 원 한도)는 반영하지 않았습니다. 둘째, 재산의 시가표준액·부채의 용도·자동차 가액은 공적 조사로 확인합니다. 셋째, 부양의무자 기준과 의료급여(근로·사업소득 30% 공제 미적용)는 별도 판정입니다. 실제 수급자격과 지급액은 주소지 읍·면·동 행정복지센터(또는 복지로) 심사로 확정됩니다." } }
+    ]
+  }
+  </script>
+  <style>
+    .tool, .card { word-break: keep-all; }
+    .disclaimer-box { word-break: keep-all; border:1px solid #f3d9a4; border-left:5px solid var(--warn); background:var(--warn-soft); border-radius:0 12px 12px 0; padding:14px 16px; margin:0 0 18px; font-size:13.5px; color:#5b4a20; }
+    .disclaimer-box strong { display:block; color:#8a5a06; font-size:14px; margin-bottom:3px; }
+    .disclaimer-box span { display:block; margin-top:6px; font-size:12.5px; color:#7a6a45; }
+    .badge { display:inline-block; font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:999px; background:#eef2ff; color:#3730a3; margin-left:6px; vertical-align:middle; }
+    .stat-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:16px; }
+    .stat { background:#fff; border:1px solid var(--border); border-radius:12px; padding:12px 14px; min-width:0; }
+    .stat .k { font-size:11.5px; color:var(--muted); font-weight:700; }
+    .stat .v { font-size:16.5px; font-weight:800; margin-top:3px; letter-spacing:-0.02em; }
+    .stat .v.sm { font-size:13px; line-height:1.5; }
+    @media (max-width:620px){ .stat-row { grid-template-columns:1fr 1fr; } }
+    .rel { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    @media (max-width:620px){ .rel { grid-template-columns:1fr; } }
+    .rel a { display:block; background:#fff; border:1px solid var(--border); border-radius:14px; padding:16px; }
+    .rel a:hover { border-color:#c7d5ee; text-decoration:none; }
+    .rel strong { display:block; font-size:15px; margin-bottom:3px; }
+    .rel span { font-size:13px; color:var(--muted); }
+    .faq h3 { font-size:15.5px; margin:18px 0 5px; }
+    .faq p { font-size:14px; color:#4b5563; margin:0; }
+    h1, h2, h3, .hero .lead, .faq p, .card li, .card p { word-break: keep-all; overflow-wrap: break-word; }
+    [hidden] { display: none !important; }
+    .tool { background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow); margin-bottom:18px; }
+    .tool h2 { margin-top:0; }
+    .field { margin-bottom:16px; }
+    .field label.lbl { display:block; font-size:13px; font-weight:700; color:#374151; margin-bottom:6px; }
+    .hint { font-size:12px; color:var(--muted); margin-top:5px; line-height:1.55; }
+    input[type="text"], input[type="number"], input[type="date"], input[type="month"], select { width:100%; padding:11px 12px; border:1px solid #d1d5db; border-radius:11px; font-size:15px; background:#fff; color:var(--text); }
+    input:focus, select:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(29,78,216,.12); }
+    .chk { display:flex; gap:8px; align-items:center; border:1px solid #d1d5db; border-radius:11px; padding:10px 12px; font-size:14px; background:#fff; cursor:pointer; }
+    .chk input { width:18px; height:18px; margin:0; }
+    .chips { display:flex; gap:8px; flex-wrap:wrap; margin-top:9px; }
+    .hero .chips { margin-top:14px; }
+    .hero .chips span { background:#fff; border:1px solid #c7d5ee; color:#1d4ed8; font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:999px; }
+    .chip { border:1px solid #c7d5ee; background:#fff; color:var(--primary); font-size:12.5px; font-weight:700; padding:7px 12px; border-radius:999px; cursor:pointer; font-family:inherit; }
+    .chip:hover { background:var(--primary-soft); }
+    .chip.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+    .chip.ghost { color:#6b7280; border-color:#d1d5db; }
+    .chip.ghost:hover { background:#f3f4f6; }
+    .grid2 { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; }
+    .grid3 { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; }
+    @media (max-width:720px){ .grid2, .grid3 { grid-template-columns:1fr; } }
+    .grid2 > *, .grid3 > *, .cards > * { min-width: 0; }
+    .card, .tool { min-width: 0; max-width: 100%; }
+    .hero, .disclaimer-box, .result-hero { overflow-wrap: break-word; }
+    .hero h1 { font-size: clamp(20px, 5.2vw, 32px); line-height: 1.25; }
+    .preset-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+    .btn-row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:8px; }
+    .subhead { margin:22px 0 10px; font-size:15px; font-weight:800; color:#1e3a8a; display:flex; align-items:center; gap:8px; }
+    .result-hero { background:linear-gradient(135deg,#1e3a8a,#2563eb); color:#fff; border-radius:16px; padding:24px; margin-bottom:16px; }
+    .result-hero .cap { font-size:13px; opacity:.85; }
+    .result-hero .big { font-size:34px; font-weight:800; letter-spacing:-0.035em; line-height:1.15; margin:2px 0 6px; }
+    .result-hero .sub { font-size:13.5px; opacity:.92; }
+    .result-hero .mini { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-top:18px; }
+    .result-hero .mini div { background:rgba(255,255,255,.13); border-radius:11px; padding:10px 12px; }
+    .result-hero .mini .k { font-size:11.5px; opacity:.85; }
+    .result-hero .mini .v { font-size:15.5px; font-weight:800; margin-top:2px; }
+    @media (max-width:620px){
+      .result-hero { padding:18px; }
+      .result-hero .big { font-size:24px; }
+      .result-hero .mini { grid-template-columns:1fr 1fr; }
+      .result-hero .mini .v { font-size:14px; }
+    }
+    .chart-wrap { border:1px solid var(--border); border-radius:12px; padding:12px 14px; background:#fff; margin-top:10px; }
+    .chart-wrap h3 { margin:0 0 6px; font-size:14.5px; }
+    .chart-wrap svg { width:100%; height:auto; display:block; }
+    .lg-grid { display:grid; grid-template-columns:1fr; gap:4px; margin-top:8px; }
+    .lg-row { display:grid; grid-template-columns:12px minmax(0,1fr) auto 52px; gap:8px; align-items:center; font-size:12.5px; }
+    .lg-row .dot { width:10px; height:10px; border-radius:3px; display:inline-block; }
+    .lg-row .lg-name { color:#374151; }
+    .lg-row strong { font-variant-numeric:tabular-nums; }
+    .lg-row em { font-style:normal; color:var(--muted); text-align:right; font-variant-numeric:tabular-nums; }
+    .t-break { min-width:640px; }
+    .t-benefit { min-width:720px; }
+    .t-base { min-width:700px; }
+    .t-rent { min-width:640px; }
+    .t-rule { min-width:700px; }
+    .t-src { min-width:780px; }
+    .t-plan { min-width:680px; }
+    table th, table td { vertical-align:top; }
+    .num { text-align:right; white-space:nowrap; font-variant-numeric: tabular-nums; }
+    .no { color:#b91c1c; font-weight:700; }
+    .mut { color:var(--muted); font-size:11.5px; }
+    .tag32, .tag40, .tag48, .tag50 { display:inline-block; font-size:10.5px; font-weight:800; border-radius:999px; padding:1px 7px; margin-left:4px; white-space:nowrap; vertical-align:middle; }
+    .tag32 { background:#dcfce7; color:#166534; }
+    .tag40 { background:#dbeafe; color:#1d4ed8; }
+    .tag48 { background:#ede9fe; color:#5b21b6; }
+    .tag50 { background:#fef3c7; color:#92400e; }
+    .status-fixed { display:inline-block; font-size:11px; font-weight:800; border-radius:999px; padding:2px 8px; background:#dcfce7; color:#166534; white-space:nowrap; }
+    .status-budget { display:inline-block; font-size:11px; font-weight:800; border-radius:999px; padding:2px 8px; background:#dbeafe; color:#1d4ed8; white-space:nowrap; }
+    .status-pending { display:inline-block; font-size:11px; font-weight:800; border-radius:999px; padding:2px 8px; background:#fef3c7; color:#92400e; white-space:nowrap; }
+    .status-none { display:inline-block; font-size:11px; font-weight:800; border-radius:999px; padding:2px 8px; background:#fee2e2; color:#b91c1c; white-space:nowrap; }
+    .copy-msg { font-size:12.5px; color:#047857; margin-left:8px; font-weight:700; }
+    .warn-box { border:1px solid #fcd34d; background:#fffbeb; border-radius:12px; padding:12px 14px; font-size:13px; color:#78350f; margin-bottom:12px; }
+    .warn-box ul { margin:6px 0 0; padding-left:18px; }
+    .note-mini { font-size:11.5px; color:var(--muted); line-height:1.6; }
+    .sub-title { margin:22px 0 8px; font-size:15px; font-weight:800; color:#1e3a8a; }
+    details.adv { border:1px dashed #cbd5e1; border-radius:12px; padding:10px 14px; margin:6px 0 16px; background:#f8fafc; }
+    details.adv summary { font-size:13px; font-weight:800; color:#1e3a8a; cursor:pointer; }
+    .ex-card { border:1px solid var(--border); border-radius:12px; padding:12px 14px; margin:10px 0; background:#fff; }
+    .ex-card h3 { margin:0 0 4px; font-size:14.5px; }
+    .ex-card p { margin:4px 0; font-size:13px; color:#374151; }
+    .ex-card .ex-res { font-weight:800; color:#1d4ed8; }
+    .checklist { list-style:none; padding:0; margin:0; }
+    .checklist li { display:flex; gap:10px; align-items:flex-start; padding:8px 0; border-bottom:1px dashed #e5e7eb; font-size:13.5px; }
+    .checklist li:last-child { border-bottom:0; }
+    .checklist .n { flex:0 0 26px; height:26px; border-radius:50%; background:#eef2ff; color:#3730a3; font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+    .checklist .g { font-size:11.5px; font-weight:800; color:#1d4ed8; display:block; margin-bottom:2px; }
+    @media (max-width:620px){
+      table th, table td { padding:8px 6px; font-size:12.5px; }
+      .tool { padding:16px; }
+    }
+    @media print {
+      .site-header, .site-footer, .ad-slot, .rel, .books, .affiliate-disclosure, .preset-row, #resetBtn, .copy-msg, details.adv { display:none !important; }
+      body { background:#fff; }
+      .wrap { max-width:none; padding:0; }
+      .tool, .card { box-shadow:none; break-inside:avoid; }
+      .result-hero { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>희철리서치랩</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/basic-livelihood-benefit-calculator/" aria-current="page">기초생활보장 급여</a>
+      <a href="/basic-pension-calculator/">기초연금 소득인정액</a>
+      <a href="/childcare-benefit-calculator/">부모급여·아동수당</a>
+      <a href="/eitc-calculator/">근로장려금</a>
+      <a href="/subsidy-check/">정부지원금 자가진단</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">2027-01-01 기준 · 2027년 확정 고시(보건복지부고시 제2026-157호 · 국토교통부고시 제2026-455호 · 교육부고시 제2026-21호) · 2026년 확정 기준 선택 가능 · 100% 브라우저 로컬 계산 · 무료</span>
+    <h1>2026~2027 기준 중위소득 기초생활보장(생계·의료·주거·교육급여) 수급자격·예상 급여 계산기</h1>
+    <p class="lead">
+      가구원 수(1~7인)·주거 급지(1~4급지)·주거형태(임차·자가)·취학 자녀(초·중·고)와 <strong>월 소득(근로·사업 / 재산·이전)</strong>, <strong>재산(주거용·일반·금융·부채·자동차)</strong>을 넣으면
+      <strong>소득평가액</strong>과 <strong>재산의 월 소득환산액</strong>, <strong>소득인정액</strong>을 계산해 <strong>2027년 기준 중위소득(1인 2,736,042원 · 4인 6,929,885원)</strong>과 비교합니다.
+      이어서 <strong>4대 급여(생계 32% · 의료 40% · 주거 48% · 교육 50%) 수급 가능성</strong>을 판정하고
+      <strong>생계급여액(선정기준 − 소득인정액)</strong>, <strong>주거급여 임차급여(기준임대료·실제임차료·자기부담분 30%) 또는 자가 수선유지급여(경·중·대보수)</strong>, <strong>교육급여 교육활동지원비</strong>를 계산합니다.
+      <strong>2026년 확정 기준</strong>과 <strong>2027년 확정 기준</strong>을 모두 확정 고시 숫자로 제공하며, 추측값은 쓰지 않습니다.
+    </p>
+    <div class="chips">
+      <span>2027 기준 중위소득 4인 6,929,885원 (+6.70%)</span>
+      <span>생계 32% 1인 875,533원 · 4인 2,217,563원</span>
+      <span>의료 40% 1인 1,094,417원</span>
+      <span>주거 48% 1인 1,313,300원</span>
+      <span>교육 50% 1인 1,368,021원</span>
+      <span>근로·사업소득 30% 공제 · 청년 60만·노인 20만</span>
+      <span>기본재산액 서울 9,900만·경기 8,000만·광역세종창원 7,700만·그 외 5,300만</span>
+      <span>환산율 주거 1.04%·일반 4.17%·금융 6.26%·자동차 100%</span>
+      <span>임차급여 자기부담분 30% · 5배 초과 1만 원</span>
+      <span>수선유지급여 경 590만·중 1,095만·대 1,601만</span>
+      <span>교육활동지원비 초 513,000·중 714,000·고 945,000원</span>
+      <span>프리셋 8종 · SVG 차트 3종</span>
+    </div>
+  </section>
+
+  <div class="disclaimer-box" role="note">
+    <strong>⚠ 참고용 모의 계산기입니다 · 수급 자격·지급액 확정이 아닙니다</strong>
+    이 계산기는 <strong style="display:inline">2027년 1월 1일</strong> 기준으로 확인한 확정 자료 — <strong style="display:inline">보건복지부고시 제2026-157호</strong>(2027년 기준 중위소득·생계·의료급여 선정기준 및 최저보장수준, 시행 2027-01-01), <strong style="display:inline">국토교통부고시 제2026-455호</strong>(2027년 주거급여 선정기준·기준임대료·수선유지급여), <strong style="display:inline">교육부고시 제2026-21호</strong>(2027년 교육급여 선정기준·최저보장수준), <strong style="display:inline">2026년 확정 고시(보건복지부고시 제2025-135호 · 국토교통부고시 제2025-506호)</strong>, <strong style="display:inline">주거급여 실시에 관한 고시</strong>, <strong style="display:inline">2026년 국민기초생활보장 사업안내</strong>, <strong style="display:inline">국민기초생활 보장법·시행령</strong> — 를 반영한 <strong style="display:inline">참고용 추정치</strong>입니다.
+    <strong style="display:inline">참고용 모의 계산이며 실제 수급자격·지급액은 주소지 읍·면·동 행정복지센터 및 보건복지상담센터(129) 심사로 확정됩니다.</strong>
+    가구특성별 지출비용, 장기금융저축 공제, 부양의무자 기준(생계·의료급여), 의료급여 판정(근로·사업소득 30% 공제 미적용)은 별도 확인이 필요합니다. 이 계산기는 정부·공공기관 공식 사이트가 아닙니다.
+    <span>기준일 2027-01-01 · 2027년 확정 고시 시행일 2027-01-01(교육활동지원비 2027-03-01) · 소득인정액 = 소득평가액 + 재산의 월 소득환산액 · 개인정보 수집·외부 전송 0건.</span>
+  </div>
+
+  <div class="ad-slot">광고 영역 (상단)</div>
+
+  <div class="stat-row">
+    <div class="stat"><div class="k">2027 기준 중위소득 (확정)</div><div class="v sm">1인 2,736,042원 · 4인 6,929,885원 (+6.70%)</div></div>
+    <div class="stat"><div class="k">2027 생계급여 선정기준 (32%)</div><div class="v sm">1인 875,533원 · 4인 2,217,563원</div></div>
+    <div class="stat"><div class="k">2027 주거급여 기준임대료 (1급지)</div><div class="v sm">1인 381,000원 ~ 6인 731,000원</div></div>
+    <div class="stat"><div class="k">2027 교육활동지원비 (연 1회)</div><div class="v sm">초 513,000 · 중 714,000 · 고 945,000원</div></div>
+  </div>
+
+  <!-- ① 입력 -->
+  <section class="tool" id="calcTool">
+    <h2 style="margin-top:0"><span class="badge">①</span> 가구·소득·재산 입력 → 소득인정액·4대 급여 가능성·예상 급여</h2>
+
+    <div class="preset-row" id="presetRow">
+      <button type="button" class="chip btn-preset" data-preset="p1">① 1인 서울 월세 40만 · 소득 0</button>
+      <button type="button" class="chip btn-preset" data-preset="p2">② 1인 경기 월세 50만 · 근로 150만</button>
+      <button type="button" class="chip btn-preset" data-preset="p3">③ 3인 서울 월세 55만 · 근로 180만+국민연금 40만 · 초1</button>
+      <button type="button" class="chip btn-preset" data-preset="p4">④ 4인 경기 자가 1.5억 · 근로 250만 · 초1·중1</button>
+      <button type="button" class="chip btn-preset" data-preset="p5">⑤ 2인 부산 월세 30만 · 65세 이상 근로 60만</button>
+      <button type="button" class="chip btn-preset" data-preset="p6">⑥ 1인 서울 전세 2억 · 근로 100만 · 금융 1,000만(탈락)</button>
+      <button type="button" class="chip btn-preset" data-preset="p7">⑦ 5인 경기 자가 1.2억 · 근로 200만 · 초1·고1</button>
+      <button type="button" class="chip btn-preset" data-preset="p8">⑧ 7인 서울 월세 80만 · 근로 200만 · 자동차 500만(완화)</button>
+      <button type="button" class="chip ghost" id="resetBtn">초기 예시로 되돌리기</button>
+    </div>
+
+    <div class="field">
+      <label class="lbl" for="basis">계산 기준 (2026년 확정 / 2027년 확정 — 모두 확정 고시)</label>
+      <select id="basis">
+        <option value="y2027">2027년 확정 기준 — 기준 중위소득 1인 2,736,042원·4인 6,929,885원 · 생계 1인 875,533원 (고시 제2026-157호, 시행 2027-01-01)</option>
+        <option value="y2026">2026년 확정 기준 — 기준 중위소득 1인 2,564,238원·4인 6,494,738원 · 생계 1인 820,556원 (고시 제2025-135호)</option>
+      </select>
+      <div class="hint" id="basisNote"></div>
+    </div>
+
+    <div class="grid2">
+      <div class="field">
+        <label class="lbl" for="household">가구원 수 (1~7인)</label>
+        <select id="household">
+          <option value="1">1인 가구</option>
+          <option value="2">2인 가구</option>
+          <option value="3">3인 가구</option>
+          <option value="4">4인 가구</option>
+          <option value="5">5인 가구</option>
+          <option value="6">6인 가구</option>
+          <option value="7">7인 가구</option>
+        </select>
+        <div class="hint">실제 함께 사는 가구원 수(주민등록 기준)로 고르세요. 선정기준과 기준임대료가 가구원 수에 따라 달라집니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="grade">거주 지역 급지 (주거급여 기준임대료 · 기본재산액)</label>
+        <select id="grade">
+          <option value="1">1급지 — 서울특별시 (기본재산액 9,900만 원 · 주거용 한도 1억 7,200만 원)</option>
+          <option value="2">2급지 — 경기도·인천광역시 (기본재산액 경기 8,000만 원 · 한도 1억 5,100만 원)</option>
+          <option value="3">3급지 — 광역시·세종시·수도권 외 특례시 (기본재산액 7,700만 원 · 한도 1억 4,600만 원)</option>
+          <option value="4">4급지 — 그 외 지역 (기본재산액 5,300만 원 · 한도 1억 1,200만 원)</option>
+        </select>
+        <div class="hint">주거급여 급지 1~4급지에 맞춰 기본재산액·주거용재산 한도액도 함께 적용합니다. 2급지 중 인천광역시는 재산 계산에서 광역시(기본재산액 7,700만 원) 기준입니다(계산기는 경기 기준으로 계산하며 경고를 표시).</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="housing">주거 형태</label>
+        <select id="housing">
+          <option value="rent">임차가구 — 월세·전세 (임차급여 계산)</option>
+          <option value="own">자가가구 — 본인 소유 주택 (수선유지급여 계산)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="lbl" for="workExtra">근로·사업소득 추가공제 대상</label>
+        <select id="workExtra">
+          <option value="none">해당 없음 — 근로·사업소득의 30%만 공제</option>
+          <option value="youth">34세 이하 수급(권)자·대학생 — 60만 원 먼저 공제 후 30%</option>
+          <option value="senior">65세 이상·등록장애인·북한이탈주민 등 — 20만 원 먼저 공제 후 30%</option>
+        </select>
+        <div class="hint">중복되면 가장 유리한 하나만 적용합니다. 의료급여 수급(권)자에게는 30% 공제가 적용되지 않습니다.</div>
+      </div>
+    </div>
+
+    <div id="rentBox">
+      <h3 class="sub-title">임차 조건 (월세·전세) — 월 임차료와 임차보증금</h3>
+      <div class="grid2">
+        <div class="field">
+          <label class="lbl" for="rent">월차임 (월세, 원)</label>
+          <input id="rent" type="number" min="0" step="10000" value="0" inputmode="numeric" />
+          <div class="hint">전세는 월차임 0원으로 두세요. 실제임차료 = 월차임 + 보증금 × 4% ÷ 12 (10원 미만 버림).</div>
+        </div>
+        <div class="field">
+          <label class="lbl" for="deposit">임차보증금 (전세금·월세보증금, 원)</label>
+          <input id="deposit" type="number" min="0" step="1000000" value="0" inputmode="numeric" />
+          <div class="hint">보증금은 재산(주거용재산)으로도 반영됩니다 — 계약서 보증금 × 0.95를 주거용재산으로 보고, 기본재산액 공제 후 한도 내 금액에 월 1.04%.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="ownBox" hidden>
+      <h3 class="sub-title">자가 주택 조건 — 주택 시가표준액과 보수 범위</h3>
+      <div class="grid2">
+        <div class="field">
+          <label class="lbl" for="ownHome">거주 주택 시가표준액 (원)</label>
+          <input id="ownHome" type="number" min="0" step="1000000" value="0" inputmode="numeric" />
+          <div class="hint">지역 한도액(1급지 1억 7,200만 ~ 4급지 1억 1,200만 원)을 넘는 금액은 일반재산(월 4.17%)으로 넘어갑니다.</div>
+        </div>
+        <div class="field">
+          <label class="lbl" for="repair">수선유지급여 보수 범위 (주택 조사로 확정)</label>
+          <select id="repair">
+            <option value="light">경보수 — 5,900,000원 · 주기 3년</option>
+            <option value="medium" selected>중보수 — 10,950,000원 · 주기 5년</option>
+            <option value="heavy">대보수 — 16,010,000원 · 주기 7년</option>
+          </select>
+          <div class="hint">지원율: 소득인정액이 생계급여 선정기준 이하 100% · 생계 초과~40% 이하 90% · 40% 초과~48% 이하 80%. 주기마다 1회 지원이며 월 급여 합계에는 넣지 않습니다.</div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub-title">취학 자녀 수 (교육급여 대상 학생)</h3>
+    <div class="grid3">
+      <div class="field">
+        <label class="lbl" for="c1">초등학생 수</label>
+        <input id="c1" type="number" min="0" max="10" step="1" value="0" inputmode="numeric" />
+      </div>
+      <div class="field">
+        <label class="lbl" for="c2">중학생 수</label>
+        <input id="c2" type="number" min="0" max="10" step="1" value="0" inputmode="numeric" />
+      </div>
+      <div class="field">
+        <label class="lbl" for="c3">고등학생 수</label>
+        <input id="c3" type="number" min="0" max="10" step="1" value="0" inputmode="numeric" />
+        <div class="hint">2027년 교육활동지원비: 초 513,000 · 중 714,000 · 고 945,000원 (연 1회 바우처, 2027-03-01 시행).</div>
+      </div>
+    </div>
+
+    <h3 class="sub-title">소득 (월, 원)</h3>
+    <div class="grid2">
+      <div class="field">
+        <label class="lbl" for="earned">근로·사업소득 (월, 세전 합계)</label>
+        <input id="earned" type="number" min="0" step="10000" value="0" inputmode="numeric" />
+        <div class="hint">생계·주거·교육급여 수급(권)자는 30% 공제 → 0.7 × 소득(추가공제 대상이면 먼저 60만·20만 원 공제). 일용근로·자활근로 등 제외 소득은 빼고 입력하세요.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="otherIncome">재산소득 + 공적이전소득 + 기타 (월)</label>
+        <input id="otherIncome" type="number" min="0" step="10000" value="0" inputmode="numeric" />
+        <div class="hint">임대·이자·배당, 국민연금·장애인연금 등 공적이전, 사적이전, 기타소득 — 공제 없이 100% 반영합니다. 기초생활급여·아동수당 등 법령상 제외 소득은 빼세요.</div>
+      </div>
+    </div>
+
+    <h3 class="sub-title">재산 (원)</h3>
+    <div class="grid2">
+      <div class="field">
+        <label class="lbl" for="genProp">일반재산 — 거주하지 않는 주택·토지·건물, 상가 보증금, 회원권, 동산 등</label>
+        <input id="genProp" type="number" min="0" step="1000000" value="0" inputmode="numeric" />
+        <div class="hint">월 4.17%로 환산합니다. 거주 주택·임차보증금은 위 임차·자가 칸에서 입력하세요(주거용재산, 월 1.04%).</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="finProp">금융재산 — 예금·적금·주식·현금·보험 해지환급금 등</label>
+        <input id="finProp" type="number" min="0" step="1000000" value="0" inputmode="numeric" />
+        <div class="hint">생활준비금 500만 원을 공제한 뒤 월 6.26%로 환산합니다. 3년 이상 장기금융저축 공제(연 500만·총 1,500만 원 한도)는 반영하지 않았습니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="debt">부채 — 금융회사 대출금, 임대보증금, 주택연금 누적액, 법원 확인 사채 등</label>
+        <input id="debt" type="number" min="0" step="1000000" value="0" inputmode="numeric" />
+        <div class="hint">주거용재산 → 일반재산 → 금융재산 순서로 차감합니다(자동차가액에서는 차감 안 함). 용도가 확인되는 부채만 인정됩니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="carValue">자동차 가액 (원)</label>
+        <input id="carValue" type="number" min="0" step="1000000" value="0" inputmode="numeric" />
+        <div class="hint">차량가액 기준입니다. 아래에서 환산 유형을 고르세요.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="carMode">자동차 재산 환산 유형</label>
+        <select id="carMode">
+          <option value="none">자동차 없음 / 선택 안 함</option>
+          <option value="full">일반 — 차량가액 월 100% 환산</option>
+          <option value="eased">완화 — 월 4.17% (배기량 2,000cc 미만이면서 차령 10년 이상 또는 가액 500만 원 미만, 자녀 2명 이상 가구 2,500cc 미만 7인승 이상 등)</option>
+          <option value="exempt">재산 산정 제외 (생업용 자동차 1대, 장애인 사용 자동차 등)</option>
+        </select>
+      </div>
+    </div>
+    <p class="note-mini" style="margin-top:4px">※ 모든 계산은 이 브라우저 안에서만 이루어집니다. 입력값은 외부로 전송되지 않고, 이 기기의 브라우저 저장소(localStorage)에만 남습니다.</p>
+  </section>
+
+  <!-- ② 결과 -->
+  <section class="tool" id="resultTool">
+    <h2 style="margin-top:0"><span class="badge">②</span> 계산 결과 — 소득인정액 · 4대 급여 가능성 · 예상 급여액</h2>
+
+    <div class="result-hero">
+      <div class="cap">예상 월 환산 합계 (생계급여 + 임차급여 + 교육급여 연간 ÷ 12)</div>
+      <div class="big" id="resBig">—</div>
+      <div id="resBadge" style="font-weight:800;font-size:14px;margin-bottom:2px">—</div>
+      <div class="sub" id="resSub">—</div>
+      <div class="mini">
+        <div><div class="k">생계급여 (월)</div><div class="v" id="resSaeng">—</div></div>
+        <div><div class="k">주거급여 (임차 월 / 자가 1회)</div><div class="v" id="resHousing">—</div></div>
+        <div><div class="k">교육급여 (연 1회)</div><div class="v" id="resEdu">—</div></div>
+        <div><div class="k">연간 합계</div><div class="v" id="resAnnual">—</div></div>
+      </div>
+    </div>
+
+    <div class="warn-box" id="warnBox" hidden><strong>⚠ 확인이 필요한 입력입니다</strong><ul id="warnList"></ul></div>
+
+    <div class="stat-row">
+      <div class="stat"><div class="k">소득평가액</div><div class="v" id="statIncome">—</div></div>
+      <div class="stat"><div class="k">재산의 월 소득환산액</div><div class="v" id="statProp">—</div></div>
+      <div class="stat"><div class="k">소득인정액</div><div class="v" id="statRecognized">—</div></div>
+      <div class="stat"><div class="k">기준 중위소득 대비</div><div class="v" id="statRatio">—</div></div>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="chip" id="csvBtn">CSV 저장</button>
+      <button type="button" class="chip" id="copyBtn">결과 복사</button>
+      <button type="button" class="chip" id="printBtn">인쇄 / PDF</button>
+      <span class="copy-msg" id="copyMsg"></span>
+    </div>
+
+    <h3 class="sub-title">소득인정액 산정 내역</h3>
+    <div class="table-scroll">
+      <table class="t-break">
+        <thead><tr><th>항목</th><th>산정</th><th class="num">금액</th></tr></thead>
+        <tbody id="breakBody"></tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-title">4대 급여 수급 가능성 · 예상 급여액</h3>
+    <div class="table-scroll">
+      <table class="t-benefit">
+        <thead><tr><th>급여</th><th>선정기준 판정 · 산정 근거</th><th class="num">예상 급여액</th><th>비고</th></tr></thead>
+        <tbody id="benefitBody"></tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-title">차트 — 기준 중위소득 대비 위치 · 소득인정액 구성 · 4대 급여 문턱</h3>
+    <div class="chart-wrap" id="chartComp"></div>
+    <div class="chart-wrap" id="chartGauge"></div>
+    <div class="chart-wrap" id="chartBenefit"></div>
+    <p class="note-mini">※ 게이지는 기준 중위소득(100%) 대비 소득인정액의 비율과 생계 32%·의료 40%·주거 48%·교육 50% 선을, 구성 막대는 소득인정액을 이루는 소득·재산 환산 항목의 비율을, 마지막 막대는 4대 급여 선정기준(각 32·40·48·50%) 대비 소득인정액을 보여 줍니다.</p>
+  </section>
+
+  <div class="ad-slot">광고 영역 (중단)</div>
+
+  <h2>2026년 확정 기준 vs 2027년 확정 기준 — 기준 중위소득과 4대 급여 선정기준 (1~7인)</h2>
+  <div class="card">
+    <p style="margin-top:0;font-size:13.5px;color:#374151">2027년 기준 중위소득은 2026년 7월 28일 제80차 중앙생활보장위원회에서 <strong>역대 최대 6.70% 인상</strong>으로 의결되어 <strong>보건복지부고시 제2026-157호</strong>(2026-07-29, 시행 2027-01-01)로 확정됐습니다. 2026년은 보건복지부고시 제2025-135호(시행 2026-01-01)입니다. 급여별 비율은 2027년에도 <strong>생계 32% · 의료 40% · 주거 48% · 교육 50%</strong> 그대로입니다.</p>
+    <div class="table-scroll">
+      <table class="t-base">
+        <thead><tr><th>가구원 수</th><th class="num">2026 기준 중위소득</th><th class="num">2027 기준 중위소득</th><th class="num">2027 생계 32%</th><th class="num">2027 의료 40%</th><th class="num">2027 주거 48%</th><th class="num">2027 교육 50%</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1인</strong></td><td class="num">2,564,238</td><td class="num">2,736,042</td><td class="num">875,533</td><td class="num">1,094,417</td><td class="num">1,313,300</td><td class="num">1,368,021</td></tr>
+          <tr><td><strong>2인</strong></td><td class="num">4,199,292</td><td class="num">4,480,645</td><td class="num">1,433,806</td><td class="num">1,792,258</td><td class="num">2,150,710</td><td class="num">2,240,323</td></tr>
+          <tr><td><strong>3인</strong></td><td class="num">5,359,036</td><td class="num">5,718,091</td><td class="num">1,829,789</td><td class="num">2,287,236</td><td class="num">2,744,684</td><td class="num">2,859,046</td></tr>
+          <tr><td><strong>4인</strong></td><td class="num">6,494,738</td><td class="num">6,929,885</td><td class="num">2,217,563</td><td class="num">2,771,954</td><td class="num">3,326,345</td><td class="num">3,464,943</td></tr>
+          <tr><td><strong>5인</strong></td><td class="num">7,556,719</td><td class="num">8,063,019</td><td class="num">2,580,166</td><td class="num">3,225,208</td><td class="num">3,870,249</td><td class="num">4,031,510</td></tr>
+          <tr><td><strong>6인</strong></td><td class="num">8,555,952</td><td class="num">9,129,201</td><td class="num">2,921,344</td><td class="num">3,651,680</td><td class="num">4,382,016</td><td class="num">4,564,601</td></tr>
+          <tr><td><strong>7인</strong></td><td class="num">9,515,150</td><td class="num">10,152,665</td><td class="num">3,248,853</td><td class="num">4,061,066</td><td class="num">4,873,279</td><td class="num">5,076,333</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">※ 8인 이상 가구는 1인 늘 때마다 7인과 6인의 차액을 더합니다(2027 기준 중위소득 8인 = 10,152,665 + 1,023,464 = 11,176,129원). 2026년 선정기준(참고): 생계 820,556 / 1,343,773 / 1,714,892 / 2,078,316 / 2,418,150 / 2,737,905 / 3,044,848원, 의료 1,025,695 / 1,679,717 / 2,143,614 / 2,597,895 / 3,022,688 / 3,422,381 / 3,806,060원, 주거 1,230,834 / 2,015,660 / 2,572,337 / 3,117,474 / 3,627,225 / 4,106,857 / 4,567,272원, 교육 1,282,119 / 2,099,646 / 2,679,518 / 3,247,369 / 3,778,360 / 4,277,976 / 4,757,575원.</p>
+  </div>
+
+  <h2>주거급여 — 2027년 기준임대료(1~4급지)와 수선유지급여</h2>
+  <div class="card">
+    <h3 class="sub-title" style="margin-top:4px">임차급여 기준임대료 — 2026 → 2027 (원/월, 7인은 6인과 동일)</h3>
+    <div class="table-scroll">
+      <table class="t-rent">
+        <thead><tr><th>가구원 수</th><th class="num">1급지 서울</th><th class="num">2급지 경기·인천</th><th class="num">3급지 광역·세종시·수도권 외 특례시</th><th class="num">4급지 그 외 지역</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1인</strong></td><td class="num">369,000 → <strong>381,000</strong></td><td class="num">300,000 → <strong>313,000</strong></td><td class="num">247,000 → <strong>259,000</strong></td><td class="num">212,000 → <strong>234,000</strong></td></tr>
+          <tr><td><strong>2인</strong></td><td class="num">414,000 → <strong>431,000</strong></td><td class="num">335,000 → <strong>352,000</strong></td><td class="num">275,000 → <strong>291,000</strong></td><td class="num">238,000 → <strong>265,000</strong></td></tr>
+          <tr><td><strong>3인</strong></td><td class="num">492,000 → <strong>514,000</strong></td><td class="num">401,000 → <strong>422,000</strong></td><td class="num">327,000 → <strong>347,000</strong></td><td class="num">283,000 → <strong>318,000</strong></td></tr>
+          <tr><td><strong>4인</strong></td><td class="num">571,000 → <strong>596,000</strong></td><td class="num">463,000 → <strong>488,000</strong></td><td class="num">381,000 → <strong>403,000</strong></td><td class="num">329,000 → <strong>369,000</strong></td></tr>
+          <tr><td><strong>5인</strong></td><td class="num">591,000 → <strong>618,000</strong></td><td class="num">479,000 → <strong>505,000</strong></td><td class="num">394,000 → <strong>418,000</strong></td><td class="num">340,000 → <strong>382,000</strong></td></tr>
+          <tr><td><strong>6인</strong></td><td class="num">699,000 → <strong>731,000</strong></td><td class="num">568,000 → <strong>599,000</strong></td><td class="num">463,000 → <strong>492,000</strong></td><td class="num">402,000 → <strong>452,000</strong></td></tr>
+          <tr><td><strong>7인</strong></td><td class="num">6인과 동일</td><td class="num">6인과 동일</td><td class="num">6인과 동일</td><td class="num">6인과 동일</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">※ 2026년 국토교통부고시 제2025-506호 → 2027년 국토교통부고시 제2026-455호. 8~9인은 6인 기준임대료의 10% 가산, 10인 이상은 2인 증가 시마다 10% 인상. 2027년에는 급지·가구원 수별로 1만 2천 원~5만 원 인상됐습니다.</p>
+
+    <h3 class="sub-title">수선유지급여 (자가가구) — 2026·2027 동일</h3>
+    <div class="table-scroll">
+      <table class="t-rule">
+        <thead><tr><th>보수 범위</th><th class="num">수선비용 기준</th><th>수선주기</th><th>지원율 (소득인정액 구간)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>경보수</strong></td><td class="num">5,900,000원</td><td>3년</td><td rowspan="3">생계급여 선정기준 이하 <strong>100%</strong> · 생계급여 선정기준 초과~중위소득 40% 이하 <strong>90%</strong> · 40% 초과~48% 이하 <strong>80%</strong></td></tr>
+          <tr><td><strong>중보수</strong></td><td class="num">10,950,000원</td><td>5년</td></tr>
+          <tr><td><strong>대보수</strong></td><td class="num">16,010,000원</td><td>7년</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">※ 보수 범위는 주택 노후도·상태 조사로 정해지며, 주기마다 1회 지원됩니다. 육로로 통행이 불가능한 도서지역(제주 본섬 제외)은 수선비용의 10%를 가산합니다.</p>
+
+    <h3 class="sub-title">교육급여 교육활동지원비 — 2026·2027 (연 1회, 원)</h3>
+    <div class="table-scroll">
+      <table class="t-rule">
+        <thead><tr><th>학교급</th><th class="num">2026학년도</th><th class="num">2027년</th><th>증감</th><th>시행</th></tr></thead>
+        <tbody>
+          <tr><td><strong>초등학생</strong></td><td class="num">502,000</td><td class="num"><strong>513,000</strong></td><td>+11,000</td><td rowspan="3">선정기준은 2027-01-01 시행 · 교육활동지원비는 <strong>2027-03-01</strong> 시행 (교육부고시 제2026-21호)</td></tr>
+          <tr><td><strong>중학생</strong></td><td class="num">699,000</td><td class="num"><strong>714,000</strong></td><td>+15,000</td></tr>
+          <tr><td><strong>고등학생</strong></td><td class="num">860,000</td><td class="num"><strong>945,000</strong></td><td>+85,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">※ 무상교육 제외 고등학교의 교과서대·입학금·수업료는 학교장 고지 금액 실비로 별도 지원합니다(교육활동지원비와 별개).</p>
+  </div>
+
+  <h2>소득인정액 산정 기준 — 근로·사업소득 공제, 기본재산액, 재산의 소득환산율</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table class="t-rule">
+        <thead><tr><th>항목</th><th>기준 (2026년 고시·사업안내, 2027-01-01 개정 확인 없음)</th><th>근거</th></tr></thead>
+        <tbody>
+          <tr><td><strong>소득인정액</strong></td><td>소득평가액 + 재산의 월 소득환산액</td><td>법 제2조제9호·제6조의3 · 사업안내 51·99쪽</td></tr>
+          <tr><td><strong>소득평가액</strong></td><td>실제소득 − 가구특성별 지출비용 − 근로소득공제</td><td>시행령 제5조의2 · 법 제6조의3①</td></tr>
+          <tr><td><strong>근로·사업소득 기본공제</strong></td><td>근로·사업소득의 <strong>30%</strong> (생계·주거·교육급여 수급(권)자) — 의료급여 수급(권)자는 미적용</td><td>시행령 제5조의2 · 사업안내</td></tr>
+          <tr><td><strong>추가공제</strong></td><td>34세 이하 수급(권)자·대학생: <strong>60만 원 먼저 공제 후 30%</strong>(예: 월 100만 원 → (100만−60만)×70% = 28만 원) · 65세 이상·등록장애인·북한이탈주민·35세 이상 초중고생: <strong>20만 원 먼저 공제 후 30%</strong> · 임신·분만 후 6개월 미만 여성, 사회복무요원 등: 30% · 장애인 직업재활 참여소득: 20만 원 공제 후 50%. 중복 시 가장 유리한 하나만</td><td>시행령 제5조의2 · 2026년 보도자료(2026-01-01)</td></tr>
+          <tr><td><strong>기본재산액</strong></td><td>서울 <strong>9,900만 원</strong> · 경기 <strong>8,000만 원</strong> · 광역시·세종·창원 <strong>7,700만 원</strong> · 그 외 <strong>5,300만 원</strong> (가구원 수와 무관)<br><span class="mut">공제 순서: 주거용재산 → 일반재산 → 금융재산. 공제가 모자라면 차액을 금융재산에서 뺍니다.</span></td><td>보건복지부고시 제2025-204호 별표 3 · 시행령 제5조의4①</td></tr>
+          <tr><td><strong>주거용재산 한도액</strong></td><td>서울 1억 7,200만 · 경기 1억 5,100만 · 광역·세종·창원 1억 4,600만 · 그 외 1억 1,200만 원 — 한도 초과분은 일반재산으로 이전(4.17%)</td><td>사업안내 134·165쪽</td></tr>
+          <tr><td><strong>주택 임차보증금</strong></td><td>계약서 보증금 × <strong>0.95</strong>(원 미만 버림)를 주거용재산 가액으로 봅니다. 상가 등 비주거용 보증금은 100% 일반재산.</td><td>사업안내 140쪽</td></tr>
+          <tr><td><strong>재산의 소득환산율 (월)</strong></td><td>주거용재산 <strong>1.04%</strong> · 일반재산 <strong>4.17%</strong> · 금융재산 <strong>6.26%</strong> · 자동차 <strong>100%</strong>(완화 시 4.17%) — 원 미만 절사</td><td>보건복지부고시 제2019-188호</td></tr>
+          <tr><td><strong>금융재산 공제</strong></td><td>생활준비금 <strong>500만 원</strong> + (수급권자) 3년 이상 장기금융저축 공제 연 500만 원·총 1,500만 원 한도 — 장기금융저축 공제는 이 계산기에 미반영</td><td>사업안내 148쪽 · 시행령 제5조의4①2</td></tr>
+          <tr><td><strong>부채</strong></td><td>임대보증금(전세금 포함), 금융회사 대출금, 주택연금·농지연금 누적액, 공공기관 대출금, 법에 근거한 공제회 대출금, 법원이 확인한 사채(용도 확인) — 주거용 → 일반 → 금융 순서로 차감, 자동차가액에서는 차감 안 함</td><td>시행령 제5조의4① · 고시 제2025-204호 제5조</td></tr>
+          <tr><td><strong>자동차</strong></td><td>원칙: 차량가액의 <strong>월 100%</strong> 환산. 완화(월 4.17%): 배기량 2,000cc 미만이면서 차령 10년 이상 또는 차량가액 500만 원 미만, 가구원 6인 이상 또는 자녀 2명 이상 가구의 배기량 2,500cc 미만 7인승 이상 차량(연식 10년 이상 또는 500만 원 미만). 제외: 생업용 자동차 1대, 장애인 사용 자동차 등</td><td>고시 제2025-204호 별표 1·2 · 사업안내 152~155쪽</td></tr>
+          <tr><td><strong>생계급여액</strong></td><td>생계급여 선정기준(기준 중위소득 32%) − 소득인정액</td><td>법 제8조 · 고시 제2026-157호 제3조</td></tr>
+          <tr><td><strong>임차급여</strong></td><td>실제임차료 = 월차임 + (보증금 × 4% ÷ 12, 10원 미만 버림). <strong>MIN(기준임대료, 실제임차료) − 자기부담분</strong>[(소득인정액 − 생계급여 선정기준) × 30%, 10원 미만 버림]. 10원 단위 올림, 1만 원 미만은 1만 원. 실제임차료가 기준임대료의 5배 초과 시 1만 원</td><td>「주거급여 실시에 관한 고시」 제7조</td></tr>
+          <tr><td><strong>수선유지급여</strong></td><td>보수 범위별 수선비용 × 지원율(100% / 90% / 80%), 주기 3·5·7년</td><td>국토교통부고시 제2026-455호 제2호 나목</td></tr>
+          <tr><td><strong>부양의무자 기준</strong></td><td>생계·의료급여만 적용: 1촌 직계혈족 및 그 배우자의 연 소득 1억 3,000만 원 초과 또는 일반재산 12억 원 초과 시 제외. 주거·교육급여는 없음. 2027년 하반기부터 중증장애인 가구 생계·의료급여 부양의무자 기준 전면 폐지 예정</td><td>법 제8조의2 · 제4차 기초생활보장 종합계획</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">※ 2027년 1월 1일 시점에 기본재산액·소득환산율·자동차 기준의 2027년 개정 고시는 확인되지 않아 2026-01-01 시행 고시(제2025-204호) 값을 사용했습니다. 제4차 기초생활보장 종합계획(2027~2029)은 자동차 기준 단순화·주거용재산 환산율 완화를 2028~2029년 검토 과제로 담고 있어 2027년 계산에는 반영하지 않았습니다.</p>
+  </div>
+
+  <h2>2027년 이후 달라지는 점 — 제4차 기초생활보장 종합계획(2027~2029)</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table class="t-plan">
+        <thead><tr><th>항목</th><th>현행(2027년)</th><th>계획·예정</th><th>상태</th></tr></thead>
+        <tbody>
+          <tr><td><strong>생계급여 선정기준</strong></td><td>기준 중위소득 32%</td><td>2028년 33% → 2029년 34% → 2030년 <strong>35%</strong> (매년 1%p 인상)</td><td><span class="status-budget">종합계획 확정 · 연도별 고시 필요</span></td></tr>
+          <tr><td><strong>주거급여 선정기준</strong></td><td>기준 중위소득 48%</td><td><strong>50%</strong>까지 단계적 상향, 기준임대료·집수리 기준 현실화</td><td><span class="status-budget">종합계획 확정 · 시기 미정</span></td></tr>
+          <tr><td><strong>부양의무자 기준</strong></td><td>생계·의료급여에 적용(1촌·배우자, 연 소득 1.3억·일반재산 12억 초과 시 제외)</td><td>2027년 하반기부터 <strong>중증장애인 포함 가구</strong> 생계·의료급여 부양의무자 기준 전면 폐지. 2030년까지 75세 이상 노인 가구 단계적 폐지 검토</td><td><span class="status-pending">2027 하반기 예정</span></td></tr>
+          <tr><td><strong>재산의 소득환산</strong></td><td>자동차 월 100%(일부 4.17%), 주거용재산 월 1.04%</td><td>자동차는 차량가액 중심 단순화·환산율 완화, 주택 환산율 완화 검토(2028~2029년)</td><td><span class="status-pending">검토 과제</span></td></tr>
+          <tr><td><strong>교육급여</strong></td><td>교육활동지원비 연 1회 바우처(2027년 초 513,000·중 714,000·고 945,000원)</td><td>최저교육비 100% 수준 보장, 2028년부터 교육급여·바우처 통합 신청</td><td><span class="status-budget">종합계획 확정</span></td></tr>
+          <tr><td><strong>청년 생계급여 분리지급</strong></td><td>가구 전체 생계급여를 가구주에게 지급</td><td>부모와 따로 사는 20대 수급 청년에게 본인 몫 직접 지급(2027년 예산 209.6억 원 반영) — 세부 기준은 사업안내 확인 필요</td><td><span class="status-pending">2027년 예산 반영 · 지급기준 확인 필요</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">※ 2027년 1월 1일 기준 확정된 2027년 고시 금액은 계획과 별개로 그대로 적용됩니다. 종합계획 과제는 후속 고시·사업안내로 확정되기 전까지 이 계산기의 2027년 계산에는 반영하지 않았습니다.</p>
+  </div>
+
+  <h2>기초생활보장 계산 예시 8가지 (2027년 확정 기준 · 기준일 2027-01-01)</h2>
+  <div class="card" id="examples">
+    <div class="ex-card">
+      <h3>① 1인 · 서울 · 월세 40만 원(보증금 1,000만 원) · 소득·재산 없음 (프리셋 1)</h3>
+      <p>임차보증금 10,000,000 × 0.95 = 9,500,000원 &lt; 기본재산액 9,900만 원 → 재산 환산 0원. 소득인정액 <strong>0원</strong>. 생계급여 = 875,533 − 0 = 875,533원. 실제임차료 = 400,000 + (1,000만 × 4% ÷ 12 = 33,330) = 433,330원 &gt; 기준임대료 381,000원(1급지 1인) → 임차급여 381,000원(소득인정액이 생계급여 선정기준 이하로 자기부담분 0).</p>
+      <p class="ex-res">→ 생계급여 875,533원 + 임차급여 381,000원 = 월 1,256,533원 · 연 15,078,396원 (4대 급여 모두 가능)</p>
+    </div>
+    <div class="ex-card">
+      <h3>② 1인 · 경기 · 월세 50만 원(보증금 2,000만 원) · 월 근로소득 150만 원 (프리셋 2)</h3>
+      <p>소득평가액 = 0.7 × 1,500,000 = <strong>1,050,000원</strong>(보증금 2,000만 × 0.95 = 1,900만 &lt; 기본재산액 8,000만 → 재산 환산 0). 2027년 1인 생계급여 선정기준 875,533원 초과, 의료급여 선정기준 1,094,417원 이하 → 생계급여 탈락, 의료·주거·교육 가능. 실제임차료 = 500,000 + 66,660 = 566,660원 → 2급지 1인 기준임대료 313,000원. 자기부담분 = (1,050,000 − 875,533) × 30% = 52,340원(10원 미만 버림) → 임차급여 313,000 − 52,340 = <strong>260,660원</strong>.</p>
+      <p class="ex-res">→ 생계급여 0원 + 임차급여 260,660원 = 월 260,660원 · 연 3,127,920원</p>
+    </div>
+    <div class="ex-card">
+      <h3>③ 3인 · 서울 · 월세 55만 원(보증금 3,000만 원) · 근로 180만 + 국민연금 40만 · 초등 1명 (프리셋 3)</h3>
+      <p>소득평가액 = 0.7 × 1,800,000 = 1,260,000 + 국민연금 400,000 = <strong>1,660,000원</strong> &lt; 3인 생계급여 선정기준 1,829,789원 → 생계급여 = 1,829,789 − 1,660,000 = <strong>169,789원</strong>. 임차급여는 기준임대료 514,000원(실제임차료 550,000 + 100,000 = 650,000원보다 낮음), 소득인정액이 생계급여 선정기준 이하로 자기부담분 0 → 514,000원. 교육급여 초등 1명 = 연 513,000원(월 환산 42,750원).</p>
+      <p class="ex-res">→ 생계 169,789원 + 임차 514,000원 + 교육 월환산 42,750원 = 월 726,539원 · 연 8,718,468원(교육급여 연 513,000원 별도)</p>
+    </div>
+    <div class="ex-card">
+      <h3>④ 4인 · 경기 · 자가 주택 1억 5,000만 원 · 근로 250만 원 · 초1·중1 (프리셋 4)</h3>
+      <p>소득평가액 = 0.7 × 2,500,000 = 1,750,000원. 주거용재산 150,000,000원 ≤ 한도 151,000,000원 → 기본재산액 80,000,000원 공제 후 70,000,000 × 1.04% = <strong>728,000원</strong>. 소득인정액 2,478,000원(4인 생계급여 선정기준 2,217,563원 초과, 의료급여 선정기준 2,771,954원 이하 → 생계급여 탈락, 의료·주거·교육 가능). 수선유지급여 대보수 1,601만 × 90% = <strong>14,409,000원(1회)</strong>. 교육급여 = 초 513,000 + 중 714,000 = 연 1,227,000원(월 환산 102,250원).</p>
+      <p class="ex-res">→ 생계급여 0원 · 수선유지급여 14,409,000원(1회, 월 합계 제외) · 교육급여 월환산 102,250원 → 월 102,250원 · 연 1,227,000원</p>
+    </div>
+    <div class="ex-card">
+      <h3>⑤ 2인 · 부산(3급지) · 월세 30만 원(보증금 1,500만 원) · 65세 이상 근로 60만 원 (프리셋 5)</h3>
+      <p>65세 이상 추가공제 20만 원 → 0.7 × (600,000 − 200,000) = <strong>280,000원</strong>. 2인 생계급여 선정기준 1,433,806원 이하 → 생계급여 = 1,433,806 − 280,000 = <strong>1,153,806원</strong>. 실제임차료 = 300,000 + 50,000 = 350,000원 → 3급지 2인 기준임대료 291,000원, 자기부담분 0 → 임차급여 291,000원.</p>
+      <p class="ex-res">→ 생계 1,153,806원 + 임차 291,000원 = 월 1,444,806원 · 연 17,337,672원</p>
+    </div>
+    <div class="ex-card">
+      <h3>⑥ 1인 · 서울 · 전세 보증금 2억 원(월세 0) · 근로 100만 원 · 금융재산 1,000만 원 (프리셋 6)</h3>
+      <p>소득평가액 = 0.7 × 1,000,000 = 700,000원. 임차보증금 200,000,000 × 0.95 = 190,000,000원 → 한도 172,000,000원 초과분 18,000,000원은 일반재산(× 4.17% = 750,600원). 한도 내 172,000,000 − 기본재산액 99,000,000 = 73,000,000 × 1.04% = 759,200원. 금융재산 10,000,000 − 생활준비금 5,000,000 = 5,000,000 × 6.26% = 313,000원. 재산 환산 1,822,800원 → 소득인정액 <strong>2,522,800원</strong> &gt; 주거급여 선정기준 1,313,300원 → 4대 급여 모두 대상 아님.</p>
+      <p class="ex-res">→ 예상 급여 0원 (기준 중위소득의 92.2% — 주거급여 선정기준 48% 초과)</p>
+    </div>
+    <div class="ex-card">
+      <h3>⑦ 5인 · 경기 · 자가 주택 1억 2,000만 원 · 근로 200만 원 · 초1·고1 (프리셋 7)</h3>
+      <p>소득평가액 1,400,000원. 주거용재산 120,000,000 − 기본재산액 80,000,000 = 40,000,000 × 1.04% = 416,000원 → 소득인정액 <strong>1,816,000원</strong> &lt; 5인 생계급여 선정기준 2,580,166원 → 생계급여 = <strong>764,166원</strong>. 수선유지급여 대보수 16,010,000원(지원율 100%, 1회). 교육급여 = 초 513,000 + 고 945,000 = 연 1,458,000원(월 환산 121,500원).</p>
+      <p class="ex-res">→ 생계 764,166원 + 교육 월환산 121,500원 = 월 885,666원 · 연 10,627,992원 · 수선유지급여 16,010,000원(1회 별도)</p>
+    </div>
+    <div class="ex-card">
+      <h3>⑧ 7인 · 서울 · 월세 80만 원(보증금 2,000만 원) · 근로 200만 원 · 자동차 500만 원(완화 4.17%) (프리셋 8)</h3>
+      <p>소득평가액 = 0.7 × 2,000,000 = 1,400,000원. 자동차 5,000,000 × 4.17% = 208,500원(완화 기준 해당: 배기량 2,000cc 미만·차령 10년 이상 등). 소득인정액 <strong>1,608,500원</strong> &lt; 7인 생계급여 선정기준 3,248,853원 → 생계급여 = <strong>1,640,353원</strong>. 실제임차료 800,000 + 66,660 = 866,660원 → 1급지 7인 기준임대료 731,000원(6인과 동일), 자기부담분 0 → 임차급여 731,000원.</p>
+      <p class="ex-res">→ 생계 1,640,353원 + 임차 731,000원 = 월 2,371,353원 · 연 28,456,236원</p>
+    </div>
+    <h3>추가 확인 포인트</h3>
+    <ul>
+      <li><strong>자동차 500만 원을 일반(월 100%)으로 환산하면</strong> 소득인정액이 500만 원 늘어나 1인 가구는 생계·의료·주거·교육급여 모두 탈락합니다(500만 원 &gt; 1인 기준 중위소득 273.6만 원). 완화 기준 해당 여부를 꼭 확인하세요.</li>
+      <li><strong>임차급여 5배 초과</strong>: 1급지 1인 기준임대료 381,000원의 5배(1,905,000원)를 넘는 실제임차료면 소득인정액과 관계없이 월 1만 원만 지급합니다.</li>
+      <li><strong>자기부담분 30%</strong>: 소득인정액이 생계급여 선정기준을 넘으면 (소득인정액 − 생계급여 선정기준) × 30%를 뺍니다. 예: 1인 소득인정액 1,000,000원, 실제임차료 400,000원 → MIN(381,000, 400,000) − (1,000,000 − 875,533) × 30%(37,340원) = 343,660원.</li>
+      <li><strong>전세도 임차급여 대상</strong>: 보증금 6,000만 원이면 월환산 200,000원이 실제임차료가 됩니다(단, 보증금의 95%는 재산으로도 반영).</li>
+      <li><strong>부채가 재산보다 크면</strong> 차감하지 못한 부채는 소득인정액에 반영되지 않으며 자동차가액에서는 부채를 차감하지 않습니다.</li>
+      <li><strong>2026년 기준으로 바꾸면</strong> 같은 조건에서 선정기준·기준임대료·교육활동지원비가 2026년 금액으로 바뀝니다(예: 프리셋 1의 2026년 생계급여 820,556원·임차급여 369,000원).</li>
+    </ul>
+  </div>
+
+  <h2>신청 체크리스트 — 읍·면·동 행정복지센터 · 복지로</h2>
+  <div class="card">
+    <ul class="checklist">
+      <li><span class="n">1</span><div><span class="g">신청 전</span>가구원 수·가구 유형(주민등록등본·가족관계증명서)을 확인하고, 함께 사는 가구원의 소득을 모두 정리합니다.</div></li>
+      <li><span class="n">2</span><div><span class="g">신청 전</span>월 소득 자료: 급여명세서·소득금액증명원·사업소득 신고서·국민연금/연금 가입 확인서 등</div></li>
+      <li><span class="n">3</span><div><span class="g">신청 전</span>재산 자료: 주택·토지 시가표준액 확인, 임대차계약서(보증금), 예금·주식·보험 증빙, 자동차 등록증</div></li>
+      <li><span class="n">4</span><div><span class="g">신청 전</span>부채 자료: 금융회사 대출금, 주택연금·농지연금 누적액, 법원 확인 사채 등(용도 확인이 필요할 수 있음)</div></li>
+      <li><span class="n">5</span><div><span class="g">신청 전</span>취학 자녀(초·중·고)의 재학 여부와 학교급을 확인합니다(교육급여는 학생이 있어야 대상).</div></li>
+      <li><span class="n">6</span><div><span class="g">신청 방법</span>주소지 읍·면·동 행정복지센터에 방문해 「사회보장급여 신청(변경)서」·소득·재산 신고서를 제출하고 공적동의를 합니다.</div></li>
+      <li><span class="n">7</span><div><span class="g">신청 방법</span>복지로(bokjiro.go.kr) 또는 정부24에서 온라인으로도 신청할 수 있습니다(공동인증서 필요).</div></li>
+      <li><span class="n">8</span><div><span class="g">신청 방법</span>정부24 「맞춤형 급여 안내(복지 멘토링)」로 내가 받을 수 있는 급여 종류를 미리 확인합니다.</div></li>
+      <li><span class="n">9</span><div><span class="g">심사</span>보장기관이 소득·재산을 조사(사회보장정보시스템 조회 + 실태조사)하고, 생계·의료급여는 부양의무자 기준도 확인합니다.</div></li>
+      <li><span class="n">10</span><div><span class="g">심사</span>생계급여·의료급여는 신청한 달부터 지급할 수 있습니다. 결과는 통지서로 받습니다.</div></li>
+      <li><span class="n">11</span><div><span class="g">지급</span>생계급여·임차급여는 매월, 수선유지급여는 집수리 후 정산, 교육급여는 연 1회(바우처: 한국장학재단 e-voucher.kosaf.go.kr에서 별도 신청) 지급됩니다.</div></li>
+      <li><span class="n">12</span><div><span class="g">수급 중</span>소득·재산·가구원 변동(취업, 이사, 이혼·사망 등)은 지체 없이 신고하고, 매년 확인조사에 응합니다.</div></li>
+      <li><span class="n">13</span><div><span class="g">수급 중</span>결과에 이의가 있으면 통지서를 받은 날부터 90일 이내에 이의신청을 할 수 있습니다.</div></li>
+      <li><span class="n">14</span><div><span class="g">상담</span>보건복지상담센터 129, 주소지 읍·면·동 행정복지센터, 복지로 누리집에서 상담할 수 있습니다.</div></li>
+    </ul>
+  </div>
+
+  <h2>2026~2027 기초생활보장 꼭 알아둘 점 · 자주 틀리는 계산</h2>
+  <div class="card">
+    <ul>
+      <li><strong>판정 기준은 통장 잔액이나 월급이 아니라 소득인정액</strong>입니다. 소득평가액(근로·사업소득 30% 공제 등)과 재산의 월 소득환산액을 더한 금액을 급여별 선정기준과 비교합니다.</li>
+      <li><strong>2027년 기준 중위소득은 4인 6,929,885원(6.70% 인상, 역대 최대)</strong>입니다. 생계급여 최대 지급액은 1인 875,533원·4인 2,217,563원으로 인상됐지만, 4대 급여 비율(32·40·48·50%)은 2026년과 같습니다.</li>
+      <li><strong>생계급여는 보충급여</strong>입니다. 생계급여액 = 선정기준 − 소득인정액이므로 소득인정액이 늘면 지급액이 줄고, 선정기준을 넘으면 대상에서 제외됩니다.</li>
+      <li><strong>근로·사업소득 30% 공제는 생계·주거·교육급여에만 적용</strong>되고 의료급여 수급(권)자에게는 적용되지 않습니다. 이 계산기는 생계·주거·교육 기준 30% 공제로 소득인정액을 계산하므로 의료급여 판정은 실제와 다를 수 있습니다.</li>
+      <li><strong>기본재산액은 가구원 수와 관계없이 지역별로 정해집니다</strong>(서울 9,900만·경기 8,000만·광역세종창원 7,700만·그 외 5,300만). 기초연금의 기본재산액(대도시 1.35억 등)과 다른 제도이니 섞지 마세요.</li>
+      <li><strong>주택 임차보증금은 95%만 주거용재산</strong>으로 보고, 임차급여 계산의 실제임차료에는 보증금 전액을 연 4%로 월 환산합니다. 상가 등 비주거용 임차보증금은 100% 일반재산(4.17%)입니다.</li>
+      <li><strong>주거용재산 한도 초과분은 일반재산으로</strong> 넘어가 4.17%로 환산됩니다(예: 서울 주택 2억 → 1억 7,200만 원까지 1.04%, 2,800만 원은 4.17%).</li>
+      <li><strong>금융재산은 생활준비금 500만 원을 공제</strong>한 뒤 6.26%를 적용합니다. 3년 이상 장기금융저축 공제(연 500만·총 1,500만 원 한도)는 별도이며 이 계산기에는 반영하지 않았습니다.</li>
+      <li><strong>자동차는 원칙적으로 차량가액의 월 100%</strong>가 소득으로 환산됩니다. 배기량 2,000cc 미만이면서 차령 10년 이상 또는 500만 원 미만, 자녀 2명 이상 가구의 2,500cc 미만 7인승 이상 차량 등은 4.17% 완화가 가능하고, 생업용 자동차 1대·장애인 사용 자동차는 재산에서 제외될 수 있습니다.</li>
+      <li><strong>부양의무자 기준은 생계·의료급여에만</strong> 있고 주거·교육급여에는 없습니다. 2027년 하반기부터 중증장애인이 포함된 가구의 생계·의료급여 부양의무자 기준은 폐지될 예정이므로, 해당되면 신청 전 읍·면·동에 시행 여부를 확인하세요.</li>
+    </ul>
+  </div>
+
+  <h2>근거 자료 (1차 출처 · 기준일 2027-01-01)</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table class="t-src">
+        <thead><tr><th>#</th><th>자료</th><th>내용</th><th>원문</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><strong>보건복지부고시 제2026-157호</strong> 「기준 중위소득, 생계급여·의료급여의 수급자 선정기준 및 최저보장수준」(2026-07-29, 전부개정, 시행 2027-01-01)</td><td>2027년 기준 중위소득 1인 2,736,042~7인 10,152,665원, 생계급여 선정기준(32%) 1인 875,533·4인 2,217,563원, 의료급여 선정기준(40%) 1인 1,094,417·4인 2,771,954원, 8인 이상 증가 규칙</td><td><a href="https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000283464" target="_blank" rel="noopener">law.go.kr</a></td></tr>
+          <tr><td>2</td><td><strong>보건복지부고시 제2025-135호</strong> 「2026년 기준 중위소득 및 생계·의료급여 선정기준과 최저보장수준」(2025-08-01, 시행 2026-01-01)</td><td>2026년 기준 중위소득 1인 2,564,238~7인 9,515,150원, 생계급여 선정기준 1인 820,556·7인 3,044,848원, 8인 이상 1인 증가 시 959,198원 증가</td><td><a href="https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000262584" target="_blank" rel="noopener">law.go.kr</a></td></tr>
+          <tr><td>3</td><td><strong>보건복지부 고시 게시글(2025-08-01)</strong> 「2026년 기준 중위소득 및 생계·의료급여 선정기준과 최저보장수준」</td><td>고시 원문·첨부파일(HWPX·PDF) 확인 — 2026년 기준 중위소득·선정기준·최저보장수준</td><td><a href="https://www.mohw.go.kr/board.es?act=view&amp;bid=0026&amp;list_no=1487112&amp;mid=a10409020000" target="_blank" rel="noopener">mohw.go.kr</a></td></tr>
+          <tr><td>4</td><td><strong>보건복지부 보도자료(2025-07-31)</strong> 「2026년도 기준 중위소득 6.51% 역대 최대로 인상」</td><td>제77차 중앙생활보장위원회 — 2026년 기준 중위소득 1인 2,564,238원(7.20%)·4인 6,494,738원(6.51%), 급여별 비율 생계 32·의료 40·주거 48·교육 50%</td><td><a href="https://www.mohw.go.kr/board.es?act=view&amp;bid=0027&amp;list_no=1487098&amp;mid=a10503000000" target="_blank" rel="noopener">mohw.go.kr</a></td></tr>
+          <tr><td>5</td><td><strong>보건복지부 보도자료(2026-07-28)</strong> 「내년 기준 중위소득 6.70% 역대 최대 인상」(정책브리핑)</td><td>제80차 중앙생활보장위원회 — 2027년 기준 중위소득 4인 6,929,885원(6.70%), 생계급여 1인 875,533·4인 2,217,563원, 주거급여 기준임대료 1만 2천~5만 원 인상, 교육활동지원비 평균 4.7% 인상</td><td><a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156772464" target="_blank" rel="noopener">korea.kr</a></td></tr>
+          <tr><td>6</td><td><strong>정책브리핑 카드뉴스(2026-07-29)</strong> 「2027년 기준 중위소득, 이렇게 달라집니다!」</td><td>2027년 기준 중위소득·4대 급여 선정기준 요약 — 1인 273만 6,042원, 4인 692만 9,885원, 생계·의료·주거·교육급여 선정기준</td><td><a href="https://www.korea.kr/multi/visualNewsView.do?newsId=148968971" target="_blank" rel="noopener">korea.kr</a></td></tr>
+          <tr><td>7</td><td><strong>보건복지부 「기준 중위소득」</strong> 연도별 기준 중위소득 표(2021~2027년)</td><td>2027년 1인 2,736,042 / 2인 4,480,645 / 3인 5,718,091 / 4인 6,929,885 / 5인 8,063,019 / 6인 9,129,201 / 7인 10,152,665원</td><td><a href="https://mohw.go.kr/menu.es?mid=a10708010900" target="_blank" rel="noopener">mohw.go.kr</a></td></tr>
+          <tr><td>8</td><td><strong>보건복지부 「수급자선정기준」</strong>(2026-06-30 최종수정)</td><td>2026년 급여종류별 선정기준표(생계·의료·주거·교육), 소득인정액 산정방식, 부양의무자 기준(생계급여 1촌·배우자 연 소득 1.3억·일반재산 12억 초과 시 제외, 주거·교육급여 없음)</td><td><a href="https://www.mohw.go.kr/menu.es?mid=a10708010300" target="_blank" rel="noopener">mohw.go.kr</a></td></tr>
+          <tr><td>9</td><td><strong>보건복지부 「조사내용」</strong>(2026-09-23)</td><td>재산조사 — 주거용재산 한도(서울 1억 7,200만·경기 1억 5,100만·광역세종창원 1억 4,600만·그 외 1억 1,200만), 금융재산 생활준비금 500만 원·장기금융저축 공제, 기본재산액(서울 9,900만·경기 8,000만·광역세종창원 7,700만·그 외 5,300만), 소득환산율(주거용 1.04%·일반 4.17%·금융 6.26%·자동차 100%)</td><td><a href="https://mohw.go.kr/menu.es?mid=a10708010400" target="_blank" rel="noopener">mohw.go.kr</a></td></tr>
+          <tr><td>10</td><td><strong>국토교통부고시 제2026-455호</strong> 「2027년 주거급여 선정기준 및 최저보장수준」(2026-08-31, 시행 2027-01-01)</td><td>2027년 주거급여 선정기준(48%) 1인 1,313,300~7인 4,873,279원, 급지별 기준임대료(1급지 1인 381,000~6인 731,000원, 2급지 313,000~599,000, 3급지 259,000~492,000, 4급지 234,000~452,000), 수선유지급여 경 590만·중 1,095만·대 1,601만 원(주기 3·5·7년), 지원율 100·90·80%</td><td><a href="https://www.molit.go.kr/USR/I0204/m_45/dtl.jsp?idx=18946" target="_blank" rel="noopener">molit.go.kr</a></td></tr>
+          <tr><td>11</td><td><strong>국토교통부고시 제2025-506호</strong> 「2026년 주거급여 선정기준 및 최저보장수준」(시행 2026-01-01)</td><td>2026년 주거급여 선정기준·기준임대료(1급지 1인 369,000~6인 699,000원, 2급지 300,000~568,000, 3급지 247,000~463,000, 4급지 212,000~402,000)·수선유지급여 기준</td><td><a href="https://www.molit.go.kr/USR/I0204/m_45/dtl.jsp?idx=18653&amp;lcmspage=1" target="_blank" rel="noopener">molit.go.kr</a></td></tr>
+          <tr><td>12</td><td><strong>「주거급여 실시에 관한 고시」</strong>(국토교통부고시 제2026-379호, 시행 2026-07-16) 제7조</td><td>임차급여 지급기준 — 기준임대료·실제임차료 중 낮은 금액, 자기부담분 (소득인정액 − 생계급여 선정기준) × 30%, 실제임차료 = 월차임 + 보증금 × 연 4% 환산, 10원 단위 올림, 1만 원 하한, 실제임차료가 기준임대료의 5배 초과 시 1만 원</td><td><a href="https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000282666" target="_blank" rel="noopener">law.go.kr</a></td></tr>
+          <tr><td>13</td><td><strong>교육부고시 제2026-21호</strong> 「2027년 교육급여의 선정기준 및 최저보장수준」(2026-09-18)</td><td>2027년 교육급여 선정기준(50%) 1인 1,368,021~7인 5,076,333원, 교육활동지원비 초 513,000·중 714,000·고 945,000원(연 1회), 교과서·입학금·수업료 — 선정기준 2027-01-01 시행, 최저보장수준 2027-03-01 시행</td><td><a href="https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=141&amp;boardSeq=107233&amp;lev=0" target="_blank" rel="noopener">moe.go.kr</a></td></tr>
+          <tr><td>14</td><td><strong>교육부 「2026년 교육급여 및 교육비 운영방안 안내」</strong>(2026-03-31)</td><td>2026학년도 교육활동지원비 초 502,000·중 699,000·고 860,000원, 2026년 교육급여 선정기준(50%) 1~7인, 교과서대·입학금·수업료 지원</td><td><a href="https://www.moe.go.kr/boardCnts/view.do?boardID=316&amp;boardSeq=105760&amp;lev=0&amp;m=0302&amp;opType=N&amp;page=1&amp;s=moe&amp;searchType=null" target="_blank" rel="noopener">moe.go.kr</a></td></tr>
+          <tr><td>15</td><td><strong>교육부 보도자료(2026-03-02)</strong> 「3월! 2026년 초·중·고 학생 교육급여와 교육비 지원 신청하세요!」</td><td>2026년 교육활동지원비 전년 대비 평균 6% 인상(초 502,000·중 699,000·고 860,000원), 지원 대상 기준 중위소득 50% 이하, 신청 방법(읍면동·복지로·원클릭)</td><td><a href="https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&amp;boardSeq=105459&amp;lev=0&amp;m=020" target="_blank" rel="noopener">moe.go.kr</a></td></tr>
+          <tr><td>16</td><td><strong>국민기초생활 보장법</strong> (국가법령정보센터)</td><td>제2조제9호 소득인정액, 제6조·제6조의3 소득인정액 산정, 제8조 생계급여·제8조의2 부양의무자 기준, 제11조 주거급여, 제12조 교육급여</td><td><a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EB%AF%BC%EA%B8%B0%EC%B4%88%EC%83%9D%ED%99%9C%EB%B3%B4%EC%9E%A5%EB%B2%95" target="_blank" rel="noopener">law.go.kr</a></td></tr>
+          <tr><td>17</td><td><strong>국민기초생활 보장법 시행령</strong> (제5조의2·제5조의3·제5조의4)</td><td>제5조의2 실제소득·근로소득공제, 제5조의3 재산의 범위(임차보증금 포함)·재산가액, 제5조의4 재산의 소득환산액 — 기본재산액 공제 후 차액의 금융재산 차감</td><td><a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EB%AF%BC%EA%B8%B0%EC%B4%88%EC%83%9D%ED%99%9C%EB%B3%B4%EC%9E%A5%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9" target="_blank" rel="noopener">law.go.kr</a></td></tr>
+          <tr><td>18</td><td><strong>「국민기초생활 보장법상 재산의 소득환산율 고시」</strong>(보건복지부고시 제2019-188호, 시행 2019-09-01)</td><td>제2조 재산의 소득환산율 — 수급(권)자 주거용재산 월 1.04%·일반재산 월 4.17%·금융재산 월 6.26%·승용차 월 100%, 주거용재산 범위(거주 주택·준주택 임차보증금 포함)</td><td><a href="https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000181823" target="_blank" rel="noopener">law.go.kr</a></td></tr>
+          <tr><td>19</td><td><strong>「자동차의 재산가액 산정기준과 재산가액에서 차감하는 기본재산액 및 부채」</strong>(보건복지부고시 제2025-204호, 시행 2026-01-01)</td><td>별표 1 재산 제외 자동차(생업용·장애인 사용 등), 별표 2 일반재산 환산율(4.17%) 자동차(2,000cc 미만·10년 이상·500만 원 미만 등), 별표 3 기본재산액(서울 9,900만·경기 8,000만·광역세종창원 7,700만·그 외 5,300만 원), 부채 기준</td><td><a href="https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000269244" target="_blank" rel="noopener">law.go.kr</a></td></tr>
+          <tr><td>20</td><td><strong>「2026년 국민기초생활보장 사업안내」</strong>(보건복지부, 2026-01-01) 게시글</td><td>소득평가액·근로소득 공제, 재산 계산 순서(기본재산액 주거용→일반→금융), 주택 임차보증금 × 0.95(p.140), 금융재산 생활준비금 500만 원(p.148), 자동차 반영 기준(p.152~155), 부채 차감 순서(p.163), 재산 소득환산액 계산식·기본재산액(p.165), 소득환산율(p.166)</td><td><a href="https://www.mohw.go.kr/board.es?mid=a10402000000&amp;bid=0009&amp;act=view&amp;list_no=1489764" target="_blank" rel="noopener">mohw.go.kr</a></td></tr>
+          <tr><td>21</td><td><strong>보건복지부 보도자료(2026-01-01)</strong> 「2026년에도 두텁고 촘촘하게, 국민의 기초생활을 보장한다」</td><td>2026년 기준 중위소득·생계급여 선정기준 인상, 청년 근로·사업소득 추가공제 확대(29세 이하·40만 원 → 34세 이하·60만 원, 2026년부터)</td><td><a href="https://www.mohw.go.kr/board.es?act=view&amp;bid=0027&amp;list_no=1488477&amp;mid=a10503000000" target="_blank" rel="noopener">mohw.go.kr</a></td></tr>
+          <tr><td>22</td><td><strong>정부24 보조금24 「생계급여」</strong>(WII000001410)</td><td>2026년 생계급여 선정·급여기준, 생계급여액 = 선정기준 − 소득인정액, 부양의무자 연 소득 1.3억·일반재산 12억 초과 시 제외</td><td><a href="https://www.gov.kr/portal/rcvfvrSvc/dtlEx/WII000001410" target="_blank" rel="noopener">gov.kr</a></td></tr>
+          <tr><td>23</td><td><strong>정책브리핑 카드뉴스(2026-11-30)</strong> 「월세부터 집수리까지, 2027년 주거급여 혜택을 확인해보세요!」</td><td>2027년 주거급여 — 3인 선정기준 257만 2,337→274만 4,684원, 기준임대료 범위 2026년 21만 2,000~69만 9,000원 → 2027년 23만 4,000~73만 1,000원</td><td><a href="https://www.korea.kr/multi/visualNewsView.do?newsId=148976752" target="_blank" rel="noopener">korea.kr</a></td></tr>
+          <tr><td>24</td><td><strong>제4차 기초생활보장 종합계획(2027~2029)</strong> — 정책브리핑 카드뉴스(2026-11-24)</td><td>생계급여 선정기준 2030년 35%까지 인상, 주거급여 50% 상향, 중증장애인 가구 부양의무자 기준 폐지(2027년 하반기), 자동차·주택 소득환산 개선 검토, 청년 생계급여 분리지급</td><td><a href="https://www.korea.kr/multi/visualNewsView.do?newsId=148976354" target="_blank" rel="noopener">korea.kr</a></td></tr>
+          <tr><td>25</td><td><strong>정책브리핑 부처 브리핑(2026-11-23)</strong> 「제4차 기초생활보장 종합계획 발표」</td><td>제81차 중앙생활보장위원회 — 생계 32→35%(2028년부터 매년 1%p), 주거 48→50%, 부양의무자 기준 개선, 긴급복지 우선드림(30만 원)</td><td><a href="https://www.korea.kr/briefing/policyBriefingView.do?newsId=156790377" target="_blank" rel="noopener">korea.kr</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">※ 모든 원문 링크는 2027-01-01 확인 시 HTTP 200(또는 정상 리다이렉트)입니다. 1~3·10~14·16~20은 1차 고시·법령·사업안내, 4~9·15·21~25는 1차 보도자료·정부 안내 페이지입니다. 2027년 1월 1일 시점에 기본재산액·소득환산율·자동차 기준의 2027년 개정 고시는 확인되지 않아 2026년 고시(제2025-204호·제2019-188호)를 사용했습니다.</p>
+  </div>
+
+  <div class="ad-slot">광고 영역 (하단)</div>
+
+  <h2>함께 보면 좋은 계산기</h2>
+  <div class="rel">
+    <a href="/basic-pension-calculator/"><strong>2026~2027 기초연금 수급자격·소득인정액·예상 월지급액 계산기</strong><span>기초연금은 별도 제도 — 선정기준액 단독 247만·부부 395.2만 · 기준연금액 349,700원 · 기본재산 대도시 1.35억·중소도시 8,500만·농어촌 7,250만(기초생활보장과 기준이 다릅니다)</span></a>
+    <a href="/childcare-benefit-calculator/"><strong>2026~2027 부모급여·아동수당·가정양육수당·보육료·유아학비 지원금 계산기</strong><span>0세 100만·1세 50만 · 아동수당 · 영유아 학비 — 기초생활보장 수급가구의 교육·양육 지원과 함께 확인</span></a>
+    <a href="/eitc-calculator/"><strong>근로장려금·자녀장려금 계산기</strong><span>소득인정액이 기준 중위소득 50% 이하이면 근로장려금 신청 가능 — 기초생활보장과 중복 확인</span></a>
+    <a href="/energy-voucher-check/"><strong>에너지바우처 대상 진단</strong><span>생계·의료·주거·교육급여 수급자가 세대원에 있으면 에너지바우처 대상 — 난방·전기요금과 함께 확인</span></a>
+    <a href="/subsidy-check/"><strong>2026 정부지원금 자가진단</strong><span>기초생활보장·기초연금·에너지바우처 등 내가 받을 수 있는 지원금을 한 번에 확인</span></a>
+    <a href="/health-insurance-calculator/"><strong>2026 건강보험료·피부양자 판정 계산기</strong><span>의료급여 수급권자가 되면 건강보험료 부담이 사라집니다 — 수급 탈락·자격 변동 시 함께 확인</span></a>
+    <a href="/housing-subscription-score-calculator/"><strong>주택청약 가점 계산기</strong><span>주거급여 수급 가구도 청약 자격과 가점을 확인해 보세요</span></a>
+    <a href="/jeonse-wolse-conversion-calculator/"><strong>전월세 전환율 계산기</strong><span>임차급여의 보증금 월환산(연 4%)과 실제 전월세 비교</span></a>
+    <a href="/basic-pension-dday-tracker-extension/"><strong>기초연금 신청·지급 D-day 트래커 확장 ($5)</strong><span>만 65세 기초연금 신청 기간·지급일·2027.1.21 자동신청 간주 D-day — 노후 복지 신청 일정 관리</span></a>
+    <a href="/"><strong>희철리서치랩 생활·재테크 계산기 허브</strong><span>기초연금·국민연금·주택연금·건강보험료·연말정산 등 계산기 53종을 한곳에서.</span></a>
+  </div>
+
+  <h2>함께 보면 좋은 것 — 직접 만든 디지털 상품</h2>
+  <div class="rel">
+    <a href="https://kmong.com/gig/915895" target="_blank" rel="noopener"><strong>2026 자동화 가계부 월말결산 엑셀 템플릿 (크몽 19,000원)</strong><span>월 소득·고정비·재산을 월별로 정리 — 이 사이트 운영자 직접 제작(제휴 링크 아님).</span></a>
+    <a href="https://kmong.com/gig/914716" target="_blank" rel="noopener"><strong>미국주식 포트폴리오 양도세 자동계산 엑셀 템플릿 (크몽 19,000원)</strong><span>해외주식 양도세 250만 원 공제·환율·물타기 — 이 사이트 운영자 직접 제작(제휴 링크 아님).</span></a>
+    <a href="https://bunkerfree2.gumroad.com/l/2027-home-inventory-emergency-binder-kit" target="_blank" rel="noopener"><strong>2027 Home Inventory, Important Documents &amp; Emergency Binder Kit ($9)</strong><span>재산·계약서·복지 서류 보관 — 이 사이트 운영자 직접 제작(검로드).</span></a>
+    <a href="https://bunkerfree2.gumroad.com/l/2027-retirement-fire-planner-kit" target="_blank" rel="noopener"><strong>2027 Retirement &amp; FIRE Withdrawal Planner Kit ($9)</strong><span>은퇴 후 현금흐름·자산 인출 계획 — 이 사이트 운영자 직접 제작(검로드).</span></a>
+  </div>
+  <p class="affiliate-disclosure" style="margin-top:10px">
+    위 검로드·크몽 상품은 이 사이트 운영자가 직접 제작·판매하는 상품이며 제휴 링크가 아닙니다. 가격·구성·환불 조건은 각 판매 페이지의 최신 안내를 확인하세요.
+  </p>
+
+  <h2>함께 많이 찾는 책</h2>
+  <div class="books">
+    <a class="book-card" href="https://link.coupang.com/a/jwFhJ48H1O" target="_blank" rel="noopener sponsored">
+      <span class="tag">복지·생활비</span>
+      <h3>기초생활보장·기초연금·복지 혜택 안내 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>기초생활보장 급여, 기초연금, 저소득층 지원 제도를 다룬 책을 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+    <a class="book-card" href="https://link.coupang.com/a/jwNBtv7N12" target="_blank" rel="noopener sponsored">
+      <span class="tag">절세·소비</span>
+      <h3>절세·가계부·소비 관리 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>생활비·가계부 관리 도서를 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+  </div>
+  <p class="affiliate-disclosure">
+    이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    위 링크는 특정 상품이 아닌 쿠팡 검색 결과로 연결되며, 가격·재고·배송 조건은 쿠팡에서 확인하세요.
+  </p>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="card faq" id="faq">
+    <h3>기초생활보장 4대 급여(생계·의료·주거·교육)는 어떻게 다른가요?</h3>
+    <p>수급자격은 하나의 기준이 아니라 네 개의 선으로 나뉩니다. 소득인정액이 기준 중위소득의 32% 이하이면 생계급여(현금), 40% 이하이면 의료급여(의료비 본인부담 경감), 48% 이하이면 주거급여(임차급여 또는 자가 수선유지급여), 50% 이하이면 교육급여(교육활동지원비)를 받을 수 있습니다. 소득인정액이 낮을수록 더 많은 급여가 겹칩니다. 생계급여·의료급여는 부양의무자 기준이 함께 적용되지만 주거급여·교육급여는 부양의무자 기준이 없습니다.</p>
+
+    <h3>2027년 기준 중위소득과 선정기준은 얼마인가요?</h3>
+    <p>보건복지부고시 제2026-157호(2026-07-29, 시행 2027-01-01)에 따라 2027년 기준 중위소득은 1인 2,736,042원, 2인 4,480,645원, 3인 5,718,091원, 4인 6,929,885원, 5인 8,063,019원, 6인 9,129,201원, 7인 10,152,665원입니다(4인 기준 2026년 6,494,738원에서 6.70% 인상). 생계급여 선정기준(32%)은 1인 875,533원·4인 2,217,563원, 의료급여(40%)는 1인 1,094,417원·4인 2,771,954원, 주거급여(48%)는 1인 1,313,300원·4인 3,326,345원, 교육급여(50%)는 1인 1,368,021원·4인 3,464,943원입니다.</p>
+
+    <h3>소득인정액은 어떻게 계산하나요?</h3>
+    <p>소득인정액 = 소득평가액 + 재산의 월 소득환산액입니다. 소득평가액은 실제소득(근로·사업소득, 재산소득, 이전소득)에서 가구특성별 지출비용과 근로소득공제를 뺀 금액이고, 재산의 월 소득환산액은 (재산가액 − 기본재산액 − 부채) × 소득환산율로 계산합니다. 재산은 주거용재산(월 1.04%), 일반재산(월 4.17%), 금융재산(월 6.26%), 자동차(원칙 월 100%)로 나뉩니다.</p>
+
+    <h3>근로소득 공제(30%·청년 60만 원·노인 20만 원)는 어떻게 적용되나요?</h3>
+    <p>생계·주거·교육급여 수급(권)자의 근로·사업소득은 30%를 기본 공제합니다. 34세 이하 수급(권)자·대학생은 60만 원을 먼저 뺀 뒤 남은 금액의 30%를 추가 공제하고(예: 월 100만 원 → 0.7 × 40만 원 = 28만 원), 65세 이상 노인·등록장애인·북한이탈주민 등은 20만 원을 먼저 뺀 뒤 30%를 추가 공제합니다. 중복되면 가장 유리한 하나만 적용하며, 의료급여 수급(권)자에게는 이 30% 공제가 적용되지 않습니다.</p>
+
+    <h3>기본재산액과 주거용재산 한도액, 재산의 소득환산율은 어떻게 되나요?</h3>
+    <p>기본재산액은 서울 9,900만 원, 경기 8,000만 원, 광역시·세종·창원 7,700만 원, 그 외 지역 5,300만 원입니다(가구원 수와 관계없음). 주거용재산 인정 한도액은 서울 1억 7,200만 원, 경기 1억 5,100만 원, 광역·세종·창원 1억 4,600만 원, 그 외 1억 1,200만 원이고, 한도를 넘는 주택 가액은 일반재산으로 옮겨 4.17%를 적용합니다. 소득환산율은 주거용재산 월 1.04%, 일반재산 월 4.17%, 금융재산 월 6.26%, 자동차 월 100%(일부 완화 4.17%)입니다. 금융재산은 생활준비금 500만 원을 공제합니다.</p>
+
+    <h3>임차보증금(전세·월세 보증금)은 재산으로 어떻게 반영되나요?</h3>
+    <p>실제 거주하는 주택의 임차보증금은 주거용재산으로 보아 계약서 보증금의 95%(원 미만 버림)를 재산가액으로 잡고, 기본재산액 공제 후 한도 내 금액에 월 1.04%를 적용합니다. 한도를 넘는 금액은 일반재산(4.17%)으로 넘어갑니다. 2026년 국민기초생활보장 사업안내 140쪽 기준입니다. 다만 임차급여 계산에 쓰는 실제임차료는 보증금 전액을 연 4%로 월 환산(보증금 × 4% ÷ 12)해 더합니다.</p>
+
+    <h3>생계급여는 얼마를 받나요?</h3>
+    <p>생계급여액 = 생계급여 선정기준(기준 중위소득 32%) − 소득인정액입니다. 2027년 1인 가구 선정기준은 875,533원으로, 소득인정액이 0원이면 최대 875,533원, 소득인정액이 300,000원이면 575,533원을 받습니다. 소득인정액이 선정기준을 넘으면 생계급여 대상이 아닙니다. 생계급여는 소득인정액이 늘면 지급액이 줄어드는 보충급여 구조입니다.</p>
+
+    <h3>주거급여 임차급여는 어떻게 계산하나요?</h3>
+    <p>실제임차료 = 월차임 + (보증금 × 4% ÷ 12, 10원 미만 버림)입니다. 기준임대료와 실제임차료 중 낮은 금액에서, 소득인정액이 생계급여 선정기준을 넘으면 자기부담분[(소득인정액 − 생계급여 선정기준) × 30%, 10원 미만 버림]을 뺍니다. 지급액은 10원 단위로 올리고, 1만 원보다 작으면 1만 원을 지급합니다. 실제임차료가 기준임대료의 5배를 넘으면 소득인정액과 관계없이 월 1만 원만 지급합니다.</p>
+
+    <h3>자가가구 수선유지급여는 얼마인가요?</h3>
+    <p>자기 집에 사는 주거급여 수급자는 주택 노후도·상태 조사로 정해지는 보수 범위에 따라 경보수 590만 원(주기 3년), 중보수 1,095만 원(주기 5년), 대보수 1,601만 원(주기 7년) 한도로 1회 지원받습니다. 소득인정액이 생계급여 선정기준 이하이면 수선비용의 100%, 생계급여 선정기준 초과~중위소득 40% 이하이면 90%, 40% 초과~48% 이하이면 80%를 지원합니다.</p>
+
+    <h3>교육급여는 얼마를 받나요?</h3>
+    <p>교육급여는 기준 중위소득 50% 이하 가구의 초·중·고 학생에게 지급합니다. 2027년 교육활동지원비는 초등학생 연 513,000원, 중학생 연 714,000원, 고등학생 연 945,000원으로(교육부고시 제2026-21호, 최저보장수준은 2027-03-01 시행) 2026년(초 502,000원·중 699,000원·고 860,000원)보다 인상됐습니다. 연 1회 바우처로 지급하고, 무상교육 제외 고등학교의 교과서대·입학금·수업료는 별도 실비로 지원합니다.</p>
+
+    <h3>부양의무자 기준은 어떻게 적용되나요?</h3>
+    <p>생계급여·의료급여는 수급권자와 생계·주거를 달리하는 1촌 직계혈족 및 그 배우자(부양의무자)의 연 소득이 1억 3,000만 원을 넘거나 일반재산이 12억 원을 넘으면 수급 대상에서 제외됩니다. 주거급여·교육급여에는 부양의무자 기준이 없습니다. 제4차 기초생활보장 종합계획에 따라 2027년 하반기부터 중증장애인이 포함된 가구의 생계·의료급여 부양의무자 기준을 전면 폐지할 예정입니다(시행 시기·세부 기준은 후속 안내 확인 필요).</p>
+
+    <h3>이 계산 결과와 실제 수급자격·지급액이 다른 이유는 무엇인가요?</h3>
+    <p>이 계산기는 2027년 1월 1일 기준 확정 고시와 2026년 국민기초생활보장 사업안내를 반영한 참고용 모의 계산입니다. 첫째, 가구특성별 지출비용(장애수당·아동양육비·만성질환 의료비 등)과 장기금융저축 공제(연 500만 원·총 1,500만 원 한도)는 반영하지 않았습니다. 둘째, 재산의 시가표준액·부채의 용도·자동차 가액은 공적 조사로 확인합니다. 셋째, 부양의무자 기준과 의료급여(근로·사업소득 30% 공제 미적용)는 별도 판정입니다. 실제 수급자격과 지급액은 주소지 읍·면·동 행정복지센터(또는 복지로) 심사로 확정됩니다.</p>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="푸터 메뉴">
+      <a href="/">홈</a>
+      <a href="/basic-livelihood-benefit-calculator/">기초생활보장 급여 계산기</a>
+      <a href="/basic-pension-calculator/">기초연금 소득인정액 계산기</a>
+      <a href="/childcare-benefit-calculator/">부모급여·아동수당 계산기</a>
+      <a href="/eitc-calculator/">근로장려금 계산기</a>
+      <a href="/subsidy-check/">정부지원금 자가진단</a>
+      <a href="/about.html">사이트 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </nav>
+    <p>© 2026 희철리서치랩 · 생활·재테크 계산기 허브</p>
+    <p class="disclaimer">
+      이 페이지의 계산 결과는 일반적인 정보 제공을 위한 참고용 모의 계산이며, 공적 심사 결과나 법률·복지 자문이 아닙니다.
+      참고용 모의 계산이며 실제 수급자격·지급액은 주소지 읍·면·동 행정복지센터 및 보건복지상담센터(129) 심사로 확정됩니다.
+      2026·2027년 수치는 고시·법 개정 결과에 따라 달라질 수 있습니다.
+    </p>
+    <p class="disclaimer">
+      이 사이트의 글·계산기·화면은 100% 직접 작성·제작한 것이며, 다른 사이트의 코드나 문구를 복제하지 않았습니다. 정부·공공기관 공식 사이트가 아닙니다.
+    </p>
+  </div>
+</footer>
+
+<script src="/basic-livelihood-benefit-calculator/calc.js"></script>
+</body>
+</html>
