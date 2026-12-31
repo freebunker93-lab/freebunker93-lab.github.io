@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>기초연금 신청·지급·변동신고 D-day 트래커 — 크롬 확장프로그램 (만 65세 생일 전월 초일 신청 개시 · 생일 속한 달 말일 마감 · 매월 25일 지급 · 2027.1.21 장애인연금 수급권자 자동신청 간주 · 2027.4.21 국내 5년 거주 요건 · 매년 12.31 고시 확인일 · 소득·재산 변동 신고 30일 · 소득인정액·예상 월 급여액)</title>
+  <meta name="description" content="만 65세 생일이 속한 달의 1개월 전 초일(신청 개시일), 생일 속한 달 말일(지급 개시월 확보 마감), 만 65세 도달일, 첫 지급일·매월 25일 지급일, 2027.1.21 장애인연금 수급권자 자동신청 간주 시행, 2027.4.21 국내 5년 거주 요건·국외 소득·재산 신고 시행, 매년 12월 31일 선정기준액·기준연금액 고시 확인일, 소득·재산 변동 신고 30일 마감을 D-day로 세고, 웹도구 52호와 같은 엔진으로 소득인정액·예상 월 급여액(2026년 확정 고시 제2026-156호 — 선정기준액 단독 247만·부부 395.2만 원, 기준연금액 349,700원, 국민연금 연계감액·부부감액 20%·소득역전방지 감액, 2027년 고시 미확인·4월~ 개정안 국회 계류 구분)을 계산합니다. 프리셋 8종, 신청·서류·변동신고 체크리스트 20항목, 1차 출처 27건, 툴바 배지, CSV 26열(UTF-8 BOM), JSON 백업, 한국어·영어. 5탭, 권한 storage 하나, 외부 네트워크 0건. 참고용 모의 계산·일정 관리 도구이며 실제 수급자격·지급액은 읍·면·동 행정복지센터·국민연금공단(1355) 심사로 확정됩니다." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/basic-pension-dday-tracker-extension/" />
+  <meta property="og:title" content="기초연금 신청·지급·변동신고 D-day 트래커 — 크롬 확장프로그램" />
+  <meta property="og:description" content="신청 개시(생일 전월 초일) · 생일 달 마감 · 매월 25일 지급 · 2027.1.21 자동신청 간주 · 4.21 국내 5년 거주 · 매년 12.31 고시 · 변동 신고 30일 D-day. 소득인정액·예상 월 급여액(웹도구 52호 엔진) · 체크리스트 20항목 · 1차 출처 27건 · 100% 로컬." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freebunker93-lab.github.io/basic-pension-dday-tracker-extension/" />
+  <meta property="og:image" content="https://freebunker93-lab.github.io/basic-pension-dday-tracker-extension/img/cover-1280x720.png" />
+  <meta property="og:site_name" content="희철리서치랩 생활·재테크 계산기" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/basic-pension-dday-tracker-extension/img/icon128.png" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6977259248859342" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "기초연금 신청·지급·변동신고 D-day 트래커",
+ "alternateName": "Basic Pension D-day Tracker",
+ "operatingSystem": "Chrome (Manifest V3) · Edge · Brave · Whale",
+ "applicationCategory": "UtilitiesApplication",
+ "softwareVersion": "1.0.0",
+ "datePublished": "2027-01-01",
+ "inLanguage": [
+  "ko",
+  "en"
+ ],
+ "offers": {
+  "@type": "Offer",
+  "price": "5",
+  "priceCurrency": "USD",
+  "url": "https://bunkerfree2.gumroad.com/l/basic-pension-dday-tracker-extension"
+ },
+ "description": "만 65세 생일이 속한 달의 1개월 전 초일(신청 개시일), 생일 속한 달 말일(지급 개시월 확보 마감), 만 65세 도달일, 첫 지급일·매월 25일 지급일, 2027.1.21 장애인연금 수급권자 자동신청 간주 시행, 2027.4.21 국내 5년 거주 요건·국외 소득·재산 신고 시행, 매년 12월 31일 선정기준액·기준연금액 고시 확인일, 소득·재산 변동 신고 30일 마감을 D-day로 세고, 웹도구 52호와 같은 엔진으로 소득인정액·예상 월 급여액(2026년 확정 고시 제2026-156호 — 선정기준액 단독 247만·부부 395.2만 원, 기준연금액 349,700원, 국민연금 연계감액·부부감액 20%·소득역전방지 감액, 2027년 고시 미확인·4월~ 개정안 국회 계류 구분)을 계산합니다. 프리셋 8종, 신청·서류·변동신고 체크리스트 20항목, 1차 출처 27건, 툴바 배지, CSV 26열(UTF-8 BOM), JSON 백업, 한국어·영어. 5탭, 권한 storage 하나, 외부 네트워크 0건. 참고용 모의 계산·일정 관리 도구이며 실제 수급자격·지급액은 읍·면·동 행정복지센터·국민연금공단(1355) 심사로 확정됩니다.",
+ "url": "https://freebunker93-lab.github.io/basic-pension-dday-tracker-extension/"
+}
+  </script>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "이 확장은 무엇을 해 주나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "생년월일과 가구유형만 넣어 두면 ① 만 65세 생일이 속한 달의 1개월 전 초일(신청 개시일)과 생일 속한 달 말일(그 달 안에 신청해 생일 속한 달부터 지급받기 위한 마감) ② 만 65세 도달일 ③ 첫 지급일·매월 25일 지급일 ④ 2027.1.21 장애인연금 수급권자 자동신청 간주 시행일 ⑤ 2027.4.21 국내 5년 거주 요건·국외 소득·재산 신고 시행일 ⑥ 매년 12월 31일 고시 확인일 ⑦ 소득·재산 변동 신고 30일 마감을 D-day로 계산합니다. 부부가구는 배우자 생년월일을 넣으면 배우자 일정도 함께 세고, ②탭에서는 웹도구 52호와 같은 엔진으로 소득인정액과 예상 월 급여액을 계산하며, 체크리스트 20항목·1차 출처 27건·CSV 26열·JSON 백업·한국어·영어를 담았습니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "기초연금 신청은 언제 하나요? 늦게 신청하면 어떻게 되나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "만 65세 생일이 속한 달의 1개월 전 초일부터 신청할 수 있습니다(기초연금법 제10조①). 생일이 속한 달 안에 신청하면 그 달부터 지급하고, 생일이 속한 달이 지난 뒤에 신청하면 신청한 날이 속한 달부터 지급합니다(제14조①). 지난 달은 소급되지 않습니다. 확장은 신청 개시일과 생일 속한 달 말일을 각각 D-day로 세고, 생일이 속한 달까지 신청하지 않으면 경고를 띄웁니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "매월 지급일은 언제인가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "기초연금은 매월 25일 지급하며, 25일이 토요일·공휴일이면 그 전날에 지급합니다. 확장은 첫 지급일(생일 속한 달 25일)과 이후 매월 지급일을 계산하며, 25일이 토요일·일요일이면 그 전 평일(금요일)로 보정합니다. 공휴일 보정은 지급 기관의 공고를 확인하세요."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "2027년 1월 21일부터 무엇이 바뀌나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "법률 제22097호(2026-10-20 공포)에 따라 2027-01-21부터 장애인연금 수급권자가 만 65세에 도달하는 날에 기초연금 지급을 신청한 것으로 봅니다(기초연금법 제10조④). 부칙 제2조②에 따라 시행 이후 65세가 되는 사람부터 적용하므로, 2027-01-21 이전에 이미 65세에 도달한 장애인연금 수급권자는 직접 신청해야 합니다. 확장은 장애인연금 수급권자로 표시하고 65세 도달일이 2027-01-21 이후면 자동신청 간주로, 그 전이면 직접 신청 안내를 띄웁니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "2027년 4월 21일부터 무엇이 바뀌나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "같은 법률 제22097호로 2027-04-21부터 19세 이후 국내에 5년 이상 거주하지 않은 사람은 기초연금 지급 대상에서 원칙적으로 제외됩니다(역사적 이주 배경 등 대통령령으로 정하는 예외 있음, 제3조④). 또 신청할 때 국외에 일정 금액 이상의 소득·재산이 있으면 신고해야 합니다(제10조③). 이 법 시행 이후 신청하는 사람부터 적용됩니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "2027년 기초연금 금액은 얼마인가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "2027-01-01 기준 2027년 선정기준액·기준연금액 고시가 확인되지 않았습니다(법정 기한 2026-12-31). 그래서 확장의 2027년 계산은 2026년 확정값(보건복지부고시 제2026-156호: 선정기준액 단독 2,470,000원·부부 3,952,000원, 기준연금액 349,700원)을 적용한 모의값이며 '미확정'으로 표시합니다. 2027년 예산은 1~3월 349,700원 유지와 소득 하위 45% 이하 물가분 월 9,090원(2.6% 가정) 소급을 담았고, 4월부터의 차등지급 개정안(하위 30% 38만 원·30~45% 약 358,790원·45~70% 349,700원·하위 45% 부부감액 10%)은 2026-12-29 본회의 미상정으로 국회 계류 중입니다. 추측값을 확정으로 쓰지 않습니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "소득인정액은 어떻게 계산하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "소득인정액 = 소득평가액 + 재산의 월 소득환산액입니다. 소득평가액은 0.7 × (상시근로소득 − 월 116만 원) + 사업소득 + 재산소득(이자 월 4만 원 공제) + 공적이전소득 + 무료임차소득입니다. 재산의 월 소득환산액은 max(0, (일반재산 − 기본재산액) + (금융재산 − 2,000만 원) − 부채) × 4% ÷ 12 + P(고급자동차·회원권 월 100%)이고, 기본재산액은 대도시 1억 3,500만·중소도시 8,500만·농어촌 7,250만 원입니다. 무료임차소득은 자녀 소유 주택 시가표준액이 6억 원 이상일 때 시가표준액 × 지분율 × 0.78% ÷ 12입니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "국민연금을 받으면 기초연금이 얼마나 줄어드나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "국민연금 급여액등이 기준연금액의 150% 이하이면 기준연금액을 그대로 받습니다. 150%를 넘고 200% 이하이면 A급여액 산식(기준연금액 − 2/3 × A급여액 + 부가연금액)과 (250% × 기준연금액 − 국민연금 급여액등) 중 큰 금액을, 200%를 넘으면 A급여액 산식을 적용합니다(기초연금법 시행령 제10조). ②탭에서 국민연금 월 수령액과 A급여액을 넣으면 연계감액을 계산하고, A급여액을 모르면 국민연금 급여액등 산식의 최소 보장 참고값으로 계산하며 경고를 띄웁니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "부부가 함께 받으면 얼마인가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "부부가 모두 기초연금 수급권자이면 각각 20% 감액되어 2026년 기준 각 279,760원, 합계 559,520원입니다(기초연금법 제8조①). 소득인정액이 선정기준액에 가까우면 소득역전방지 감액으로 더 줄 수 있으며, 최저 기준연금액의 10%(부부2인은 20%, 1인 최저 10%)까지 보장됩니다. 부부가구 선정기준액은 단독가구의 160%인 3,952,000원입니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "소득·재산이 바뀌면 어떻게 해야 하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "수급 중 취업·퇴직·사업 개폐업·금융자산 변동·공적연금 수급권 변동·재산 취득·처분·결혼·이혼·배우자 사망·지급계좌 변경이 있으면 변동사유가 발생한 날부터 30일 이내에 주소지 읍·면·동 행정복지센터 또는 국민연금공단 지사에 신고해야 합니다(기초연금법 제18조·시행령 제20조). 확장에 변동 발생일을 넣으면 30일 마감을 D-day로 세고, 매년 확인조사로 소득·재산이 갱신되면 기초연금액이 바뀔 수 있습니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "누가 받을 수 없나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "만 65세 미만이거나 소득인정액이 선정기준액을 넘으면 받을 수 없습니다. 공무원연금·사립학교교직원연금·군인연금·별정우체국연금 수급권자와 그 배우자도 원칙적으로 제외됩니다(2027년 7월 시행을 목표로 한 소득 하위 45% 이하 허용 개정안은 국회 계류 중). 2027-04-21 시행 이후 신청자부터는 19세 이후 국내 5년 이상 거주 요건이 적용됩니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "2027년 4월~ 차등지급 개정안은 확정인가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "아닙니다. 기초연금법 일부개정안(의안 2224166)은 2026-12-07 복지위원회·12-21 법제사법위원회를 통과했지만 2026-12-29 본회의에 상정되지 않아 국회 계류 중입니다. 확장의 2027년 4월~ 시나리오(하위 30% 380,000원·30~45% 약 358,790원·45~70% 349,700원, 하위 45% 이하 부부감액 10%)는 모두 '국회 계류·미확정'으로 표시한 가정이며 확정된 금액이 아닙니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "툴바 배지는 무엇을 보여 주나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "할 일(신청 개시일, 생일 속한 달 말일 마감, 소득·재산 변동 신고 마감) 가운데 설정한 기간(30·90·180일) 안에서 가장 가까운 일정을 D-일수로 보여 줍니다. 30일 이내 오렌지(#e98a3c), 7일 이내 앰버(#f0be46), 당일 코랄(#e4572e), 기간 이내 블루(#2f6fdf)이고 100일 이상은 개월 수(예: 4M)로 줄입니다. 지급일·생일·법령 시행일·고시일은 배지에서 제외하고, 기간 안에 할 일이 없으면 비워 둡니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "내 정보는 어디에 저장되나요? CSV·JSON은 어떻게 쓰나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "요청 권한은 storage 하나뿐이고 host 권한·tabs·콘텐츠 스크립트·쿠키·북마크·파일 접근이 없습니다. 외부 네트워크 요청은 0건 — 계정·서버·광고·분석·원격 설정이 없습니다. 생년월일·배우자 생년월일·소득·재산·A급여액·체크 기록·메모는 이 브라우저의 chrome.storage.local(키 basic-pension-dday-tracker-v1)에만 저장됩니다. ⑤탭에서 CSV 26열(UTF-8 BOM)로 내보내거나 JSON으로 백업·복원할 수 있고, 두 파일 모두 브라우저에서 만들어 내려받는 파일이라 어디에도 업로드되지 않습니다. '전체 지우기'는 두 번 눌러야 지워집니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "계산 결과와 실제 지급액이 다른 이유는 무엇인가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "이 확장은 2027-01-01까지 공개된 법령·고시·사업안내를 바탕으로 한 참고용 모의 계산입니다. 2027년 선정기준액·기준연금액은 아직 고시되지 않아 2026년 확정값을 사용했고, A급여액·국민연금 급여액등·확인조사 결과·지급 기관의 공휴일 운영은 일부만 반영했습니다. 실제 수급자격·지급액·지급일은 주소지 읍·면·동 행정복지센터 또는 국민연금공단(1355) 심사로 확정됩니다. 이 확장은 보건복지부·국민연금공단·어느 정부기관의 공식 서비스도 아니며 법률·복지·세무 자문이 아닙니다."
+   }
+  }
+ ]
+}
+  </script>
+  <style>
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; padding: 0; list-style: none; }
+    .chips span { display: inline-block; background: var(--primary-soft); color: var(--primary-dark); font-size: 12.5px; font-weight: 700; padding: 5px 10px; border-radius: 999px; }
+    .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 8px 0 0; }
+    .cta-row .small { color: var(--muted); }
+    .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .shots figure { margin: 0; background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .shots img { display: block; width: 100%; height: auto; }
+    .shots figcaption { font-size: 12.5px; color: var(--muted); padding: 8px 12px; }
+    .tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .tool-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); }
+    .tool-card .tagline { display: inline-block; font-size: 11.5px; font-weight: 800; color: var(--primary); background: var(--primary-soft); border-radius: 999px; padding: 2px 9px; margin-bottom: 6px; }
+    .tool-card h3 { margin: 0 0 6px; font-size: 16px; }
+    .tool-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .faq details { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin-bottom: 8px; }
+    .faq summary { font-weight: 700; cursor: pointer; }
+    .faq details p { margin: 8px 0 0; font-size: 14px; color: #374151; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .dday { display: inline-block; font-size: 11.5px; font-weight: 800; border-radius: 7px; padding: 1px 6px; background: var(--primary-soft); color: var(--primary-dark); white-space: nowrap; }
+    .dday.hot { background: #fee2e2; color: #b91c1c; }
+    .dday.warm { background: #fef3c7; color: #92400e; }
+    .dday.past { background: #e5e7eb; color: #4b5563; }
+    .steps li { margin-bottom: 8px; }
+    .src-list a { word-break: break-all; }
+    .note strong { display: block; }
+    .calc { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin: 0 0 14px; }
+    .calc h3 { margin: 0 0 6px; font-size: 15px; }
+    .calc p { margin: 0 0 6px; font-size: 13.5px; }
+    .rel { display: grid; gap: 8px; margin: 0 0 14px; }
+    .rel a { display: block; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; }
+    .rel a strong { display: block; font-size: 14px; }
+    .rel a span { display: block; font-size: 12.5px; color: var(--muted); }
+    .books { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .book-card { display: block; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+    .book-card .tag { display: inline-block; font-size: 11.5px; font-weight: 800; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 9px; }
+    .book-card h3 { margin: 6px 0 4px; font-size: 15px; }
+    .book-card .book-meta { font-size: 12px; color: var(--muted); margin: 0 0 4px; }
+    .book-card p { font-size: 13px; margin: 0 0 6px; }
+    .affiliate-disclosure { font-size: 12px; color: var(--muted); margin-top: 8px; }
+    .ad-slot { margin: 18px 0; }
+    .status-confirmed { color: #166534; font-weight: 700; }
+    .status-pending { color: #b45309; font-weight: 700; }
+    @media (max-width: 720px) {
+      .shots, .tool-grid, .books { grid-template-columns: 1fr; }
+      .table-scroll table { min-width: 680px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>희철리서치랩</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/basic-pension-calculator/">기초연금 계산기</a>
+      <a href="/national-pension-calculator/">국민연금 계산기</a>
+      <a href="/housing-pension-calculator/">주택연금 계산기</a>
+      <a href="/basic-pension-dday-tracker-extension/" aria-current="page">기초연금 D-day 확장</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">Chrome 확장프로그램 · v1.0.0 · Manifest V3 · $5</span>
+    <h1>기초연금 신청·지급 날짜를 D-day로 세고, 소득인정액·예상 월 급여액을 바로 계산합니다</h1>
+    <p class="lead">
+      생년월일과 가구유형만 넣어 두면 <strong>만 65세 생일이 속한 달의 1개월 전 초일(신청 개시일)</strong>, <strong>생일 속한 달 말일(지급 개시월 확보 마감)</strong>,
+      <strong>만 65세 도달일</strong>, <strong>첫 지급일·매월 25일 지급일</strong>, <strong>2027.1.21 장애인연금 수급권자 자동신청 간주 시행</strong>,
+      <strong>2027.4.21 19세 이후 국내 5년 거주 요건·국외 소득·재산 신고 시행</strong>, <strong>매년 12월 31일 고시 확인일</strong>, <strong>소득·재산 변동 신고 30일 마감</strong>을 한 번에 계산합니다.
+      같은 엔진으로 <strong>소득인정액·예상 월 급여액</strong>(2026년 확정 고시 제2026-156호 — 선정기준액 단독 247만·부부 395.2만 원, 기준연금액 349,700원, 국민연금 연계감액·부부감액 20%·소득역전방지 감액, 2027년 고시 미확인 구분)을 계산하고,
+      <strong>프리셋 8종</strong>·<strong>신청·서류·변동신고 체크리스트 20항목</strong>·<strong>1차 출처 27건</strong>·<strong>툴바 배지</strong>·<strong>CSV 26열(UTF-8 BOM)</strong>·<strong>JSON 백업</strong>·<strong>한국어·영어</strong>를 담았습니다.
+      요청 권한은 <strong>storage 하나</strong>, 네트워크 요청은 <strong>0건</strong>입니다.
+    </p>
+    <div class="chips">
+      <span>신청 개시 = 만 65세 생일 속한 달의 1개월 전 초일 · 생일 달 말일 마감 · 늦으면 신청월부터(소급 없음)</span>
+      <span>지급일 = 매월 25일(토·공휴일이면 전날) · 지급 개시월 = 생일 속한 달</span>
+      <span>2027.1.21 자동신청 간주(장애인연금 수급권자 · 시행 이후 65세 도달자부터) · 2027.4.21 국내 5년 거주 요건</span>
+      <span>2026 확정: 선정기준액 단독 2,470,000 · 부부 3,952,000원 · 기준연금액 349,700원 · 부부 합계 559,520원</span>
+      <span>근로소득 116만+30% · 이자 월 4만 · 기본재산 1.35억/8,500만/7,250만 · 금융 2,000만 · 재산환산 4%/년</span>
+      <span>2027년 고시 미확인 · 4월~ 차등지급안 국회 계류(미확정) — 추측 금지</span>
+      <span>프리셋 8종 · 체크리스트 20항목 · 1차 출처 27건 · CSV 26열 · 100% 로컬</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn" href="https://bunkerfree2.gumroad.com/l/basic-pension-dday-tracker-extension" target="_blank" rel="noopener">Gumroad에서 내려받기 ($5)</a>
+      <a class="btn secondary" href="#install">설치 방법 보기</a>
+      <span class="small">ZIP 14파일 · 한국어/영어 UI · 설치 후 계정 로그인 없음 · 참고용 모의 계산·일정 관리 도구</span>
+    </div>
+  </section>
+
+  <div class="note" role="note">
+    <strong>참고용 모의 계산·일정 관리 도구이며 실제 수급자격·지급액은 주소지 읍·면·동 행정복지센터·국민연금공단(1355) 심사로 확정됩니다. 법률·복지·세무 자문이 아닙니다.</strong>
+    기초연금법 [시행 2027.4.21.] [법률 제22097호, 2026.10.20. 일부개정] 제3조④·제10조③④·제14조①·제18조, 기초연금법 시행령 [대통령령 제36371호, 시행 2026.7.30.] 제4조·제10조·제11조·제20조, 기초연금법 시행규칙 [보건복지부령 제1180호] 제2조·제4조·제8조,
+    보건복지부고시 제2026-156호(시행 2026.7.30. — 2026년 선정기준액 단독 2,470,000원·부부 3,952,000원, 기준연금액 349,700원), 2026년 기초연금 사업안내, 정부24·기초연금 누리집·국민연금공단 안내,
+    2027년 예산(2026.12.2. 의결)과 2026.12.29.~31. 언론 보도를 2027-01-01 기준으로 확인했습니다.
+    2027년 선정기준액·기준연금액 고시는 확인되지 않아 2026년 확정값으로 모의계산하며, 2027년 4월~ 차등지급 개정안은 2026.12.29. 본회의 미상정으로 국회 계류 중입니다.
+    소득인정액·급여액 계산은 허브의 웹도구 52호 「2026~2027 기초연금 수급자격·소득인정액·예상 월지급액 계산기」와 같은 엔진을 사용합니다.
+  </div>
+
+  <div class="ad-slot">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6977259248859342" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+
+  <h2>화면 미리보기</h2>
+  <div class="shots">
+    <figure><img src="/basic-pension-dday-tracker-extension/img/cover-1280x720.png" alt="기초연금 신청·지급·변동신고 D-day 트래커 커버" width="1280" height="720" loading="lazy" /><figcaption>커버 — 예시 데이터(1962-05-15생 단독 · 2027-05-15 만 65세) 기준일 2027-01-01</figcaption></figure>
+    <figure><img src="/basic-pension-dday-tracker-extension/img/popup-dashboard.png" alt="D-day 대시보드 — 신청 개시일·만 65세 도달일·다음 지급일·다음 할 일 요약" width="780" height="600" loading="lazy" /><figcaption>① D-day 대시보드 — 신청 개시 D-90 · 만 65세 D-134 · 첫 지급 D-144 · 다음 할 일 D-90</figcaption></figure>
+    <figure><img src="/basic-pension-dday-tracker-extension/img/popup-events.png" alt="D-day 전체 일정 표" width="780" height="600" loading="lazy" /><figcaption>④ 일정 — 자동신청 간주 시행·신청 개시일·국내 5년 거주 요건·만 65세·첫 지급일·생일 달 마감·차기 고시 확인일</figcaption></figure>
+    <figure><img src="/basic-pension-dday-tracker-extension/img/popup-calc-result.png" alt="소득인정액 계산 상세 표" width="780" height="600" loading="lazy" /><figcaption>② 소득인정액 빠른 계산 — 소득평가액·재산 환산·국민연금 연계감액·부부감액·소득역전방지 감액 상세</figcaption></figure>
+    <figure><img src="/basic-pension-dday-tracker-extension/img/popup-presets.png" alt="프리셋 8종 표" width="780" height="600" loading="lazy" /><figcaption>프리셋 8종 — 행을 누르면 프로필과 소득인정액 시나리오가 함께 바뀝니다</figcaption></figure>
+    <figure><img src="/basic-pension-dday-tracker-extension/img/popup-checklist.png" alt="신청·서류·변동신고 체크리스트 20항목" width="780" height="600" loading="lazy" /><figcaption>③ 신청·서류 체크리스트 20항목 — 신청 전 준비 / 신청 방법 / 변동 신고 / 매년 확인</figcaption></figure>
+    <figure><img src="/basic-pension-dday-tracker-extension/img/popup-numbers.png" alt="한눈에 보는 숫자 8개" width="780" height="600" loading="lazy" /><figcaption>한눈에 보는 숫자 — 만 나이·만 65세 생일·신청 개시일·지급 개시월·다음 지급일·차기 고시 확인일·자동신청 간주 시행·국내 5년 거주 요건 시행</figcaption></figure>
+    <figure><img src="/basic-pension-dday-tracker-extension/img/popup-rules.png" alt="기초연금 D-day 기준표 20행" width="780" height="600" loading="lazy" /><figcaption>⑤ 기준표 20행 — 기한·기준·근거</figcaption></figure>
+  </div>
+
+  <h2>왜 만들었나 — 기초연금은 날짜가 세 갈래로 갈립니다</h2>
+  <p>
+    기초연금은 <strong>신청 날짜</strong>(만 65세 생일이 속한 달의 1개월 전 초일 ~ 생일 속한 달 말일), <strong>지급 날짜</strong>(매월 25일, 토·공휴일이면 전날), 그리고 <strong>신청 이후의 관리 날짜</strong>(소득·재산 변동 신고 30일, 매년 12월 31일 고시, 2027.1.21 자동신청 간주, 2027.4.21 국내 5년 거주 요건)가 따로 움직입니다.
+    생일이 속한 달을 넘겨 신청하면 지난 달은 소급되지 않고, 수급 중 취업·재산 변동을 30일 안에 신고하지 않으면 지급이 바뀌거나 환수될 수 있습니다.
+    이 확장은 그 날짜들을 한 화면에 D-day로 세우고, 같은 조건에서 소득인정액과 예상 월 급여액을 계산합니다.
+  </p>
+  <div class="calc">
+    <h3>예시 데이터(가상) — 1962-05-15생 · 단독가구 · 무연금·무재산 · 기준일 2027-01-01</h3>
+    <p>신청 개시일 2027-04-01 (<strong>D-90</strong>) · 생일 속한 달 마감 2027-05-31 (D-150) · 만 65세 도달일 2027-05-15 (D-134) · 첫 지급일 2027-05-25 (D-144)</p>
+    <p>2027-01-21 장애인연금 수급권자 자동신청 간주 시행 (D-20) · 2027-04-21 국내 5년 거주 요건 시행 (D-110) · 차기 고시 확인일 2027-12-31 (D-364)</p>
+    <p>소득인정액 0원 / 선정기준액 2,470,000원 → 수급 가능성 있음 · <strong>예상 월 급여액 349,700원</strong> (연간 4,196,400원) · 체크리스트 9/20 (45%)</p>
+  </div>
+
+  <h2>무엇을 할 수 있나 — 5탭</h2>
+  <div class="tool-grid">
+    <div class="tool-card"><span class="tagline">① D-day 대시보드</span><h3>신청·지급·법령 시행·변동 신고 D-day</h3><p>신청 개시일·만 65세 도달일·다음 지급일·다음 할 일 요약 카드 4개, 2027년 고시 미확인·신청 기간·자동신청 간주 등 경고·안내, 내 기초연금 요약(생년월일·가구유형·배우자·신청 기간·지급 개시월·변동 신고 마감), 한눈에 보는 숫자 8개, 입력 폼(프리셋 8종).</p></div>
+    <div class="tool-card"><span class="tagline">② 소득인정액 빠른 계산</span><h3>소득인정액·예상 월 급여액</h3><p>기준(2026년 확정 / 2027 시나리오 4종)·가구유형·지역·만 나이·직역연금 스위치·본인·배우자 소득 5종·A급여액·무료임차·일반재산·금융재산·부채·고급자동차·회원권. 소득인정액·선정기준액·판정·예상 월 급여액과 계산 상세 표(소득평가액·재산 환산·국민연금 연계감액·부부감액·소득역전방지 감액).</p></div>
+    <div class="tool-card"><span class="tagline">③ 신청·서류 체크리스트</span><h3>20항목 진행률</h3><p>신청 전 준비 — 자격·서류 5 · 신청 방법 — 어디서, 언제 5 · 수급 중 — 소득·재산 변동 신고 5 · 매년 확인 — 고시·확인조사·재산정 5 = 20항목. 체크한 날짜를 저장하고 진행률을 보여 주며, 모두 해제할 수 있습니다.</p></div>
+    <div class="tool-card"><span class="tagline">④ 일정·프리셋</span><h3>전체 일정 표 · 프리셋 8종</h3><p>본인·배우자·법령 시행일·차기 고시일을 모두 담은 D-day 전체 일정 표(일정·날짜·D-day·내용)와 프리셋 8종 표(행을 누르면 프로필과 소득인정액 시나리오가 함께 적용).</p></div>
+    <div class="tool-card"><span class="tagline">⑤ 1차 출처·설정</span><h3>기준표 20행 · 1차 출처 27건 · CSV/JSON</h3><p>D-day 기준표 20행(기한·기준·근거), 1차 출처 27건(원문 링크, 전부 HTTP 200 확인), 꼭 알아둘 점 10, 면책. 툴바 배지 기간(30·90·180일), CSV 26열(UTF-8 BOM) 내보내기, JSON 백업·복원, 메모, 2단계 전체 지우기, 한국어/English.</p></div>
+    <div class="tool-card"><span class="tagline">툴바 배지</span><h3>가장 가까운 할 일을 D-일수로</h3><p>신청 개시일·생일 속한 달 말일 마감·변동 신고 마감 가운데 기간(30·90·180일) 안에서 가장 가까운 일정을 표시합니다. 30일 이내 오렌지, 7일 이내 앰버, 당일 코랄, 기간 이내 블루, 100일 이상은 개월 수(예: 4M). 지급일·생일·법령 시행일·고시일은 제외합니다.</p></div>
+  </div>
+
+  <h2>2026년 확정 vs 2027년 미확정 — 이 확장이 쓰는 숫자</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>구분</th><th>금액·기준</th><th>상태</th></tr></thead>
+      <tbody>
+        <tr><td><strong>2026년 선정기준액</strong></td><td>단독 월 2,470,000원 · 부부 월 3,952,000원(160%)</td><td class="status-confirmed">확정 · 고시 제2026-156호</td></tr>
+        <tr><td><strong>2026년 기준연금액</strong></td><td>월 349,700원 (부가연금액 174,850원 · 최저연금액 34,970원 · 250% 874,250원)</td><td class="status-confirmed">확정 · 고시 제2026-156호</td></tr>
+        <tr><td><strong>부부감액</strong></td><td>부부 모두 수급 시 각 20% → 각 279,760원 · 합계 559,520원</td><td class="status-confirmed">확정 · 기초연금법 제8조①</td></tr>
+        <tr><td><strong>2027년 선정기준액·기준연금액</strong></td><td>2027-01-01 기준 고시 미확인(법정 기한 2026-12-31) → 2026년 확정값으로 모의계산</td><td class="status-pending">미확정 · 매년 12/31 고시</td></tr>
+        <tr><td><strong>2027년 1~3월·예산</strong></td><td>349,700원 유지 + 소득 하위 45% 이하 물가분 월 9,090원(2.6% 가정, 3개월 27,270원) 소급</td><td class="status-pending">예산 확정(2026-12-02) · 지급 규정 확인</td></tr>
+        <tr><td><strong>2027년 4월~ 차등지급 개정안</strong></td><td>하위 30% 380,000원 · 30~45% 약 358,790원 · 45~70% 349,700원 · 하위 45% 부부감액 10%</td><td class="status-pending">국회 계류·미확정 (12-29 본회의 미상정)</td></tr>
+        <tr><td><strong>2027-01-21 시행</strong></td><td>장애인연금 수급권자 65세 도달일 기초연금 자동신청 간주(시행 이후 65세 도달자부터)</td><td class="status-confirmed">확정 · 법률 제22097호 제10조④</td></tr>
+        <tr><td><strong>2027-04-21 시행</strong></td><td>19세 이후 국내 5년 이상 거주 요건 · 신청 시 국외 소득·재산 신고 의무</td><td class="status-confirmed">확정 · 법률 제22097호 제3조④·제10조③</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>기초연금 D-day 기준표 20행 (2027-01-01)</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>항목</th><th>기한·기준</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td><strong>수급 연령</strong></td><td>만 65세 이상</td><td class="small">기초연금법 제3조①</td></tr>
+        <tr><td><strong>신청 개시일</strong></td><td>만 65세 생일이 속한 달의 1개월 전 초일</td><td class="small">기초연금법 제10조① · 기초연금 사업안내</td></tr>
+        <tr><td><strong>지급 시작</strong></td><td>신청한 날이 속하는 달부터 · 생일 속한 달 전에 신청하면 생일 속한 달부터 · 늦게 신청하면 신청한 달부터(소급 없음)</td><td class="small">기초연금법 제14조① · 기초연금 연금지급</td></tr>
+        <tr><td><strong>지급일</strong></td><td>매월 25일 (토요일·공휴일이면 그 전날)</td><td class="small">기초연금 연금지급</td></tr>
+        <tr><td><strong>2026년 기준연금액</strong></td><td>월 349,700원 (부가연금액 174,850원 · 최저연금액 34,970원)</td><td class="small">보건복지부고시 제2026-156호 제3조</td></tr>
+        <tr><td><strong>2026년 선정기준액</strong></td><td>단독 월 2,470,000원 · 부부 월 3,952,000원(단독의 160%)</td><td class="small">고시 제2026-156호 제2조 · 시행령 제4조②</td></tr>
+        <tr><td><strong>2027년 고시 상태</strong></td><td>2027-01-01 기준 고시 미확인(법정 기한 2026-12-31) → 2026년 확정값으로 모의계산·2027 미확정 표시</td><td class="small">기초연금법 시행령 제4조① · 보건복지부 보도자료 목록</td></tr>
+        <tr><td><strong>매년 고시 확인일</strong></td><td>매년 12월 31일까지 다음 해 선정기준액 고시</td><td class="small">기초연금법 시행령 제4조①</td></tr>
+        <tr><td><strong>소득평가액</strong></td><td>0.7 × (상시근로소득 − 116만 원) + 사업·재산(이자 월 4만 공제)·공적이전·무료임차</td><td class="small">고시 제2026-156호 제6조 · 시행규칙 제2조</td></tr>
+        <tr><td><strong>재산의 월 소득환산액</strong></td><td>max(0, (일반재산 − 기본재산액) + (금융재산 − 2,000만) − 부채) × 4% ÷ 12 + P(고급자동차·회원권 월 100%)</td><td class="small">기초연금법 시행규칙 제4조</td></tr>
+        <tr><td><strong>기본재산액</strong></td><td>대도시 1억 3,500만 원 · 중소도시 8,500만 원 · 농어촌 7,250만 원</td><td class="small">고시 제2026-156호 · 2026 기초연금 사업안내</td></tr>
+        <tr><td><strong>금융재산 공제 · 무료임차</strong></td><td>금융재산 2,000만 원 공제 · 무료임차는 자녀 소유 주택 시가표준액 6억 원 이상 × 지분율 × 0.78% ÷ 12</td><td class="small">고시 제2026-156호 · 기초연금법 시행규칙 제2조</td></tr>
+        <tr><td><strong>국민연금 연계감액</strong></td><td>급여액등 150% 이하 → 기준연금액 · 150~200% → MAX(A급여액 산식, 250%−급여액등) · 200% 초과 → A급여액 산식</td><td class="small">기초연금법 시행령 제10조</td></tr>
+        <tr><td><strong>부부감액</strong></td><td>부부가 모두 수급하면 각 20% 감액(각 279,760원 · 합계 559,520원)</td><td class="small">기초연금법 제8조①</td></tr>
+        <tr><td><strong>소득역전방지 감액</strong></td><td>단독·부부1인 최저 기준연금액 10% · 부부2인 최저 20%(비례 배분, 1인 최저 10%)</td><td class="small">기초연금법 시행령 제11조</td></tr>
+        <tr><td><strong>소득·재산 변동 신고</strong></td><td>변동사유가 발생한 날부터 30일 이내에 주소지 읍·면·동 또는 국민연금공단 지사에 신고</td><td class="small">기초연금법 제18조 · 시행령 제20조</td></tr>
+        <tr><td><strong>자동신청 간주 (장애인연금 수급권자)</strong></td><td>2027-01-21 시행 · 시행 이후 65세에 도달하는 장애인연금 수급권자는 65세 도달일에 기초연금 지급을 신청한 것으로 봄</td><td class="small">기초연금법 제10조④ (법률 제22097호 · 부칙 제2조②)</td></tr>
+        <tr><td><strong>국내 5년 거주 요건 · 국외 신고</strong></td><td>2027-04-21 시행 · 19세 이후 국내 5년 이상 거주하지 않으면 원칙 제외 · 신청 시 국외 소득·재산 신고 의무</td><td class="small">기초연금법 제3조④·제10조③ (법률 제22097호)</td></tr>
+        <tr><td><strong>수급희망 이력관리</strong></td><td>만 65세 미만도 미리 신청해 기초연금 수급 가능성 안내를 받을 수 있음</td><td class="small">기초연금법 시행령 제13조의2</td></tr>
+        <tr><td><strong>2027년 예산 · 4월~ 개정안</strong></td><td>1~3월 349,700원 유지 + 하위 45% 물가분 월 9,090원(2.6% 가정) 소급 · 4월~ 차등지급안(하위 30% 38만·30~45% 약 358,790·45~70% 349,700·부부감액 10%)은 국회 계류·미확정</td><td class="small">2027년 예산(2026-12-02 의결) · 언론 보도(2026-12-29~31)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>프리셋 8종 — 기준일 2027-01-01 (오늘 기준 D-day)</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>시나리오</th><th>신청 개시일</th><th>생일 달 마감</th><th>만 65세 · 첫 지급일</th><th>다음 할 일</th><th class="num">소득인정액</th><th>판정</th><th class="num">예상 월 급여액</th></tr></thead>
+      <tbody>
+        <tr><td><strong>① 1962.5.15생 · 단독 · 만 65세 2027.5.15 (무연금·무재산)</strong><br><span class="small">만 64세 · 단독가구</span></td><td>2027-04-01 <span class="dday ">D-90</span></td><td>2027-05-31 <span class="dday ">D-150</span></td><td>2027-05-15 (D-134)<br>2027-05-25 <span class="dday">D-144</span></td><td>신청 개시일 <span class="dday">D-90</span><br><span class="small">2027-04-01</span></td><td class="num">0</td><td>수급 가능성 있음</td><td class="num">349,700원</td></tr>
+        <tr><td><strong>② 1961.12.20생 · 단독 · 이미 65세 · 아직 신청 전 (국민연금 30만)</strong><br><span class="small">만 65세 · 단독가구</span></td><td>2026-11-01 <span class="dday past">D+61</span></td><td>2026-12-31 <span class="dday past">D+1</span></td><td>2026-12-20 (D+12)<br>2026-12-25 <span class="dday past">지남</span></td><td><span class="dday past">지남</span> 지금 신청<br><span class="small">2026-12-31</span></td><td class="num">89만</td><td>수급 가능성 있음</td><td class="num">349,700원</td></tr>
+        <tr><td><strong>③ 1962.3.10생 · 부부2인 · 배우자 1962.8.22생 (무연금)</strong><br><span class="small">만 64세 · 부부가구 2인</span></td><td>2027-02-01 <span class="dday ">D-31</span></td><td>2027-03-31 <span class="dday ">D-89</span></td><td>2027-03-10 (D-68)<br>2027-03-25 <span class="dday">D-83</span></td><td>신청 개시일 <span class="dday">D-31</span><br><span class="small">2027-02-01</span></td><td class="num">0</td><td>수급 가능성 있음</td><td class="num">559,520원</td></tr>
+        <tr><td><strong>④ 1962.9.20생 · 단독 · 국민연금 60만·A급여 30만</strong><br><span class="small">만 64세 · 단독가구</span></td><td>2027-08-01 <span class="dday ">D-212</span></td><td>2027-09-30 <span class="dday ">D-272</span></td><td>2027-09-20 (D-262)<br>2027-09-24 <span class="dday">D-266</span></td><td>신청 개시일 <span class="dday">D-212</span><br><span class="small">2027-08-01</span></td><td class="num">60만</td><td>수급 가능성 있음</td><td class="num">324,550원</td></tr>
+        <tr><td><strong>⑤ 1962.12.5생 · 단독 · 국민연금 80만·A급여 54만</strong><br><span class="small">만 64세 · 단독가구</span></td><td>2027-11-01 <span class="dday ">D-304</span></td><td>2027-12-31 <span class="dday ">D-364</span></td><td>2027-12-05 (D-338)<br>2027-12-24 <span class="dday">D-357</span></td><td>신청 개시일 <span class="dday">D-304</span><br><span class="small">2027-11-01</span></td><td class="num">80만</td><td>수급 가능성 있음</td><td class="num">174,850원</td></tr>
+        <tr><td><strong>⑥ 1962.6.15생 · 단독 · 대도시 주택 3억+금융 5,000만</strong><br><span class="small">만 64세 · 단독가구</span></td><td>2027-05-01 <span class="dday ">D-120</span></td><td>2027-06-30 <span class="dday ">D-180</span></td><td>2027-06-15 (D-165)<br>2027-06-25 <span class="dday">D-175</span></td><td>신청 개시일 <span class="dday">D-120</span><br><span class="small">2027-05-01</span></td><td class="num">65만</td><td>수급 가능성 있음</td><td class="num">349,700원</td></tr>
+        <tr><td><strong>⑦ 1960.3.1생 · 수급 중 · 소득·재산 변동 신고 (2026.12.20 발생)</strong><br><span class="small">만 66세 · 단독가구</span></td><td>2025-02-01 <span class="dday past">D+699</span></td><td>2025-03-31 <span class="dday past">D+641</span></td><td>2025-03-01 (D+671)<br>2025-03-25 <span class="dday past">지남</span></td><td>변동 신고 마감 <span class="dday">D-18</span><br><span class="small">2027-01-19</span></td><td class="num">60만</td><td>수급 가능성 있음</td><td class="num">324,550원</td></tr>
+        <tr><td><strong>⑧ 1962.2.20생 · 단독 · 장애인연금 수급권자 (자동신청 간주)</strong><br><span class="small">만 64세 · 단독가구</span></td><td>2027-01-01 <span class="dday hot">D-DAY</span></td><td>2027-02-28 <span class="dday ">D-58</span></td><td>2027-02-20 (D-50)<br>2027-02-25 <span class="dday">D-55</span></td><td>없음<br><span class="small"></span></td><td class="num">0</td><td>수급 가능성 있음</td><td class="num">349,700원</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">예시 데이터(① + 체크리스트 9항목, 가상) — 신청 개시 2027-04-01(D-90) · 생일 달 마감 2027-05-31(D-150) · 만 65세 2027-05-15(D-134) · 첫 지급 2027-05-25(D-144) · 2027-01-21 자동신청 간주(D-20) · 2027-04-21 국내 5년 거주 요건(D-110) · 차기 고시 2027-12-31(D-364) · 소득인정액 0원 → 349,700원. ②는 이미 65세인데 신청하지 않아 지남 경고가 표시되고, ⑦은 수급 중 변동 신고 마감 D-18(2027-01-19), ⑧은 2027-02-20 만 65세와 함께 자동신청 간주(별도 신청 불요)로 표시됩니다.</p>
+
+  <h2>소득인정액 — 무엇을 보여 주나</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>항목</th><th>산정</th></tr></thead>
+      <tbody>
+        <tr><td><strong>소득평가액</strong></td><td>0.7 × (상시근로소득 − 월 116만 원) + 사업소득 + 재산소득(이자 월 4만 원 공제) + 공적이전소득 + 무료임차소득</td></tr>
+        <tr><td><strong>재산의 월 소득환산액</strong></td><td>max(0, max(0, 일반재산 − 기본재산액) + max(0, 금융재산 − 2,000만 원) − 부채) × 4% ÷ 12 + P(고급자동차 4,000만 원 이상·회원권 월 100%)</td></tr>
+        <tr><td><strong>기본재산액</strong></td><td>대도시 1억 3,500만 원 · 중소도시 8,500만 원 · 농어촌 7,250만 원</td></tr>
+        <tr><td><strong>무료임차소득</strong></td><td>자녀 소유 주택 시가표준액 6억 원 이상 × 지분율 × 0.78% ÷ 12 (6억 39만 원·10억 65만 원)</td></tr>
+        <tr><td><strong>국민연금 연계감액</strong></td><td>급여액등 150% 이하 → 기준연금액 · 150~200% → MAX(A급여액 산식, 250% − 급여액등) · 200% 초과 → A급여액 산식 (10원 미만 절사)</td></tr>
+        <tr><td><strong>부부감액·소득역전방지 감액</strong></td><td>부부2인 각 20% → 소득역전방지 감액(단독·부부1인 최저 기준연금액 10%, 부부2인 20% 비례 배분·1인 최저 10%)</td></tr>
+        <tr><td><strong>예시(프리셋)</strong></td><td>② 근로 200만+국민연금 30만 → 소득인정액 888,000원 · 349,700원 / ④ 국민연금 60만(A 30만) → 600,000원 · 324,550원 / ⑤ 국민연금 80만(A 54만) → 800,000원 · 174,850원 / ⑥ 대도시 주택 3억+금융 5,000만 → 650,000원 · 349,700원 / ③ 부부2인 → 각 279,760원·합계 559,520원</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>신청·서류·변동신고 체크리스트 20항목</h2>
+  <h3>① 신청 전 준비 — 자격·서류</h3>
+  <ol>
+    <li>만 65세 이상이고, 19세 이후 국내 5년 이상 거주 요건(2027.4.21. 시행)을 충족하는지 확인했다</li>
+    <li>공무원·사립학교교직원·군인·별정우체국연금 수급권자 또는 그 배우자가 아님을 확인했다 (해당하면 원칙 제외)</li>
+    <li>신청서(사회보장급여 신청서)·신분증·본인 명의 통장사본, 부부가구면 배우자 동의서까지 준비했다</li>
+    <li>소득·재산 자료(근로소득 원천징수영수증, 연금수급내역, 예금·보험·증권 잔액, 등기부등본·공시가격)를 정리했다</li>
+    <li>국외 소득·재산이 있으면 신고 대상 금액인지 확인했다 (2027.4.21. 시행 — 신청 시 국외 소득·재산 신고 의무)</li>
+  </ol>
+  <h3>② 신청 방법 — 어디서, 언제</h3>
+  <ol>
+    <li>만 65세 생일이 속한 달의 1개월 전 초일부터 신청할 수 있음을 달력에 표시했다</li>
+    <li>생일이 속한 달 안에 신청하면 그 달부터 지급되고, 늦어지면 신청한 달부터 지급됨(소급 없음)을 확인했다</li>
+    <li>주소지 읍·면·동 행정복지센터, 국민연금공단 지사(1355), 복지로(온라인) 중 신청 경로를 정했다</li>
+    <li>장애인연금 수급권자라면 2027.1.21. 시행 이후 65세 도달 시 자동신청 간주 대상인지 확인했다 (시행 전 65세 도달자는 직접 신청)</li>
+    <li>대리 신청 시 위임장·대리인 신분증이 필요함을 확인했다 (배우자·동거친족 등)</li>
+  </ol>
+  <h3>③ 수급 중 — 소득·재산 변동 신고</h3>
+  <ol>
+    <li>취업·퇴직·사업 개폐업·금융자산 변동·공적연금 수급권 변동·재산 취득·처분이 있으면 30일 이내 신고해야 함을 알고 있다</li>
+    <li>신고 기관(주소지 읍·면·동 또는 국민연금공단 지사)과 제출서류(사회보장급여 신청(변경)서·소득·재산 신고서·증빙)를 확인했다</li>
+    <li>결혼·이혼·배우자 사망·주소 변경·지급계좌 변경도 신고 대상임을 확인했다</li>
+    <li>국민연금·직역연금 수급권이나 급여액이 바뀌면 확인조사 결과에 따라 기초연금액이 달라질 수 있음을 확인했다</li>
+    <li>해외 장기체류·교정시설 입소 등 지급정지 사유와, 사유가 끝났을 때의 신고 의무를 확인했다</li>
+  </ol>
+  <h3>④ 매년 확인 — 고시·확인조사·재산정</h3>
+  <ol>
+    <li>매년 12월 31일까지 고시되는 다음 해 선정기준액·기준연금액을 기초연금 누리집·보건복지부에서 확인한다</li>
+    <li>매년 확인조사(정기조사)로 소득·재산·인적사항이 갱신되면 기초연금액이 변동될 수 있음을 안다</li>
+    <li>국민연금 급여액등·A급여액이 바뀌면 연계감액(150%·200% 기준)이 달라짐을 확인했다</li>
+    <li>부부 중 한 명이 수급권을 잃거나 가구유형·소득인정액이 바뀌면 부부감액(20%)·소득역전방지 감액이 달라짐을 확인했다</li>
+    <li>2027년 4월~ 차등지급 개정안(하위 30% 38만 원 등)이 국회 계류 중임을 알고, 시행되면 고시·공지를 다시 확인한다</li>
+  </ol>
+
+  <div class="ad-slot">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6977259248859342" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+
+  <h2>1차 출처 27건 (2027-01-01 확인 · 전부 HTTP 200)</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>#</th><th>구분</th><th>자료</th><th>핵심 내용</th><th>원문</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td>고시</td><td><strong>보건복지부고시 제2026-156호 「기초연금 지급대상자 선정기준액, 기준연금액 및 소득인정액 산정 세부기준에 관한 고시」(시행 2026-07-30)</strong></td><td class="small">2026년 선정기준액 단독 2,470,000원·부부 3,952,000원, 기준연금액 349,700원, 근로소득 기본공제 월 116만·추가 30%, 이자소득 월 4만, 보상금·수당 월 43만, 기본재산액 대도시 1억 3,500만·중소도시 8,500만·농어촌 7,250만, 금융재산 2,000만, 무료임차 기준 6억, 고급자동차 차량가액 4,000만 이상·제외 차량 6종</td><td class="small"><a href="https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000283276" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">2</td><td>법률</td><td><strong>기초연금법 (국가법령정보센터)</strong></td><td class="small">제3조 수급권자·선정기준액, 제5조 기초연금액 산정(기준연금액·부가연금액 1/2·A급여액 2/3), 제6조 국민연금 급여액등 150% 특례, 제7조 한도, 제8조 부부감액 20%·소득역전방지 감액, 제24조 10원 미만 절사</td><td class="small"><a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B8%B0%EC%B4%88%EC%97%B0%EA%B8%88%EB%B2%95" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">3</td><td>시행령</td><td><strong>기초연금법 시행령 (대통령령 제36371호, 시행 2026-07-30)</strong></td><td class="small">제2조 소득의 범위·무료임차소득, 제3조 재산의 범위(일반재산·금융재산·증여재산), 제4조 선정기준액(부부 160%·전년도 12월 31일까지 고시), 제6조 물가변동에 따른 기준연금액 조정, 제13조의2 수급희망 이력관리</td><td class="small"><a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B8%B0%EC%B4%88%EC%97%B0%EA%B8%88%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">4</td><td>시행령</td><td><strong>기초연금법 시행령 제10조·제11조 (연계감액·감액 지급수준)</strong></td><td class="small">제10조 국민연금 급여액등에 따른 기초연금액: 기준연금액 250% − 국민연금 급여액등 vs 법 제5조 산정액 중 큰 금액. 제11조 감액 지급수준: 단독·부부1인 최저 기준연금액 10%, 부부2인 20%·비례 배분·1인 최저 10%</td><td class="small"><a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lspttninfSeq=109440" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">5</td><td>시행규칙</td><td><strong>기초연금법 시행규칙 (보건복지부령 제1180호, 시행 2026-07-30)</strong></td><td class="small">제2조 소득평가액 산정방식·무료임차소득(시가표준액 × 0.78% ÷ 12), 제3조 재산가액의 산정, 제4조 재산의 소득환산액 산정방식(소득환산율 연 4%, 기본재산액·금융재산 공제, 회원권·고급자동차 P)</td><td class="small"><a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B8%B0%EC%B4%88%EC%97%B0%EA%B8%88%EB%B2%95%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">6</td><td>시행규칙</td><td><strong>기초연금법 시행규칙 제2조 소득평가액 산정방식 (조문정보)</strong></td><td class="small">제2조① 근로소득 공제·제외 소득 14종, ② 무료임차소득 = 시가표준액 × 10000분의 78 ÷ 12</td><td class="small"><a href="https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1029098327" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">7</td><td>자료</td><td><strong>2026년 기초연금 사업안내 (보건복지부 기초연금과, 2026년 1월 발행 PDF)</strong></td><td class="small">소득인정액 산정방식, 근로소득 공제(116만+30%), 기본재산액(1.35억·8,500만·7,250만), 무료임차소득 산정·예시(6억 39만·10억 65만), 기준연금액표(10% 34,970·50% 174,850·100% 349,700·150% 524,550·200% 699,400·250% 874,250), 국민연금 A급여액·국민연금 급여액등 산식·계산 예시, 부부감액·소득역전방지 감액 예시, 변동신고 30일·확인조사</td><td class="small"><a href="https://www.bokjiro.go.kr/ssis-tbu/CmmFileUtil/getDownload.do?atcflId=20260406UUWBM1452200184060788&amp;atcflSn=1" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">8</td><td>보도</td><td><strong>보건복지부 보도자료(2026-01-01) 「2026년 노인 단독가구, 소득인정액 월 247만 원 이하면 기초연금 받는다」</strong></td><td class="small">2026년 선정기준액 단독 247만 원·부부 395.2만 원(2025년 228만·364.8만 대비 +8.3%), 기준중위소득 96.3% 수준, 제도개선 논의</td><td class="small"><a href="https://www.mohw.go.kr/board.es?mid=a10503000000&amp;bid=0027&amp;act=view&amp;list_no=1488478" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">9</td><td>안내</td><td><strong>정부24 기초연금 (SSE000000170)</strong></td><td class="small">2026년 단독가구 최고 349,700원·부부가구 최고 559,520원, 선정기준액 247만·395.2만, 기본재산 대도시 1.35억·중소도시 8,500만·농어촌 7,250만, 직역연금 제외·예외, 신청: 생일 속한 달 1개월 전부터·읍면동·국민연금공단·복지로</td><td class="small"><a href="https://www.gov.kr/portal/service/serviceInfo/SSE000000170" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">10</td><td>안내</td><td><strong>기초연금 누리집 (보건복지부)</strong></td><td class="small">제도 안내·소득인정액 모의계산·공지사항(고시·개정 안내) — 2027년 선정기준액 고시 게시 여부 확인</td><td class="small"><a href="https://basicpension.mohw.go.kr/" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">11</td><td>안내</td><td><strong>국민연금공단 (1355)</strong></td><td class="small">기초연금 신청·상담(읍·면·동과 함께 접수), 국민연금 A급여액·국민연금 급여액등 확인(행복이음)</td><td class="small"><a href="https://www.nps.or.kr/" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">12</td><td>보도</td><td><strong>연합뉴스(2026-09-01) 「[2027예산] 기초연금 70% 틀 유지…소득 하위 30% 月3만원 더 준다」</strong></td><td class="small">2027년 예산안: 기초연금 25조 7,000억 원, 하위 30% 38만 원·30~45% 35만 9,000원·45~70% 35만 원, 부부감액 20%→10%(하위 45% 이하), 직역연금 하위 45% 이하 확대</td><td class="small"><a href="https://www.yna.co.kr/view/AKR20260831167000530" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">13</td><td>보도</td><td><strong>이투데이(2026-12-21) 「법사위, &#x27;소득 구간별 차등 지급&#x27; 기초연금법 개정안 의결」</strong></td><td class="small">기초연금법 일부개정안 법제사법위원회 통과 — 2027년 4월부터 하위 30% 38만 원·30~45% 35만 9,000원·45~70% 34만 9,700원 동결, 하위 45% 이하 부부감액 10%</td><td class="small"><a href="https://www.etoday.co.kr/news/view/2663624" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">14</td><td>보도</td><td><strong>이데일리(2026-12-29) 「올려준 기초연금 석 달 만에 다시 깎나…복지부 &#x27;고심&#x27;」</strong></td><td class="small">개정안 12-29 본회의 미상정, 현행법대로면 2027년 1월부터 물가 반영(2.6% 가정 358,790원·2.7% 가정 359,140원), 4월 개정법 시행 시 45~70% 349,700원으로 조정 가능, 1~3월 물가분 소급 논의</td><td class="small"><a href="https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=04323046645683440" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">15</td><td>보도</td><td><strong>머니투데이(2026-12-31) 「내년부터 노인 하위 30%, 기초연금 월 3만원 더 받는다」</strong></td><td class="small">보건복지부 &#x27;2027년부터 달라지는 정책&#x27;: 하위 0~30% 38만 원·30~45% 35만 9,000원·45~70% 35만 원 차등 지급, 하위 45% 이하 부부감액 20%→10%, 하위 0~30% 부부 월 최대 12만 4,000원 증가</td><td class="small"><a href="https://www.mt.co.kr/policy/2026/12/31/2026123019494577351" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">16</td><td>보도</td><td><strong>파이낸셜뉴스(2026-12-31) 「내년부터 저소득층 기초연금 월 38만원…군 복무기간 전체 국민연금 인정」</strong></td><td class="small">2027-04-01부터 소득 하위 30% 38만 원·30~45% 35만 9,000원·45~70% 35만 원, 하위 45% 부부 감액률 10%, 7월부터 직역연금 수급자·배우자 하위 45% 확대</td><td class="small"><a href="https://www.fnnews.com/news/202612311003096077" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">17</td><td>보도</td><td><strong>120라이프뉴스(2026-12-30) 「기초연금, 1월엔 35만 8,790원으로 오르는데…4월 차등지급법 국회서 멈춰」</strong></td><td class="small">2027년 예산 기초연금 25조 7,539억 원(정부안 +1,010억 원, 12-02 의결), 1~3월 물가분 소급 월 9,090원·3개월 27,270원(2.6% 가정), 12-29 본회의 미상정, 임시국회 회기 2027-01-08, 고시 일정(12-31 선정기준액·1월 기준연금액)</td><td class="small"><a href="https://120lifenews.co.kr/article/1655/" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">18</td><td>보도</td><td><strong>알파고뉴스(2026-12-17) 「기초연금 2만7,270원 소급 확정…4월 38만 원은 국회 심사 중」</strong></td><td class="small">2027년 1~3월 34만 9,700원 동결, 소득 하위 45% 이하 1~3월 물가분 소급 예산 1,010억 원, 4월 차등 지급은 법안 심사 중</td><td class="small"><a href="https://www.alphagonews.com/2026/12/pension-changes-2027.html" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">19</td><td>확인</td><td><strong>보건복지부 보도자료 목록 (2026-12-31 최신 게시 기준)</strong></td><td class="small">2027-01-01 05:00 기준 2027년 기초연금 선정기준액·기준연금액 고시 보도자료가 게시되지 않았음을 확인</td><td class="small"><a href="https://www.mohw.go.kr/board.es?mid=a10503000000&amp;bid=0027" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">20</td><td>법률</td><td><strong>기초연금법 [시행 2027. 4. 21.] [법률 제22097호, 2026. 10. 20., 일부개정]</strong></td><td class="small">제3조④ 19세 이후 국내 5년 이상 거주 요건(2027-04-21 시행, 역사적 이주 배경 등 예외) · 제10조③ 신청 시 국외 소득·재산 신고 · 제10조④ 장애인연금 수급권자 65세 도달일 자동신청 간주(2027-01-21 시행) · 부칙 제2조 적용례</td><td class="small"><a href="https://www.law.go.kr/LSW/lsInfoR.do?efYd=20270421&lsiSeq=291349" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">21</td><td>법률</td><td><strong>기초연금법 [시행 2027. 1. 21.] [법률 제22097호] — 제10조④·제11조⑥ 자동신청 간주</strong></td><td class="small">2027-01-21 시행 조문(제10조·제11조): 장애인연금 수급권자가 65세에 도달하는 날에 기초연금 지급을 신청한 것으로 보고, 장애인연금 신청 자료를 기초연금 확인에 활용</td><td class="small"><a href="https://www.law.go.kr/LSW/lsInfoR.do?efYd=20270121&lsiSeq=291349" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">22</td><td>법률</td><td><strong>기초연금법 일부개정(법률 제22097호) 개정이유·주요내용 (법제처)</strong></td><td class="small">19세 이후 국내 5년 이상 거주하지 않은 사람 원칙 제외, 신청 시 국외 소득·재산 신고, 장애인연금 수급권자는 65세 도달일에 신청한 것으로 봄 — 공포 후 3개월(2027-01-21)·6개월(2027-04-21) 단계 시행</td><td class="small"><a href="https://www.law.go.kr/LSW/lsRvsDocInfoR.do?lsiSeq=291349" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">23</td><td>안내</td><td><strong>기초연금 연금지급 (보건복지부 기초연금 누리집)</strong></td><td class="small">신청한 날이 속하는 달부터 지급 · 만 65세 생일이 속한 달의 한 달 전에 신청하면 생일 속한 달부터 지급 · 매월 25일(토·공휴일이면 전날) · 수급권 상실일 속하는 달까지</td><td class="small"><a href="https://basicpension.mohw.go.kr/menu.es?mid=a10202020000" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">24</td><td>시행령</td><td><strong>기초연금법 시행령 제20조(소득·재산의 변동신고)</strong></td><td class="small">근로상태 변경(취업·퇴직·휴직·실직·복직), 사업상태 변경, 예금·증권·채권·연금상품 변동, 공적이전소득 수급권 취득·소멸, 재산 취득·처분 — 변동사유 발생 후 30일 이내 신고</td><td class="small"><a href="https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lspttninfSeq=109469" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">25</td><td>시행규칙</td><td><strong>기초연금법 시행규칙 제8조(기초연금의 지급결정 절차 및 통지)</strong></td><td class="small">신청·신고 접수일부터 30일 이내 결정·통지(조사에 시일이 걸리면 60일 이내) · 지급결정통지서·지급변경(상실)통지서</td><td class="small"><a href="https://law.go.kr/lsLinkCommonInfo.do?lspttninfSeq=109462" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">26</td><td>법률</td><td><strong>기초연금법 제18조(신고) 조문정보</strong></td><td class="small">지급정지 사유 소멸, 수급권 상실 사유, 대통령령이 정하는 소득·재산 변동, 결혼·이혼·배우자 사망 등이 있으면 30일 이내 신고</td><td class="small"><a href="https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1031319745" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">27</td><td>안내</td><td><strong>복지로 — 온라인 신청·모의계산 (보건복지부)</strong></td><td class="small">기초연금 온라인 신청·모의계산 및 지급 내역 확인 창구</td><td class="small"><a href="https://www.bokjiro.go.kr" target="_blank" rel="noopener">원문</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>꼭 알아둘 점 10</h2>
+  <ol>
+    <li>기초연금은 만 65세 생일이 속한 달의 1개월 전 초일부터 신청할 수 있습니다. 생일이 속한 달 안에 신청하면 그 달부터 지급하고, 그 뒤에 신청하면 신청한 날이 속한 달부터 지급하며 지난 달은 소급되지 않습니다.</li>
+    <li>기초연금은 매월 25일 지급하며 25일이 토요일·공휴일이면 그 전날에 지급합니다. 2026년 기준연금액은 월 349,700원, 선정기준액은 단독 월 247만 원·부부 월 395.2만 원(160%)입니다.</li>
+    <li>2027년 선정기준액·기준연금액은 2027-01-01 기준 고시가 확인되지 않았습니다(법정 기한 2026-12-31). 이 확장의 2027년 계산은 2026년 확정값을 적용한 모의값이며, 매년 12월 31일까지 고시되는 새 금액을 기초연금 누리집에서 확인하세요.</li>
+    <li>2027년 1월 21일부터 장애인연금 수급권자가 65세에 도달하면 그 날 기초연금 지급을 신청한 것으로 봅니다(시행 이후 65세 도달자부터). 2027년 4월 21일부터는 19세 이후 국내 5년 이상 거주 요건과 신청 시 국외 소득·재산 신고 의무가 적용됩니다.</li>
+    <li>2027년 예산은 1~3월 349,700원 유지와 소득 하위 45% 이하 물가분 월 9,090원(2.6% 가정) 소급을 담았고, 4월부터의 차등지급 개정안(하위 30% 38만 원·30~45% 약 358,790원·45~70% 349,700원·부부감액 10%)은 2026-12-29 본회의 미상정으로 국회 계류 중입니다 — 확정된 금액이 아닙니다.</li>
+    <li>소득인정액 = 소득평가액 + 재산의 월 소득환산액. 근로소득은 월 116만 원을 뺀 뒤 70%만 반영하고, 이자는 월 4만 원을 공제합니다. 일반재산은 대도시 1.35억·중소도시 8,500만·농어촌 7,250만 원을 빼고, 금융재산은 2,000만 원을 뺀 뒤 부채를 차감해 연 4%를 월로 나눕니다. 고급자동차(4,000만 원 이상)와 회원권은 월 100%를 더합니다.</li>
+    <li>국민연금을 받으면 급여액등이 기준연금액의 150% 이하일 때 기준연금액을 받고, 150~200%는 A급여액 산식과 (250%−급여액등) 중 큰 금액, 200% 초과는 A급여액 산식으로 줄어듭니다. 부부가 모두 수급하면 각 20% 감액(2026년 각 279,760원·합계 559,520원)하고, 소득이 선정기준액에 가까우면 소득역전방지 감액으로 최저 기준연금액의 10%(부부2인 20%)까지 줄 수 있습니다.</li>
+    <li>수급 중 취업·퇴직·사업 개폐업·금융자산 변동·공적연금 수급권 변동·재산 취득·처분·결혼·이혼·배우자 사망·지급계좌 변경이 있으면 발생일부터 30일 이내에 주소지 읍·면·동 또는 국민연금공단 지사에 신고해야 합니다. 매년 확인조사로 소득·재산이 갱신되면 기초연금액이 바뀔 수 있습니다.</li>
+    <li>공무원연금·사립학교교직원연금·군인연금·별정우체국연금 수급권자와 그 배우자는 원칙적으로 기초연금을 받지 못합니다. 2027년 7월 시행을 목표로 한 개정안(소득 하위 45% 이하 직역연금 수급자·배우자 허용)은 국회 계류 중입니다.</li>
+    <li>참고용 모의 계산·일정 관리 도구이며 법률·복지·세무 자문이 아닙니다. 실제 수급자격·지급액·지급일은 주소지 읍·면·동 행정복지센터 또는 국민연금공단(1355) 심사로 확정됩니다. 주민등록번호·계좌번호는 요청하거나 저장하지 않으며 모든 입력은 이 브라우저(chrome.storage.local)에만 남습니다.</li>
+  </ol>
+
+  <h2 id="install">설치 방법</h2>
+  <ol class="steps">
+    <li>Gumroad에서 구매한 ZIP을 내려받아 압축을 풉니다. <code>basic-pension-dday-tracker/</code> 폴더가 나옵니다.</li>
+    <li>크롬(엣지·브레이브·웨일 포함) 주소창에 <code>chrome://extensions</code> 입력 → 오른쪽 위 <strong>개발자 모드</strong> 켜기.</li>
+    <li><strong>압축해제된 확장 프로그램을 로드</strong> → <code>manifest.json</code>이 있는 <code>basic-pension-dday-tracker</code> 폴더 선택.</li>
+    <li>툴바 퍼즐 아이콘에서 압정을 눌러 고정한 뒤 클릭 → <strong>[내 정보 입력·수정]</strong>에서 생년월일·가구유형(부부면 배우자 생년월일)을 넣거나, <strong>[예시 데이터]</strong>로 가상의 샘플(1962-05-15생 단독)을 불러와 바로 확인합니다.</li>
+  </ol>
+  <h2>툴바 배지 · CSV/JSON · 개인정보</h2>
+  <p>
+    할 일(신청 개시일, 생일 속한 달 말일 마감, 소득·재산 변동 신고 마감) 가운데 설정 기간(30·90·180일) 안에서 가장 가까운 일정을 D-일수로 표시합니다(100일 이상은 개월 수, 지급일·생일·법령 시행일·고시일 제외).
+    ⑤탭에서 CSV 26열(UTF-8 BOM, 1행) 내보내기와 JSON 백업·복원, 메모(최대 500자), 2단계 전체 지우기를 쓸 수 있습니다.
+    요청 권한은 <code>storage</code> 하나뿐이고 host 권한·tabs·콘텐츠 스크립트·쿠키·북마크·파일 접근이 없습니다. 외부 네트워크 요청 0건 — 계정·서버·광고·분석·원격 설정이 없습니다.
+    생년월일·배우자 생년월일·소득·재산·A급여액·체크 기록·메모만 이 브라우저의 <code>chrome.storage.local</code>(키 <code>basic-pension-dday-tracker-v1</code>)에 저장되며, 주민등록번호·계좌번호·증빙서류 원본은 요청하거나 저장하지 않습니다.
+  </p>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="faq">
+    <details><summary>이 확장은 무엇을 해 주나요?</summary><p>생년월일과 가구유형만 넣어 두면 ① 만 65세 생일이 속한 달의 1개월 전 초일(신청 개시일)과 생일 속한 달 말일(그 달 안에 신청해 생일 속한 달부터 지급받기 위한 마감) ② 만 65세 도달일 ③ 첫 지급일·매월 25일 지급일 ④ 2027.1.21 장애인연금 수급권자 자동신청 간주 시행일 ⑤ 2027.4.21 국내 5년 거주 요건·국외 소득·재산 신고 시행일 ⑥ 매년 12월 31일 고시 확인일 ⑦ 소득·재산 변동 신고 30일 마감을 D-day로 계산합니다. 부부가구는 배우자 생년월일을 넣으면 배우자 일정도 함께 세고, ②탭에서는 웹도구 52호와 같은 엔진으로 소득인정액과 예상 월 급여액을 계산하며, 체크리스트 20항목·1차 출처 27건·CSV 26열·JSON 백업·한국어·영어를 담았습니다.</p></details>
+    <details><summary>기초연금 신청은 언제 하나요? 늦게 신청하면 어떻게 되나요?</summary><p>만 65세 생일이 속한 달의 1개월 전 초일부터 신청할 수 있습니다(기초연금법 제10조①). 생일이 속한 달 안에 신청하면 그 달부터 지급하고, 생일이 속한 달이 지난 뒤에 신청하면 신청한 날이 속한 달부터 지급합니다(제14조①). 지난 달은 소급되지 않습니다. 확장은 신청 개시일과 생일 속한 달 말일을 각각 D-day로 세고, 생일이 속한 달까지 신청하지 않으면 경고를 띄웁니다.</p></details>
+    <details><summary>매월 지급일은 언제인가요?</summary><p>기초연금은 매월 25일 지급하며, 25일이 토요일·공휴일이면 그 전날에 지급합니다. 확장은 첫 지급일(생일 속한 달 25일)과 이후 매월 지급일을 계산하며, 25일이 토요일·일요일이면 그 전 평일(금요일)로 보정합니다. 공휴일 보정은 지급 기관의 공고를 확인하세요.</p></details>
+    <details><summary>2027년 1월 21일부터 무엇이 바뀌나요?</summary><p>법률 제22097호(2026-10-20 공포)에 따라 2027-01-21부터 장애인연금 수급권자가 만 65세에 도달하는 날에 기초연금 지급을 신청한 것으로 봅니다(기초연금법 제10조④). 부칙 제2조②에 따라 시행 이후 65세가 되는 사람부터 적용하므로, 2027-01-21 이전에 이미 65세에 도달한 장애인연금 수급권자는 직접 신청해야 합니다. 확장은 장애인연금 수급권자로 표시하고 65세 도달일이 2027-01-21 이후면 자동신청 간주로, 그 전이면 직접 신청 안내를 띄웁니다.</p></details>
+    <details><summary>2027년 4월 21일부터 무엇이 바뀌나요?</summary><p>같은 법률 제22097호로 2027-04-21부터 19세 이후 국내에 5년 이상 거주하지 않은 사람은 기초연금 지급 대상에서 원칙적으로 제외됩니다(역사적 이주 배경 등 대통령령으로 정하는 예외 있음, 제3조④). 또 신청할 때 국외에 일정 금액 이상의 소득·재산이 있으면 신고해야 합니다(제10조③). 이 법 시행 이후 신청하는 사람부터 적용됩니다.</p></details>
+    <details><summary>2027년 기초연금 금액은 얼마인가요?</summary><p>2027-01-01 기준 2027년 선정기준액·기준연금액 고시가 확인되지 않았습니다(법정 기한 2026-12-31). 그래서 확장의 2027년 계산은 2026년 확정값(보건복지부고시 제2026-156호: 선정기준액 단독 2,470,000원·부부 3,952,000원, 기준연금액 349,700원)을 적용한 모의값이며 &#x27;미확정&#x27;으로 표시합니다. 2027년 예산은 1~3월 349,700원 유지와 소득 하위 45% 이하 물가분 월 9,090원(2.6% 가정) 소급을 담았고, 4월부터의 차등지급 개정안(하위 30% 38만 원·30~45% 약 358,790원·45~70% 349,700원·하위 45% 부부감액 10%)은 2026-12-29 본회의 미상정으로 국회 계류 중입니다. 추측값을 확정으로 쓰지 않습니다.</p></details>
+    <details><summary>소득인정액은 어떻게 계산하나요?</summary><p>소득인정액 = 소득평가액 + 재산의 월 소득환산액입니다. 소득평가액은 0.7 × (상시근로소득 − 월 116만 원) + 사업소득 + 재산소득(이자 월 4만 원 공제) + 공적이전소득 + 무료임차소득입니다. 재산의 월 소득환산액은 max(0, (일반재산 − 기본재산액) + (금융재산 − 2,000만 원) − 부채) × 4% ÷ 12 + P(고급자동차·회원권 월 100%)이고, 기본재산액은 대도시 1억 3,500만·중소도시 8,500만·농어촌 7,250만 원입니다. 무료임차소득은 자녀 소유 주택 시가표준액이 6억 원 이상일 때 시가표준액 × 지분율 × 0.78% ÷ 12입니다.</p></details>
+    <details><summary>국민연금을 받으면 기초연금이 얼마나 줄어드나요?</summary><p>국민연금 급여액등이 기준연금액의 150% 이하이면 기준연금액을 그대로 받습니다. 150%를 넘고 200% 이하이면 A급여액 산식(기준연금액 − 2/3 × A급여액 + 부가연금액)과 (250% × 기준연금액 − 국민연금 급여액등) 중 큰 금액을, 200%를 넘으면 A급여액 산식을 적용합니다(기초연금법 시행령 제10조). ②탭에서 국민연금 월 수령액과 A급여액을 넣으면 연계감액을 계산하고, A급여액을 모르면 국민연금 급여액등 산식의 최소 보장 참고값으로 계산하며 경고를 띄웁니다.</p></details>
+    <details><summary>부부가 함께 받으면 얼마인가요?</summary><p>부부가 모두 기초연금 수급권자이면 각각 20% 감액되어 2026년 기준 각 279,760원, 합계 559,520원입니다(기초연금법 제8조①). 소득인정액이 선정기준액에 가까우면 소득역전방지 감액으로 더 줄 수 있으며, 최저 기준연금액의 10%(부부2인은 20%, 1인 최저 10%)까지 보장됩니다. 부부가구 선정기준액은 단독가구의 160%인 3,952,000원입니다.</p></details>
+    <details><summary>소득·재산이 바뀌면 어떻게 해야 하나요?</summary><p>수급 중 취업·퇴직·사업 개폐업·금융자산 변동·공적연금 수급권 변동·재산 취득·처분·결혼·이혼·배우자 사망·지급계좌 변경이 있으면 변동사유가 발생한 날부터 30일 이내에 주소지 읍·면·동 행정복지센터 또는 국민연금공단 지사에 신고해야 합니다(기초연금법 제18조·시행령 제20조). 확장에 변동 발생일을 넣으면 30일 마감을 D-day로 세고, 매년 확인조사로 소득·재산이 갱신되면 기초연금액이 바뀔 수 있습니다.</p></details>
+    <details><summary>누가 받을 수 없나요?</summary><p>만 65세 미만이거나 소득인정액이 선정기준액을 넘으면 받을 수 없습니다. 공무원연금·사립학교교직원연금·군인연금·별정우체국연금 수급권자와 그 배우자도 원칙적으로 제외됩니다(2027년 7월 시행을 목표로 한 소득 하위 45% 이하 허용 개정안은 국회 계류 중). 2027-04-21 시행 이후 신청자부터는 19세 이후 국내 5년 이상 거주 요건이 적용됩니다.</p></details>
+    <details><summary>2027년 4월~ 차등지급 개정안은 확정인가요?</summary><p>아닙니다. 기초연금법 일부개정안(의안 2224166)은 2026-12-07 복지위원회·12-21 법제사법위원회를 통과했지만 2026-12-29 본회의에 상정되지 않아 국회 계류 중입니다. 확장의 2027년 4월~ 시나리오(하위 30% 380,000원·30~45% 약 358,790원·45~70% 349,700원, 하위 45% 이하 부부감액 10%)는 모두 &#x27;국회 계류·미확정&#x27;으로 표시한 가정이며 확정된 금액이 아닙니다.</p></details>
+    <details><summary>툴바 배지는 무엇을 보여 주나요?</summary><p>할 일(신청 개시일, 생일 속한 달 말일 마감, 소득·재산 변동 신고 마감) 가운데 설정한 기간(30·90·180일) 안에서 가장 가까운 일정을 D-일수로 보여 줍니다. 30일 이내 오렌지(#e98a3c), 7일 이내 앰버(#f0be46), 당일 코랄(#e4572e), 기간 이내 블루(#2f6fdf)이고 100일 이상은 개월 수(예: 4M)로 줄입니다. 지급일·생일·법령 시행일·고시일은 배지에서 제외하고, 기간 안에 할 일이 없으면 비워 둡니다.</p></details>
+    <details><summary>내 정보는 어디에 저장되나요? CSV·JSON은 어떻게 쓰나요?</summary><p>요청 권한은 storage 하나뿐이고 host 권한·tabs·콘텐츠 스크립트·쿠키·북마크·파일 접근이 없습니다. 외부 네트워크 요청은 0건 — 계정·서버·광고·분석·원격 설정이 없습니다. 생년월일·배우자 생년월일·소득·재산·A급여액·체크 기록·메모는 이 브라우저의 chrome.storage.local(키 basic-pension-dday-tracker-v1)에만 저장됩니다. ⑤탭에서 CSV 26열(UTF-8 BOM)로 내보내거나 JSON으로 백업·복원할 수 있고, 두 파일 모두 브라우저에서 만들어 내려받는 파일이라 어디에도 업로드되지 않습니다. &#x27;전체 지우기&#x27;는 두 번 눌러야 지워집니다.</p></details>
+    <details><summary>계산 결과와 실제 지급액이 다른 이유는 무엇인가요?</summary><p>이 확장은 2027-01-01까지 공개된 법령·고시·사업안내를 바탕으로 한 참고용 모의 계산입니다. 2027년 선정기준액·기준연금액은 아직 고시되지 않아 2026년 확정값을 사용했고, A급여액·국민연금 급여액등·확인조사 결과·지급 기관의 공휴일 운영은 일부만 반영했습니다. 실제 수급자격·지급액·지급일은 주소지 읍·면·동 행정복지센터 또는 국민연금공단(1355) 심사로 확정됩니다. 이 확장은 보건복지부·국민연금공단·어느 정부기관의 공식 서비스도 아니며 법률·복지·세무 자문이 아닙니다.</p></details>
+  </div>
+
+  <h2>함께 보면 좋은 것</h2>
+  <div class="rel">
+    <a href="/basic-pension-calculator/"><strong>2026~2027 기초연금 수급자격·소득인정액·예상 월지급액 계산기 (무료 웹도구)</strong><span>이 확장의 ②탭과 같은 엔진 — 소득인정액 구성 막대 차트·선정기준액 게이지·감액 단계 막대, 2027 시나리오 5종, 프리셋 8종, CSV·인쇄, FAQ 18문항.</span></a>
+    <a href="/national-pension-calculator/"><strong>2026~2027 국민연금 예상 수령액 · 조기/연기연금 손익분기점 계산기</strong><span>국민연금 급여액등·A급여액이 기초연금 연계감액에 미치는 영향을 함께 확인.</span></a>
+    <a href="/housing-pension-calculator/"><strong>2026~2027 주택연금 예상 월지급금·총수령액 비교 계산기</strong><span>집을 담보로 노후 현금흐름을 만들 때 기초연금 수급자격(소득인정액)과 함께 검토.</span></a>
+    <a href="/national-pension-dday-tracker-extension/"><strong>국민연금·기초연금 수급개시·조기·연기 청구 D-day 트래커 확장 ($5)</strong><span>출생연도별 국민연금 수급개시 연령·조기 −30%·연기 +36% 11가지 선택 D-day — 국민연금 청구와 기초연금 신청을 함께.</span></a>
+    <a href="/subsidy-check/"><strong>2026 정부지원금 자가진단</strong><span>기초연금 외에 받을 수 있는 복지·지원금을 함께 확인.</span></a>
+    <a href="/retirement-tax-calculator/"><strong>퇴직소득세 계산기</strong><span>퇴직금·IRP 이전 비교 — 은퇴 후 소득 구성을 볼 때.</span></a>
+    <a href="/"><strong>희철리서치랩 생활·재테크 계산기 허브</strong><span>기초연금·국민연금·주택연금·전세대출·연말정산 등 계산기 52종과 확장프로그램 37종.</span></a>
+  </div>
+  <p class="small" style="color:var(--muted)">위 확장프로그램·계산기 링크는 이 사이트 운영자가 직접 제작·판매하는 자체 상품이며 제휴 링크가 아닙니다.</p>
+
+  <h2>함께 보면 좋은 디지털 상품</h2>
+  <div class="rel">
+    <a href="https://bunkerfree2.gumroad.com/l/2027-retirement-fire-planner-kit" target="_blank" rel="noopener"><strong>2027 은퇴·FIRE·자산 인출 플래너 키트 (Gumroad · $9)</strong><span>연금·배당·생활비 현금흐름을 한 워크북에서 — 기초연금을 받을 나이의 전체 소득 계획에 함께 쓰는 직접 제작 상품.</span></a>
+    <a href="https://bunkerfree2.gumroad.com/l/2027-home-inventory-emergency-binder-kit" target="_blank" rel="noopener"><strong>2027 집안 물건·보증서·계약서 보관함 키트 (Gumroad · $9)</strong><span>소득·재산 증빙과 계약서를 한 곳에 정리 — 기초연금 신청 서류 준비에 함께 쓰는 직접 제작 상품.</span></a>
+  </div>
+
+  <h2>함께 많이 찾는 책</h2>
+  <div class="books">
+    <a class="book-card" href="https://link.coupang.com/a/jwFhJ48H1O" target="_blank" rel="noopener sponsored">
+      <span class="tag">노후·연금</span>
+      <h3>국민연금·기초연금·노후 준비 안내 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>국민연금 수령액, 기초연금, 은퇴 후 현금흐름을 다룬 책을 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+    <a class="book-card" href="https://link.coupang.com/a/jwNBtv7N12" target="_blank" rel="noopener sponsored">
+      <span class="tag">절세·소비</span>
+      <h3>절세·가계부·소비 관리 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>노후 생활비·연금 세금·가계부 관리 도서를 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+  </div>
+  <p class="affiliate-disclosure">
+    이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    위 링크는 특정 상품이 아닌 쿠팡 검색 결과로 연결되며, 가격·재고·배송 조건은 쿠팡에서 확인하세요.
+  </p>
+
+  <section class="tool-grid" style="margin-top:18px">
+    <div class="tool-card">
+      <span class="tagline">v1.0.0 · 2027-01-01</span>
+      <h3>이 버전에서 확인한 것</h3>
+      <p>실제 크로미움에 확장을 로드해 팝업 자동 검사 199개 항목 + ZIP 패키지 46개 항목을 통과했습니다.
+      D-day 엔진은 8개 프리셋·경계일을 독립 파이썬 모델과 대조했고(신청 개시·생일 달 마감, 25일 주말 보정, 자동신청 간주 2027-01-21 경계, 국내 5년 거주, 변동 신고 30일, 윤년 2/29·월말 클램프, 배지 색·기간),
+      소득인정액·급여액은 웹도구 52호와 같은 엔진(BPC 1.2.0)으로 2026년 확정 고시 골든값과 2027 미확정 시나리오를 확인했습니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">오프라인 · MV3</span>
+      <h3>개인정보·권한</h3>
+      <p>Manifest V3, <code>permissions: ["storage"]</code> 하나, host 권한·콘텐츠 스크립트 없음, 외부 네트워크 요청 0건, 100% <code>chrome.storage.local</code> 저장.
+      CSV 26열(UTF-8 BOM)·JSON 백업 파일은 브라우저에서 만들어 내려받을 뿐 어디에도 업로드하지 않습니다. 구매 후 30일 이내 Gumroad 영수증 이메일로 회신하면 환불합니다.</p>
+    </div>
+  </section>
+
+  <div class="ad-slot">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6977259248859342" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="푸터 메뉴">
+      <a href="/">홈</a>
+      <a href="/basic-pension-calculator/">기초연금 수급자격·소득인정액 계산기</a>
+      <a href="/national-pension-calculator/">국민연금 조기·연기 계산기</a>
+      <a href="/housing-pension-calculator/">주택연금 계산기</a>
+      <a href="/basic-pension-dday-tracker-extension/">기초연금 D-day 확장</a>
+      <a href="/about.html">사이트 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </nav>
+    <p>© 2027 희철리서치랩 · 생활·재테크 계산기 허브</p>
+    <p class="disclaimer">
+      이 페이지의 계산 결과는 일반적인 정보 제공을 위한 참고용 모의 계산이며, 복지·법률·세무·금융 자문이 아닙니다.
+      실제 수급자격·지급액·지급일은 주소지 읍·면·동 행정복지센터 또는 국민연금공단(1355) 심사 결과 및 신청 시점의 고시·법령에 따라 달라지므로, 신청 전에 확인하세요.
+    </p>
+    <p class="disclaimer">
+      이 사이트의 글·계산기·화면은 100% 직접 작성·제작한 것이며, 다른 사이트의 코드나 문구를 복제하지 않았습니다.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
