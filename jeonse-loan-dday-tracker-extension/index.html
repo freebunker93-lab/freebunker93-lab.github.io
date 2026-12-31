@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>전세자금대출 만기·갱신 D-day 트래커 — 크롬 확장프로그램 (HF·HUG·SGI 한도·보증료·월 이자 비교 · 계약갱신요구권·묵시갱신 6~2개월 전 · 대출 만기 연장 1개월 전 · 보증 갱신 · 반환보증)</title>
+  <meta name="description" content="전세대출 만기 연장(만기 1개월 전)·계약갱신요구권·묵시갱신(만료 6~2개월 전)·보증 갱신·전세보증금 반환보증 신청기한·보증사고·이행청구·다음 이자 납부일을 D-day로 세고, HF·HUG·SGI 3사 한도·보증비율·보증료·월 이자·기간 총비용과 금리 ±0.5%p 민감도를 비교합니다. 프리셋 8종, 만기·연장 체크리스트 20항목, 1차 출처 30건, 툴바 배지, CSV 24열(UTF-8 BOM), JSON 백업, 한국어·영어. 5탭, 권한 storage 하나, 외부 네트워크 0건. 참고용 계산·기록 보조 도구이며 은행·보증기관 심사가 우선합니다." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/jeonse-loan-dday-tracker-extension/" />
+  <meta property="og:title" content="전세자금대출 만기·갱신 D-day 트래커 — 크롬 확장프로그램 (HF·HUG·SGI 비교)" />
+  <meta property="og:description" content="갱신요구권·묵시갱신(만료 6~2개월 전) · 대출 만기 연장(만기 1개월 전) · 보증 갱신 · 반환보증 · 보증사고 · 이자 납부일 D-day. HF·HUG·SGI 한도·보증료·월 이자 비교와 금리 ±0.5%p 민감도 · 체크리스트 20항목 · 100% 로컬." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freebunker93-lab.github.io/jeonse-loan-dday-tracker-extension/" />
+  <meta property="og:image" content="https://freebunker93-lab.github.io/jeonse-loan-dday-tracker-extension/img/cover-1280x720.png" />
+  <meta property="og:site_name" content="희철리서치랩 생활·재테크 계산기" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/jeonse-loan-dday-tracker-extension/img/icon128.png" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6977259248859342" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "전세자금대출 만기·갱신 D-day 트래커",
+ "alternateName": "Jeonse Loan D-day Tracker",
+ "operatingSystem": "Chrome (Manifest V3) · Edge · Brave · Whale",
+ "applicationCategory": "UtilitiesApplication",
+ "softwareVersion": "1.0.0",
+ "datePublished": "2026-12-31",
+ "inLanguage": [
+  "ko",
+  "en"
+ ],
+ "offers": {
+  "@type": "Offer",
+  "price": "5",
+  "priceCurrency": "USD",
+  "url": "https://bunkerfree2.gumroad.com/l/jeonse-loan-dday-tracker-extension"
+ },
+ "description": "전세대출 만기 연장(만기 1개월 전)·계약갱신요구권·묵시갱신(만료 6~2개월 전)·보증 갱신·전세보증금 반환보증 신청기한·보증사고·이행청구·다음 이자 납부일을 D-day로 세고, HF·HUG·SGI 3사 한도·보증비율·보증료·월 이자·기간 총비용과 금리 ±0.5%p 민감도를 비교합니다. 프리셋 8종, 만기·연장 체크리스트 20항목, 1차 출처 30건, 툴바 배지, CSV 24열(UTF-8 BOM), JSON 백업, 한국어·영어. 5탭, 권한 storage 하나, 외부 네트워크 0건. 참고용 계산·기록 보조 도구이며 은행·보증기관 심사가 우선합니다.",
+ "url": "https://freebunker93-lab.github.io/jeonse-loan-dday-tracker-extension/"
+}
+  </script>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "이 확장은 무엇을 해 주나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "임대차 계약일·대출 실행일·만기일·보증기관(HF·HUG·SGI·기금)·금리·보증금만 넣어 두면 ① 계약갱신요구권 행사 시작·갱신거절·묵시갱신 통지 마감(만료 6개월 전~2개월 전) ② 전세자금대출 만기 연장 신청 시작(만기 1개월 전)·대출 만기일·보증 만기일 ③ 전세보증금 반환보증 신규 신청 마감(계약기간 1/2)·갱신 시작(만료 1개월 전) ④ 보증사고(종료 후 1개월)·이행청구 마감(사고일부터 2개월) ⑤ 다음 이자 납부일을 D-day로 계산합니다. ②탭에서는 HF·HUG·SGI 3사 한도·보증비율·보증금액·보증료율·보증료·월 이자·기간 총비용과 금리 ±0.5%p 민감도를 비교하고, 체크리스트 20항목·1차 출처 30건·CSV 24열·JSON 백업·한국어·영어를 담았습니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "계약갱신요구권은 언제, 어떻게 쓰나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "주택임대차보호법 제6조의3에 따라 임대차기간이 끝나기 6개월 전부터 2개월 전까지 임대인에게 계약갱신을 요구하면 정당한 사유 없이 거절할 수 없습니다. 계약갱신요구권은 1회에 한하여 행사할 수 있고 갱신되는 존속기간은 2년입니다. 차임·보증금은 제7조 범위에서 증감할 수 있으며, 증액청구는 약정 차임·보증금의 20분의 1(5%)을 넘을 수 없고 증액 후 1년 내에는 다시 청구할 수 없습니다. 확장은 만료일에서 6개월·2개월을 거슬러 두 날짜를 만들고, 지금이 행사 기간 안이면 알려 줍니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "묵시적 갱신은 언제 되나요? 해지하면 언제 나갈 수 있나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "임대인이 임대차기간이 끝나기 6개월 전부터 2개월 전까지 갱신거절 또는 조건변경 통지를 하지 않으면 종전과 같은 조건으로 다시 임대차한 것으로 보며 존속기간은 2년입니다. 임차인이 같은 기간에 통지하지 않아도 같습니다(제6조①②). 묵시적 갱신 뒤에는 임차인이 언제든지 해지 통지를 할 수 있고, 임대인이 그 통지를 받은 날부터 3개월이 지나면 효력이 생깁니다(제6조의2)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "전세자금대출 만기 연장은 언제 신청하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "전세자금대출은 만기일시상환이고 전세계약 만기 범위 안에서 최장 2년(최대 20년까지 1년 단위 연장)입니다. 만기는 자동으로 연장되지 않습니다. 만기 1개월 전에 은행에 연장을 신청·상담하고(KB 기준 만기 7영업일 전까지 내점, 만기일 이후 연장 불가), 갱신 계약서(집주인 서명)·주민등록등본·소득 증빙을 준비하세요. 계약 만기 최소 3개월 전에 집주인에게 재계약 의사를 전하는 것이 권장됩니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "HF·HUG·SGI 보증 갱신은 어떻게 다른가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "HF 일반전세자금보증은 취급은행에서 조건변경(기한연장)으로 처리하며 임대차 만기 1개월 전부터 신청합니다(보증금 수도권 7억·그 외 5억 초과 시 기한연장 1회만). HUG 전세금안심대출보증은 보증기간 만료 전에 갱신하고 갱신계약 체결일부터 3개월 이내에 신청해야 합니다. SGI 서울보증은 대출 만기와 함께 보증을 다시 심사합니다. 확장은 보증기관을 고르면 그 기관의 만기·갱신 일정을 함께 보여 줍니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "전세보증금 반환보증은 대출보증과 무엇이 다른가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "대출보증은 은행 대출 상환을, 반환보증은 계약이 끝났을 때 임대인이 보증금을 돌려주지 않을 경우를 보장합니다. HUG 전세보증금반환보증과 HF 전세지킴보증은 별도 상품입니다. 보증기간은 보증서 발급일부터 전세계약 만료일 후 1개월까지이고, 신규는 잔금일·전입일 중 늦은 날부터 계약기간의 1/2이 지나기 전까지, 갱신은 갱신 전 계약 만료 1개월 전부터 신청합니다. HF 전세지킴보증은 임대차 만기 1개월 이전부터 보증기간 만료일 2영업일 전까지 기간연장을 신청합니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "보증금을 못 돌려받으면 보증사고·이행청구는 언제인가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "계약의 해지·종료 후 1개월이 지나도 보증금을 돌려받지 못하면 보증사고가 성립합니다(HUG 전세보증금반환보증약관 제6조). 보증사고일부터 2개월 안에 임차권등기를 마치고 이행청구를 해야 하며(제7조), 보증기관은 접수일부터 1개월 안에 심사·지급합니다(제9조). 확장은 만료일에서 1개월 뒤 보증사고, 그로부터 2개월 뒤 이행청구 마감을 자동으로 표시합니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "HF·HUG·SGI 3사 한도·보증료는 어떻게 계산하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "②탭의 엔진은 허브의 웹도구 51호 「전세자금대출 한도·이자 & 보증료(HF·HUG·SGI) 비교 계산기」와 같은 엔진(jlc-engine.js)을 그대로 사용합니다. HF는 보증과목 4억·보증금 80%·상환능력별 한도(연간인정소득 = 소득×4.0·3.5·무소득 4,500만 − 연간부채 − 기존 보증잔액) 중 최소에 수도권·규제지역 ×8/9, 보증비율 80/90%(1주택 2027년 70/80%), 기준보증료율 0.06~0.20%(우대 최저 0.02%). HUG는 보증금 80%(신혼·청년 90%)·반환보증금액 80%·수도권 4억·그 외 3.2억·이자 40% 중 최소, 반환보증료 24칸 0.097~0.211% + 대출특약 0.031%. SGI는 최대 5억·보증금 80%·시세×80%−선순위채권·1주택 3억/수도권 2억·본인 소득 40%이고 보험료는 은행 부담(고객 0원)에 질권설정 통지비 약 3만 원입니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "2027년 1월 1일부터 무엇이 바뀌나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "금융위원회 2026.8.13. 대책에 따라 2027년 1월 1일부터 ① 1주택자 전세대출 보증비율이 수도권·규제지역 70%·그 외 80%로 내려가고 ② 투기적 비거주 1주택자(수도권·규제지역 아파트 보유·임대 중·본인·배우자 실거주 이력 없음)는 전세대출보증 신규·만기연장이 원칙적으로 금지됩니다. 2026년 12월 31일까지 계약금을 납부하고 대출을 접수한 건은 경과조치가 적용됩니다. 비교 탭에서 '계약 시점(보증비율)'을 2026년 이전/2027년으로 골라 두 비율을 모두 계산할 수 있습니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "전월세전환율 상한과 5% 증액 상한은 얼마인가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "전월세전환율 법정 상한은 한국은행 기준금리 3.25%(2026.11.26.) + 연 2% = 연 5.25%입니다(주택임대차보호법 제7조의2·시행령 제9조). 갱신 시 차임·보증금 증액은 약정 금액의 1/20(5%)을 넘을 수 없고 증액 후 1년 내 재청구는 금지됩니다(제7조①②). 확장의 '한눈에 보는 숫자'에 내 보증금 기준 5% 상한과 전월세전환율 상한을 함께 표시합니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "보증금이 7억 원을 넘으면 어떻게 되나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "수도권 기준 HF·HUG 전세대출보증과 반환보증은 임차보증금 7억 원 이하(그 외 지역 5억 이하)가 대상입니다. 보증금이 7억을 넘으면 HF·HUG는 부적격으로 표시되고 SGI(최대 5억) 등 다른 경로를 확인해야 합니다. 프리셋 ⑧이 바로 그 경계 사례(보증금 7.5억 → HF·HUG 부적격, SGI만 5억 적격)입니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "툴바 배지는 무엇을 보여 주나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "할 일(계약갱신요구권·묵시갱신 통지 마감, 반환보증 갱신 시작·신규 신청 마감, 보증금 반환 이행청구 마감, 대출 만기 연장 신청 시작, 대출 만기, 보증 만기) 가운데 설정한 기간(30·90·180일) 안에서 가장 가까운 일정을 D-일수로 보여 줍니다. 30일 이내 오렌지(#e98a3c), 7일 이내 앰버(#f0be46), 당일 코랄(#e4572e), 기간 이내 블루(#2f6fdf)이고 100일 이상은 개월 수(예: 4M)로 줄입니다. 이자 납부일과 기준일은 배지에서 제외하고, 기간 안에 일정이 없으면 비워 둡니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "내 정보는 어디에 저장되나요? CSV·JSON은 어떻게 쓰나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "요청 권한은 storage 하나뿐이고 host 권한·tabs·콘텐츠 스크립트·쿠키·북마크·파일 접근이 없습니다. 외부 네트워크 요청은 0건 — 계정·서버·광고·분석·원격 설정이 없습니다. 입력한 계약·대출·시나리오 조건·체크 기록·메모는 이 브라우저의 chrome.storage.local(키 jeonse-loan-dday-tracker-v1)에만 저장됩니다. ⑤탭에서 CSV 24열(UTF-8 BOM)로 내보내거나 JSON으로 백업·복원할 수 있고, 두 파일 모두 브라우저에서 만들어 내려받는 파일이라 어디에도 업로드되지 않습니다. '전체 지우기'는 두 번 눌러야 지워집니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "계산 결과와 실제 한도·보증료가 다른 이유는 무엇인가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "이 확장은 2026년 12월 31일 공개된 법령·기관 안내·은행 공시를 바탕으로 한 참고용 모의 계산입니다. HF의 연간인정소득·연간부채상환 예상액, SGI의 KCB·NICE 신용평점별 한도, 은행별 우대금리, HUG의 인정소득 산정, 특례·협약 보증과 주택가격 산정 방식은 일부만 반영했습니다. 실제 한도·금리·보증료·갱신 가능 여부는 신청 시점에 취급 은행과 한국주택금융공사(1688-8114)·주택도시보증공사(1566-9009)·서울보증(1670-7000)에서 확인하세요. 이 확장은 어느 기관의 공식 서비스도 아니며 법률·금융·세무 자문이 아닙니다."
+   }
+  }
+ ]
+}
+  </script>
+  <style>
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; padding: 0; list-style: none; }
+    .chips span { display: inline-block; background: var(--primary-soft); color: var(--primary-dark); font-size: 12.5px; font-weight: 700; padding: 5px 10px; border-radius: 999px; }
+    .chips { display: flex; }
+    .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 8px 0 0; }
+    .cta-row .small { color: var(--muted); }
+    .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .shots figure { margin: 0; background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .shots img { display: block; width: 100%; height: auto; }
+    .shots figcaption { font-size: 12.5px; color: var(--muted); padding: 8px 12px; }
+    .tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .tool-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); }
+    .tool-card .tagline { display: inline-block; font-size: 11.5px; font-weight: 800; color: var(--primary); background: var(--primary-soft); border-radius: 999px; padding: 2px 9px; margin-bottom: 6px; }
+    .tool-card h3 { margin: 0 0 6px; font-size: 16px; }
+    .tool-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .faq details { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin-bottom: 8px; }
+    .faq summary { font-weight: 700; cursor: pointer; }
+    .faq details p { margin: 8px 0 0; font-size: 14px; color: #374151; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .dday { display: inline-block; font-size: 11.5px; font-weight: 800; border-radius: 7px; padding: 1px 6px; background: var(--primary-soft); color: var(--primary-dark); white-space: nowrap; }
+    .dday.hot { background: #fee2e2; color: #b91c1c; }
+    .dday.warm { background: #fef3c7; color: #92400e; }
+    .dday.past { background: #e5e7eb; color: #4b5563; }
+    .steps li { margin-bottom: 8px; }
+    .src-list a { word-break: break-all; }
+    .note strong { display: block; }
+    .calc { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin: 0 0 14px; }
+    .calc h3 { margin: 0 0 6px; font-size: 15px; }
+    .calc p { margin: 0 0 6px; font-size: 13.5px; }
+    .rel { display: grid; gap: 8px; margin: 0 0 14px; }
+    .rel a { display: block; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; }
+    .rel a strong { display: block; font-size: 14px; }
+    .rel a span { display: block; font-size: 12.5px; color: var(--muted); }
+    .books { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .book-card { display: block; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+    .book-card .tag { display: inline-block; font-size: 11.5px; font-weight: 800; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 9px; }
+    .book-card h3 { margin: 6px 0 4px; font-size: 15px; }
+    .book-card .book-meta { font-size: 12px; color: var(--muted); margin: 0 0 4px; }
+    .book-card p { font-size: 13px; margin: 0 0 6px; }
+    .affiliate-disclosure { font-size: 12px; color: var(--muted); margin-top: 8px; }
+    .ad-slot { margin: 18px 0; }
+    @media (max-width: 720px) {
+      .shots, .tool-grid, .books { grid-template-columns: 1fr; }
+      .table-scroll table { min-width: 680px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>희철리서치랩</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/jeonse-loan-calculator/">전세대출 계산기</a>
+      <a href="/jeonse-deposit-guarantee-calculator/">전세보증금 반환보증</a>
+      <a href="/jeonse-wolse-conversion-calculator/">전월세 전환율</a>
+      <a href="/jeonse-loan-dday-tracker-extension/" aria-current="page">전세대출 D-day 확장</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">Chrome 확장프로그램 · v1.0.0 · Manifest V3 · $5</span>
+    <h1>전세대출 만기·갱신 날짜를 D-day로 세고, HF·HUG·SGI 한도·보증료·월 이자를 나란히 비교합니다</h1>
+    <p class="lead">
+      임대차 계약일·대출 실행일·만기일·보증기관(HF·HUG·SGI·기금)·금리·보증금만 넣어 두면
+      <strong>계약갱신요구권·묵시갱신 통지 마감(만료 6개월 전~2개월 전)</strong>, <strong>전세자금대출 만기 연장 신청 시작(만기 1개월 전)</strong>,
+      <strong>보증 만기·갱신</strong>, <strong>전세보증금 반환보증 신규 신청 마감(계약기간 1/2)·갱신 시작(만료 1개월 전)</strong>,
+      <strong>보증사고(종료 후 1개월)·이행청구(사고일부터 2개월)</strong>, <strong>다음 이자 납부일</strong>을 한 번에 계산합니다.
+      같은 엔진으로 <strong>HF·HUG·SGI 3사 한도·보증비율·보증금액·보증료·월 이자·기간 총비용</strong>과 <strong>금리 ±0.5%p 민감도</strong>를 비교하고,
+      <strong>프리셋 8종</strong>·<strong>만기·연장 체크리스트 20항목</strong>·<strong>1차 출처 30건</strong>·<strong>툴바 배지</strong>·<strong>CSV 24열(UTF-8 BOM)</strong>·<strong>JSON 백업</strong>·<strong>한국어·영어</strong>를 담았습니다.
+      요청 권한은 <strong>storage 하나</strong>, 네트워크 요청은 <strong>0건</strong>입니다.
+    </p>
+    <div class="chips">
+      <span>갱신요구권·묵시갱신 = 만료 6개월 전 ~ 2개월 전 · 1회 · 2년 · 증액 5% 상한</span>
+      <span>대출 만기 연장 = 만기 1개월 전 신청(자동연장 없음) · 만기 7영업일 전까지 내점</span>
+      <span>반환보증 신규 = 계약기간 1/2 · 갱신 = 만료 1개월 전부터 · 보증기간 = 만료 후 1개월까지</span>
+      <span>보증사고 = 종료 후 1개월 · 이행청구 = 사고일부터 2개월</span>
+      <span>HF 4억·80%·8/9·0.06~0.20% · HUG 4억(신혼·청년 90%)·0.097~0.211%+0.031% · SGI 5억·보험료 은행 부담</span>
+      <span>2027.1.1. 1주택자 보증비율 70/80% · 투기적 비거주 1주택자 제한</span>
+      <span>프리셋 8종 · 체크리스트 20항목 · 1차 출처 30건 · CSV 24열 · 100% 로컬</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn" href="https://bunkerfree2.gumroad.com/l/jeonse-loan-dday-tracker-extension" target="_blank" rel="noopener">Gumroad에서 내려받기 ($5)</a>
+      <a class="btn secondary" href="#install">설치 방법 보기</a>
+      <span class="small">ZIP 14파일 · 한국어/영어 UI · 설치 후 계정 로그인 없음 · 참고용 계산·기록 보조 도구</span>
+    </div>
+  </section>
+
+  <div class="note" role="note">
+    <strong>참고용 계산·기록 보조 도구이며 법률·금융·세무 자문이 아닙니다. 실제 한도·금리·보증료·갱신 가능 여부·보증금 반환은 은행·보증기관 심사와 임대인 협의가 우선합니다.</strong>
+    주택임대차보호법 [시행 2026.1.2.] [법률 제21065호] 제4조②·제6조·제6조의2·제6조의3·제7조·제7조의2와 같은 법 시행령 제9조,
+    HF 한국주택금융공사 일반전세자금보증·전세자금보증 조건변경(기한연장) 안내, HUG 주택도시보증공사 전세금안심대출보증·전세보증금반환보증 안내와 약관 제6·7·9조,
+    KB국민은행 KB스타 전세자금대출(HF·HUG·SGI) 공시·KB 전세금안심대출·버팀목·청년전용·신생아 특례 버팀목 상품안내, 하나은행 주택신보 전세자금대출, 케이뱅크 HF전세지킴보증,
+    금융위원회 2025.6.27.·2025.9.7.·2026.8.13. 대책과 3단계 스트레스 DSR(2025.5.20.), 한국은행 통화정책방향(2026.11.26. 기준금리 3.25%)을 2026-12-31 기준으로 확인했습니다.
+    한도·보증료·이자 비교는 허브의 웹도구 51호 「전세자금대출 한도·이자 &amp; 보증료(HF·HUG·SGI) 비교 계산기」와 같은 엔진을 사용합니다.
+  </div>
+
+  <div class="ad-slot">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6977259248859342" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+
+  <h2>화면 미리보기</h2>
+  <div class="shots">
+    <figure><img src="/jeonse-loan-dday-tracker-extension/img/cover-1280x720.png" alt="전세자금대출 만기·갱신 D-day 트래커 커버" width="1280" height="720" loading="lazy" /><figcaption>커버 — 예시 데이터(수도권 빌라 2억 · 청년 33세) 기준일 2026-12-31</figcaption></figure>
+    <figure><img src="/jeonse-loan-dday-tracker-extension/img/popup-dashboard.png" alt="내 D-day 탭 — 임대차 만료·대출 만기·갱신요구권 마감·다음 할 일 요약" width="780" height="600" loading="lazy" /><figcaption>① 내 D-day — 임대차 만료 D-165 · 대출 만기 D-165 · 갱신요구권 마감 D-104 · 다음 할 일 D-104</figcaption></figure>
+    <figure><img src="/jeonse-loan-dday-tracker-extension/img/popup-events.png" alt="다가오는 일정과 D-day 표" width="780" height="600" loading="lazy" /><figcaption>다가오는 일정 — 갱신요구권 행사 시작·통지 마감, 반환보증 갱신, 대출 연장 시작, 대출·보증 만기, 보증사고, 이행청구, 다음 이자</figcaption></figure>
+    <figure><img src="/jeonse-loan-dday-tracker-extension/img/popup-compare-table.png" alt="HF·HUG·SGI 3사 비교 표" width="780" height="600" loading="lazy" /><figcaption>② HF·HUG·SGI 비교 — 한도·보증비율·보증금액·보증료율·보증료·월 이자·기간 총비용·판정</figcaption></figure>
+    <figure><img src="/jeonse-loan-dday-tracker-extension/img/popup-compare-sens.png" alt="금리 ±0.5%p 민감도 표" width="780" height="600" loading="lazy" /><figcaption>금리 ±0.5%p 민감도 — 기관별 월 이자(4.4% · 4.9% · 5.4%)</figcaption></figure>
+    <figure><img src="/jeonse-loan-dday-tracker-extension/img/popup-compare-presets.png" alt="프리셋 8종 표" width="780" height="600" loading="lazy" /><figcaption>프리셋 8종 — 행을 누르면 D-day와 비교가 함께 바뀝니다</figcaption></figure>
+    <figure><img src="/jeonse-loan-dday-tracker-extension/img/popup-checklist.png" alt="만기·연장 체크리스트 20항목" width="780" height="600" loading="lazy" /><figcaption>③ 만기·연장 체크리스트 20항목 — 임대차 갱신·통지 / 대출 만기 연장 / 보증 갱신·보증료 / 이사·보증금 반환</figcaption></figure>
+    <figure><img src="/jeonse-loan-dday-tracker-extension/img/popup-rules.png" alt="기준표 20행" width="780" height="600" loading="lazy" /><figcaption>④ 만기·갱신 D-day 기준표 20행 — 기한·기준·근거</figcaption></figure>
+  </div>
+
+  <h2>왜 만들었나 — 세 개의 시계가 따로 움직입니다</h2>
+  <p>
+    전세대출은 만기만 지나면 끝나는 게 아닙니다. <strong>임대차 계약갱신요구권과 묵시적 갱신 통지는 만료 6개월 전부터 2개월 전까지</strong>,
+    <strong>전세자금대출 만기 연장은 만기 1개월 전</strong>(자동연장 없음, 만기 7영업일 전까지 내점), <strong>보증 갱신과 전세보증금 반환보증 갱신은 각자 다른 날</strong>에 따로 챙겨야 합니다.
+    하나만 놓치면 대출이 연체로 넘어가거나 보증금을 되받지 못한 채 보증사고가 됩니다.
+    이 확장은 그 날짜들을 한 화면에 D-day로 세우고, 같은 조건에서 HF·HUG·SGI의 한도·보증료·월 이자·총비용을 나란히 계산합니다.
+  </p>
+  <div class="calc">
+    <h3>예시 데이터(가상) — 수도권 빌라 2억 · 청년 33세 · 소득 3,000만 · 보증금 2억 · 대출 1.8억 · 금리 4.9%</h3>
+    <p>임대차 2025-06-15 ~ 2027-06-14 (D-165) · 갱신요구권 행사 시작 2026-12-14 · <strong>갱신 통지 마감 2027-04-14 (D-104)</strong> · 대출 연장 시작·반환보증 갱신 2027-05-14 (D-134)</p>
+    <p>대출 만기·보증 만기 2027-06-14 (D-165) · 보증사고 2027-07-14 · 이행청구 마감 2027-09-14 · 다음 이자 납부일 2027-01-20 · 월 이자 735,000원</p>
+    <p>HF 1.07억(보증료 136,525원 · 월 435,528원 · 총 10,664,205원) · <strong>HUG 1.8억(보증료 387,471원 · 월 735,000원 · 총 18,102,471원)</strong> · SGI 1.6억(보증료 0원 · 월 653,333원 · 총 15,785,000원)</p>
+  </div>
+
+  <h2>무엇을 할 수 있나 — 5탭</h2>
+  <div class="tool-grid">
+    <div class="tool-card"><span class="tagline">① 내 D-day</span><h3>만기·연장·갱신·반환 일정과 D-day</h3><p>임대차 계약 만료·전세대출 만기·갱신요구권 마감·다음 할 일 요약 카드 4개, 내 전세대출 요약, 한눈에 보는 숫자 8개(월 이자·연 이자·만기까지 이자·LTV·보증금 5% 상한·전월세전환율 상한·다음 이자 납부일·갱신 시 다음 만료일), 다가오는 일정 표(갱신요구권 행사 시작·통지 마감·반환보증 갱신/신규 기한·계약 만료·보증사고·이행청구·대출 연장 시작·대출 만기·보증 만기·다음 이자 납부일), 입력 폼(프리셋 8종).</p></div>
+    <div class="tool-card"><span class="tagline">② HF·HUG·SGI 비교</span><h3>3사 한도·보증료·월 이자·총비용 + 금리 민감도</h3><p>보증금·시세·선순위채권·지역·주택유형·계약시점·보유주택·금리·소득·나이·자녀·순자산·면적·부채상환·기존보증·전환율·HF 우대 등 22개 조건. 3사 비교 표(한도·보증비율·보증금액·보증료율·보증료·월 이자·기간 총비용·판정/부적격 사유), 금리 ±0.5%p 민감도 표, 프리셋 8종 표(행 클릭 적용), '내 대출·보증금 불러오기'.</p></div>
+    <div class="tool-card"><span class="tagline">③ 만기·연장 체크리스트</span><h3>20항목 진행률</h3><p>임대차 갱신·통지 5 · 전세자금대출 만기 연장 5 · 보증 갱신·보증료 5 · 이사·보증금 반환·중도상환 5 = 20항목. 체크한 날짜를 저장하고 진행률을 보여 주며, 모두 해제할 수 있습니다.</p></div>
+    <div class="tool-card"><span class="tagline">④ 기준표·1차 출처</span><h3>기준표 20행 · 1차 출처 30건 · 꼭 알아둘 점 10</h3><p>만기·갱신 D-day 기준표 20행(기한·기준·근거), 법령·보증기관·은행 공시·정책 자료 1차 출처 30건(원문 링크, 전부 HTTP 200 확인), 꼭 알아둘 점 10, 면책.</p></div>
+    <div class="tool-card"><span class="tagline">⑤ 설정·CSV/JSON</span><h3>배지 기간 · CSV 24열 · JSON 백업 · 한국어/English</h3><p>툴바 배지 기간(30·90·180일), CSV 24열(UTF-8 BOM · 1행) 내보내기, JSON 백업·복원, 메모(최대 500자), 2단계 전체 지우기, 한국어/English 전환.</p></div>
+    <div class="tool-card"><span class="tagline">툴바 배지</span><h3>가장 가까운 할 일을 D-일수로</h3><p>갱신 통지 마감·반환보증 신청·이행청구·대출 연장 시작·대출 만기·보증 만기 가운데 기간(30·90·180일) 안에서 가장 가까운 일정을 표시합니다. 30일 이내 오렌지, 7일 이내 앰버, 당일 코랄, 기간 이내 블루, 100일 이상은 개월 수(예: 4M).</p></div>
+  </div>
+
+  <h2>전세대출 만기·갱신 D-day 기준표 20행 (2026-12-31)</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>항목</th><th>기한·기준</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td><strong>계약갱신요구권 행사 기간</strong></td><td>임대차기간이 끝나기 6개월 전 ~ 2개월 전</td><td class="small">주택임대차보호법 제6조의3①</td></tr>
+        <tr><td><strong>계약갱신요구권 횟수·기간</strong></td><td>1회 한정 · 갱신 후 존속기간 2년 · 차임·보증금은 제7조 범위에서 증감</td><td class="small">주택임대차보호법 제6조의3②③</td></tr>
+        <tr><td><strong>묵시적 갱신</strong></td><td>임대인이 만료 6개월 전~2개월 전에 갱신거절·조건변경 통지를 하지 않으면 종전 조건으로 2년 재계약(임차인이 만료 2개월 전까지 통지하지 않아도 같음)</td><td class="small">주택임대차보호법 제6조①②</td></tr>
+        <tr><td><strong>묵시적 갱신 후 임차인 해지</strong></td><td>임차인은 언제든지 해지 통지 가능 — 임대인이 통지받은 날부터 3개월 지나면 효력</td><td class="small">주택임대차보호법 제6조의2</td></tr>
+        <tr><td><strong>차임·보증금 증액 상한</strong></td><td>약정 차임·보증금의 20분의 1(5%) 초과 금지 · 증액 후 1년 내 재청구 불가</td><td class="small">주택임대차보호법 제7조①②</td></tr>
+        <tr><td><strong>전월세전환율 상한</strong></td><td>한국은행 기준금리 3.25% + 2% = 연 5.25% (연 1할 이내)</td><td class="small">주택임대차보호법 제7조의2 · 시행령 제9조 · 한국은행 2026.11.26</td></tr>
+        <tr><td><strong>보증금 반환까지 존속</strong></td><td>임대차기간이 끝나도 임차인이 보증금을 반환받을 때까지 임대차관계 존속</td><td class="small">주택임대차보호법 제4조②</td></tr>
+        <tr><td><strong>전세자금대출 만기·연장</strong></td><td>만기일시상환 · 전세계약 만기일 범위 내 최장 2년(최대 20년까지 1년 단위 연장) · 만기 자동연장 안 됨 · 만기 1개월 전 신청·상담 권장 · 만기 7영업일 전까지 내점(KB 기준) · 만기일 이후 연장 불가</td><td class="small">하나은행 주택신보 전세자금대출 · KB국민은행 전세금안심대출 상품안내</td></tr>
+        <tr><td><strong>재계약 협의 시점</strong></td><td>계약 만기 최소 3개월 전에 집주인에게 재계약·대출 연장 의사 전달 권장</td><td class="small">하나은행 「전세자금대출 만기 연장 시 주의사항」</td></tr>
+        <tr><td><strong>HF 일반전세자금보증 기한연장</strong></td><td>취급은행 조건변경으로 처리 · 임대차 만기 1개월 전 ~ 보증 만료 전(HF 전세지킴보증은 만료 2영업일 전까지) · 보증금 수도권 7억·그 외 5억 초과 시 기한연장 1회만</td><td class="small">HF 전세자금보증 조건변경 안내 · 케이뱅크 HF전세지킴보증</td></tr>
+        <tr><td><strong>HUG 전세금안심대출보증 갱신</strong></td><td>보증기간 만료일 전 갱신 신청 · 갱신계약 체결일부터 3개월 이내 신청</td><td class="small">HUG 전세금안심대출보증 FAQ</td></tr>
+        <tr><td><strong>반환보증 보증기간</strong></td><td>보증서 발급일 ~ 전세계약 만료일 후 1개월 (HUG 전세보증금반환보증·HF 전세지킴보증)</td><td class="small">HUG 전세보증금반환보증 · HF 전세지킴보증</td></tr>
+        <tr><td><strong>반환보증 신규 신청기한</strong></td><td>잔금지급일·전입신고일 중 늦은 날부터 계약기간의 1/2이 지나기 전까지</td><td class="small">HUG 전세보증금반환보증</td></tr>
+        <tr><td><strong>반환보증 갱신 신청기한</strong></td><td>갱신 전 계약 만료일 1개월 전 ~ 갱신 후 계약기간의 1/2 경과 전까지</td><td class="small">HUG 전세보증금반환보증</td></tr>
+        <tr><td><strong>HF 전세지킴보증 기간연장</strong></td><td>임대차계약 만기일 1개월 이전 ~ 보증기간 만료일 2영업일 전 · 보증금 증액 시 신규 가입</td><td class="small">케이뱅크 HF전세지킴보증</td></tr>
+        <tr><td><strong>보증사고</strong></td><td>계약의 해지·종료 후 1개월이 지나도 보증금을 돌려받지 못하면 보증사고 성립(보증사고 사실을 1개월 내 서면 통지)</td><td class="small">HUG 전세보증금반환보증약관 제6조</td></tr>
+        <tr><td><strong>이행청구·지급</strong></td><td>보증사고일부터 2개월 내 임차권등기 후 이행청구 · 보증기관은 접수일부터 1개월 내 심사·지급</td><td class="small">HUG 전세보증금반환보증약관 제7조·제9조</td></tr>
+        <tr><td><strong>2027.1.1. 보증비율·제한</strong></td><td>1주택자 수도권·규제 70%·그 외 80% · 투기적 비거주 1주택자 보증 신규·만기연장 원칙 금지 · 2026.12.31.까지 계약금 납부·대출 접수 경과조치</td><td class="small">금융위 2026.8.13. 부동산 시장 안정 금융 종합대책</td></tr>
+        <tr><td><strong>현행 보증비율 (2025.7.21.~)</strong></td><td>수도권·규제지역 80% · 그 외 90% (전세대출 보증기관 공통) · 1주택자 수도권·규제지역 대출한도 2억 원(2025.9.8.)</td><td class="small">금융위 2025.6.27.·2025.9.7.</td></tr>
+        <tr><td><strong>반환보증 가입 요건</strong></td><td>전세계약기간 1년 이상 · 공인중개사 체결 계약 · 전입신고+확정일자 · 보증금 수도권 7억·그 외 5억 이하 · 선순위채권 주택가액 60% 이내</td><td class="small">HUG 전세보증금반환보증 · 서울주거포털</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>프리셋 8종 — 기준일 2026-12-31 (오늘 기준 D-day)</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>시나리오</th><th>임대차 기간</th><th>갱신 통지 마감</th><th>다음 할 일</th><th class="num">최대 한도</th><th>최적 기관</th><th class="num">보증료</th><th class="num">월 이자</th><th class="num">기간 총비용</th></tr></thead>
+      <tbody>
+        <tr><td><strong>① 수도권 아파트 3억 · 무주택 · 소득 4,000만</strong></td><td>2025-03-01 ~ 2027-02-28<br><span class="small">D-59</span></td><td>2026-12-28 <span class="dday past">D+3</span></td><td>전세보증금 반환보증 갱신 신청 시작 <span class="dday past">D-28</span><br><span class="small">2027-01-28</span></td><td class="num">2.4억</td><td>SGI</td><td class="num">0원</td><td class="num">980,000원</td><td class="num">23,625,000원</td></tr>
+        <tr><td><strong>② 수도권 빌라 2억 · 청년 33세 · 소득 3,000만</strong></td><td>2025-06-15 ~ 2027-06-14<br><span class="small">D-165</span></td><td>2027-04-14 <span class="dday ">D-104</span></td><td>계약갱신요구권·묵시갱신 통지 마감 <span class="dday ">D-104</span><br><span class="small">2027-04-14</span></td><td class="num">1.8억</td><td>HUG</td><td class="num">387,471원</td><td class="num">735,000원</td><td class="num">18,102,471원</td></tr>
+        <tr><td><strong>③ 비수도권 아파트 2.5억 · 신생아 특례 · 소득 4,500+2,000만</strong></td><td>2025-09-01 ~ 2027-08-31<br><span class="small">D-243</span></td><td>2027-06-30 <span class="dday ">D-181</span></td><td>계약갱신요구권·묵시갱신 통지 마감 <span class="dday ">D-181</span><br><span class="small">2027-06-30</span></td><td class="num">2억</td><td>SGI</td><td class="num">0원</td><td class="num">816,667원</td><td class="num">19,705,000원</td></tr>
+        <tr><td><strong>④ 신혼부부 수도권 아파트 4억 · 합산 소득 6,000만</strong></td><td>2026-01-10 ~ 2028-01-09<br><span class="small">D-374</span></td><td>2027-11-09 <span class="dday ">D-313</span></td><td>계약갱신요구권·묵시갱신 통지 마감 <span class="dday ">D-313</span><br><span class="small">2027-11-09</span></td><td class="num">3.6억</td><td>HUG</td><td class="num">925,343원</td><td class="num">1,470,000원</td><td class="num">36,280,343원</td></tr>
+        <tr><td><strong>⑤ 청년 28세 수도권 오피스텔 1.8억 · 소득 3,200만</strong></td><td>2025-04-20 ~ 2027-04-19<br><span class="small">D-109</span></td><td>2027-02-19 <span class="dday ">D-50</span></td><td>계약갱신요구권·묵시갱신 통지 마감 <span class="dday ">D-50</span><br><span class="small">2027-02-19</span></td><td class="num">1.62억</td><td>HUG</td><td class="num">348,724원</td><td class="num">661,500원</td><td class="num">16,299,724원</td></tr>
+        <tr><td><strong>⑥ 1주택자 수도권 아파트 3.2억 · 2027년 계약 · 반환보증 미가입</strong></td><td>2026-02-01 ~ 2028-01-31<br><span class="small">D-396</span></td><td>2027-11-30 <span class="dday ">D-334</span></td><td>전세보증금 반환보증 신규 신청 마감 <span class="dday ">D-31</span><br><span class="small">2027-01-31</span></td><td class="num">2억</td><td>SGI</td><td class="num">0원</td><td class="num">816,667원</td><td class="num">19,705,000원</td></tr>
+        <tr><td><strong>⑦ 고액 전세 6억 수도권 아파트 · 소득 8,000만</strong></td><td>2025-11-01 ~ 2027-10-31<br><span class="small">D-304</span></td><td>2027-08-31 <span class="dday ">D-243</span></td><td>계약갱신요구권·묵시갱신 통지 마감 <span class="dday ">D-243</span><br><span class="small">2027-08-31</span></td><td class="num">4.8억</td><td>SGI</td><td class="num">0원</td><td class="num">1,960,000원</td><td class="num">47,145,000원</td></tr>
+        <tr><td><strong>⑧ 한도 경계: 보증금 7.5억 수도권 아파트 · 소득 9,000만</strong></td><td>2026-03-15 ~ 2028-03-14<br><span class="small">D-439</span></td><td>2028-01-14 <span class="dday ">D-379</span></td><td>전세보증금 반환보증 신규 신청 마감 <span class="dday ">D-74</span><br><span class="small">2027-03-15</span></td><td class="num">5억</td><td>SGI</td><td class="num">0원</td><td class="num">2,041,667원</td><td class="num">49,105,000원</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">예시 데이터(② + 체크리스트 9항목, 가상) — 임대차·대출 만료 2027-06-14(D-165) · 갱신 통지 마감 2027-04-14(D-104) · 대출 연장 시작·반환보증 갱신 2027-05-14(D-134) · 보증사고 2027-07-14 · 이행청구 마감 2027-09-14 · 다음 이자 납부일 2027-01-20 · 최대 1.8억 HUG · 최저 총비용 HUG 18,102,471원. ③ 2027년 계약·보증금 7.5억 프리셋은 HF·HUG 부적격, SGI만 5억 적격으로 표시됩니다.</p>
+
+  <h2>HF·HUG·SGI 3사 비교 — 무엇을 보여 주나</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>기관</th><th>한도 기준</th><th>보증비율</th><th>보증료(연)</th><th class="num">예시 한도(보증금 2억)</th><th class="num">예시 보증료</th><th class="num">예시 월 이자</th><th class="num">예시 총비용</th></tr></thead>
+      <tbody>
+        <tr><td><strong>HF 일반전세자금보증</strong></td><td>4억 · 보증금 80% · 상환능력별 중 최소, 수도권 ×8/9</td><td>90%(수도권·규제 80%)<br>1주택 2027년 70/80%</td><td>0.06~0.20%<br>우대 최저 0.02%</td><td class="num">1.07억</td><td class="num">136,525원</td><td class="num">435,528원</td><td class="num">10,664,205원</td></tr>
+        <tr><td><strong>HUG 전세금안심대출보증</strong></td><td>보증금 80%·반환보증금액 80%·수도권 4억·그 외 3.2억·이자 40% 중 최소, 신혼·청년 90%</td><td>80/90%<br>1주택 2027년 70/80%</td><td>반환 0.097~0.211%<br>+ 대출특약 0.031%</td><td class="num">1.8억</td><td class="num">387,471원</td><td class="num">735,000원</td><td class="num">18,102,471원</td></tr>
+        <tr><td><strong>SGI 서울보증 전세자금대출보증</strong></td><td>최대 5억 · 보증금 80% · 시세 80%−선순위 · 1주택 3억/수도권 2억 · 본인 소득 40%</td><td>90%(수도권·규제 80%)</td><td>0 (은행 부담)<br>질권통지비 3만 원</td><td class="num">1.6억</td><td class="num">0원</td><td class="num">653,333원</td><td class="num">15,785,000원</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">위 예시는 수도권 빌라 2억 · 청년 33세 · 소득 3,000만 · 금리 4.9% · 2년 조건의 계산값입니다. 총비용 = 기간 이자 + 보증료 + 부대비용(인지대 등). 금리 ±0.5%p 민감도(4.4% · 4.9% · 5.4%)에서 SGI 월 이자는 586,667원 · 653,333원 · 720,000원으로 바뀝니다.</p>
+
+  <h2>만기·연장 체크리스트 20항목</h2>
+  <h3>① 임대차 갱신·통지</h3>
+  <ol>
+    <li>임대차 만료 6개월 전~2개월 전 창(계약갱신요구권 행사 기간)에 임대인에게 갱신 요구 또는 통지를 할 날짜를 정했다</li>
+    <li>갱신거절·조건변경 통지를 받았다면 내용증명 등 도달 증빙을 남겼다 (문자 통지는 읽음 확인)</li>
+    <li>계약갱신요구권은 1회만 행사할 수 있고 갱신 기간은 2년임을 확인했다</li>
+    <li>증액을 요구받았다면 차임·보증금 5% 상한(1/20)을 넘는지 계산해 보았다</li>
+    <li>묵시적 갱신 뒤에는 임차인이 언제든 해지 통지할 수 있고 임대인 통지 수령일부터 3개월 뒤 효력이 생김을 확인했다</li>
+  </ol>
+  <h3>② 전세자금대출 만기 연장</h3>
+  <ol>
+    <li>은행 전세자금대출 만기일을 달력에 표시하고 만기 1개월 전 연장 신청을 예약했다 (만기 자동연장 없음)</li>
+    <li>연장 신청 서류(갱신 임대차계약서·집주인 서명, 주민등록등본, 소득·재직 증빙, 등기부등본)를 준비했다</li>
+    <li>만기 7영업일 전까지 영업점 방문 또는 비대면 신청을 끝내는 일정을 잡았다 (만기일 이후 연장 불가)</li>
+    <li>만기 연장이 거절될 경우 상환 재원(중도상환·이사 보증금·다른 은행 갈아타기)을 확인했다</li>
+    <li>보증금 수도권 7억·그 외 5억 초과 여부와 2027년 1주택자 보증비율(70/80%)·비거주 1주택자 제한을 확인했다</li>
+  </ol>
+  <h3>③ 보증 갱신·보증료</h3>
+  <ol>
+    <li>내 전세대출 보증기관(HF·HUG·SGI·주택도시기금)과 보증 종류를 보증서에서 확인했다</li>
+    <li>보증서 만기일을 확인하고 만기 전 보증 갱신(기한연장)을 신청했다</li>
+    <li>HUG 전세금안심대출보증이라면 갱신계약 체결일부터 3개월 이내에 신청했는지 확인했다</li>
+    <li>보증료를 다시 계산했다 — HF 기준보증료율 0.06~0.20%(우대 최저 0.02%), HUG 반환보증료 0.097~0.211% + 대출특약 0.031%, SGI 고객 부담 0원</li>
+    <li>반환보증(HUG 전세보증금반환보증·HF 전세지킴보증)은 대출보증과 별도라 갱신·재가입 시기(만료 1개월 전~)를 따로 확인했다</li>
+  </ol>
+  <h3>④ 이사·보증금 반환·중도상환</h3>
+  <ol>
+    <li>이사·갈아타기 계획이 있다면 중도상환수수료와 새 전세대출 한도·금리를 비교했다</li>
+    <li>만료일의 보증금 반환과 대출 상환 순서(반환 후 상환)를 임대인·은행과 맞췄다</li>
+    <li>전입신고·확정일자·주민등록등본을 최신으로 유지했다 (대항력·우선변제권)</li>
+    <li>보증금을 돌려받지 못한 채 만료 후 1개월이 지나면 보증사고 → 임차권등기 후 2개월 내 이행청구임을 확인했다</li>
+    <li>등기부등본으로 임대인·근저당 변동과 선순위채권(주택가액 60% 이내)을 점검했다</li>
+  </ol>
+
+  <div class="ad-slot">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6977259248859342" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+
+  <h2>1차 출처 30건 (2026-12-31 확인 · 전부 HTTP 200)</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>#</th><th>구분</th><th>자료</th><th>핵심 내용</th><th>원문</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td>법률</td><td><strong>주택임대차보호법 [시행 2026. 1. 2.] [법률 제21065호, 2025. 10. 1., 타법개정]</strong></td><td class="small">제4조② 보증금 반환까지 존속 · 제6조①② 묵시적 갱신(만료 6~2개월 전) · 제6조의2 해지 통지 3개월 · 제6조의3 계약갱신요구권(1회·2년) · 제7조 5% 증액 상한 · 제7조의2 전월세전환율</td><td class="small"><a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%A3%BC%ED%83%9D%EC%9E%84%EB%8C%80%EC%B0%A8%EB%B3%B4%ED%98%B8%EB%B2%95" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">2</td><td>법률</td><td><strong>주택임대차보호법 제6조·제6조의2·제6조의3·제7조·제7조의2 조문 정보</strong></td><td class="small">제6조① 전단 기간 = 끝나기 6개월 전부터 2개월 전까지 · 임차인도 2개월 전까지 통지 · 제6조의3① 갱신요구 정당한 사유 9가지 · ② 1회·2년 · ③ 제7조 범위 증감 · 제7조② 20분의 1</td><td class="small"><a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1021710303" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">3</td><td>법률</td><td><strong>주택임대차보호법 제6조·제6조의2 조문 (법령 원문)</strong></td><td class="small">묵시적 갱신 요건과 존속기간 2년 · 2기 차임 연체 등 예외 · 묵시적 갱신 후 임차인의 언제든 해지 통지와 3개월 효력</td><td class="small"><a href="https://law.go.kr/LSW/lsLinkCommonInfo.do?ancYnChk=&amp;chrClsCd=010202&amp;lsJoLnkSeq=1018577289" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">4</td><td>법률</td><td><strong>주택임대차보호법 [시행 2026. 1. 2.] [법률 제21065호] 전체 조문 (efYd=20260102)</strong></td><td class="small">제4조 임대차기간 2년·보증금 반환 시까지 존속 · 제6조의3 계약갱신요구권 · 제7조 증액 상한 · 제10조의2 초과 차임 반환청구</td><td class="small"><a href="https://www.law.go.kr/LSW/lsInfoR.do?efYd=20260102&lsiSeq=276291" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">5</td><td>시행령</td><td><strong>주택임대차보호법 시행령</strong></td><td class="small">제9조 전월세전환율 상한: 연 1할과 한국은행 기준금리 + 연 2% 중 낮은 비율 → 3.25%+2% = 5.25%</td><td class="small"><a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%A3%BC%ED%83%9D%EC%9E%84%EB%8C%80%EC%B0%A8%EB%B3%B4%ED%98%B8%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">6</td><td>안내</td><td><strong>HF 한국주택금융공사 — 일반전세자금보증 상품안내</strong></td><td class="small">보증대상 임차보증금 수도권 7억·그 외 5억 이하(보증금 5% 이상 지급 세대주, 부부합산 1주택 이내) · 보증한도 4억·보증금 80%·상환능력별 중 최소(수도권·규제 8/9) · 보증비율 90%(수도권·규제 80%) · 기준보증료율 0.06~0.20%(우대 반영 최저 0.02%) · 신규 잔금일·전입일 중 빠른 날부터 3개월, 갱신 계약갱신일부터 3개월 이내</td><td class="small"><a href="https://www.hf.go.kr/ko/sub02/sub02_01_02.do" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">7</td><td>안내</td><td><strong>HF 한국주택금융공사 — 전세자금보증 조건변경(기한연장) 안내</strong></td><td class="small">기한연장은 취급은행에서 조건변경으로 처리 · 임대차보증금 수도권 7억·그 외 5억 초과 시 기한연장 1회만 허용 · 묵시적 갱신이면 갱신 계약서 불요 · 보증금 증액은 신규취급</td><td class="small"><a href="https://www.hf.go.kr/ko/sub02/sub02_01_08.do" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">8</td><td>안내</td><td><strong>HF 한국주택금융공사 — HF전세ON (보증한도 조회·보증료율 우대)</strong></td><td class="small">일반전세자금보증·신혼부부·다자녀 협약보증 보증한도 조회·신청 · 보증료율·금리 0.1%p 우대, 신혼·다자녀 협약보증 0.2%p(3자녀 0.3%p) 우대</td><td class="small"><a href="https://www.hf.go.kr/ko/sub02/sub02_01_10.do" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">9</td><td>안내</td><td><strong>HUG 주택도시보증공사 — 전세금안심대출보증 FAQ</strong></td><td class="small">전세자금대출특약보증 연 0.031% · 전세보증금반환보증 0.097~0.211% · 연간 인정소득 대비 이자 40% 심사(2025.6.19. 이후) · 사회배려 60%/40%·전자계약 3%·선순위 50% 초과 10% 할증 · 갱신계약 체결일부터 3개월 이내 · 묵시적 갱신도 보증신청 가능</td><td class="small"><a href="https://www.khug.or.kr/khmb/m/hg/gg/relax/relaxsub3.jsp" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">10</td><td>자료</td><td><strong>HUG 2026 업무안내서 (기업금융실) PDF</strong></td><td class="small">전세금안심대출보증 보증한도: 상품별(수도권 4억·그 외 3.2억) · 소요자금별(보증금 80%와 반환보증금액 80%) · 상환능력별(연간 금융비용부담률 40%) 중 적은 금액 · 보증비율 80%(수도권·규제)/90%(그 외) · 대출특약보증료 0.031%</td><td class="small"><a href="https://www.khug.or.kr/ebook_2026/catImage/3/khug_2026.pdf" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">11</td><td>안내</td><td><strong>HUG 주택도시보증공사 — 전세금안심대출보증 상품안내</strong></td><td class="small">전세보증금반환보증과 전세자금대출특약보증 결합(분리 불가) · 대상 주택 · 신청기한: 잔금일·전입일 중 빠른 날부터 3개월(갱신은 갱신계약 체결일부터 3개월) 이내</td><td class="small"><a href="https://www.khug.or.kr/hug/web/ig/dr/igdr000001.jsp" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">12</td><td>안내</td><td><strong>HUG 주택도시보증공사 — 개인보증상품 안내 (전세보증금반환보증·전세금안심대출보증)</strong></td><td class="small">전세보증금반환보증(보증금 반환 보장)과 전세금안심대출보증(보증금 반환 + 대출원리금 상환 보장) 구분 · 반환보증 보증료 = 보증금액 × 보증료율 × 전세기간/365</td><td class="small"><a href="https://www.khug.or.kr/khmb/m/hg/gg/privacyGuarantyProduct.jsp" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">13</td><td>은행</td><td><strong>KB국민은행 — KB스타 전세자금대출(HF) 상품공시</strong></td><td class="small">대출한도 임차보증금 80% 이내 최대 2억 2,200만 원(신혼·다둥이 90%·최대 2억) · 2025.9.8. 이후 1주택자 수도권·규제 최대 2억 원 · 금리 2026.12.31 금융채 24개월 4.85%·신잔액 COFIX 6개월 5.20% · 보증료 0.02~0.4% 고객 부담</td><td class="small"><a href="https://obank.kbstar.com/quics?QSL=F&amp;cc=b028364%3Ab061618&amp;page=C060283&amp;%EB%B8%8C%EB%9E%9C%EB%93%9C%EC%83%81%ED%92%88%EC%BD%94%EB%93%9C=LN20001362" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">14</td><td>은행</td><td><strong>KB국민은행 — KB스타 전세자금대출(HUG) 상품공시</strong></td><td class="small">대출한도 최대 4억 원(1주택 2억) · 임차보증금 80%·반환보증금액 80% · 금리 4.91%·5.20% · 보증료 전세보증금반환보증금액 연 0.115~0.154% + 대출금 연 0.031%</td><td class="small"><a href="https://obank.kbstar.com/quics?QSL=F&amp;cc=b028364%3Ab061618&amp;page=C060283&amp;%EB%B8%8C%EB%9E%9C%EB%93%9C%EC%83%81%ED%92%88%EC%BD%94%EB%93%9C=LN20001364" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">15</td><td>은행</td><td><strong>KB국민은행 — KB스타 전세자금대출(SGI) 상품공시</strong></td><td class="small">대출한도 최대 5억 원 · KCB·NICE 신용평점별 한도 · 임차보증금 80%·선순위+전세대출금 ≤ 시세 80% · 1주택 3억(수도권·규제 2억) · 금리 5.21%·5.29% · 서울보증보험 보험료 은행 부담·질권설정 통지</td><td class="small"><a href="https://obank.kbstar.com/quics?QSL=F&amp;cc=b028364%3Ab061618&amp;page=C060283&amp;%EB%B8%8C%EB%9E%9C%EB%93%9C%EC%83%81%ED%92%88%EC%BD%94%EB%93%9C=LN20001363" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">16</td><td>은행</td><td><strong>KB국민은행 — KB 전세금안심대출 (HUG) 상품안내 · 기한연장</strong></td><td class="small">대출기간 10개월~25개월(대출만기일 = 임대차계약 만기일 후 1개월 경과일) · 기한연장은 대출만기일 1개월 이전부터 가능 · 만기 7영업일 전까지 내점 · 만기일 이후 연장 불가 · 반환보증 보증기간 = 발급일 ~ 전세계약기간 만료일 후 1개월</td><td class="small"><a href="https://obank.kbstar.com/quics?QSL=F&amp;cc=b028364%3Ab061618&amp;page=C060283&amp;%EB%B8%8C%EB%9E%9C%EB%93%9C%EC%83%81%ED%92%88%EC%BD%94%EB%93%9C=LN20000064" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">17</td><td>은행</td><td><strong>KB국민은행 — 버팀목 전세자금대출 상품안내</strong></td><td class="small">소득 5,000만(2자녀 6,000만·신혼 7,500만) · 한도 보증금 70%·수도권 1억 2,000만·그 외 8,000만(신혼·2자녀 80%·2억 5,000만·1억 6,000만) · 기본금리 2026.10.19 기준 2.5~3.5%(지방 −0.2%p) · 우대 최대 0.5%p</td><td class="small"><a href="https://obank.kbstar.com/quics?cc=b032425%3Ab033525&amp;isNew=N&amp;page=C020709&amp;prcode=LN20000313" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">18</td><td>은행</td><td><strong>KB국민은행 — 청년전용 버팀목전세자금대출 상품안내</strong></td><td class="small">만 19~34세(중소·중견기업 재직·병역 이행 최대 39세) · 보증금 3억 이하 · 한도 보증금 80%·최대 1억 5,000만(만 25세 미만 단독 1억 2,000만) · 기본금리 2026.10.19 기준 2.2~3.3%</td><td class="small"><a href="https://obank.kbstar.com/quics?QSL=F&amp;cc=b028364%3Ab032033&amp;page=C028099&amp;%EB%B8%8C%EB%9E%9C%EB%93%9C%EC%83%81%ED%92%88%EC%BD%94%EB%93%9C=LN02000003" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">19</td><td>은행</td><td><strong>KB국민은행 — 신생아 특례 버팀목전세자금대출 상품안내</strong></td><td class="small">접수일 기준 2년 내 출산·입양 · 소득 1억 3,000만(맞벌이 2억) · 보증금 수도권 5억·4억 이하 · 한도 보증금 80%·최대 2억 4,000만 · 특례금리 2026.11.26 기준 1.3~4.3%</td><td class="small"><a href="https://obank.kbstar.com/quics?cc=b032425%3Ab033525&amp;isNew=N&amp;page=C020709&amp;prcode=LN40001045" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">20</td><td>은행</td><td><strong>하나은행 — 주택신보 전세자금대출 상품안내 (HF 보증)</strong></td><td class="small">대출기간 전세계약 만기일 범위 내 최장 2년(최대 20년까지 1년 단위 연장) · 대출만기 자동연장 안 됨 — 반드시 만기 1개월 전 사전 상담 · 갱신은 계약갱신일부터 3개월 이내(전입 3개월 경과) · 보증비율 서울·인천·경기·규제 80%·그 외 90%</td><td class="small"><a href="https://www.hanabank.com/cont/mall/mall08/mall0802/mall080201/1420277_115194.jsp" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">21</td><td>안내</td><td><strong>하나은행 블로그 — 전세자금대출 만기 연장 시 주의사항</strong></td><td class="small">계약 만기 최소 3개월 전 집주인에게 재계약·대출 연장 의사 전달 · 대출 만기 1개월 전 연장 신청 · 전세보증보험도 별도 연장 신청(만료 1개월 전부터) · 보증기관은 계약 진위 확인</td><td class="small"><a href="https://blog.hanabank.com/entry/%EB%8C%80%EC%B6%9C-%EC%82%AC%EC%A0%84-%EC%A0%84%EC%84%B8%EC%9E%90%EA%B8%88%EB%8C%80%EC%B6%9C-%EB%A7%8C%EA%B8%B0-%EC%97%B0%EC%9E%A5-%EC%8B%9C-%EC%A3%BC%EC%9D%98%EC%82%AC%ED%95%AD" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">22</td><td>안내</td><td><strong>케이뱅크 — HF전세지킴보증 (보증기간·기간연장·보증료)</strong></td><td class="small">보증기간 보증서 발급일 ~ 임대차계약 만료 후 1개월 · 기간연장은 임대차계약 만기일 1개월 이전부터 보증기간 만료일 2영업일 전까지 · 보증료율 LTV 70% 이하 0.04%·80% 이하 0.11%·80% 초과 0.18%(최저 0.02%) · 보증금 증액·이사 시 신규 가입</td><td class="small"><a href="https://www.kbanknow.com/web/product/service/hf-jeonse-guarantee" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">23</td><td>정책</td><td><strong>금융위원회 — 「긴급 가계부채 점검회의」 수도권 중심 가계부채 관리 강화 방안 (2025. 6. 27.)</strong></td><td class="small">전세대출 보증비율 90% → 수도권·규제지역 80%(2025.7.21. 시행) · 청년 버팀목 2억→1.5억·신혼 수도권 3억→2.5억·신생아 3억→2.4억</td><td class="small"><a href="https://www.fsc.go.kr/po010101/84824" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">24</td><td>정책</td><td><strong>금융위원회 — 「긴급 가계부채 점검회의」(2025. 9. 7.)</strong></td><td class="small">1주택자 수도권·규제지역 전세대출 한도 2억 원으로 일원화(2025.9.8. 시행) · 보유 주택 소재지 무관 · 기존 계약 갱신 경과조치</td><td class="small"><a href="https://www.fsc.go.kr/no010101/85253" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">25</td><td>정책</td><td><strong>금융위원회 — 「부동산 시장 안정을 위한 금융 종합대책」(2026. 8. 13.)</strong></td><td class="small">2027.1.1.부터 ① 1주택자 전세대출 보증비율 수도권·규제 70%·그 외 80% ② 투기적 비거주 1주택자 전세대출보증 신규·만기연장 원칙 금지 ③ 2026.12.31.까지 계약금 납부·대출 접수 경과조치</td><td class="small"><a href="https://www.fsc.go.kr/po010101/87517" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">26</td><td>정책</td><td><strong>금융위원회 — 「3단계 스트레스 DSR 시행방안」(2025. 5. 20.)</strong></td><td class="small">3단계 스트레스 DSR 2025.7.1. 시행 · 스트레스 금리 1.50%(지방 주담대 0.75%) · 전세자금대출은 DSR 처리 시 원금 제외·이자 반영</td><td class="small"><a href="https://www.fsc.go.kr/po010101/84617" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">27</td><td>정책</td><td><strong>한국은행 — 「통화정책방향」(2026. 11. 26.) 기준금리 3.25%</strong></td><td class="small">기준금리 3.00% → 3.25% 인상(0.25%p) — 전월세전환율 법정 상한 3.25% + 2% = 5.25%의 근거</td><td class="small"><a href="https://www.bok.or.kr/portal/bbs/P0000559/view.do?menuNo=200690&amp;nttId=11067084" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">28</td><td>안내</td><td><strong>서울주거포털 — 전세보증금 반환보증 (신청기한·보증대상·특례)</strong></td><td class="small">신청기한: 신규는 잔금일·전입신고일 중 늦은 날부터 계약기간 1/2 경과 전, 갱신은 갱신 전 계약기간 1/2 경과 전 · 보증기간 보증서 발급일부터 전세계약 만료일 후 1개월 · 미분양관리지역은 만료 6개월 전까지 연장</td><td class="small"><a href="https://housing.seoul.go.kr/site/main/content/sh01_060400" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">29</td><td>안내</td><td><strong>찾기쉬운 생활법령정보 — 주택임대차 묵시의 갱신·계약갱신요구권 행사 시기</strong></td><td class="small">임대인·임차인 모두 만료 6개월 전~2개월 전 통지 기준(2020.12.10. 이후 계약) · 묵시적 갱신 후 임차인 해지 통지 3개월 · 계약갱신요구권 행사 후에도 3개월 해지 통지 가능하나 3개월분 임료 부담</td><td class="small"><a href="https://www.easylaw.go.kr/CSA/template/hwp/csm/629/4-4-1-11/parsed/content.view.html?v=20261127" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">30</td><td>보도</td><td><strong>대한민국 정책브리핑 — 수도권·규제지역 주담대 조인다 (2025. 6. 27.)</strong></td><td class="small">전세대출 보증비율 90% → 80% 보도 · 시행 7월 21일 · 경과규정</td><td class="small"><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148945077" target="_blank" rel="noopener">원문</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>꼭 알아둘 점 10</h2>
+  <ol>
+    <li>임대차 갱신은 세 개의 시계가 따로 움직입니다. ① 계약갱신요구권·묵시적 갱신 통지는 임대차 만료 6개월 전부터 2개월 전까지, ② 전세자금대출 만기 연장은 만기 1개월 전 신청(만기 자동연장 없음, 만기 7영업일 전까지 내점), ③ 보증(보증서) 갱신과 반환보증 갱신은 각각 따로 신청해야 합니다.</li>
+    <li>계약갱신요구권은 만료 6개월 전부터 2개월 전까지 임대인에게 요구하면 정당한 사유 없이 거절할 수 없고, 1회에 한하여 2년간 갱신됩니다. 차임·보증금은 5%(1/20)를 넘겨 올릴 수 없으며, 증액 후 1년 내에는 다시 올릴 수 없습니다.</li>
+    <li>그 기간에 아무 통지 없이 지나면 같은 조건으로 2년 묵시적 갱신됩니다. 묵시적 갱신 뒤에는 임차인이 언제든 해지 통지를 할 수 있고, 임대인이 통지받은 날부터 3개월이 지나면 효력이 생깁니다.</li>
+    <li>전세대출은 만기일시상환 구조로, 전세계약 만기 범위 안에서 최장 2년이고 만기가 되면 자동으로 연장되지 않습니다. 만기 1개월 전에 은행에 연장을 신청하고, 갱신 계약서(집주인 서명)·주민등록등본·소득 증빙을 준비하세요.</li>
+    <li>보증기관마다 갱신 규칙이 다릅니다. HF는 취급은행 조건변경으로 기한연장(임대차 만기 1개월 전부터), HUG 전세금안심대출보증은 보증기간 만료 전 갱신계약 체결일부터 3개월 이내, SGI는 대출 만기와 함께 보증 갱신을 심사합니다.</li>
+    <li>전세보증금 반환보증(HUG 전세보증금반환보증·HF 전세지킴보증)은 대출보증과 별개 상품입니다. 신규는 잔금일·전입일 중 늦은 날부터 계약기간 1/2이 지나기 전까지, 갱신은 만료 1개월 전부터 신청합니다.</li>
+    <li>2027년 1월 1일부터 1주택자 전세대출 보증비율이 수도권·규제지역 70%·그 외 80%로 내려가고, 투기적 비거주 1주택자는 보증 신규·만기연장이 원칙적으로 금지됩니다. 2026년 12월 31일까지 계약금을 낸 계약과 접수 건은 경과조치가 적용됩니다.</li>
+    <li>보증금을 돌려받지 못한 채 계약이 끝나고 1개월이 지나면 보증사고가 됩니다. 임차권등기를 마치고 보증사고일부터 2개월 안에 이행청구를 해야 하며, 보증기관은 접수일부터 1개월 안에 지급합니다.</li>
+    <li>한도·보증료·월 이자 비교는 허브의 웹도구 51호 「전세자금대출 한도·이자 &amp; 보증료(HF·HUG·SGI) 비교 계산기」와 같은 엔진(jlc-engine.js)을 그대로 사용합니다. 3사 부적격 사유와 심사 기준까지 함께 보여 주며, 실제 결과는 은행·보증기관 심사가 우선합니다.</li>
+    <li>참고용 계산·기록 보조 도구이며 법률·금융 자문이 아닙니다. 주민등록번호·계좌번호·계약서 원본은 요청하거나 저장하지 않으며, 모든 입력은 이 브라우저(chrome.storage.local)에만 남습니다.</li>
+  </ol>
+
+  <h2 id="install">설치 방법</h2>
+  <ol class="steps">
+    <li>Gumroad에서 구매한 ZIP을 내려받아 압축을 풉니다. <code>jeonse-loan-dday-tracker/</code> 폴더가 나옵니다.</li>
+    <li>크롬(엣지·브레이브·웨일 포함) 주소창에 <code>chrome://extensions</code> 입력 → 오른쪽 위 <strong>개발자 모드</strong> 켜기.</li>
+    <li><strong>압축해제된 확장 프로그램을 로드</strong> → <code>manifest.json</code>이 있는 <code>jeonse-loan-dday-tracker</code> 폴더 선택.</li>
+    <li>툴바 퍼즐 아이콘에서 압정을 눌러 고정한 뒤 클릭 → <strong>[내 전세대출 입력·수정]</strong>에서 계약일·대출일·보증기관·금리·보증금을 넣거나, <strong>[예시 데이터]</strong>로 가상의 샘플을 불러와 바로 확인합니다.</li>
+  </ol>
+  <h2>툴바 배지 · CSV/JSON · 개인정보</h2>
+  <p>
+    할 일(갱신 통지 마감·반환보증 갱신 시작/신규 신청 마감·이행청구 마감·대출 연장 시작·대출 만기·보증 만기) 가운데 설정 기간(30·90·180일) 안에서 가장 가까운 일정을 D-일수로 표시합니다(100일 이상은 개월 수, 이자 납부일·기준일 제외).
+    ⑤탭에서 CSV 24열(UTF-8 BOM, 1행) 내보내기와 JSON 백업·복원, 메모(최대 500자), 2단계 전체 지우기를 쓸 수 있습니다.
+    요청 권한은 <code>storage</code> 하나뿐이고 host 권한·tabs·콘텐츠 스크립트·쿠키·북마크·파일 접근이 없습니다. 외부 네트워크 요청 0건 — 계정·서버·광고·분석·원격 설정이 없습니다.
+    계약일·대출일·보증기관·금리·보증금·대출금·시나리오 조건·체크 기록·메모만 이 브라우저의 <code>chrome.storage.local</code>(키 <code>jeonse-loan-dday-tracker-v1</code>)에 저장되며, 주민등록번호·계좌번호·계약서 원본은 요청하거나 저장하지 않습니다.
+  </p>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="faq">
+    <details><summary>이 확장은 무엇을 해 주나요?</summary><p>임대차 계약일·대출 실행일·만기일·보증기관(HF·HUG·SGI·기금)·금리·보증금만 넣어 두면 ① 계약갱신요구권 행사 시작·갱신거절·묵시갱신 통지 마감(만료 6개월 전~2개월 전) ② 전세자금대출 만기 연장 신청 시작(만기 1개월 전)·대출 만기일·보증 만기일 ③ 전세보증금 반환보증 신규 신청 마감(계약기간 1/2)·갱신 시작(만료 1개월 전) ④ 보증사고(종료 후 1개월)·이행청구 마감(사고일부터 2개월) ⑤ 다음 이자 납부일을 D-day로 계산합니다. ②탭에서는 HF·HUG·SGI 3사 한도·보증비율·보증금액·보증료율·보증료·월 이자·기간 총비용과 금리 ±0.5%p 민감도를 비교하고, 체크리스트 20항목·1차 출처 30건·CSV 24열·JSON 백업·한국어·영어를 담았습니다.</p></details>
+    <details><summary>계약갱신요구권은 언제, 어떻게 쓰나요?</summary><p>주택임대차보호법 제6조의3에 따라 임대차기간이 끝나기 6개월 전부터 2개월 전까지 임대인에게 계약갱신을 요구하면 정당한 사유 없이 거절할 수 없습니다. 계약갱신요구권은 1회에 한하여 행사할 수 있고 갱신되는 존속기간은 2년입니다. 차임·보증금은 제7조 범위에서 증감할 수 있으며, 증액청구는 약정 차임·보증금의 20분의 1(5%)을 넘을 수 없고 증액 후 1년 내에는 다시 청구할 수 없습니다. 확장은 만료일에서 6개월·2개월을 거슬러 두 날짜를 만들고, 지금이 행사 기간 안이면 알려 줍니다.</p></details>
+    <details><summary>묵시적 갱신은 언제 되나요? 해지하면 언제 나갈 수 있나요?</summary><p>임대인이 임대차기간이 끝나기 6개월 전부터 2개월 전까지 갱신거절 또는 조건변경 통지를 하지 않으면 종전과 같은 조건으로 다시 임대차한 것으로 보며 존속기간은 2년입니다. 임차인이 같은 기간에 통지하지 않아도 같습니다(제6조①②). 묵시적 갱신 뒤에는 임차인이 언제든지 해지 통지를 할 수 있고, 임대인이 그 통지를 받은 날부터 3개월이 지나면 효력이 생깁니다(제6조의2).</p></details>
+    <details><summary>전세자금대출 만기 연장은 언제 신청하나요?</summary><p>전세자금대출은 만기일시상환이고 전세계약 만기 범위 안에서 최장 2년(최대 20년까지 1년 단위 연장)입니다. 만기는 자동으로 연장되지 않습니다. 만기 1개월 전에 은행에 연장을 신청·상담하고(KB 기준 만기 7영업일 전까지 내점, 만기일 이후 연장 불가), 갱신 계약서(집주인 서명)·주민등록등본·소득 증빙을 준비하세요. 계약 만기 최소 3개월 전에 집주인에게 재계약 의사를 전하는 것이 권장됩니다.</p></details>
+    <details><summary>HF·HUG·SGI 보증 갱신은 어떻게 다른가요?</summary><p>HF 일반전세자금보증은 취급은행에서 조건변경(기한연장)으로 처리하며 임대차 만기 1개월 전부터 신청합니다(보증금 수도권 7억·그 외 5억 초과 시 기한연장 1회만). HUG 전세금안심대출보증은 보증기간 만료 전에 갱신하고 갱신계약 체결일부터 3개월 이내에 신청해야 합니다. SGI 서울보증은 대출 만기와 함께 보증을 다시 심사합니다. 확장은 보증기관을 고르면 그 기관의 만기·갱신 일정을 함께 보여 줍니다.</p></details>
+    <details><summary>전세보증금 반환보증은 대출보증과 무엇이 다른가요?</summary><p>대출보증은 은행 대출 상환을, 반환보증은 계약이 끝났을 때 임대인이 보증금을 돌려주지 않을 경우를 보장합니다. HUG 전세보증금반환보증과 HF 전세지킴보증은 별도 상품입니다. 보증기간은 보증서 발급일부터 전세계약 만료일 후 1개월까지이고, 신규는 잔금일·전입일 중 늦은 날부터 계약기간의 1/2이 지나기 전까지, 갱신은 갱신 전 계약 만료 1개월 전부터 신청합니다. HF 전세지킴보증은 임대차 만기 1개월 이전부터 보증기간 만료일 2영업일 전까지 기간연장을 신청합니다.</p></details>
+    <details><summary>보증금을 못 돌려받으면 보증사고·이행청구는 언제인가요?</summary><p>계약의 해지·종료 후 1개월이 지나도 보증금을 돌려받지 못하면 보증사고가 성립합니다(HUG 전세보증금반환보증약관 제6조). 보증사고일부터 2개월 안에 임차권등기를 마치고 이행청구를 해야 하며(제7조), 보증기관은 접수일부터 1개월 안에 심사·지급합니다(제9조). 확장은 만료일에서 1개월 뒤 보증사고, 그로부터 2개월 뒤 이행청구 마감을 자동으로 표시합니다.</p></details>
+    <details><summary>HF·HUG·SGI 3사 한도·보증료는 어떻게 계산하나요?</summary><p>②탭의 엔진은 허브의 웹도구 51호 「전세자금대출 한도·이자 &amp; 보증료(HF·HUG·SGI) 비교 계산기」와 같은 엔진(jlc-engine.js)을 그대로 사용합니다. HF는 보증과목 4억·보증금 80%·상환능력별 한도(연간인정소득 = 소득×4.0·3.5·무소득 4,500만 − 연간부채 − 기존 보증잔액) 중 최소에 수도권·규제지역 ×8/9, 보증비율 80/90%(1주택 2027년 70/80%), 기준보증료율 0.06~0.20%(우대 최저 0.02%). HUG는 보증금 80%(신혼·청년 90%)·반환보증금액 80%·수도권 4억·그 외 3.2억·이자 40% 중 최소, 반환보증료 24칸 0.097~0.211% + 대출특약 0.031%. SGI는 최대 5억·보증금 80%·시세×80%−선순위채권·1주택 3억/수도권 2억·본인 소득 40%이고 보험료는 은행 부담(고객 0원)에 질권설정 통지비 약 3만 원입니다.</p></details>
+    <details><summary>2027년 1월 1일부터 무엇이 바뀌나요?</summary><p>금융위원회 2026.8.13. 대책에 따라 2027년 1월 1일부터 ① 1주택자 전세대출 보증비율이 수도권·규제지역 70%·그 외 80%로 내려가고 ② 투기적 비거주 1주택자(수도권·규제지역 아파트 보유·임대 중·본인·배우자 실거주 이력 없음)는 전세대출보증 신규·만기연장이 원칙적으로 금지됩니다. 2026년 12월 31일까지 계약금을 납부하고 대출을 접수한 건은 경과조치가 적용됩니다. 비교 탭에서 &#x27;계약 시점(보증비율)&#x27;을 2026년 이전/2027년으로 골라 두 비율을 모두 계산할 수 있습니다.</p></details>
+    <details><summary>전월세전환율 상한과 5% 증액 상한은 얼마인가요?</summary><p>전월세전환율 법정 상한은 한국은행 기준금리 3.25%(2026.11.26.) + 연 2% = 연 5.25%입니다(주택임대차보호법 제7조의2·시행령 제9조). 갱신 시 차임·보증금 증액은 약정 금액의 1/20(5%)을 넘을 수 없고 증액 후 1년 내 재청구는 금지됩니다(제7조①②). 확장의 &#x27;한눈에 보는 숫자&#x27;에 내 보증금 기준 5% 상한과 전월세전환율 상한을 함께 표시합니다.</p></details>
+    <details><summary>보증금이 7억 원을 넘으면 어떻게 되나요?</summary><p>수도권 기준 HF·HUG 전세대출보증과 반환보증은 임차보증금 7억 원 이하(그 외 지역 5억 이하)가 대상입니다. 보증금이 7억을 넘으면 HF·HUG는 부적격으로 표시되고 SGI(최대 5억) 등 다른 경로를 확인해야 합니다. 프리셋 ⑧이 바로 그 경계 사례(보증금 7.5억 → HF·HUG 부적격, SGI만 5억 적격)입니다.</p></details>
+    <details><summary>툴바 배지는 무엇을 보여 주나요?</summary><p>할 일(계약갱신요구권·묵시갱신 통지 마감, 반환보증 갱신 시작·신규 신청 마감, 보증금 반환 이행청구 마감, 대출 만기 연장 신청 시작, 대출 만기, 보증 만기) 가운데 설정한 기간(30·90·180일) 안에서 가장 가까운 일정을 D-일수로 보여 줍니다. 30일 이내 오렌지(#e98a3c), 7일 이내 앰버(#f0be46), 당일 코랄(#e4572e), 기간 이내 블루(#2f6fdf)이고 100일 이상은 개월 수(예: 4M)로 줄입니다. 이자 납부일과 기준일은 배지에서 제외하고, 기간 안에 일정이 없으면 비워 둡니다.</p></details>
+    <details><summary>내 정보는 어디에 저장되나요? CSV·JSON은 어떻게 쓰나요?</summary><p>요청 권한은 storage 하나뿐이고 host 권한·tabs·콘텐츠 스크립트·쿠키·북마크·파일 접근이 없습니다. 외부 네트워크 요청은 0건 — 계정·서버·광고·분석·원격 설정이 없습니다. 입력한 계약·대출·시나리오 조건·체크 기록·메모는 이 브라우저의 chrome.storage.local(키 jeonse-loan-dday-tracker-v1)에만 저장됩니다. ⑤탭에서 CSV 24열(UTF-8 BOM)로 내보내거나 JSON으로 백업·복원할 수 있고, 두 파일 모두 브라우저에서 만들어 내려받는 파일이라 어디에도 업로드되지 않습니다. &#x27;전체 지우기&#x27;는 두 번 눌러야 지워집니다.</p></details>
+    <details><summary>계산 결과와 실제 한도·보증료가 다른 이유는 무엇인가요?</summary><p>이 확장은 2026년 12월 31일 공개된 법령·기관 안내·은행 공시를 바탕으로 한 참고용 모의 계산입니다. HF의 연간인정소득·연간부채상환 예상액, SGI의 KCB·NICE 신용평점별 한도, 은행별 우대금리, HUG의 인정소득 산정, 특례·협약 보증과 주택가격 산정 방식은 일부만 반영했습니다. 실제 한도·금리·보증료·갱신 가능 여부는 신청 시점에 취급 은행과 한국주택금융공사(1688-8114)·주택도시보증공사(1566-9009)·서울보증(1670-7000)에서 확인하세요. 이 확장은 어느 기관의 공식 서비스도 아니며 법률·금융·세무 자문이 아닙니다.</p></details>
+  </div>
+
+  <h2>함께 보면 좋은 것</h2>
+  <div class="rel">
+    <a href="/jeonse-loan-calculator/"><strong>2026~2027 전세자금대출 한도·이자 &amp; 보증료(HF·HUG·SGI) 비교 계산기 (무료 웹도구)</strong><span>이 확장의 ②탭과 같은 엔진 — 버팀목·청년전용·신혼부부전용·신생아 특례 정책금융 4종 자가진단, 전세대출 vs 월세 전환, 금리 ±1.0%p 민감도, FAQ 20문항.</span></a>
+    <a href="/jeonse-deposit-guarantee-calculator/"><strong>2026~2027 전세보증금 반환보증 계산기 (HUG·HF·SGI 가입 가능 여부 · 보증료 비교)</strong><span>HUG 수도권 7억·그 외 5억, 주택가격×90% − 선순위채권, 보증료율 0.097~0.211%, HF 0.04~0.18%, SGI 0.229%·0.260%. 반환보증 신청 기한 계산 전에 확인.</span></a>
+    <a href="/jeonse-wolse-conversion-calculator/"><strong>전월세 전환율 계산기</strong><span>법정 상한 기준금리 3.25% + 2% = 5.25% — 보증금·월세 전환과 갱신 5% 상한.</span></a>
+    <a href="/lease-deposit-tracker-extension/"><strong>전월세 보증금·만기 D-day 트래커 (크롬 확장 · $5)</strong><span>보증금 반환일·계약 만기·전입신고 기한 관리 — 이사·보증금 반환 일정을 함께 볼 때.</span></a>
+    <a href="/loan-calculator/"><strong>대출 이자 계산기</strong><span>원리금균등·원금균등·만기일시상환 월 상환액 — 전세자금대출 만기일시 이자 확인.</span></a>
+    <a href="/loan-repayment-tracker-extension/"><strong>대출 상환 D-day 트래커 (크롬 확장 · $5)</strong><span>주담대·신용대출 상환 일정과 중도상환 기록 관리 — 전세대출 갈아타기 전에.</span></a>
+    <a href="/"><strong>희철리서치랩 생활·재테크 계산기 허브</strong><span>전세대출·전세보증 반환보증·전월세 전환율·중개보수·취득세 등 계산기 51종과 확장프로그램 36종.</span></a>
+  </div>
+  <p class="small" style="color:var(--muted)">위 확장프로그램·계산기 링크는 이 사이트 운영자가 직접 제작·판매하는 자체 상품이며 제휴 링크가 아닙니다.</p>
+
+  <h2>함께 보면 좋은 디지털 상품</h2>
+  <div class="rel">
+    <a href="https://bunkerfree2.gumroad.com/l/2027-home-inventory-emergency-binder-kit" target="_blank" rel="noopener"><strong>2027 집안 물건·보증서·계약서 보관함 키트 (Gumroad · $9)</strong><span>임대차계약서·견적·보증서를 한 곳에 정리 — 이사·만기 점검에 함께 쓰는 직접 제작 상품.</span></a>
+    <a href="https://bunkerfree2.gumroad.com/l/2027-side-hustle-tax-bookkeeping-kit" target="_blank" rel="noopener"><strong>2027 부업·프리랜서 세금·장부 정리 키트 (Gumroad · $9)</strong><span>연말정산·종합소득세 준비를 함께 하는 직접 제작 상품.</span></a>
+  </div>
+
+  <h2>함께 많이 찾는 책</h2>
+  <div class="books">
+    <a class="book-card" href="https://link.coupang.com/a/ju9A0FYMoK" target="_blank" rel="noopener sponsored">
+      <span class="tag">전세·주거</span>
+      <h3>전세·주거 계약 안내서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>전세 계약·갱신·보증금 반환과 이사 준비를 할 때 함께 보면 좋은 주거 관련 도서를 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+    <a class="book-card" href="https://link.coupang.com/a/jtN9O04hxs" target="_blank" rel="noopener sponsored">
+      <span class="tag">가계부·생활비</span>
+      <h3>가계부·생활비 관리 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>월세·이자·생활비를 관리하는 가계부·재테크 관련 도서를 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+  </div>
+  <p class="affiliate-disclosure">
+    이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    위 링크는 특정 상품이 아닌 쿠팡 검색 결과로 연결되며, 가격·재고·배송 조건은 쿠팡에서 확인하세요.
+  </p>
+
+  <section class="tool-grid" style="margin-top:18px">
+    <div class="tool-card">
+      <span class="tagline">v1.0.0 · 2026-12-31</span>
+      <h3>이 버전에서 확인한 것</h3>
+      <p>실제 크로미움에 확장을 로드해 팝업 자동 검사 196개 항목 + ZIP 패키지 46개 항목을 통과했습니다.
+      D-day 엔진은 8개 프리셋·경계일을 독립 파이썬 모델과 대조했고(갱신요구권·통지 마감, 반환보증 1/2·만료 1개월 전, 보증사고·이행청구, 윤년 2/29·월말 8/31 클램프, 다음 이자 납부일, 배지 색·기간),
+      3사 비교는 웹도구 51호와 같은 엔진(JLC)으로 HF·HUG·SGI 한도·보증료·월 이자·총비용 골든값과 금리 ±0.5%p 민감도 산술을 확인했습니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">오프라인 · MV3</span>
+      <h3>개인정보·권한</h3>
+      <p>Manifest V3, <code>permissions: ["storage"]</code> 하나, host 권한·콘텐츠 스크립트 없음, 외부 네트워크 요청 0건, 100% <code>chrome.storage.local</code> 저장.
+      CSV 24열(UTF-8 BOM)·JSON 백업 파일은 브라우저에서 만들어 내려받을 뿐 어디에도 업로드하지 않습니다. 구매 후 30일 이내 Gumroad 영수증 이메일로 회신하면 환불합니다.</p>
+    </div>
+  </section>
+
+  <div class="ad-slot">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6977259248859342" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="푸터 메뉴">
+      <a href="/">홈</a>
+      <a href="/jeonse-loan-calculator/">전세대출 한도·보증료 계산기</a>
+      <a href="/jeonse-deposit-guarantee-calculator/">전세보증금 반환보증 계산기</a>
+      <a href="/jeonse-wolse-conversion-calculator/">전월세 전환율 계산기</a>
+      <a href="/jeonse-loan-dday-tracker-extension/">전세대출 D-day 확장</a>
+      <a href="/about.html">사이트 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </nav>
+    <p>© 2026 희철리서치랩 · 생활·재테크 계산기 허브</p>
+    <p class="disclaimer">
+      이 페이지의 계산 결과는 일반적인 정보 제공을 위한 참고용 모의 계산이며, 금융상품 권유나 법률·세무·금융 자문이 아닙니다.
+      실제 대출 한도·금리·보증료·갱신 가능 여부는 보증기관과 취급 은행의 심사 결과 및 신청 시점의 기준에 따라 달라지므로,
+      신청 전 한국주택금융공사(1688-8114)·주택도시보증공사(1566-9009)·서울보증(1670-7000)과 취급 은행에서 확인하세요.
+    </p>
+    <p class="disclaimer">
+      이 사이트의 글·계산기·화면은 100% 직접 작성·제작한 것이며, 다른 사이트의 코드나 문구를 복제하지 않았습니다.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
