@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026~2027 노인장기요양보험 등급별 월 한도액·본인부담금·보험료 계산기 | 재가 15%·시설 20%·감경·복지용구</title>
+  <meta name="description" content="2026~2027 노인장기요양보험 등급별 재가급여 월 한도액(2027 1등급 2,891,400원·2등급 2,682,300원·3등급 1,586,300원·4등급 1,462,000원·5등급 1,254,900원·인지지원 700,200원, 2026 1등급 2,512,900원)과 본인부담금(재가 15%·시설 20%, 40% 감경 9%·12%, 60% 감경 6%·8%, 기초수급자 0%), 시설급여 1일 수가(요양원 1등급 2027 96,380원·공동생활가정 77,260원, 2026 93,070원·74,590원)와 월 예상 본인부담(비급여 식대·간식비 별도), 장기요양보험료(2027 소득 대비 0.9994%·건강보험료 대비 13.90%, 2026 0.9448%·13.14%, 직장 50:50·지역 전액), 복지용구 연 1,600,000원 한도까지 계산합니다. 2027년 확정 고시 제2026-310호·시행령 제37003호와 2026년 확정 고시 반영, 프리셋 8종·SVG 차트 3종·CSV·1차 출처 28행·FAQ 12문항." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/long-term-care-calculator/" />
+  <meta property="og:title" content="2026~2027 노인장기요양보험 등급별 월 한도액·본인부담금·보험료 계산기 — 재가·시설·감경·복지용구" />
+  <meta property="og:description" content="2027 1등급 재가 월 한도 2,891,400원(+15.1%) · 요양원 1일 96,380원 · 재가 15%·시설 20%·감경 9%/12%·6%/8%·기초 0% · 장기요양보험료율 0.9994%(건보료 대비 13.90%) · 복지용구 연 160만 원." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freebunker93-lab.github.io/long-term-care-calculator/" />
+  <meta property="og:site_name" content="희철리서치랩 생활·재테크 계산기" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Cpath d='M16 7c4 0 7 3 7 7 0 5-4 8-7 11-3-3-7-6-7-11 0-4 3-7 7-7zm0 4a3 3 0 100 6 3 3 0 000-6z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6977259248859342" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2026~2027 노인장기요양보험 등급별 월 한도액·본인부담금·보험료 계산기",
+    "url": "https://freebunker93-lab.github.io/long-term-care-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko",
+    "description": "보건복지부고시 제2026-310호(2026-12-31 발령, 2027-01-01 시행)와 노인장기요양보험법 시행령 대통령령 제37003호(2027년 장기요양보험료율 100만분의 9,994), 2026년 확정 고시 제2025-247호·제2026-189호와 대통령령 제35987호(0.9448%)를 기준으로 등급별 재가급여 월 한도액, 본인부담금(재가 15%·시설 20%·감경 9%/12%·6%/8%·기초수급자 0%), 시설급여 1일 수가와 월 예상 본인부담(비급여 별도), 장기요양보험료(건강보험료 × 13.14%/13.90%, 직장 50:50·지역 전액), 복지용구 연 160만 원 한도를 계산합니다. 2026·2027 비교, 프리셋 8종, SVG 차트 3종, CSV·복사·인쇄, 1차 출처 28행, FAQ 12문항.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "publisher": { "@type": "Organization", "name": "희철리서치랩" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "2027년 등급별 재가급여 월 한도액은 얼마인가요?", "acceptedAnswer": { "@type": "Answer", "text": "2027년 1월 1일 시행 보건복지부고시 제2026-310호 기준으로 1등급 2,891,400원, 2등급 2,682,300원, 3등급 1,586,300원, 4등급 1,462,000원, 5등급 1,254,900원, 인지지원등급 700,200원입니다. 2026년(1등급 2,512,900원·2등급 2,331,200원·3등급 1,528,200원·4등급 1,409,700원·5등급 1,208,900원·인지지원등급 676,320원)보다 1·2등급은 15.1%, 3~5등급과 인지지원등급은 3.5~3.8% 올랐습니다. 이 한도는 방문요양·방문목욕·방문간호·주야간보호·단기보호를 합쳐 한 달에 쓸 수 있는 급여비용의 상한이며 복지용구는 별도입니다." } },
+      { "@type": "Question", "name": "본인부담금은 어떻게 계산하나요?", "acceptedAnswer": { "@type": "Answer", "text": "급여비용 × 본인부담률입니다. 일반 대상자는 재가급여 15%, 시설급여 20%이고(노인장기요양보험법 시행령 제15조의8), 40% 감경 대상은 재가 9%·시설 12%, 60% 감경 대상은 재가 6%·시설 8%, 의료급여법 제3조제1항제1호 수급자(기초생활수급자)는 0%입니다(법 제40조, 감경 고시 제2021-283호). 예를 들어 2027년 1등급이 재가 월 한도 2,891,400원을 모두 이용하면 일반 433,710원, 40% 감경 260,226원, 60% 감경 173,484원, 기초수급자 0원입니다. 월 한도액 초과분과 비급여는 전액 본인부담입니다." } },
+      { "@type": "Question", "name": "2027년 장기요양보험료율은 얼마인가요?", "acceptedAnswer": { "@type": "Answer", "text": "소득 대비 0.9994%(100만분의 9,994)로 2026년 0.9448%에서 5.78% 인상됐습니다(노인장기요양보험법 시행령 제4조, 대통령령 제37003호, 2026-12-29 공포, 2027-01-01 시행). 건강보험료 대비 장기요양보험료율은 13.90%(2026년 13.14%)이며, 장기요양보험료 = 경감·면제 공제 후 건강보험료액 × 13.90%로 계산합니다. 건강보험료가 월 10만 원이면 장기요양보험료는 월 13,900원입니다. 가입자 세대당 월평균 보험료는 19,029원에서 20,129원으로 1,100원 늘어날 것으로 예상됩니다." } },
+      { "@type": "Question", "name": "직장가입자와 지역가입자의 장기요양보험료 부담은 어떻게 다른가요?", "acceptedAnswer": { "@type": "Answer", "text": "직장가입자의 보수월액보험료는 가입자와 사업주가 각 50%씩 부담하므로(국민건강보험법 제76조 준용), 급여명세서에는 총 장기요양보험료의 절반이 공제됩니다. 예를 들어 보수월액이 월 300만 원이면 건강보험료 총액은 215,700원(7.19%), 2027년 장기요양보험료 총액은 29,982원이며 근로자 본인 부담은 14,991원입니다. 지역가입자는 세대가 장기요양보험료 전액을 부담하며, 건강보험료는 소득분(소득월액 × 7.19%)과 재산보험료(부과점수 × 211.5원)를 합산해 산정합니다." } },
+      { "@type": "Question", "name": "2027년 요양원(시설급여) 1일 수가와 한 달 본인부담은 얼마인가요?", "acceptedAnswer": { "@type": "Answer", "text": "보건복지부고시 제2026-310호 제44조 기준으로 노인요양시설은 1등급 96,380원, 2등급 89,410원, 3~5등급(예외 인정) 84,440원이고, 노인요양공동생활가정은 1등급 77,260원, 2등급 71,690원, 3~5등급 66,080원입니다. 2027년부터 요양보호사 2.1:1 배치 기준에 따른 수가 구분이 폐지되어 단일 수가가 적용됩니다. 30일 이용 시 일반 본인부담(20%)은 요양원 1등급 578,280원, 2등급 536,460원, 3~5등급 506,640원이고, 식사재료비·간식비·상급침실료 등 비급여는 별도로 전액 본인부담입니다." } },
+      { "@type": "Question", "name": "시설급여 비급여(식대·간식비)는 얼마인가요?", "acceptedAnswer": { "@type": "Answer", "text": "식사재료비·간식비·상급침실 이용 추가비용·이·미용비 등은 노인장기요양보험 급여에서 제외되는 비급여로(시행규칙 제14조), 금액은 시설이 운영규정으로 정하므로 기관마다 다릅니다. 비급여는 기초생활수급자·의료급여수급권자도 전액 본인부담입니다. 이 계산기에서는 시설의 1일 비급여 금액을 입력하면 월 비급여와 총 본인 지출에 더해집니다." } },
+      { "@type": "Question", "name": "월 한도액을 초과하면 어떻게 되나요?", "acceptedAnswer": { "@type": "Answer", "text": "월 한도액을 초과한 장기요양급여 비용은 수급자가 전액 부담합니다(노인장기요양보험법 제40조제3항제3호, 고시 제13조제6항). 월 한도액은 매월 1일부터 말일까지 적용하고, 최초로 장기요양인정을 받았거나 시설급여에서 재가급여로 바뀐 달은 월 중에 시작해도 한 달 한도 전액이 적용됩니다. 월 중 등급이 바뀌면 높은 등급의 한도액을 적용합니다." } },
+      { "@type": "Question", "name": "주야간보호를 많이 이용하면 한도가 늘어나나요?", "acceptedAnswer": { "@type": "Answer", "text": "주·야간보호급여를 월 15일(1일 8시간 이상) 이상 이용하면 1·2등급은 월 한도액의 10%, 3~5등급은 20% 범위에서 추가 산정할 수 있습니다. 주·야간보호 내 치매전담실을 월 15일 이상 이용하면 월 한도액의 50% 범위에서 추가되며, 인지지원등급이 치매전담실을 월 9일 이상 이용하면 30% 범위에서 추가됩니다(고시 제13조제7·8항). 같은 달에 가족인 요양보호사로부터 방문요양을 받은 달에는 일반 주야간보호 10·20% 추가 한도를 적용하지 않습니다." } },
+      { "@type": "Question", "name": "복지용구 연 한도액은 얼마인가요?", "acceptedAnswer": { "@type": "Answer", "text": "복지용구는 재가급여 월 한도액과 별도로 수급자 1인당 연간 160만 원까지 이용할 수 있습니다(복지용구 급여범위 및 급여기준 등에 관한 고시 제2026-13호 제3조, 2027년도 같은 금액 유지). 적용기간은 최초 장기요양인정 유효기간 개시일부터 1년씩이며, 한도를 넘는 금액은 전액 본인부담입니다. 본인부담률은 재가급여와 같은 15%(40% 감경 9%, 60% 감경 6%, 기초수급자 0%)입니다." } },
+      { "@type": "Question", "name": "2027년에 2026년보다 달라지는 점은 무엇인가요?", "acceptedAnswer": { "@type": "Answer", "text": "첫째, 1·2등급 재가급여 월 한도액이 15.1% 인상되어 시설급여 월 최대 이용료(요양원 30일 수가)의 100% 수준이 됐습니다(1등급 2,512,900→2,891,400원, 2등급 2,331,200→2,682,300원). 둘째, 장기요양보험료율이 소득 대비 0.9448%→0.9994%, 건강보험료 대비 13.14%→13.90%로 올랐습니다. 셋째, 요양원 1일 수가가 3.56% 안팎 오르고 요양보호사 2.1:1 배치 기준에 따른 수가 구분이 폐지되었습니다. 넷째, 방문요양 유급휴일 가산이 50%에서 60%로 오르는 등 종사자 처우개선이 반영됐습니다. 복지용구 연 160만 원 한도는 그대로입니다." } },
+      { "@type": "Question", "name": "건강보험료로 장기요양보험료를 직접 검산하려면 어떻게 하나요?", "acceptedAnswer": { "@type": "Answer", "text": "고지서·급여명세서의 장기요양보험료는 (경감·면제 공제 후 건강보험료액) × (장기요양보험료율 ÷ 건강보험료율)로 계산합니다. 2027년은 0.9994% ÷ 7.19% = 13.90%, 2026년은 0.9448% ÷ 7.19% = 13.14%입니다(소수점 이하 다섯째자리 반올림, 법 제9조제1항). 직장가입자는 급여명세서의 건강보험료 본인 부담분에 13.90%를 곱하면 장기요양보험료 본인 부담분이 되고(총액은 그 2배), 지역가입자는 건강보험료 고지액 전액에 13.90%를 곱하면 세대 장기요양보험료가 됩니다." } },
+      { "@type": "Question", "name": "이 계산 결과와 실제 청구 금액이 다른 이유는 무엇인가요?", "acceptedAnswer": { "@type": "Answer", "text": "이 계산기는 2027-01-01 기준 확정 고시(보건복지부고시 제2026-310호·시행령 제37003호)와 2026년 확정 기준을 반영한 참고용 모의 계산입니다. 실제 부담액은 ① 서비스 제공 시간·가산(야간·일요일·유급휴일·중증 가산 등), ② 시설의 비급여 금액, ③ 본인부담금 감경 여부(건강보험료 순위·재산 기준으로 공단 결정), ④ 월 합산 후 10원 미만 절사·기관 청구 방식, ⑤ 보험료 경감·면제(장애인 30% 경감 등)에 따라 달라질 수 있습니다. 정확한 금액은 국민건강보험공단(1577-1000)과 장기요양기관에 확인하세요." } }
+    ]
+  }
+  </script>
+  <style>
+    .tool, .card { word-break: keep-all; }
+    .disclaimer-box { word-break: keep-all; border:1px solid #f3d9a4; border-left:5px solid var(--warn); background:var(--warn-soft); border-radius:0 12px 12px 0; padding:14px 16px; margin:0 0 18px; font-size:13.5px; color:#5b4a20; }
+    .disclaimer-box strong { display:block; color:#8a5a06; font-size:14px; margin-bottom:3px; }
+    .disclaimer-box span { display:block; margin-top:6px; font-size:12.5px; color:#7a6a45; }
+    .badge { display:inline-block; font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:999px; background:#eef2ff; color:#3730a3; margin-left:6px; vertical-align:middle; }
+    .stat-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:16px; }
+    .stat { background:#fff; border:1px solid var(--border); border-radius:12px; padding:12px 14px; min-width:0; }
+    .stat .k { font-size:11.5px; color:var(--muted); font-weight:700; }
+    .stat .v { font-size:16.5px; font-weight:800; margin-top:3px; letter-spacing:-0.02em; }
+    .stat .v.sm { font-size:13px; line-height:1.5; }
+    @media (max-width:620px){ .stat-row { grid-template-columns:1fr 1fr; } }
+    .rel { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    @media (max-width:620px){ .rel { grid-template-columns:1fr; } }
+    .rel a { display:block; background:#fff; border:1px solid var(--border); border-radius:14px; padding:16px; }
+    .rel a:hover { border-color:#c7d5ee; text-decoration:none; }
+    .rel strong { display:block; font-size:15px; margin-bottom:3px; }
+    .rel span { font-size:13px; color:var(--muted); }
+    .faq h3 { font-size:15.5px; margin:18px 0 5px; }
+    .faq p { font-size:14px; color:#4b5563; margin:0; }
+    h1, h2, h3, .hero .lead, .faq p, .card li, .card p { word-break: keep-all; overflow-wrap: break-word; }
+    [hidden] { display: none !important; }
+    .tool { background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow); margin-bottom:18px; }
+    .tool h2 { margin-top:0; }
+    .field { margin-bottom:16px; }
+    .field label.lbl { display:block; font-size:13px; font-weight:700; color:#374151; margin-bottom:6px; }
+    .hint { font-size:12px; color:var(--muted); margin-top:5px; line-height:1.55; }
+    input[type="text"], input[type="number"], input[type="date"], input[type="month"], select { width:100%; padding:11px 12px; border:1px solid #d1d5db; border-radius:11px; font-size:15px; background:#fff; color:var(--text); }
+    input:focus, select:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(29,78,216,.12); }
+    .chips { display:flex; gap:8px; flex-wrap:wrap; margin-top:9px; }
+    .hero .chips { margin-top:14px; }
+    .hero .chips span { background:#fff; border:1px solid #c7d5ee; color:#1d4ed8; font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:999px; }
+    .chip { border:1px solid #c7d5ee; background:#fff; color:var(--primary); font-size:12.5px; font-weight:700; padding:7px 12px; border-radius:999px; cursor:pointer; font-family:inherit; }
+    .chip:hover { background:var(--primary-soft); }
+    .chip.active, .mode-btn.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+    .chip.ghost { color:#6b7280; border-color:#d1d5db; }
+    .chip.ghost:hover { background:#f3f4f6; }
+    .mode-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+    .mode-btn { font-size:13.5px; padding:10px 14px; }
+    .grid2 { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; }
+    .grid3 { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; }
+    @media (max-width:720px){ .grid2, .grid3 { grid-template-columns:1fr; } }
+    .grid2 > *, .grid3 > * { min-width: 0; }
+    .card, .tool { min-width: 0; max-width: 100%; }
+    .hero, .disclaimer-box, .result-hero { overflow-wrap: break-word; }
+    .hero h1 { font-size: clamp(20px, 5.2vw, 32px); line-height: 1.25; }
+    .preset-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+    .btn-row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:8px; margin-bottom:8px; }
+    .result-hero { background:linear-gradient(135deg,#1e3a8a,#2563eb); color:#fff; border-radius:16px; padding:24px; margin-bottom:16px; }
+    .result-hero .cap { font-size:13px; opacity:.85; }
+    .result-hero .big { font-size:34px; font-weight:800; letter-spacing:-0.035em; line-height:1.15; margin:2px 0 6px; }
+    .result-hero .sub { font-size:13.5px; opacity:.92; }
+    .result-hero .mini { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-top:18px; }
+    .result-hero .mini div { background:rgba(255,255,255,.13); border-radius:11px; padding:10px 12px; }
+    .result-hero .mini .k { font-size:11.5px; opacity:.85; }
+    .result-hero .mini .v { font-size:15.5px; font-weight:800; margin-top:2px; }
+    @media (max-width:620px){
+      .result-hero { padding:18px; }
+      .result-hero .big { font-size:24px; }
+      .result-hero .mini { grid-template-columns:1fr 1fr; }
+      .result-hero .mini .v { font-size:14px; }
+    }
+    .chart-wrap { border:1px solid var(--border); border-radius:12px; padding:12px 14px; background:#fff; margin-top:10px; }
+    .chart-wrap svg { width:100%; height:auto; display:block; }
+    .t-detail { min-width:620px; }
+    .t-home td.rk, .t-fac td.rk, .t-detail td.rk { width:45%; color:#374151; }
+    .t-home td.rv, .t-fac td.rv, .t-detail td.rv { text-align:right; font-variant-numeric:tabular-nums; word-break:keep-all; overflow-wrap:anywhere; }
+    @media (max-width:620px){ .t-home td.rk, .t-fac td.rk, .t-detail td.rk { width:50%; } }
+    .t-copay { min-width:620px; }
+    .t-fac { min-width:680px; }
+    .t-rate { min-width:700px; }
+    .t-home { min-width:640px; }
+    .t-day { min-width:680px; }
+    .t-short { min-width:560px; }
+    .t-elig { min-width:640px; }
+    .t-compare { min-width:560px; }
+    .t-src { min-width:780px; }
+    table th, table td { vertical-align:top; }
+    .num { text-align:right; white-space:nowrap; font-variant-numeric: tabular-nums; }
+    th.num { white-space:normal; word-break:keep-all; }
+    .status-fixed { display:inline-block; font-size:11px; font-weight:800; border-radius:999px; padding:2px 8px; background:#dcfce7; color:#166534; white-space:nowrap; }
+    .status-pending { display:inline-block; font-size:11px; font-weight:800; border-radius:999px; padding:2px 8px; background:#fef3c7; color:#92400e; white-space:nowrap; }
+    .copy-msg { font-size:12.5px; color:#047857; margin-left:8px; font-weight:700; }
+    .warn-box { border:1px solid #fcd34d; background:#fffbeb; border-radius:12px; padding:12px 14px; font-size:13px; color:#78350f; margin-bottom:12px; }
+    .warn-box ul { margin:6px 0 0; padding-left:18px; }
+    .note-mini { font-size:11.5px; color:var(--muted); line-height:1.6; }
+    .sub-title { margin:22px 0 8px; font-size:15px; font-weight:800; color:#1e3a8a; }
+    .ex-card { border:1px solid var(--border); border-radius:12px; padding:12px 14px; margin:10px 0; background:#fff; }
+    .ex-card h3 { margin:0 0 4px; font-size:14.5px; }
+    .ex-card p { margin:4px 0; font-size:13px; color:#374151; }
+    .ex-card .ex-res { font-weight:800; color:#1d4ed8; }
+    .checklist { list-style:none; padding:0; margin:0; }
+    .checklist li { display:flex; gap:10px; align-items:flex-start; padding:8px 0; border-bottom:1px dashed #e5e7eb; font-size:13.5px; }
+    .checklist li:last-child { border-bottom:0; }
+    .checklist .n { flex:0 0 26px; height:26px; border-radius:50%; background:#eef2ff; color:#3730a3; font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+    .checklist .g { font-size:11.5px; font-weight:800; color:#1d4ed8; display:block; margin-bottom:2px; }
+    @media (max-width:620px){
+      table th, table td { padding:8px 6px; font-size:12.5px; }
+      .tool { padding:16px; }
+    }
+    @media print {
+      .site-header, .site-footer, .ad-slot, .rel, .affiliate-disclosure, .preset-row, #resetBtn, .copy-msg, .mode-row, .btn-row, .chips { display:none !important; }
+      body { background:#fff; }
+      .wrap { max-width:none; padding:0; }
+      .tool, .card { box-shadow:none; break-inside:avoid; }
+      .result-hero { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>희철리서치랩</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/long-term-care-calculator/" aria-current="page">노인장기요양보험</a>
+      <a href="/basic-pension-calculator/">기초연금 소득인정액</a>
+      <a href="/health-insurance-calculator/">건강보험료</a>
+      <a href="/basic-livelihood-benefit-calculator/">기초생활보장 급여</a>
+      <a href="/housing-pension-calculator/">주택연금</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">2027-01-01 기준 · 2027년 확정 고시(보건복지부고시 제2026-310호 · 대통령령 제37003호) · 2026년 확정 기준 선택 가능 · 100% 브라우저 로컬 계산 · 무료</span>
+    <h1>2026~2027 노인장기요양보험 등급별 월 한도액·본인부담금·보험료 계산기</h1>
+    <p class="lead">
+      장기요양등급(1~5등급·인지지원등급)과 본인부담 구분(일반 · 40% 감경 · 60% 감경 · 기초생활수급자)을 고르고 <strong>재가급여 월 이용 급여비용</strong> 또는 <strong>시설급여 이용일수·1일 비급여</strong>를 넣으면
+      <strong>2026~2027 등급별 재가급여 월 한도액</strong>, <strong>본인부담금(재가 15%·시설 20%, 40% 감경 9%·12%, 60% 감경 6%·8%, 기초수급자 0%)</strong>, <strong>한도 초과액</strong>, <strong>공단부담</strong>을 계산합니다.
+      <strong>노인요양시설·공동생활가정 1일 수가와 월 예상 본인부담(식대·간식비 등 비급여 별도)</strong>, <strong>장기요양보험료(2027년 소득 대비 0.9994%·건강보험료 대비 13.90%, 2026년 0.9448%·13.14% — 직장가입자 50:50, 지역가입자 세대 전액)</strong>, <strong>복지용구 연 160만 원 한도</strong>까지 한 곳에서 확인하세요.
+      2027년 수치는 <strong>2026-12-31 발령·2027-01-01 시행 확정 고시</strong>로, 추측값 없이 반영했습니다.
+    </p>
+    <div class="chips">
+      <span>2027 1등급 재가 월 한도 2,891,400원 (+15.1%)</span>
+      <span>2등급 2,682,300원 (+15.1%)</span>
+      <span>3등급 1,586,300 · 4등급 1,462,000 · 5등급 1,254,900 · 인지지원 700,200원</span>
+      <span>2026 1등급 2,512,900원 · 2등급 2,331,200원</span>
+      <span>요양원 2027 1일 96,380원 (2026 93,070원)</span>
+      <span>공동생활가정 2027 1일 77,260원 (2026 74,590원)</span>
+      <span>재가 15% · 시설 20% · 감경 9%/12% · 6%/8% · 기초수급 0%</span>
+      <span>2027 장기요양보험료율 0.9994% (건보료 대비 13.90%)</span>
+      <span>2026 장기요양보험료율 0.9448% (건보료 대비 13.14%)</span>
+      <span>복지용구 연 1,600,000원 (2026·2027 동일)</span>
+      <span>3시간 방문요양 최대 1등급 44→48회 · 2등급 40→45회</span>
+      <span>프리셋 8종 · SVG 차트 3종 · CSV · FAQ 12</span>
+    </div>
+  </section>
+
+  <div class="disclaimer-box" role="note">
+    <strong>⚠ 참고용 모의 계산기입니다 · 실제 부담액 확정이 아닙니다</strong>
+    이 계산기는 <strong style="display:inline">2027년 1월 1일</strong> 기준으로 확인한 확정 자료 — <strong style="display:inline">보건복지부고시 제2026-310호</strong>(장기요양급여 제공기준 및 급여비용 산정방법 등에 관한 고시, 2026-12-31 발령, 2027-01-01 시행), <strong style="display:inline">노인장기요양보험법 시행령 대통령령 제37003호</strong>(2026-12-29, 시행 2027-01-01 — 제4조 장기요양보험료율 100만분의 9,994), <strong style="display:inline">2026년 확정 고시(제2025-247호·제2026-189호)</strong>와 <strong style="display:inline">대통령령 제35987호</strong>(제4조 100만분의 9,448), <strong style="display:inline">노인장기요양보험법·시행령·시행규칙</strong>, <strong style="display:inline">장기요양 본인부담금 감경에 관한 고시</strong>, <strong style="display:inline">복지용구 급여범위 및 급여기준 등에 관한 고시(제2026-13호)</strong> — 를 반영한 <strong style="display:inline">참고용 추정치</strong>입니다.
+    <strong style="display:inline">실제 본인부담금·보험료는 국민건강보험공단(1577-1000)과 장기요양기관의 계약·청구 내역으로 확정됩니다.</strong>
+    야간·일요일·유급휴일·중증 가산, 기관별 비급여, 월 합산 후 10원 미만 절사, 본인부담금 감경 판정, 보험료 경감·면제(장애인 30% 경감 등)는 별도 확인이 필요합니다. 이 계산기는 정부·공공기관 공식 사이트가 아닙니다.
+    <span>기준일 2027-01-01 · 2027년 시행일 2027-01-01 · 2026년 시행일 2026-01-01 · 개인정보 수집·외부 전송 0건.</span>
+  </div>
+
+  <div class="ad-slot">광고 영역 (상단)</div>
+
+  <div class="stat-row">
+    <div class="stat"><div class="k">2027 재가급여 월 한도액 (1등급)</div><div class="v sm">2,891,400원 (2026 2,512,900원, +15.1%)</div></div>
+    <div class="stat"><div class="k">2027 요양원 1일 수가 (1등급)</div><div class="v sm">96,380원 (30일 본인부담 20% 578,280원)</div></div>
+    <div class="stat"><div class="k">2027 장기요양보험료율</div><div class="v sm">소득 대비 0.9994% · 건보료 대비 13.90%</div></div>
+    <div class="stat"><div class="k">복지용구 연 한도액 (2026·2027)</div><div class="v sm">1,600,000원 (월 한도와 별도)</div></div>
+  </div>
+
+  <!-- ① 입력 -->
+  <section class="tool" id="calcTool">
+    <h2 style="margin-top:0"><span class="badge">①</span> 계산 조건 입력 — 재가급여 / 시설급여 / 장기요양보험료</h2>
+
+    <div class="preset-row" id="presetRow">
+      <button type="button" class="chip btn-preset" data-preset="p1">① 2027 1등급 일반 · 한도 전액</button>
+      <button type="button" class="chip btn-preset" data-preset="p2">② 2026 1등급 일반 · 한도 전액</button>
+      <button type="button" class="chip btn-preset" data-preset="p3">③ 2027 3등급 60% 감경 · 한도 전액</button>
+      <button type="button" class="chip btn-preset" data-preset="p4">④ 2027 5등급 40% 감경 · 100만 원</button>
+      <button type="button" class="chip btn-preset" data-preset="p5">⑤ 2027 2등급 일반 · 300만 원(한도 초과)</button>
+      <button type="button" class="chip btn-preset" data-preset="p6">⑥ 2027 요양원 1등급 일반 · 30일</button>
+      <button type="button" class="chip btn-preset" data-preset="p7">⑦ 2027 공동생활가정 2등급 60% 감경 · 비급여 8천 원</button>
+      <button type="button" class="chip btn-preset" data-preset="p8">⑧ 2027 직장 건강보험료 본인부담 5만 원</button>
+      <button type="button" class="chip ghost" id="resetBtn">초기 예시로 되돌리기</button>
+    </div>
+
+    <div class="mode-row" role="group" aria-label="계산 종류">
+      <button type="button" class="chip mode-btn active" data-mode="home" aria-pressed="true">① 재가급여 월 한도·본인부담</button>
+      <button type="button" class="chip mode-btn" data-mode="facility" aria-pressed="false">② 시설급여 1일 수가·월 비용</button>
+      <button type="button" class="chip mode-btn" data-mode="premium" aria-pressed="false">③ 장기요양보험료</button>
+    </div>
+
+    <div class="field">
+      <label class="lbl" for="basis">계산 기준 (2027년 확정 / 2026년 확정 — 둘 다 확정 고시·시행령)</label>
+      <select id="basis">
+        <option value="y2027">2027년 확정 기준 — 1등급 재가 월 한도 2,891,400원 · 요양원 1일 96,380원 · 보험료율 0.9994% (고시 제2026-310호·시행령 제37003호, 시행 2027-01-01)</option>
+        <option value="y2026">2026년 확정 기준 — 1등급 재가 월 한도 2,512,900원 · 요양원 1일 93,070원 · 보험료율 0.9448% (고시 제2025-247호·시행령 제35987호)</option>
+      </select>
+      <div class="hint" id="basisNote"></div>
+    </div>
+
+    <div class="grid2">
+      <div class="field" id="gradeField">
+        <label class="lbl" for="grade" id="gradeLbl">장기요양등급</label>
+        <select id="grade">
+          <option value="g1">1등급 — 재가·시설(요양원) 이용 가능</option>
+          <option value="g2">2등급 — 재가·시설(요양원) 이용 가능</option>
+          <option value="g3">3등급 — 재가급여 (시설은 예외 인정 시)</option>
+          <option value="g4">4등급 — 재가급여 (시설은 예외 인정 시)</option>
+          <option value="g5">5등급 — 재가급여 (시설은 예외 인정 시)</option>
+          <option value="cog">인지지원등급 — 주·야간보호·단기보호·종일방문요양·복지용구</option>
+        </select>
+        <div class="hint">인지지원등급은 일반 방문요양을 이용할 수 없고, 주·야간보호(치매전담실 포함)·단기보호·종일방문요양·복지용구만 이용할 수 있습니다(고시 제2조제3항).</div>
+      </div>
+      <div class="field" id="copayField">
+        <label class="lbl" for="copay">본인부담 구분 (감경)</label>
+        <select id="copay">
+          <option value="general">일반 (감경 없음) — 재가 15% · 시설 20%</option>
+          <option value="r40">40% 감경 — 재가 9% · 시설 12% (보험료 순위 25% 초과~50% 이하 등)</option>
+          <option value="r60">60% 감경 — 재가 6% · 시설 8% (의료급여 제2~9호·보험료 순위 25% 이하 등)</option>
+          <option value="basic">기초생활수급자 (의료급여법 제3조제1항제1호) — 재가·시설 0%</option>
+        </select>
+        <div class="hint">감경 대상 여부는 건강보험료 순위·재산 기준·의료급여 수급권자 여부로 공단이 결정합니다(장기요양 본인부담금 감경에 관한 고시 제2021-283호). 실제 통지된 감경 결과를 골라 주세요.</div>
+      </div>
+    </div>
+
+    <div id="homeInputs">
+      <div class="field">
+        <label class="lbl" for="homeUse">월 이용 급여비용 (방문요양·방문목욕·방문간호·주야간보호·단기보호 합계, 원)</label>
+        <input id="homeUse" type="number" min="0" step="10000" value="2891400" inputmode="numeric" />
+        <div class="chips">
+          <button type="button" class="chip qchip" data-target="homeUse" data-fill="cap">선택 등급의 2027 월 한도 전액</button>
+          <button type="button" class="chip qchip" data-target="homeUse" data-val="1000000">100만 원</button>
+          <button type="button" class="chip qchip" data-target="homeUse" data-val="1500000">150만 원</button>
+          <button type="button" class="chip qchip" data-target="homeUse" data-val="2000000">200만 원</button>
+          <button type="button" class="chip qchip" data-target="homeUse" data-val="0">0원</button>
+        </div>
+        <div class="hint">월 한도액 안에서 쓴 급여비용에만 본인부담률(15%·9%·6%·0%)을 적용하고, 월 한도액을 넘는 금액은 전액 본인부담입니다. 복지용구는 이 월 한도에 포함되지 않습니다(별도 연 160만 원).</div>
+      </div>
+    </div>
+
+    <div id="facInputs" hidden>
+      <div class="grid2">
+        <div class="field">
+          <label class="lbl" for="facType">시설 유형</label>
+          <select id="facType">
+            <option value="nh">노인요양시설 (요양원) — 2027 1등급 96,380원·2등급 89,410원·3~5등급 84,440원</option>
+            <option value="gh">노인요양공동생활가정 (그룹홈) — 2027 1등급 77,260원·2등급 71,690원·3~5등급 66,080원</option>
+          </select>
+          <div class="hint">노인요양공동생활가정은 정원 5~9명(9인 이하) 소규모 시설로 급여비용이 다릅니다.</div>
+        </div>
+        <div class="field" id="staffField" hidden>
+          <label class="lbl" for="staff">요양보호사 배치 기준 (2026년만 — 2027년부터 단일 수가)</label>
+          <select id="staff">
+            <option value="std">입소자 2.1명당 1명 이상 배치 (표준 수가)</option>
+            <option value="low">입소자 2.1명당 1명 미만 배치 (낮은 수가)</option>
+          </select>
+          <div class="hint">2026년 노인요양시설은 배치 기준에 따라 두 단계(예: 1등급 93,070원 / 88,520원)가 적용되었고, 2027년 고시에서 구분이 폐지되어 단일 수가(96,380원)가 적용됩니다.</div>
+        </div>
+        <div class="field">
+          <label class="lbl" for="facDays">월 이용일수 (0~31일)</label>
+          <input id="facDays" type="number" min="0" max="31" step="1" value="30" inputmode="numeric" />
+          <div class="hint">월 급여비용 = 1일 수가 × 이용일수(실제 입소일수 기준). 월 30일을 쓰면 30일로 계산합니다.</div>
+        </div>
+        <div class="field">
+          <label class="lbl" for="facExtra">1일 비급여 — 식사재료비·간식비·상급침실료 등 (원, 전액 본인부담)</label>
+          <input id="facExtra" type="number" min="0" step="100" value="0" inputmode="numeric" />
+          <div class="chips">
+            <button type="button" class="chip qchip" data-target="facExtra" data-val="0">0원 (예시)</button>
+            <button type="button" class="chip qchip" data-target="facExtra" data-val="8000">8,000원</button>
+            <button type="button" class="chip qchip" data-target="facExtra" data-val="10000">10,000원</button>
+          </div>
+          <div class="hint">비급여 금액은 시설이 운영규정으로 정하므로 기관마다 다릅니다. 여기에 수치를 넣으면 월 비급여(1일 비급여 × 일수)와 총 본인 지출에 더해집니다. 기초생활수급자·의료급여수급권자도 비급여는 전액 본인부담입니다.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="premInputs" hidden>
+      <div class="grid2">
+        <div class="field">
+          <label class="lbl" for="insured">가입자 유형</label>
+          <select id="insured">
+            <option value="employee">직장가입자 — 보수월액보험료 가입자·사업주 각 50% 부담</option>
+            <option value="regional">지역가입자 — 세대 전원 연대 부담 (전액)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="lbl" for="premInput">계산 방식</label>
+          <select id="premInput">
+            <option value="health">건강보험료로 직접 계산 — 고지서·급여명세서 금액 입력</option>
+            <option value="income">소득(보수월액)으로 추정 — 건강보험료율 7.19%로 환산</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="field" id="healthField">
+          <label class="lbl" for="healthPremium" id="healthLbl">월 건강보험료 — 급여명세서 본인 부담분 (원)</label>
+          <input id="healthPremium" type="number" min="0" step="1000" value="50000" inputmode="numeric" />
+          <div class="chips">
+            <button type="button" class="chip qchip" data-target="healthPremium" data-val="50000">5만 원</button>
+            <button type="button" class="chip qchip" data-target="healthPremium" data-val="100000">10만 원</button>
+            <button type="button" class="chip qchip" data-target="healthPremium" data-val="150000">15만 원</button>
+            <button type="button" class="chip qchip" data-target="healthPremium" data-val="200000">20만 원</button>
+          </div>
+          <div class="hint">경감·면제되는 금액을 뺀 금액을 입력하세요. 직장가입자는 급여명세서의 건강보험료 본인 부담분(보수월액 × 7.19% × 50%), 지역가입자는 고지서의 건강보험료 전액입니다.</div>
+        </div>
+        <div class="field" id="incomeField" hidden>
+          <label class="lbl" for="monthlyIncome" id="incomeLbl">월 보수월액 (세전 급여, 원)</label>
+          <input id="monthlyIncome" type="number" min="0" step="100000" value="3000000" inputmode="numeric" />
+          <div class="chips">
+            <button type="button" class="chip qchip" data-target="monthlyIncome" data-val="2500000">250만 원</button>
+            <button type="button" class="chip qchip" data-target="monthlyIncome" data-val="3000000">300만 원</button>
+            <button type="button" class="chip qchip" data-target="monthlyIncome" data-val="4000000">400만 원</button>
+            <button type="button" class="chip qchip" data-target="monthlyIncome" data-val="5000000">500만 원</button>
+          </div>
+          <div class="hint">건강보험료율 7.19%(2026·2027 동결)로 건강보험료를 환산한 뒤 장기요양보험료율을 적용합니다. 보험료 상·하한은 반영하지 않습니다.</div>
+        </div>
+      </div>
+      <p class="note-mini" id="empNote" style="margin-top:2px"></p>
+    </div>
+
+    <p class="note-mini" style="margin-top:4px">※ 모든 계산은 이 브라우저 안에서만 이루어집니다. 입력값은 외부로 전송되지 않고, 이 기기의 브라우저 저장소(localStorage)에만 남습니다.</p>
+  </section>
+
+  <!-- ② 결과 -->
+  <section class="tool" id="resultTool">
+    <h2 style="margin-top:0"><span class="badge">②</span> 계산 결과 — 월 한도액 · 본인부담금 · 보험료</h2>
+
+    <div class="result-hero">
+      <div class="cap" id="resCap">월 예상 본인부담 · 결과</div>
+      <div class="big" id="resBig">—</div>
+      <div id="resBadge" style="font-weight:800;font-size:14px;margin-bottom:2px">—</div>
+      <div class="sub" id="resSub">—</div>
+      <div class="mini" id="resMini"></div>
+    </div>
+
+    <div class="warn-box" id="warnBox" hidden><strong>⚠ 확인이 필요한 사항</strong><ul id="warnList"></ul></div>
+
+    <div class="stat-row" id="statRow"></div>
+
+    <div class="btn-row">
+      <button type="button" class="chip" id="csvBtn">CSV 저장</button>
+      <button type="button" class="chip" id="copyBtn">결과 복사</button>
+      <button type="button" class="chip" id="printBtn">인쇄 / PDF</button>
+      <span class="copy-msg" id="copyMsg"></span>
+    </div>
+
+    <div id="detailHome">
+      <h3 class="sub-title">재가급여 월 한도·본인부담 산정 내역</h3>
+      <div class="table-scroll">
+        <table class="t-home">
+          <thead><tr><th>항목</th><th class="num">금액 · 내용</th></tr></thead>
+          <tbody id="homeBody"></tbody>
+        </table>
+      </div>
+      <h3 class="sub-title">등급별 한도 전액 이용 시 본인부담 (선택 기준연도)</h3>
+      <div class="table-scroll">
+        <table class="t-copay">
+          <thead><tr><th>등급</th><th class="num">월 한도액</th><th class="num">일반 15%</th><th class="num">40% 감경 9%</th><th class="num">60% 감경 6%</th><th class="num">기초수급 0%</th></tr></thead>
+          <tbody id="copayBody"></tbody>
+        </table>
+      </div>
+      <p class="note-mini">※ 한도 전액 이용 시 본인부담 = 월 한도액 × 본인부담률(원 단위 반올림). 40% 감경은 재가 9%·시설 12%, 60% 감경은 재가 6%·시설 8%입니다. 기초생활수급자(의료급여법 제3조제1항제1호)는 급여비용 본인부담이 0%이지만 한도 초과분·비급여는 전액 본인부담입니다.</p>
+    </div>
+
+    <div id="detailFacility" hidden>
+      <h3 class="sub-title">시설급여 1일 수가·월 본인부담 산정 내역</h3>
+      <div class="table-scroll">
+        <table class="t-fac">
+          <thead><tr><th>항목</th><th class="num">금액 · 내용</th></tr></thead>
+          <tbody id="facBody"></tbody>
+        </table>
+      </div>
+      <h3 class="sub-title">시설·등급별 1일 수가 (2026년 → 2027년 확정)과 30일 본인부담</h3>
+      <div class="table-scroll">
+        <table class="t-rate">
+          <thead><tr><th>시설</th><th>등급</th><th class="num">2026년 1일</th><th class="num">2027년 1일</th><th class="num">2027 일반 20% (1일 → 30일)</th><th class="num">2027 60% 감경 8% (30일)</th></tr></thead>
+          <tbody id="facRateBody"></tbody>
+        </table>
+      </div>
+      <p class="note-mini">※ 2026년 노인요양시설은 요양보호사 2.1명당 1명 이상 배치 시 93,070/86,340/81,540원, 미만 배치 시 88,520/82,120/77,540원이었고, 2027년부터 배치 기준 구분이 폐지되어 단일 수가(96,380/89,410/84,440원)가 적용됩니다(고시 제44조). 2026년 공동생활가정은 74,590/69,210/63,800원입니다. 식사재료비·간식비·상급침실료·이·미용비 등 비급여는 위 수가에 포함되지 않으며 전액 본인부담입니다.</p>
+    </div>
+
+    <div id="detailPremium" hidden>
+      <h3 class="sub-title">장기요양보험료 산정 내역</h3>
+      <div class="table-scroll">
+        <table class="t-detail">
+          <thead><tr><th>항목</th><th class="num">금액 · 내용</th></tr></thead>
+          <tbody id="premBody"></tbody>
+        </table>
+      </div>
+      <h3 class="sub-title">월 건강보험료 구간별 장기요양보험료 본인 부담 (선택 기준연도)</h3>
+      <div class="table-scroll">
+        <table class="t-compare">
+          <thead><tr><th class="num">월 건강보험료 (직장=본인분 / 지역=전액)</th><th class="num">2026년</th><th class="num">2027년</th><th class="num">증감</th><th class="num">2027 연간</th></tr></thead>
+          <tbody id="premRateBody"></tbody>
+        </table>
+      </div>
+      <p class="note-mini">※ 직장가입자는 보수월액보험료를 가입자·사업주가 각 50%씩 부담합니다(국민건강보험법 제76조 준용). 입력한 "본인 부담 건강보험료"의 2배를 총 건강보험료로 보고 × 13.90%(2027)·13.14%(2026)로 총 장기요양보험료를 구한 뒤 절반을 본인 부담으로 표시합니다. 지역가입자는 세대가 전액 부담합니다. 장애인·희귀난치성질환자 30% 경감(시행령 제5조)과 건강보험료 경감·면제는 반영하지 않았습니다.</p>
+    </div>
+
+    <h3 class="sub-title">2026년 vs 2027년 비교 (현재 계산 조건)</h3>
+    <div class="table-scroll">
+      <table class="t-compare">
+        <thead><tr><th>항목</th><th class="num">2026년</th><th class="num">2027년</th><th class="num">증감</th><th class="num">증감률</th></tr></thead>
+        <tbody id="yearBody"></tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-title">차트 — 등급별 월 한도액 · 내 부담 구성 · 2026 vs 2027</h3>
+    <div class="chart-wrap" id="chartLimit"></div>
+    <div class="chart-wrap" id="chartBreak"></div>
+    <div class="chart-wrap" id="chartYear"></div>
+    <p class="note-mini">※ 첫 차트는 등급별 재가급여 월 한도액(2026·2027 확정 고시)을, 둘째 차트는 현재 입력 조건의 공단부담·본인부담·비급여(또는 한도 초과) 구성을, 셋째 차트는 현재 조건의 2026년과 2027년 금액을 비교합니다.</p>
+  </section>
+
+  <div class="ad-slot">광고 영역 (중단)</div>
+
+  <h2>2027년 vs 2026년 등급별 재가급여 월 한도액 (확정 고시)</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table class="t-home">
+        <thead><tr><th>등급</th><th class="num">2026년 월 한도액</th><th class="num">2027년 월 한도액</th><th class="num">증감</th><th class="num">증감률</th><th class="num">2027 한도 전액 본인부담 (일반 15%)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1등급</strong></td><td class="num">2,512,900원</td><td class="num">2,891,400원</td><td class="num">+378,500원</td><td class="num">+15.1%</td><td class="num">433,710원</td></tr>
+          <tr><td><strong>2등급</strong></td><td class="num">2,331,200원</td><td class="num">2,682,300원</td><td class="num">+351,100원</td><td class="num">+15.1%</td><td class="num">402,345원</td></tr>
+          <tr><td><strong>3등급</strong></td><td class="num">1,528,200원</td><td class="num">1,586,300원</td><td class="num">+58,100원</td><td class="num">+3.8%</td><td class="num">237,945원</td></tr>
+          <tr><td><strong>4등급</strong></td><td class="num">1,409,700원</td><td class="num">1,462,000원</td><td class="num">+52,300원</td><td class="num">+3.7%</td><td class="num">219,300원</td></tr>
+          <tr><td><strong>5등급</strong></td><td class="num">1,208,900원</td><td class="num">1,254,900원</td><td class="num">+46,000원</td><td class="num">+3.8%</td><td class="num">188,235원</td></tr>
+          <tr><td><strong>인지지원등급</strong></td><td class="num">676,320원</td><td class="num">700,200원</td><td class="num">+23,880원</td><td class="num">+3.5%</td><td class="num">105,030원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">출처: 보건복지부고시 제2026-310호 제13조(2027-01-01 시행), 제2026-189호·제2025-247호(2026년). 재가급여 월 한도액은 방문요양·방문목욕·방문간호·주야간보호·단기보호를 합쳐 매월 1일부터 말일까지 쓸 수 있는 급여비용의 상한이며, 복지용구는 포함되지 않습니다. 2027년 1·2등급은 시설급여 월 최대 이용료(요양원 30일 수가)의 100% 수준이 됩니다(1등급 96,380원×30일 = 2,891,400원, 2등급 89,410원×30일 = 2,682,300원).</p>
+  </div>
+
+  <h2>본인부담률 — 재가 15%·시설 20%, 감경 9%/12%·6%/8%, 기초수급자 0%</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table class="t-copay">
+        <thead><tr><th>구분</th><th class="num">재가급여</th><th class="num">시설급여</th><th>대상 (의료급여법·감경 고시)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>일반 (감경 없음)</strong></td><td class="num">15%</td><td class="num">20%</td><td>감경 대상에 해당하지 않는 수급자</td></tr>
+          <tr><td><strong>40% 감경</strong></td><td class="num">9%</td><td class="num">12%</td><td>건강보험료 순위 25% 초과~50% 이하이면서 직장가입자는 재산 기준 충족, 그 밖에 고시 기준 해당자</td></tr>
+          <tr><td><strong>60% 감경</strong></td><td class="num">6%</td><td class="num">8%</td><td>의료급여법 제3조제1항제2호~제9호 수급권자, 건강보험 본인부담 경감 인정자, 건강보험료 순위 25% 이하(직장가입자 재산 기준), 천재지변 등 생계곤란자</td></tr>
+          <tr><td><strong>기초생활수급자</strong> (의료급여법 제3조제1항제1호)</td><td class="num">0%</td><td class="num">0%</td><td>본인부담 없음 — 단, 월 한도액 초과분과 식사재료비·상급침실료 등 비급여는 전액 본인부담</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">근거: 노인장기요양보험법 제40조, 시행령 제15조의8(재가 15%·시설 20%), 장기요양 본인부담금 감경에 관한 고시 제2021-283호(60% 감경 → 재가 6%·시설 8%, 40% 감경 → 재가 9%·시설 12%). 감경은 건강보험료 순위·재산과표액 기준으로 공단이 매년 1월 말 기준을 확정해 적용하며, 직권 확인이 안 되면 감경신청서를 제출합니다. 이 계산기는 감경 구분을 선택값으로 받습니다.</p>
+  </div>
+
+  <h2>시설급여 1일 수가와 월 예상 본인부담 — 노인요양시설·공동생활가정 (2026 → 2027)</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table class="t-fac">
+        <thead><tr><th>시설</th><th>등급</th><th class="num">2026년 1일 수가</th><th class="num">2027년 1일 수가</th><th class="num">2026년 30일 (20%)</th><th class="num">2027년 30일 (20%)</th><th class="num">2027년 30일 (8%)</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="4"><strong>노인요양시설</strong><br><span class="note-mini">요양원(10인 이상)</span></td><td>1등급</td><td class="num">93,070원</td><td class="num">96,380원</td><td class="num">558,420원</td><td class="num"><strong>578,280원</strong></td><td class="num">231,312원</td></tr>
+          <tr><td>2등급</td><td class="num">86,340원</td><td class="num">89,410원</td><td class="num">518,040원</td><td class="num">536,460원</td><td class="num">214,584원</td></tr>
+          <tr><td>3~5등급 (예외 인정)</td><td class="num">81,540원</td><td class="num">84,440원</td><td class="num">489,240원</td><td class="num">506,640원</td><td class="num">202,656원</td></tr>
+          <tr><td colspan="6" class="note-mini">2026년 요양보호사 2.1명당 1명 <strong>미만</strong> 배치 시: 1등급 88,520원 · 2등급 82,120원 · 3~5등급 77,540원 — 2027년부터 배치 기준 구분 폐지(단일 수가)</td></tr>
+          <tr><td rowspan="3"><strong>노인요양공동생활가정</strong><br><span class="note-mini">정원 5~9명(9인 이하)</span></td><td>1등급</td><td class="num">74,590원</td><td class="num">77,260원</td><td class="num">447,540원</td><td class="num"><strong>463,560원</strong></td><td class="num">185,424원</td></tr>
+          <tr><td>2등급</td><td class="num">69,210원</td><td class="num">71,690원</td><td class="num">415,260원</td><td class="num">430,140원</td><td class="num">172,056원</td></tr>
+          <tr><td>3~5등급 (예외 인정)</td><td class="num">63,800원</td><td class="num">66,080원</td><td class="num">382,800원</td><td class="num">396,480원</td><td class="num">158,592원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">출처: 보건복지부고시 제2026-310호 제44조(2027-01-01 시행) · 제2026-189호(2026년). 시설급여는 1일 수가 × 이용일수로 산정하고(시행규칙 제22조제2항), 본인부담률은 20%입니다. 3~5등급은 등급판정위원회에서 시설급여가 필요하다고 인정받은 경우에만 시설급여를 이용할 수 있습니다(고시 제2조제2항 단서). <strong>식사재료비·간식비·상급침실 이용 추가비용·이·미용비 등 비급여는 위 수가에 포함되지 않으며 전액 본인부담입니다(시행규칙 제14조).</strong> 금액은 시설마다 다르므로 입소 계약 전 운영규정·비급여 안내를 확인하세요.</p>
+  </div>
+
+  <h2>재가급여 수가 — 방문요양·주야간보호·단기보호·복지용구 (2026 → 2027)</h2>
+  <div class="card">
+    <h3 class="sub-title" style="margin-top:4px">① 방문요양 (1회 방문당, 등급 공통)</h3>
+    <div class="table-scroll">
+      <table class="t-home">
+        <thead><tr><th>제공시간</th><th class="num">2026년 수가</th><th class="num">2027년 수가</th><th class="num">2027 일반 15%</th><th class="num">2027 40% 감경 9%</th><th class="num">2027 60% 감경 6%</th></tr></thead>
+        <tbody>
+          <tr><td>30분 이상</td><td class="num">17,450원</td><td class="num">18,110원</td><td class="num">2,717원</td><td class="num">1,630원</td><td class="num">1,087원</td></tr>
+          <tr><td>60분 이상</td><td class="num">25,320원</td><td class="num">26,280원</td><td class="num">3,942원</td><td class="num">2,365원</td><td class="num">1,577원</td></tr>
+          <tr><td>90분 이상</td><td class="num">34,120원</td><td class="num">35,420원</td><td class="num">5,313원</td><td class="num">3,188원</td><td class="num">2,125원</td></tr>
+          <tr><td>120분 이상</td><td class="num">43,430원</td><td class="num">45,080원</td><td class="num">6,762원</td><td class="num">4,057원</td><td class="num">2,705원</td></tr>
+          <tr><td>150분 이상</td><td class="num">50,640원</td><td class="num">52,560원</td><td class="num">7,884원</td><td class="num">4,730원</td><td class="num">3,154원</td></tr>
+          <tr><td>180분 이상 (3시간)</td><td class="num">57,020원</td><td class="num">59,190원</td><td class="num">8,879원</td><td class="num">5,327원</td><td class="num">3,551원</td></tr>
+          <tr><td>210분 이상</td><td class="num">63,530원</td><td class="num">65,940원</td><td class="num">9,891원</td><td class="num">5,935원</td><td class="num">3,956원</td></tr>
+          <tr><td>240분 이상</td><td class="num">70,080원</td><td class="num">72,740원</td><td class="num">10,911원</td><td class="num">6,547원</td><td class="num">4,364원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">2027년 방문요양 유급휴일 가산은 50%→60%로 인상, 일요일·야간(22시~06시)은 30%입니다(고시 제20조). 210·240분은 1·2등급 일반 산정(3·4등급은 월 4일 이내 예외). 1회 본인부담은 원 단위 반올림 참고값이며 실제 월 청구는 월 합산 후 10원 미만 절사됩니다.</p>
+
+    <h3 class="sub-title">② 3시간(180분) 방문요양만 이용할 때 월 최대 횟수</h3>
+    <div class="table-scroll">
+      <table class="t-compare">
+        <thead><tr><th>등급</th><th class="num">2026년</th><th class="num">2027년</th><th>비고</th></tr></thead>
+        <tbody>
+          <tr><td>1등급</td><td class="num">44회</td><td class="num"><strong>48회</strong></td><td>2027년 월 한도 2,891,400원 ÷ 59,190원 = 48회 (보도자료 수치 일치)</td></tr>
+          <tr><td>2등급</td><td class="num">40회</td><td class="num"><strong>45회</strong></td><td>2027년 월 한도 2,682,300원 ÷ 59,190원 = 45회 (보도자료 수치 일치)</td></tr>
+          <tr><td>3등급</td><td class="num">26회</td><td class="num">26회</td><td>1,586,300원 ÷ 59,190원 = 26회</td></tr>
+          <tr><td>4등급</td><td class="num">24회</td><td class="num">24회</td><td>1,462,000원 ÷ 59,190원 = 24회</td></tr>
+          <tr><td>5등급</td><td class="num">21회</td><td class="num">21회</td><td>1,254,900원 ÷ 59,190원 = 21회</td></tr>
+          <tr><td>인지지원등급</td><td class="num">—</td><td class="num">—</td><td>일반 방문요양 이용 불가(주·야간보호·단기보호·종일방문요양·복지용구만)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">다른 급여를 함께 이용하거나 가산이 붙으면 횟수는 줄어듭니다. 보건복지부 2026-10-30 보도자료의 1·2등급 횟수(44→48회, 40→45회)와 월 한도액을 180분 방문요양 수가로 나눈 값이 일치합니다.</p>
+
+    <h3 class="sub-title">③ 주·야간보호 (1일당, 2027년 수가)</h3>
+    <div class="table-scroll">
+      <table class="t-day">
+        <thead><tr><th>등급</th><th class="num">3시간 이상~6시간 미만</th><th class="num">6시간 이상~8시간 미만</th><th class="num">8시간 이상~10시간 미만</th><th class="num">10시간 이상~13시간 이하</th><th class="num">13시간 초과</th></tr></thead>
+        <tbody>
+          <tr><td>1등급</td><td class="num">43,300원</td><td class="num">58,040원</td><td class="num">72,190원</td><td class="num">79,530원</td><td class="num">85,280원</td></tr>
+          <tr><td>2등급</td><td class="num">40,090원</td><td class="num">53,760원</td><td class="num">66,870원</td><td class="num">73,670원</td><td class="num">79,000원</td></tr>
+          <tr><td>3등급</td><td class="num">37,000원</td><td class="num">49,630원</td><td class="num">61,750원</td><td class="num">68,070원</td><td class="num">72,990원</td></tr>
+          <tr><td>4등급</td><td class="num">35,320원</td><td class="num">47,930원</td><td class="num">60,060원</td><td class="num">66,350원</td><td class="num">71,290원</td></tr>
+          <tr><td>5등급</td><td class="num">33,640원</td><td class="num">46,230원</td><td class="num">58,350원</td><td class="num">64,660원</td><td class="num">69,610원</td></tr>
+          <tr><td>인지지원등급</td><td class="num">33,640원</td><td class="num">46,230원</td><td class="num">58,350원</td><td class="num">58,350원</td><td class="num">58,350원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">2026년 8~10시간 수가는 1등급 69,730원 · 2등급 64,590원 · 3등급 59,640원 · 4등급 58,010원 · 5등급·인지지원 56,360원이었습니다. 치매전담실·식사·간식비는 별도입니다. 주·야간보호를 월 15일(1일 8시간 이상) 이상 이용하면 1·2등급은 월 한도액의 10%, 3~5등급은 20% 범위에서 추가 산정할 수 있고, 치매전담실은 월 15일 이상 이용 시 50%, 인지지원등급은 월 9일 이상 이용 시 30% 범위에서 추가됩니다(고시 제13조제7·8항).</p>
+
+    <h3 class="sub-title">④ 단기보호 (1일당) · 복지용구 연 한도</h3>
+    <div class="table-scroll">
+      <table class="t-short">
+        <thead><tr><th>구분</th><th class="num">1등급</th><th class="num">2등급</th><th class="num">3등급</th><th class="num">4등급</th><th class="num">5등급</th></tr></thead>
+        <tbody>
+          <tr><td>2026년 단기보호 (1일)</td><td class="num">74,060원</td><td class="num">68,580원</td><td class="num">63,350원</td><td class="num">61,680원</td><td class="num">60,000원</td></tr>
+          <tr><td>2027년 단기보호 (1일)</td><td class="num"><strong>76,700원</strong></td><td class="num">71,030원</td><td class="num">65,610원</td><td class="num">63,880원</td><td class="num">62,140원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini"><strong>복지용구 연 한도액: 수급자 1인당 연간 1,600,000원</strong>(2026·2027 동일, 복지용구 급여범위 및 급여기준 등에 관한 고시 제2026-13호 제3조). 재가급여 월 한도액과 별도로 계산하며, 적용기간은 최초 장기요양인정 유효기간 개시일부터 매 1년입니다. 복지용구 급여비용의 본인부담률은 재가급여와 같은 15%(40% 감경 9%, 60% 감경 6%, 기초수급자 0%)이고, 연 한도를 넘는 금액은 전액 본인부담입니다. 예를 들어 연 160만 원을 모두 쓰면 일반 본인부담은 240,000원입니다.</p>
+  </div>
+
+  <h2>장기요양보험료 — 2026년 0.9448% → 2027년 0.9994% (건강보험료 대비 13.14% → 13.90%)</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table class="t-rate">
+        <thead><tr><th>구분</th><th class="num">2026년 (확정)</th><th class="num">2027년 (확정)</th><th>근거</th></tr></thead>
+        <tbody>
+          <tr><td><strong>장기요양보험료율 (소득 대비)</strong></td><td class="num">0.9448% (100만분의 9,448)</td><td class="num"><strong>0.9994%</strong> (100만분의 9,994)</td><td>노인장기요양보험법 시행령 제4조 · 대통령령 제35987호(2026-01-01 시행) → 제37003호(2027-01-01 시행)</td></tr>
+          <tr><td><strong>건강보험료 대비 장기요양보험료율</strong></td><td class="num">13.14%</td><td class="num"><strong>13.90%</strong></td><td>법 제9조제1항(0.9448÷7.19, 0.9994÷7.19 — 소수점 이하 다섯째자리 반올림)</td></tr>
+          <tr><td>직장가입자 근로자·사업주 각 부담률 (소득 대비)</td><td class="num">0.4724%씩</td><td class="num">0.4997%씩</td><td>보수월액보험료 가입자·사업주 각 50%(국민건강보험법 제76조 준용)</td></tr>
+          <tr><td>건강보험료율 (직장·지역)</td><td class="num">7.19%</td><td class="num">7.19% (동결)</td><td>국민건강보험법 시행령 제44조(1만분의 719) · 지역 재산점수당 211.5원</td></tr>
+          <tr><td>가입자 세대당 월평균 장기요양보험료</td><td class="num">19,029원</td><td class="num">20,129원 (+1,100원)</td><td>보건복지부 2026-10-30 보도자료(2027년 예상)</td></tr>
+          <tr><td>건강보험료 10만 원일 때 장기요양보험료</td><td class="num">13,140원</td><td class="num">13,900원</td><td>보건복지부 예시(총액 기준)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini"><strong>계산식(법 제9조제1항):</strong> 장기요양보험료 = (경감·면제되는 금액을 공제한 건강보험료액) × (장기요양보험료율 ÷ 건강보험료율, 소수점 이하 다섯째자리 반올림). 2027년 0.9994% ÷ 7.19% = 13.90%, 2026년 0.9448% ÷ 7.19% = 13.14%입니다. 직장가입자는 보수월액보험료를 가입자와 사업주가 각 50%씩 부담하므로 급여명세서에는 총 장기요양보험료의 절반이 표시됩니다. 예: 보수월액 300만 원 → 건강보험료 총액 215,700원 → 2027년 장기요양보험료 총액 29,982원(본인 14,991원 + 사업주 14,991원). 지역가입자는 소득분(소득월액 × 7.19%) + 재산보험료(부과점수 × 211.5원)로 산정한 건강보험료 전액에 13.90%를 곱하며 세대가 전액 부담합니다. 장애인·희귀난치성질환자는 시행령 제5조에 따라 장기요양보험료의 30%가 경감됩니다.</p>
+  </div>
+
+  <h2>2026~2027 달라지는 점 · 확정/미확인 구분</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table class="t-elig">
+        <thead><tr><th>항목</th><th>2026년</th><th>2027년</th><th>상태</th></tr></thead>
+        <tbody>
+          <tr><td>1·2등급 재가급여 월 한도액</td><td>1등급 2,512,900 · 2등급 2,331,200원</td><td>1등급 2,891,400 · 2등급 2,682,300원 (+15.1%)</td><td><span class="status-fixed">2026 확정 · 2027 확정</span></td></tr>
+          <tr><td>3~5등급·인지지원등급 월 한도액</td><td>1,528,200 / 1,409,700 / 1,208,900 / 676,320원</td><td>1,586,300 / 1,462,000 / 1,254,900 / 700,200원 (+3.5~3.8%)</td><td><span class="status-fixed">2026 확정 · 2027 확정</span></td></tr>
+          <tr><td>요양원·공동생활가정 1일 수가</td><td>요양원 93,070 / 86,340 / 81,540원 (2.1:1 미만 88,520 / 82,120 / 77,540원) · 공동생활가정 74,590 / 69,210 / 63,800원</td><td>요양원 96,380 / 89,410 / 84,440원 · 공동생활가정 77,260 / 71,690 / 66,080원 (배치 구분 폐지)</td><td><span class="status-fixed">2026 확정 · 2027 확정</span></td></tr>
+          <tr><td>장기요양보험료율 (소득 대비)</td><td>0.9448%</td><td>0.9994% (건보료 대비 13.90%)</td><td><span class="status-fixed">2026 확정 · 2027 확정</span></td></tr>
+          <tr><td>본인부담률 (재가/시설)</td><td>15% / 20% · 감경 9%/12% · 6%/8% · 기초 0%</td><td>동일</td><td><span class="status-fixed">확정(법·시행령·감경 고시)</span></td></tr>
+          <tr><td>복지용구 연 한도액</td><td>1,600,000원</td><td>1,600,000원 (변경 없음)</td><td><span class="status-fixed">확정(고시 제2026-13호)</span></td></tr>
+          <tr><td>방문요양 유급휴일 가산</td><td>50%</td><td>60% (방문간호 50% 유지)</td><td><span class="status-fixed">2027 확정(고시 제20조)</span></td></tr>
+          <tr><td>치매전담형 시설급여 수가 (참고)</td><td>별도 수가</td><td>요양시설 내 치매전담실 2등급 100,400/93,370원 · 3~5등급 92,580/86,100원, 치매전담형 공동생활가정 2등급 88,860원 · 3~5등급 81,930원(가형/나형)</td><td><span class="status-fixed">2027 확정(공단 수가표)</span></td></tr>
+          <tr><td>기관별 식사재료비·간식비·상급침실료 등 비급여</td><td colspan="2">기관이 운영규정으로 정함 — 금액 미확인(기관 확인 필요), 전액 본인부담</td><td><span class="status-pending">금액 미확인</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">2027년 시점에 이 계산기가 쓰는 모든 월 한도액·수가·보험료율·본인부담률은 확정 고시·시행령·법령에서 확인한 값입니다. 다만 ① 시설별 비급여(식사재료비·간식비 등) 금액, ② 기관이 별도로 정하는 가산·감산 적용 여부, ③ 개인별 감경·보험료 경감 판정은 확정값으로 단정하지 않았습니다.</p>
+  </div>
+
+  <h2>노인장기요양보험 계산 예시 8가지 (2027년 확정 기준 · 기준일 2027-01-01)</h2>
+  <div class="card" id="examples">
+    <div class="ex-card">
+      <h3>① 2027년 · 1등급 · 일반(재가 15%) · 월 한도 전액 이용 (프리셋 1)</h3>
+      <p>월 한도액 2,891,400원을 모두 이용하면 공단부담 <span class="ex-res">2,457,690원</span>, 본인부담 <span class="ex-res">433,710원</span>입니다. 3시간(180분) 방문요양(회당 59,190원)으로는 월 최대 <span class="ex-res">48회</span>까지 이용할 수 있습니다.</p>
+    </div>
+    <div class="ex-card">
+      <h3>② 2026년 · 1등급 · 일반(재가 15%) · 월 한도 전액 이용 (프리셋 2)</h3>
+      <p>2026년 월 한도액 2,512,900원 기준 공단부담 <span class="ex-res">2,135,965원</span>, 본인부담 <span class="ex-res">376,935원</span>이며 3시간 방문요양(회당 57,020원)은 월 최대 44회입니다. 2027년 대비 월 한도가 378,500원 적습니다.</p>
+    </div>
+    <div class="ex-card">
+      <h3>③ 2027년 · 3등급 · 60% 감경(재가 6%) · 월 한도 전액 이용 (프리셋 3)</h3>
+      <p>월 한도액 1,586,300원 × 6% = 본인부담 <span class="ex-res">95,178원</span>, 공단부담 <span class="ex-res">1,491,122원</span>입니다. 같은 조건의 일반(15%)은 237,945원이므로 월 142,767원을 덜 냅니다.</p>
+    </div>
+    <div class="ex-card">
+      <h3>④ 2027년 · 5등급 · 40% 감경(재가 9%) · 월 1,000,000원 이용 (프리셋 4)</h3>
+      <p>한도 1,254,900원 안에서 1,000,000원을 이용하면 본인부담 <span class="ex-res">90,000원</span>, 공단부담 <span class="ex-res">910,000원</span>, 잔여 한도 <span class="ex-res">254,900원</span>입니다.</p>
+    </div>
+    <div class="ex-card">
+      <h3>⑤ 2027년 · 2등급 · 일반(재가 15%) · 월 3,000,000원 이용 — 한도 초과 (프리셋 5)</h3>
+      <p>월 한도 2,682,300원을 넘는 <strong>317,700원은 전액 본인부담</strong>입니다. 한도 내 본인부담 402,345원 + 초과분 317,700원 = 월 본인부담 <span class="ex-res">720,045원</span>, 공단부담 <span class="ex-res">2,279,955원</span>입니다.</p>
+    </div>
+    <div class="ex-card">
+      <h3>⑥ 2027년 · 노인요양시설 1등급 · 일반(시설 20%) · 30일 · 비급여 0원 (프리셋 6)</h3>
+      <p>1일 수가 96,380원 × 30일 = 월 급여비용 <span class="ex-res">2,891,400원</span>. 급여 본인부담 <span class="ex-res">578,280원</span>, 공단부담 <span class="ex-res">2,313,120원</span>입니다(2026년 558,420원 대비 +19,860원). 식사재료비·간식비는 별도입니다.</p>
+    </div>
+    <div class="ex-card">
+      <h3>⑦ 2027년 · 노인요양공동생활가정 2등급 · 60% 감경(시설 8%) · 30일 · 비급여 1일 8,000원 가정 (프리셋 7)</h3>
+      <p>1일 수가 71,690원 × 30일 = 2,150,700원 → 급여 본인부담 8% <span class="ex-res">172,056원</span>, 공단부담 1,978,644원. 비급여 8,000원 × 30일 = <span class="ex-res">240,000원</span>(전액 본인부담)을 더하면 월 총 본인 지출은 <span class="ex-res">412,056원</span>입니다. (8,000원은 입력 예시값이며 기관별 금액은 다릅니다.)</p>
+    </div>
+    <div class="ex-card">
+      <h3>⑧ 2027년 · 직장가입자 · 급여명세서 건강보험료 본인부담 50,000원 (프리셋 8)</h3>
+      <p>총 건강보험료 100,000원 × 13.90% = 장기요양보험료 총액 <span class="ex-res">13,900원</span> → 근로자 본인부담 <span class="ex-res">6,950원</span> + 사업주 6,950원, 연간 본인부담 83,400원입니다. 2026년(13,140원의 절반 6,570원)보다 월 380원 늘어납니다.</p>
+    </div>
+    <h3 class="sub-title">추가 확인 포인트</h3>
+    <ul>
+      <li><strong>월 한도액은 현금이 아니라 이용 상한</strong>입니다. 한도 안에서 본인부담률(15%·9%·6%·0%)을 곱해 본인부담을 냅니다. 한도를 다 써도 본인부담이 0원이 되지는 않습니다(기초수급자 제외).</li>
+      <li><strong>2027년 1·2등급 한도 인상의 이유</strong>: 시설급여 월 최대 이용료(요양원 30일 수가)의 100% 수준에 맞춘 결과입니다. 1등급 96,380×30 = 2,891,400원, 2등급 89,410×30 = 2,682,300원으로 정확히 일치합니다.</li>
+      <li><strong>한도 초과·비급여는 전액 본인부담</strong>입니다. 예시 ⑤처럼 한도를 넘기면 초과분에는 15%가 아니라 100%가 적용되고, 기초수급자도 한도 초과분·비급여는 부담합니다.</li>
+      <li><strong>2026년 요양원은 배치 기준이 두 단계</strong>였습니다. 요양보호사 2.1명당 1명 미만이면 더 낮은 수가(1등급 88,520원)가 적용되었고, 2027년부터는 단일 수가(96,380원)입니다.</li>
+      <li><strong>건강보험료 10만 원 = 장기요양보험료 13,900원(2027)</strong>: 이 10만 원은 총 건강보험료(직장이면 본인+사업주) 기준입니다. 직장가입자의 급여명세서 건강보험료 본인부담이 5만 원이면 장기요양보험료 본인부담은 6,950원입니다.</li>
+      <li><strong>지역가입자는 재산보험료가 빠지면 과소 추정</strong>됩니다. 소득으로 추정할 때는 소득분(× 7.19%)만 반영하므로, 실제 고지서의 건강보험료를 직접 입력하는 편이 정확합니다.</li>
+    </ul>
+  </div>
+
+  <h2>신청·확인 체크리스트 — 장기요양 인정부터 월 청구 확인까지</h2>
+  <div class="card">
+    <ul class="checklist">
+      <li><span class="n">1</span><div><span class="g">신청 전</span>장기요양 인정 신청 대상: 만 65세 이상 노인, 또는 만 65세 미만이라도 노인성 질병(치매·뇌혈관질환·파킨슨병 등)이 있는 경우.</div></li>
+      <li><span class="n">2</span><div><span class="g">신청</span>국민건강보험공단 지사 방문 또는 정부24·공단 누리집에서 신청합니다. 신분증, 65세 미만은 의사 진단서(노인성 질병 확인)를 준비하세요.</div></li>
+      <li><span class="n">3</span><div><span class="g">조사·판정</span>공단 직원·의사가 방문해 인정조사를 하고, 등급판정위원회가 1~5등급 또는 인지지원등급을 결정합니다.</div></li>
+      <li><span class="n">4</span><div><span class="g">결과 확인</span>장기요양인정서와 개인별장기요양이용계획서(표준장기요양이용계획서)를 받아 유효기간·등급·월 한도액을 확인합니다.</div></li>
+      <li><span class="n">5</span><div><span class="g">본인부담 감경</span>건강보험료 순위 50% 이하·의료급여 수급권자 등은 공단이 직권으로 확인합니다(확인 불가 시 감경신청서 제출). 본인부담금 감경대상자 증명서·감경률 변경 통보서를 확인하세요.</div></li>
+      <li><span class="n">6</span><div><span class="g">기관 선택</span>재가급여기관(방문요양·주야간보호 등) 또는 시설(노인요양시설·공동생활가정)과 계약 전에 2026·2027년 수가와 본인부담률(15%·20% 또는 감경)을 확인합니다.</div></li>
+      <li><span class="n">7</span><div><span class="g">비급여 확인</span>식사재료비·간식비·상급침실료·이·미용비 등 비급여는 시설 운영규정·비급여 안내서로 미리 확인합니다. 비급여는 기초수급자도 전액 본인부담입니다.</div></li>
+      <li><span class="n">8</span><div><span class="g">한도 관리</span>방문요양·방문목욕·방문간호·주야간보호·단기보호는 등급별 월 한도액(매월 1일~말일)을 합산합니다. 한도 초과분은 전액 본인부담입니다.</div></li>
+      <li><span class="n">9</span><div><span class="g">추가 한도</span>주야간보호 월 15일(8시간 이상) 이상 시 1·2등급 10%·3~5등급 20%, 치매전담실 월 15일 이상 시 50%, 인지지원등급 치매전담실 월 9일 이상 시 30% 추가 한도를 확인합니다.</div></li>
+      <li><span class="n">10</span><div><span class="g">복지용구</span>복지용구 급여확인서에 적힌 품목 안에서 연 160만 원을 별도 한도로 이용합니다(월 한도와 별개). 본인부담률은 재가급여와 같습니다.</div></li>
+      <li><span class="n">11</span><div><span class="g">시설 3~5등급</span>3~5등급이 시설급여를 이용하려면 등급판정위원회에서 시설급여가 필요하다고 인정받아야 합니다(예외 인정).</div></li>
+      <li><span class="n">12</span><div><span class="g">보험료</span>직장가입자는 급여명세서의 장기요양보험료(본인 50%)와 건강보험료 본인부담분으로 검산하고, 지역가입자는 고지서 전액을 확인합니다. 장애인 등 30% 경감 대상인지도 확인하세요.</div></li>
+      <li><span class="n">13</span><div><span class="g">청구 확인</span>월별 청구서에서 2027년 1월 이용분부터 적용된 새 수가, 본인부담률, 한도 초과 여부, 비급여 항목을 확인합니다.</div></li>
+      <li><span class="n">14</span><div><span class="g">이의·상담</span>등급·감경 결과에 이의가 있으면 공단에 이의신청을 하고, 상담은 국민건강보험공단 1577-1000 또는 장기요양기관에서 받습니다.</div></li>
+    </ul>
+  </div>
+
+  <h2>2026~2027 노인장기요양보험 꼭 알아둘 점 10</h2>
+  <div class="card">
+    <ul>
+      <li><strong>월 한도액은 현금 지급액이 아닙니다.</strong> 방문요양·방문목욕·방문간호·주야간보호·단기보호를 한 달 동안 이용할 수 있는 급여비용(공단부담+본인부담)의 상한입니다.</li>
+      <li><strong>2027년 1·2등급 재가 월 한도액이 15.1% 인상</strong>되어 1등급 2,891,400원, 2등급 2,682,300원이 됐습니다. 시설급여 월 최대 이용료(요양원 30일 수가)의 100% 수준입니다.</li>
+      <li><strong>3~5등급·인지지원등급은 3.5~3.8% 인상</strong>에 그쳤습니다(3등급 1,586,300 · 4등급 1,462,000 · 5등급 1,254,900 · 인지지원 700,200원).</li>
+      <li><strong>본인부담률은 재가 15%·시설 20%</strong>이고, 40% 감경은 재가 9%·시설 12%, 60% 감경은 재가 6%·시설 8%, 기초생활수급자(의료급여법 제3조제1항제1호)는 0%입니다.</li>
+      <li><strong>한도 초과분·비급여는 전액 본인부담</strong>입니다. 식사재료비·간식비·상급침실료·이·미용비 등 비급여는 기초수급자도 부담합니다.</li>
+      <li><strong>복지용구는 연 160만 원 별도 한도</strong>입니다(2026·2027 동일). 재가급여 월 한도를 다 써도 복지용구 한도는 남아 있고, 반대도 마찬가지입니다.</li>
+      <li><strong>2027년부터 요양원 요양보호사 2.1:1 배치 구분이 폐지</strong>되어 단일 수가(1등급 96,380 · 2등급 89,410 · 3~5등급 84,440원)가 적용됩니다. 2026년은 배치에 따라 두 단계였습니다.</li>
+      <li><strong>장기요양보험료 = 건강보험료 × 13.14%(2026) / 13.90%(2027)</strong>. 소득 대비 요율은 0.9448% → 0.9994%로 5.78% 올랐습니다.</li>
+      <li><strong>직장가입자는 가입자·사업주 50%씩, 지역가입자는 세대 전액</strong> 부담합니다. 건강보험료 월 10만 원이면 총 장기요양보험료는 2027년 13,900원(2026년 13,140원)입니다.</li>
+      <li><strong>이 계산기는 참고용 모의 계산</strong>입니다. 실제 부담액은 가산(야간·일요일·유급휴일·중증), 기관별 비급여, 감경·경감 판정, 월 합산 후 10원 미만 절사에 따라 달라질 수 있으므로 공단(1577-1000)과 기관 청구서로 확인하세요.</li>
+    </ul>
+  </div>
+
+  <h2>근거 자료 (1차 출처 · 기준일 2027-01-01)</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table class="t-src">
+        <thead><tr><th>#</th><th>자료</th><th>내용</th><th>원문</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><strong>노인장기요양보험법</strong> (법률 제21690호, 2026-05-26 일부개정, 시행 2026-11-27)</td><td>제9조(장기요양보험료 산정 — 경감·면제 공제 후 건강보험료액 × 장기요양보험료율 ÷ 건강보험료율, 소수점 다섯째자리 반올림), 제40조(본인부담금 — 재가 15%·시설 20% 대통령령 위임, 의료급여법 제3조제1항제1호 수급자 0%, 60% 범위 감경, 월 한도 초과·비급여 전액 본인)</td><td><a href="https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&amp;efYd=20261127&amp;lsiSeq=286217" target="_blank" rel="noopener">law.go.kr</a></td></tr>
+          <tr><td>2</td><td><strong>노인장기요양보험법 시행령</strong> (대통령령 제37003호, 2026-12-29, 시행 2027-01-01)</td><td>제4조 장기요양보험료율 100만분의 9,994(0.9994%), 제15조의8 본인부담금 재가 15%·시설 20%</td><td><a href="https://www.law.go.kr/LSW/lsInfoR.do?efYd=20270101&amp;lsiSeq=293457" target="_blank" rel="noopener">law.go.kr</a></td></tr>
+          <tr><td>3</td><td><strong>노인장기요양보험법 시행령 개정문</strong> (2026-12-29 공포)</td><td>제4조 100만분의 9,448 → 100만분의 9,994, 2027-01-01 시행·2027년 1월분부터 적용</td><td><a href="https://www.law.go.kr/LSW/lsRvsDocInfoR.do?lsiSeq=293457" target="_blank" rel="noopener">law.go.kr</a></td></tr>
+          <tr><td>4</td><td><strong>노인장기요양보험법 시행령 개정 연혁</strong> (대통령령 제35987호, 2025-12-30, 시행 2026-01-01)</td><td>제4조 100만분의 9,182 → 100만분의 9,448(0.9448%), 2026년 1월분부터 적용</td><td><a href="https://www.law.go.kr/LSW/lsRvsDocListP.do?chrClsCd=010202&amp;lsId=010526" target="_blank" rel="noopener">law.go.kr</a></td></tr>
+          <tr><td>5</td><td><strong>노인장기요양보험법 시행령 제15조의8</strong>(본인부담금)</td><td>재가급여 100분의 15, 시설급여 100분의 20</td><td><a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=001508&amp;lsNm=%EB%85%B8%EC%9D%B8%EC%9E%A5%EA%B8%B0%EC%9A%94%EC%96%91%EB%B3%B4%ED%97%98%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=11" target="_blank" rel="noopener">law.go.kr</a></td></tr>
+          <tr><td>6</td><td><strong>노인장기요양보험법 제9조</strong>(장기요양보험료의 산정)</td><td>경감·면제 공제 후 건강보험료액 × (장기요양보험료율 ÷ 건강보험료율, 소수점 이하 다섯째자리 반올림)</td><td><a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=000900&amp;lsNm=%EB%85%B8%EC%9D%B8%EC%9E%A5%EA%B8%B0%EC%9A%94%EC%96%91%EB%B3%B4%ED%97%98%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">law.go.kr</a></td></tr>
+          <tr><td>7</td><td><strong>노인장기요양보험법 제40조</strong>(본인부담금)</td><td>의료급여법 제3조제1항제1호 수급자 0%, 한도 초과·급여범위 외·비급여 전액 본인, 60% 범위 감경</td><td><a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=004000&amp;lsNm=%EB%85%B8%EC%9D%B8%EC%9E%A5%EA%B8%B0%EC%9A%94%EC%96%91%EB%B3%B4%ED%97%98%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">law.go.kr</a></td></tr>
+          <tr><td>8</td><td><strong>보건복지부고시 제2026-310호</strong> 「장기요양급여 제공기준 및 급여비용 산정방법 등에 관한 고시」 (2026-12-31 발령, 2027-01-01 시행)</td><td>제13조 2027 재가 월 한도액(2,891,400 / 2,682,300 / 1,586,300 / 1,462,000 / 1,254,900 / 700,200원), 제18조 방문요양(18,110~72,740원), 제20조 유급휴일 가산 60%, 제31조 주야간보호, 제37조 단기보호, 제44조 시설 수가(96,380 / 89,410 / 84,440 · 77,260 / 71,690 / 66,080원)</td><td><a href="https://www.mohw.go.kr/board.es?mid=a10409020000&amp;bid=0026&amp;act=view&amp;list_no=1493449" target="_blank" rel="noopener">mohw.go.kr</a></td></tr>
+          <tr><td>9</td><td><strong>보건복지부고시 제2026-189호</strong> (시행 2026-10-01) — 2026년 현행 고시</td><td>2026년 재가 월 한도액(2,512,900 / 2,331,200 / 1,528,200 / 1,409,700 / 1,208,900 / 676,320원)과 급여비용</td><td><a href="https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000285470" target="_blank" rel="noopener">law.go.kr</a></td></tr>
+          <tr><td>10</td><td><strong>보건복지부고시 제2025-247호</strong> (2025-12-30 발령, 2026-01-01 시행)</td><td>2026년 장기요양급여 제공기준·급여비용 개정 — 2026년 월 한도액·수가</td><td><a href="https://www.mohw.go.kr/board.es?act=view&amp;bid=0026&amp;list_no=1488433&amp;mid=a10409020000" target="_blank" rel="noopener">mohw.go.kr</a></td></tr>
+          <tr><td>11</td><td><strong>복지용구 급여범위 및 급여기준 등에 관한 고시</strong> (제2026-13호, 2026-01-20)</td><td>제3조 연 한도액 수급자 1인당 연간 160만 원, 적용기간은 최초 장기요양인정 유효기간 개시일부터 1년, 초과분 전액 본인부담</td><td><a href="https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000273384" target="_blank" rel="noopener">law.go.kr</a></td></tr>
+          <tr><td>12</td><td><strong>장기요양 본인부담금 감경에 관한 고시</strong> (제2021-283호)</td><td>제2조 감경대상·감경률 — 60% 감경(의료급여법 제3조제1항제2~9호, 건강보험 본인부담 경감자, 보험료 순위 0~25% 등), 40% 감경(보험료 순위 25~50%, 직장가입자 재산 기준)</td><td><a href="https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000206468" target="_blank" rel="noopener">law.go.kr</a></td></tr>
+          <tr><td>13</td><td><strong>보건복지부 보도자료</strong>(2026-10-30) 「중증 어르신 재가 돌봄 월 이용 한도액 최대 37만 원 인상…」</td><td>2027년 장기요양보험료율 0.9994%·건강보험료 대비 13.90%, 1·2등급 월 한도 인상(2,512,900→2,891,400 · 2,331,200→2,682,300), 3시간 방문요양 1등급 44→48회·2등급 40→45회, 세대당 월평균 19,029→20,129원</td><td><a href="https://www.mohw.go.kr/board.es?mid=a10503010100&amp;bid=0027&amp;act=view&amp;list_no=1492396" target="_blank" rel="noopener">mohw.go.kr</a></td></tr>
+          <tr><td>14</td><td><strong>보건복지부 「2026년 제5차 장기요양위원회」</strong>(2026-10-30)</td><td>2027년 장기요양보험료율 결정(0.9448%→0.9994%, 5.78% 인상), 최근 보험료율 추이(2021~2027), 등급별 재가 월 한도액 인상</td><td><a href="https://mohw.go.kr/gallery.es?act=view&amp;b_list=12&amp;bid=0003&amp;list_no=380579&amp;mid=a10607030000" target="_blank" rel="noopener">mohw.go.kr</a></td></tr>
+          <tr><td>15</td><td><strong>보건복지부 보도자료</strong>(2025-11-04) 「2026년도 장기요양보험료율 0.9448%」</td><td>2026년 소득 대비 0.9448%·건강보험료 대비 13.14%, 1등급 월 한도 2,512,900원·2등급 2,331,200원, 요양원 1등급 수가 93,070원 등 2026년 수가</td><td><a href="https://www.mohw.go.kr/board.es?act=view&amp;bid=0027&amp;list_no=1487817&amp;mid=a10503010100" target="_blank" rel="noopener">mohw.go.kr</a></td></tr>
+          <tr><td>16</td><td><strong>국민건강보험공단 「2026년도 보험료율 인상 안내」</strong></td><td>직장·지역 건강보험료율 7.19%, 장기요양보험료율 0.9448%, 장기요양보험료 = 건강보험료 × 0.9448%/7.19%</td><td><a href="https://www.nhis.or.kr/nhis/etc/20251204_banner_pop01.do" target="_blank" rel="noopener">nhis.or.kr</a></td></tr>
+          <tr><td>17</td><td><strong>정책브리핑 보도자료</strong>(2026-09-08) 「내년 건강보험료율 7.19%로 동결」</td><td>2027년 건강보험료율 7.19% 동결, 지역가입자 재산보험료부과점수당 금액 211.5원 유지</td><td><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148971474" target="_blank" rel="noopener">korea.kr</a></td></tr>
+          <tr><td>18</td><td><strong>정책브리핑 뉴스</strong>(2026-11-02) 「내년 장기요양 재가서비스 확대…1등급 방문요양 월 최대 48회」</td><td>2027년 재가급여 월 한도액 2만 3,880~37만 8,500원 인상, 1·2등급 15.1%, 보험료율 0.9994%·건강보험료 대비 13.90%</td><td><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148974757" target="_blank" rel="noopener">korea.kr</a></td></tr>
+          <tr><td>19</td><td><strong>국민건강보험공단 장기요양보험 「본인일부부담금」 안내</strong></td><td>재가 15%·시설 20%, 의료급여법 제3조제1항제1호 0%, 60% 감경, 전액 본인부담(급여범위 외·한도 초과·비급여 식사재료비·상급침실·이·미용비)</td><td><a href="https://www.nhis.or.kr/static/html/wbda/c/wbdac05.html" target="_blank" rel="noopener">nhis.or.kr</a></td></tr>
+          <tr><td>20</td><td><strong>국민건강보험공단 장기요양 「월 한도액 및 급여비용(2027.1.1. 기준)」</strong></td><td>2027년 재가 월 한도액, 방문요양·방문목욕·방문간호·주야간보호·단기보호·시설급여·치매전담형 시설급여 수가</td><td><a href="https://www.longtermcare.or.kr/npbs/e/b/502/npeb502m01.web?menuId=npe0000002742" target="_blank" rel="noopener">longtermcare.or.kr</a></td></tr>
+          <tr><td>21</td><td><strong>국민건강보험법 제76조</strong>(보험료의 부담)</td><td>직장가입자 보수월액보험료는 가입자와 사용자가 각각 50% 부담, 지역가입자는 세대 전원 연대 부담</td><td><a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=007600&amp;lsClsCd=L&amp;lsNm=%EA%B5%AD%EB%AF%BC%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">law.go.kr</a></td></tr>
+          <tr><td>22</td><td><strong>국민건강보험법 시행령 제44조</strong>(보험료율 및 재산보험료부과점수당 금액, 2027-01-01 시행 대통령령 제37051호)</td><td>직장가입자·지역가입자 보험료율 각각 1만분의 719(7.19%), 지역가입자 재산보험료부과점수당 금액 211.5원</td><td><a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20270101&amp;joNo=004400000&amp;lsNm=%EA%B5%AD%EB%AF%BC%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=2" target="_blank" rel="noopener">law.go.kr</a></td></tr>
+          <tr><td>23</td><td><strong>국민건강보험공단 「노인장기요양보험법 시행령 제4조」</strong>(2027년 현행)</td><td>장기요양보험료율 100만분의 9,994(2027-01-01 시행)</td><td><a href="https://www.nhis.or.kr/lm/lmxsrv/law/lawLinkContentView.do?LINKCODE=c000400000&amp;SEQ=31" target="_blank" rel="noopener">nhis.or.kr</a></td></tr>
+          <tr><td>24</td><td><strong>국민건강보험공단 「노인장기요양보험법 시행령 제4조」</strong>(2026년 · 대통령령 제35987호)</td><td>장기요양보험료율 100만분의 9,448(2026-01-01 시행)</td><td><a href="https://www.nhis.or.kr/lm/lmxsrv/law/lawFullContent.do?SEQ=31&amp;SEQ_HISTORY=593926" target="_blank" rel="noopener">nhis.or.kr</a></td></tr>
+          <tr><td>25</td><td><strong>노인장기요양보험법 시행규칙 제14조</strong>(비급여)</td><td>식사재료비, 상급침실 이용에 따른 추가비용, 이·미용비 등 수급자 전액 부담 항목</td><td><a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=001400&amp;lsNm=%EB%85%B8%EC%9D%B8%EC%9E%A5%EA%B8%B0%EC%9A%94%EC%96%91%EB%B3%B4%ED%97%98%EB%B2%95%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99&amp;mode=11" target="_blank" rel="noopener">law.go.kr</a></td></tr>
+          <tr><td>26</td><td><strong>정책브리핑 보도자료 게재본</strong>(2026-10-30) 「중증 어르신 재가 돌봄 월 이용 한도액 최대 37만 원 인상…」</td><td>2027년 장기요양위원회 의결 내용 — 보험료율·재가 월 한도액·수가 인상</td><td><a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156787374" target="_blank" rel="noopener">korea.kr</a></td></tr>
+          <tr><td>27</td><td><strong>뉴스핌</strong>(2026-10-30) 「내년 장기요양보험료율 5.78% 인상…세대당 월평균 '2만129원'」</td><td>2027년 장기요양보험료율 0.9994%·건강보험료 대비 13.90%, 세대당 월평균 20,129원 보도</td><td><a href="https://ir.newspim.com/news/view/20261030001234" target="_blank" rel="noopener">newspim.com</a></td></tr>
+          <tr><td>28</td><td><strong>대한병원협회</strong> 「[보험 2026-450] 장기요양급여 제공기준 및 급여비용 산정방법 등에 관한 고시 개정 안내」(2026-12-31)</td><td>보건복지부고시 제2026-310호(2026-12-31) 개정 안내 — 2027년 급여유형별 급여비용·중증 수급자 재가급여 월 한도액 인상</td><td><a href="https://www.kha.or.kr/kha_home/notice_view.do?articleNo=47991&amp;mode=view" target="_blank" rel="noopener">kha.or.kr</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">※ 모든 원문 링크는 2027-01-02 확인 시 HTTP 200(또는 정상 리다이렉트)입니다. 1~7·9·11·12·21·22·25는 법령·고시 원문, 8·10·13·14·15는 보건복지부 고시 게시글·보도자료, 16·19·20·23·24는 국민건강보험공단 안내, 17·18·26은 정책브리핑, 27·28은 보도·협회 안내입니다. 2027년 1월 2일 시점에 이 계산기가 쓰는 2027년 수치 중 미확정으로 남긴 값은 없으며, 기관별 비급여 금액만 "금액 미확인"으로 표시합니다.</p>
+  </div>
+
+  <div class="ad-slot">광고 영역 (하단)</div>
+
+  <h2>함께 보면 좋은 계산기</h2>
+  <div class="rel">
+    <a href="/basic-pension-calculator/"><strong>2026~2027 기초연금 수급자격·소득인정액·예상 월지급액 계산기</strong><span>만 65세 이상 어르신의 기초연금 — 선정기준액 단독 247만·부부 395.2만 · 기준연금액 349,700원 · 장기요양 인정 어르신의 가구 소득·재산도 함께 확인</span></a>
+    <a href="/health-insurance-calculator/"><strong>2026 건강보험료·피부양자 판정 계산기</strong><span>장기요양보험료는 건강보험료에 13.14%(2026)·13.90%(2027)를 곱해 산정 — 직장·지역 건강보험료와 피부양자 자격을 함께 확인</span></a>
+    <a href="/housing-pension-calculator/"><strong>2026~2027 주택연금 예상 월지급금 계산기</strong><span>노후 현금흐름과 함께 보는 장기요양 비용 — 부부 중 연소자 나이·집값별 HF 일람표 월지급금</span></a>
+    <a href="/basic-livelihood-benefit-calculator/"><strong>2026~2027 기준 중위소득 기초생활보장(생계·의료·주거·교육급여) 수급자격·예상 급여 계산기</strong><span>기초생활수급자(의료급여법 제3조제1항제1호)는 장기요양 본인부담 0% — 수급 자격과 4대 급여를 함께 확인</span></a>
+    <a href="/national-pension-calculator/"><strong>국민연금 조기·연기 수령액 계산기</strong><span>노후 소득과 장기요양보험료(지역가입자)를 함께 확인</span></a>
+    <a href="/retirement-tax-calculator/"><strong>퇴직소득세 계산기</strong><span>은퇴 후 현금흐름과 노후 돌봄 비용 계획</span></a>
+    <a href="/childcare-benefit-calculator/"><strong>2026~2027 부모급여·아동수당 지원금 계산기</strong><span>가족 돌봄과 함께 챙기는 복지 급여</span></a>
+    <a href="/subsidy-check/"><strong>2026 정부지원금 자가진단</strong><span>장기요양·기초연금·기초생활보장 등 받을 수 있는 지원금을 한 번에 확인</span></a>
+    <a href="/"><strong>희철리서치랩 생활·재테크 계산기 허브</strong><span>장기요양·기초연금·주택연금·건강보험료·연말정산 등 계산기 55종을 한곳에서.</span></a>
+  </div>
+
+  <h2>함께 보면 좋은 것 — 직접 만든 디지털 상품</h2>
+  <div class="rel">
+    <a href="https://bunkerfree2.gumroad.com/l/2027-home-inventory-emergency-binder-kit" target="_blank" rel="noopener"><strong>2027 Home Inventory, Important Documents &amp; Emergency Binder Kit ($9)</strong><span>재산·계약서·복지 서류 보관 — 이 사이트 운영자 직접 제작(검로드).</span></a>
+    <a href="https://bunkerfree2.gumroad.com/l/2027-retirement-fire-planner-kit" target="_blank" rel="noopener"><strong>2027 Retirement &amp; FIRE Withdrawal Planner Kit ($9)</strong><span>은퇴 후 현금흐름·자산 인출 계획 — 이 사이트 운영자 직접 제작(검로드).</span></a>
+  </div>
+  <p class="affiliate-disclosure" style="margin-top:10px">
+    위 검로드 상품은 이 사이트 운영자가 직접 제작·판매하는 상품이며 제휴 링크가 아닙니다. 가격·구성·환불 조건은 각 판매 페이지의 최신 안내를 확인하세요.
+  </p>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="card faq" id="faq">
+    <h3>2027년 등급별 재가급여 월 한도액은 얼마인가요?</h3>
+    <p>2027년 1월 1일 시행 보건복지부고시 제2026-310호 기준으로 1등급 2,891,400원, 2등급 2,682,300원, 3등급 1,586,300원, 4등급 1,462,000원, 5등급 1,254,900원, 인지지원등급 700,200원입니다. 2026년(1등급 2,512,900원·2등급 2,331,200원·3등급 1,528,200원·4등급 1,409,700원·5등급 1,208,900원·인지지원등급 676,320원)보다 1·2등급은 15.1%, 3~5등급과 인지지원등급은 3.5~3.8% 올랐습니다. 이 한도는 방문요양·방문목욕·방문간호·주야간보호·단기보호를 합쳐 한 달에 쓸 수 있는 급여비용의 상한이며 복지용구는 별도입니다.</p>
+
+    <h3>본인부담금은 어떻게 계산하나요?</h3>
+    <p>급여비용 × 본인부담률입니다. 일반 대상자는 재가급여 15%, 시설급여 20%이고(노인장기요양보험법 시행령 제15조의8), 40% 감경 대상은 재가 9%·시설 12%, 60% 감경 대상은 재가 6%·시설 8%, 의료급여법 제3조제1항제1호 수급자(기초생활수급자)는 0%입니다(법 제40조, 감경 고시 제2021-283호). 예를 들어 2027년 1등급이 재가 월 한도 2,891,400원을 모두 이용하면 일반 433,710원, 40% 감경 260,226원, 60% 감경 173,484원, 기초수급자 0원입니다. 월 한도액 초과분과 비급여는 전액 본인부담입니다.</p>
+
+    <h3>2027년 장기요양보험료율은 얼마인가요?</h3>
+    <p>소득 대비 0.9994%(100만분의 9,994)로 2026년 0.9448%에서 5.78% 인상됐습니다(노인장기요양보험법 시행령 제4조, 대통령령 제37003호, 2026-12-29 공포, 2027-01-01 시행). 건강보험료 대비 장기요양보험료율은 13.90%(2026년 13.14%)이며, 장기요양보험료 = 경감·면제 공제 후 건강보험료액 × 13.90%로 계산합니다. 건강보험료가 월 10만 원이면 장기요양보험료는 월 13,900원입니다. 가입자 세대당 월평균 보험료는 19,029원에서 20,129원으로 1,100원 늘어날 것으로 예상됩니다.</p>
+
+    <h3>직장가입자와 지역가입자의 장기요양보험료 부담은 어떻게 다른가요?</h3>
+    <p>직장가입자의 보수월액보험료는 가입자와 사업주가 각 50%씩 부담하므로(국민건강보험법 제76조 준용), 급여명세서에는 총 장기요양보험료의 절반이 공제됩니다. 예를 들어 보수월액이 월 300만 원이면 건강보험료 총액은 215,700원(7.19%), 2027년 장기요양보험료 총액은 29,982원이며 근로자 본인 부담은 14,991원입니다. 지역가입자는 세대가 장기요양보험료 전액을 부담하며, 건강보험료는 소득분(소득월액 × 7.19%)과 재산보험료(부과점수 × 211.5원)를 합산해 산정합니다.</p>
+
+    <h3>2027년 요양원(시설급여) 1일 수가와 한 달 본인부담은 얼마인가요?</h3>
+    <p>보건복지부고시 제2026-310호 제44조 기준으로 노인요양시설은 1등급 96,380원, 2등급 89,410원, 3~5등급(예외 인정) 84,440원이고, 노인요양공동생활가정은 1등급 77,260원, 2등급 71,690원, 3~5등급 66,080원입니다. 2027년부터 요양보호사 2.1:1 배치 기준에 따른 수가 구분이 폐지되어 단일 수가가 적용됩니다. 30일 이용 시 일반 본인부담(20%)은 요양원 1등급 578,280원, 2등급 536,460원, 3~5등급 506,640원이고, 식사재료비·간식비·상급침실료 등 비급여는 별도로 전액 본인부담입니다.</p>
+
+    <h3>시설급여 비급여(식대·간식비)는 얼마인가요?</h3>
+    <p>식사재료비·간식비·상급침실 이용 추가비용·이·미용비 등은 노인장기요양보험 급여에서 제외되는 비급여로(시행규칙 제14조), 금액은 시설이 운영규정으로 정하므로 기관마다 다릅니다. 비급여는 기초생활수급자·의료급여수급권자도 전액 본인부담입니다. 이 계산기에서는 시설의 1일 비급여 금액을 입력하면 월 비급여와 총 본인 지출에 더해집니다.</p>
+
+    <h3>월 한도액을 초과하면 어떻게 되나요?</h3>
+    <p>월 한도액을 초과한 장기요양급여 비용은 수급자가 전액 부담합니다(노인장기요양보험법 제40조제3항제3호, 고시 제13조제6항). 월 한도액은 매월 1일부터 말일까지 적용하고, 최초로 장기요양인정을 받았거나 시설급여에서 재가급여로 바뀐 달은 월 중에 시작해도 한 달 한도 전액이 적용됩니다. 월 중 등급이 바뀌면 높은 등급의 한도액을 적용합니다.</p>
+
+    <h3>주야간보호를 많이 이용하면 한도가 늘어나나요?</h3>
+    <p>주·야간보호급여를 월 15일(1일 8시간 이상) 이상 이용하면 1·2등급은 월 한도액의 10%, 3~5등급은 20% 범위에서 추가 산정할 수 있습니다. 주·야간보호 내 치매전담실을 월 15일 이상 이용하면 월 한도액의 50% 범위에서 추가되며, 인지지원등급이 치매전담실을 월 9일 이상 이용하면 30% 범위에서 추가됩니다(고시 제13조제7·8항). 같은 달에 가족인 요양보호사로부터 방문요양을 받은 달에는 일반 주야간보호 10·20% 추가 한도를 적용하지 않습니다.</p>
+
+    <h3>복지용구 연 한도액은 얼마인가요?</h3>
+    <p>복지용구는 재가급여 월 한도액과 별도로 수급자 1인당 연간 160만 원까지 이용할 수 있습니다(복지용구 급여범위 및 급여기준 등에 관한 고시 제2026-13호 제3조, 2027년도 같은 금액 유지). 적용기간은 최초 장기요양인정 유효기간 개시일부터 1년씩이며, 한도를 넘는 금액은 전액 본인부담입니다. 본인부담률은 재가급여와 같은 15%(40% 감경 9%, 60% 감경 6%, 기초수급자 0%)입니다.</p>
+
+    <h3>2027년에 2026년보다 달라지는 점은 무엇인가요?</h3>
+    <p>첫째, 1·2등급 재가급여 월 한도액이 15.1% 인상되어 시설급여 월 최대 이용료(요양원 30일 수가)의 100% 수준이 됐습니다(1등급 2,512,900→2,891,400원, 2등급 2,331,200→2,682,300원). 둘째, 장기요양보험료율이 소득 대비 0.9448%→0.9994%, 건강보험료 대비 13.14%→13.90%로 올랐습니다. 셋째, 요양원 1일 수가가 3.56% 안팎 오르고 요양보호사 2.1:1 배치 기준에 따른 수가 구분이 폐지되었습니다. 넷째, 방문요양 유급휴일 가산이 50%에서 60%로 오르는 등 종사자 처우개선이 반영됐습니다. 복지용구 연 160만 원 한도는 그대로입니다.</p>
+
+    <h3>건강보험료로 장기요양보험료를 직접 검산하려면 어떻게 하나요?</h3>
+    <p>고지서·급여명세서의 장기요양보험료는 (경감·면제 공제 후 건강보험료액) × (장기요양보험료율 ÷ 건강보험료율)로 계산합니다. 2027년은 0.9994% ÷ 7.19% = 13.90%, 2026년은 0.9448% ÷ 7.19% = 13.14%입니다(소수점 이하 다섯째자리 반올림, 법 제9조제1항). 직장가입자는 급여명세서의 건강보험료 본인 부담분에 13.90%를 곱하면 장기요양보험료 본인 부담분이 되고(총액은 그 2배), 지역가입자는 건강보험료 고지액 전액에 13.90%를 곱하면 세대 장기요양보험료가 됩니다.</p>
+
+    <h3>이 계산 결과와 실제 청구 금액이 다른 이유는 무엇인가요?</h3>
+    <p>이 계산기는 2027-01-01 기준 확정 고시(보건복지부고시 제2026-310호·시행령 제37003호)와 2026년 확정 기준을 반영한 참고용 모의 계산입니다. 실제 부담액은 ① 서비스 제공 시간·가산(야간·일요일·유급휴일·중증 가산 등), ② 시설의 비급여 금액, ③ 본인부담금 감경 여부(건강보험료 순위·재산 기준으로 공단 결정), ④ 월 합산 후 10원 미만 절사·기관 청구 방식, ⑤ 보험료 경감·면제(장애인 30% 경감 등)에 따라 달라질 수 있습니다. 정확한 금액은 국민건강보험공단(1577-1000)과 장기요양기관에 확인하세요.</p>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="푸터 메뉴">
+      <a href="/">홈</a>
+      <a href="/long-term-care-calculator/">노인장기요양보험 계산기</a>
+      <a href="/basic-pension-calculator/">기초연금 소득인정액 계산기</a>
+      <a href="/health-insurance-calculator/">건강보험료 계산기</a>
+      <a href="/basic-livelihood-benefit-calculator/">기초생활보장 급여 계산기</a>
+      <a href="/housing-pension-calculator/">주택연금 계산기</a>
+      <a href="/about.html">사이트 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </nav>
+    <p>© 2026 희철리서치랩 · 생활·재테크 계산기 허브</p>
+    <p class="disclaimer">
+      이 페이지의 계산 결과는 일반적인 정보 제공을 위한 참고용 모의 계산이며, 공적 심사 결과나 법률·복지 자문이 아닙니다.
+      실제 본인부담금·보험료는 국민건강보험공단(1577-1000)과 장기요양기관의 계약·청구 내역으로 확정됩니다.
+      2026·2027년 수치는 고시·법 개정 결과에 따라 달라질 수 있습니다.
+    </p>
+    <p class="disclaimer">
+      이 사이트의 글·계산기·화면은 100% 직접 작성·제작한 것이며, 다른 사이트의 코드나 문구를 복제하지 않았습니다. 정부·공공기관 공식 사이트가 아닙니다.
+    </p>
+  </div>
+</footer>
+
+<script src="/long-term-care-calculator/calc.js"></script>
+</body>
+</html>
