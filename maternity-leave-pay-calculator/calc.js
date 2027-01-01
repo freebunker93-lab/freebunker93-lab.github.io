@@ -469,18 +469,18 @@
       var basisTxt, note;
       if (r.leaveType === 'spouse') {
         basisTxt = '유급 ' + g.days + '일 · 통상임금 100% (' + fmtWon(r.wage) + ' 기준)' + (r.capApplied ? ' · 고용보험 상한 ' + fmtWon(r.capForIns) + ' 적용' : '');
-        note = r.priority ? '고용보험 급여 한도에서 사업주 지급 책임 면제 — 차액은 사업주 부담' : '우선지원대상기업이 아니어서 고용보험 급여 없음 — 사업주가 유급 전액 부담';
+        note = r.priority ? '고용보험 급여 한도에서 면제 — 차액 사업주 부담' : '고용보험 급여 없음 — 사업주 전액 부담';
       } else if (g.unpaid > 0) {
         basisTxt = '통상임금 지급 없음 (법정 유급기간 이후)';
-        note = '근로기준법 유급기간(최초 ' + r.paidDays + '일)을 넘은 일수 — 무급';
+        note = '법정 유급기간(최초 ' + r.paidDays + '일) 이후 — 무급';
       } else if (g.key === 'A') {
         basisTxt = '법정 유급기간 · 통상임금 100% (' + fmtWon(r.wage) + ' 기준)' + (r.capApplied ? ' · 고용보험 상한 ' + fmtWon(r.capForIns) + ' 적용' : '') + (r.floorApplied ? ' · 하한액 적용' : '');
-        if (r.leaveType === 'spouseLoss') note = r.priority ? '최초 3일 유급 — 고용보험 상한 ' + fmtWon(r.capTotal) + '(3일분), 차액은 사업주' : '우선지원대상기업이 아니어서 고용보험 급여 없음 — 사업주 유급';
-        else if (r.leaveType === 'infertility') note = r.priority ? '최초 4일 유급 — 고용보험 상한 ' + fmtWon(r.capTotal) + '(4일분), 차액은 사업주' : '우선지원대상기업이 아니어서 고용보험 급여 없음 — 사업주 유급';
-        else note = r.priority ? '사업주는 통상임금과 고용보험 급여의 차액을 지급' : '사업주가 통상임금 전액을 유급으로 지급(고용보험 급여 없음)';
+        if (r.leaveType === 'spouseLoss') note = r.priority ? '최초 3일 유급 — 고용보험 상한 ' + fmtWon(r.capTotal) + ', 차액 사업주' : '고용보험 급여 없음 — 사업주 유급';
+        else if (r.leaveType === 'infertility') note = r.priority ? '최초 4일 유급 — 고용보험 상한 ' + fmtWon(r.capTotal) + ', 차액 사업주' : '고용보험 급여 없음 — 사업주 유급';
+        else note = r.priority ? '통상임금과 고용보험 급여의 차액 사업주 지급' : '사업주가 통상임금 전액 유급 지급';
       } else {
         basisTxt = '고용보험 급여 — 상한 ' + fmtWon(r.capForIns) + ' (' + fmtWon(r.capTotal) + ' × ' + r.insDays + '/' + r.totalRef + ')' + (r.floorApplied ? ' · 하한액 적용' : '');
-        note = '법정 유급기간 이후 — 사업주 지급 의무 없음(고용보험 급여만)';
+        note = '법정 유급기간 이후 — 고용보험만 지급';
       }
       html += '<tr><th>' + esc(g.name) + '</th><td class="num">' + g.days + '일</td><td>' + esc(basisTxt) + '</td>' +
         '<td class="num">' + fmtWon(g.employer) + '</td><td class="num">' + fmtWon(g.insurance) + '</td><td>' + esc(note) + '</td></tr>';
