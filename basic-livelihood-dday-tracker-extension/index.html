@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>기초생활보장 신청·지급일·갱신 D-day 트래커 — 크롬 확장프로그램 (신청 후 결정·통지 30일·최대 60일 · 매월 20일 급여 지급일 · 변동사항 신고 30일 · 확인조사 · 재신청 · 2027.1.21 법률 제22087호 · 2027.3.1 교육활동지원비 · 2028.1.1 차기 기준 · 소득인정액·4대 급여)</title>
+  <meta name="description" content="수급 단계와 신청일을 넣으면 신청 후 결정·통지 기한(신청일부터 30일·최대 60일), 매월 20일 생계·주거급여 지급일(토요일·공휴일이면 그 전날), 변동사항 신고 30일 기준선, 확인조사 안내 시기(매년 1회 이상), 교육급여 3월 집중신청·2027-03-01 교육활동지원비 인상 시행, 2027-01-21 법률 제22087호 시행, 2028-01-01 차기 기준 변경, 재신청 시기를 D-day로 세고, 웹도구 53호와 같은 엔진으로 소득인정액·4대 급여(생계·의료·주거·교육) 가능성·예상 급여액(2027년 확정 고시 제2026-157호·제2026-455호·제2026-21호 — 기준 중위소득 4인 6,929,885원, 생계 32% 1인 875,533원)을 계산합니다. 프리셋 8종, 체크리스트 20항목, 1차 출처 29건, 툴바 배지, CSV 28열(UTF-8 BOM), JSON 백업, 한국어·영어. 5탭, 권한 storage 하나, 외부 네트워크 0건. 참고용 모의 계산·일정 관리 도구이며 실제 수급자격·지급액·지급일은 주소지 읍·면·동 행정복지센터(또는 복지로) 심사로 확정됩니다." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/basic-livelihood-dday-tracker-extension/" />
+  <meta property="og:title" content="기초생활보장 신청·지급일·갱신 D-day 트래커 — 크롬 확장프로그램" />
+  <meta property="og:description" content="신청 후 30일 통지(최대 60일) · 매월 20일 급여 지급일 · 변동 신고 30일 · 확인조사 · 재신청 · 2027.1.21 법률 제22087호 · 3.1 교육활동지원비 D-day. 소득인정액·4대 급여(웹도구 53호 엔진) · 체크리스트 20 · 1차 출처 29 · 100% 로컬." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freebunker93-lab.github.io/basic-livelihood-dday-tracker-extension/" />
+  <meta property="og:image" content="https://freebunker93-lab.github.io/basic-livelihood-dday-tracker-extension/img/cover-1280x720.png" />
+  <meta property="og:site_name" content="희철리서치랩 생활·재테크 계산기" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/basic-livelihood-dday-tracker-extension/img/icon128.png" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6977259248859342" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "기초생활보장 신청·지급일·갱신 D-day 트래커",
+ "alternateName": "Basic Livelihood Benefit D-day Tracker",
+ "operatingSystem": "Chrome (Manifest V3) · Edge · Brave · Whale",
+ "applicationCategory": "UtilitiesApplication",
+ "softwareVersion": "1.0.0",
+ "datePublished": "2027-01-01",
+ "inLanguage": [
+  "ko",
+  "en"
+ ],
+ "offers": {
+  "@type": "Offer",
+  "price": "5",
+  "priceCurrency": "USD",
+  "url": "https://bunkerfree2.gumroad.com/l/basic-livelihood-dday-tracker-extension"
+ },
+ "description": "수급 단계와 신청일을 넣으면 신청 후 결정·통지 기한(신청일부터 30일·최대 60일), 매월 20일 생계·주거급여 지급일(토요일·공휴일이면 그 전날), 변동사항 신고 30일 기준선, 확인조사 안내 시기(매년 1회 이상), 교육급여 3월 집중신청·2027-03-01 교육활동지원비 인상 시행, 2027-01-21 법률 제22087호 시행, 2028-01-01 차기 기준 변경, 재신청 시기를 D-day로 세고, 웹도구 53호와 같은 엔진으로 소득인정액·4대 급여(생계·의료·주거·교육) 가능성·예상 급여액(2027년 확정 고시 제2026-157호·제2026-455호·제2026-21호 — 기준 중위소득 4인 6,929,885원, 생계 32% 1인 875,533원)을 계산합니다. 프리셋 8종, 체크리스트 20항목, 1차 출처 29건, 툴바 배지, CSV 28열(UTF-8 BOM), JSON 백업, 한국어·영어. 5탭, 권한 storage 하나, 외부 네트워크 0건. 참고용 모의 계산·일정 관리 도구이며 실제 수급자격·지급액·지급일은 주소지 읍·면·동 행정복지센터(또는 복지로) 심사로 확정됩니다.",
+ "url": "https://freebunker93-lab.github.io/basic-livelihood-dday-tracker-extension/"
+}
+  </script>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "이 확장은 무엇을 해 주나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "수급 단계(신청 전·심사 중·수급 중·급여 중지·탈락)와 신청일을 넣어 두면 ① 신청 후 결정·통지 기한(신청일부터 30일·최대 60일) ② 매월 20일 생계·주거급여 지급일(토요일·공휴일이면 그 전날) ③ 변동사항 신고 30일 기준선 ④ 확인조사 안내 시기(매년 1회 이상, 추정) ⑤ 교육급여 3월 집중신청·2027-03-01 교육활동지원비 인상 시행 ⑥ 2027-01-21 법률 제22087호 시행 ⑦ 2028-01-01 차기 기준 변경 ⑧ 재신청 시기를 D-day로 계산합니다. ②탭에서는 웹도구 53호와 같은 엔진으로 소득인정액과 4대 급여 가능성·예상 급여액을 계산하며, 체크리스트 20항목·1차 출처 29건·CSV 28열·JSON 백업·한국어·영어를 담았습니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "기초생활보장은 언제 신청하나요? 급여는 언제부터 받나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "연중 상시 신청할 수 있습니다(주소지 읍·면·동 행정복지센터 또는 복지로). 수급권자 본인·친족·관계인이 신청할 수 있고, 사회복지 전담공무원이 직권으로 신청할 수도 있습니다(법 제21조). 급여는 신청일부터 시작되며 지난 기간은 소급되지 않습니다(법 제27조①). 다만 매년 1월 선정기준 변경으로 새로 수급자로 결정되는 사람은 1월 1일부터 급여가 시작됩니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "신청 후 수급자격 결정은 언제 오나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "신청일부터 30일 이내에 결정하고 통지해야 합니다(법 제26조④). 부양의무자의 소득·재산 조사에 시일이 걸리는 특별한 사유가 있거나 조사·자료제출 요구를 거부·방해·기피하는 경우에는 사유를 적어 60일 이내까지 연장할 수 있습니다. 확장은 신청일을 넣으면 30일·60일 두 기한을 세고, 30일이 지나면 경고를 띄웁니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "생계급여 지급일은 언제인가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "생계급여는 매월 20일에 수급자 명의의 지정 계좌로 입금됩니다(시행령 제6조①). 20일이 토요일이거나 공휴일인 경우에는 그 전날 지급합니다. 주거급여도 지자체에서 통상 같은 날 지급하며, 명절 조기 지급·지급일은 지자체 공고를 확인하세요. 확장은 20일이 토·일이면 그 전 평일(금)로 보정합니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "변동사항은 언제까지 신고해야 하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "법 제37조는 거주지역·세대 구성·임대차 계약내용·소득·재산 등이 현저하게 변동되면 '지체 없이' 신고하도록 정하고 있고, 지자체 통지서와 안내는 30일 이내 신고를 기준으로 안내합니다. 확장은 변동 발생일을 넣으면 그날부터 30일을 실무 기준선으로 D-day를 셉니다. 신고하지 않거나 허위로 신고하면 급여가 환수되거나 형사처벌을 받을 수 있습니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "확인조사는 얼마나 자주 있나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "지자체는 수급자와 급여의 적정성을 확인하기 위하여 매년 1회 이상 정기적으로 조사해야 하고, 보건복지부장관이 정하는 사항은 분기마다 조사합니다(법 제23조). 확장은 최근 확인조사일(또는 수급 개시일)부터 1년을 추정치로 보여 주며, 실제 시기는 지자체 연간조사계획에 따라 다릅니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "2027년 기준 중위소득과 선정기준은 얼마인가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "보건복지부고시 제2026-157호(2027-01-01 시행)에 따라 2027년 기준 중위소득은 1인 2,736,042 · 2인 4,480,645 · 3인 5,718,091 · 4인 6,929,885 · 5인 8,063,019 · 6인 9,129,201 · 7인 10,152,665원입니다(4인 기준 2026년 6,494,738원에서 6.70% 인상). 생계급여 32%는 1인 875,533·4인 2,217,563원, 의료급여 40%는 1인 1,094,417·4인 2,771,954원, 주거급여 48%는 1인 1,313,300·4인 3,326,345원(국토교통부고시 제2026-455호), 교육급여 50%는 1인 1,368,021·4인 3,464,943원(교육부고시 제2026-21호)입니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "소득인정액은 어떻게 계산하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "소득인정액 = 소득평가액 + 재산의 월 소득환산액입니다. 근로·사업소득은 30%를 공제하고(34세 이하·대학생 60만 원, 65세 이상·장애인 등 20만 원을 먼저 공제), 기타소득은 그대로 반영합니다. 주거용재산(임차보증금 × 0.95)은 급지별 한도(서울 1억 7,200만·경기 1억 5,100만·광역세종창원 1억 4,600만·그 외 1억 1,200만)를 넘으면 일반재산으로 넘기고, 금융재산은 생활준비금 500만 원을 공제한 뒤 기본재산액(서울 9,900만·경기 8,000만·광역세종창원 7,700만·그 외 5,300만)을 주거용→일반→금융 순으로, 부채를 같은 순으로 차감해 주거용 1.04%·일반 4.17%·금융 6.26%·자동차 100%(완화 4.17%·제외)를 월 환산합니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "생계급여·임차급여·수선유지급여·교육급여는 각각 얼마인가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "생계급여 = 생계급여 선정기준 − 소득인정액입니다. 임차급여 = min(기준임대료, 실제임차료[월차임 + 보증금×4%÷12]) − 자기부담분[(소득인정액 − 생계급여 선정기준)×30%]이고 10원 단위로 올리며 1만 원 하한, 실제임차료가 기준임대료의 5배를 넘으면 1만 원입니다. 자가 수선유지급여는 경 590만(3년)·중 1,095만(5년)·대 1,601만 원(7년)에 지원율 100·90·80%입니다. 교육급여는 초 513,000·중 714,000·고 945,000원 연 1회 바우처입니다. 의료급여는 현금 급여가 아닌 본인부담 경감입니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "교육급여는 3월에 어떻게 신청하나요? 2027년 교육활동지원비는 얼마인가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "교육급여는 기준 중위소득 50% 이하 가구의 초·중·고 학생에게 지급하며, 선정된 뒤에도 한국장학재단 교육급여 바우처를 별도로 신청해야 합니다. 2027년 교육활동지원비는 초 513,000·중 714,000·고 945,000원으로, 선정기준은 2027-01-01 시행되고 인상된 최저보장수준은 2027-03-01 시행됩니다(교육부고시 제2026-21호). 집중신청기간은 통상 3월이며, 기존 수급자는 재신청 없이 유지되지만 바우처 자동신청 여부와 초등학교 1학년 신규 입학생의 별도 신청을 확인해야 합니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "부양의무자 기준은 어떻게 적용되나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "생계급여·의료급여에만 적용됩니다. 수급권자와 생계·주거를 달리하는 1촌 직계혈족 및 그 배우자의 연 소득이 1억 3,000만 원을 넘거나 일반재산이 12억 원을 넘으면 수급 대상에서 제외됩니다. 주거급여·교육급여에는 부양의무자 기준이 없습니다. 제4차 기초생활보장 종합계획에 따라 2027년 하반기부터 중증장애인이 포함된 가구의 생계·의료급여 부양의무자 기준을 전면 폐지할 예정입니다(시행 시기·세부 기준은 후속 안내 확인 필요)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "급여가 중지·탈락되면 다시 받을 수 있나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "네. 수급권이 상실되거나 급여가 중지·탈락된 뒤에도 소득·재산·가구 상황이 달라지면 연중 언제든 다시 신청할 수 있습니다(법 제21조·제29조). 매년 1월 1일 새 기준 중위소득·선정기준이 시행되므로 그때 다시 계산해 보는 것이 좋습니다. 제4차 종합계획에 따라 2028년부터 생계급여 선정기준이 매년 1%포인트씩(2030년 35%) 인상되고 주거급여는 50%로 오릅니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "툴바 배지는 무엇을 보여 주나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "할 일(신청하기, 결정·통지 기한, 변동 신고 기준선, 교육급여 3월 집중신청, 재신청) 가운데 설정한 기간(30·90·180일) 안에서 가장 가까운 일정을 D-일수로 보여 줍니다. 30일 이내 오렌지(#e98a3c), 7일 이내 앰버(#f0be46), 당일 코랄(#e4572e), 기간 이내 블루(#2f6fdf)이고 100일 이상은 개월 수(예: 4M)로 줄입니다. 지급일·법령 시행일·기준 변경일·확인조사 추정일은 배지에서 제외하고, 기간 안에 할 일이 없으면 비워 둡니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "내 정보는 어디에 저장되나요? CSV·JSON은 어떻게 쓰나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "요청 권한은 storage 하나뿐이고 host 권한·tabs·콘텐츠 스크립트·쿠키·북마크·파일 접근이 없습니다. 외부 네트워크 요청은 0건 — 계정·서버·광고·분석·원격 설정이 없습니다. 수급 단계·신청일·수급 개시일·확인조사일·변동 발생일·소득·재산·체크 기록·메모는 이 브라우저의 chrome.storage.local(키 basic-livelihood-dday-tracker-v1)에만 저장됩니다. ⑤탭에서 CSV 28열(UTF-8 BOM)로 내보내거나 JSON으로 백업·복원할 수 있고, 두 파일 모두 브라우저에서 만들어 내려받는 파일이라 어디에도 업로드되지 않습니다. '전체 지우기'는 두 번 눌러야 지워집니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "계산 결과와 실제 지급액이 다른 이유는 무엇인가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "이 확장은 2027-01-01 기준 확정 고시와 2026년 국민기초생활보장 사업안내를 반영한 참고용 모의 계산입니다. 가구특성별 지출비용(장애수당·아동양육비·만성질환 의료비 등)과 장기금융저축 공제, 공적 조사로 확인되는 재산의 시가표준액·부채·자동차 가액은 일부만 반영했습니다. 또한 의료급여는 근로·사업소득 30% 공제가 적용되지 않아 이 계산기의 소득인정액과 실제 의료급여 판정이 다를 수 있습니다. 실제 수급자격·지급액·지급일은 주소지 읍·면·동 행정복지센터(또는 복지로) 심사로 확정됩니다."
+   }
+  }
+ ]
+}
+  </script>
+  <style>
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; padding: 0; list-style: none; }
+    .chips span { display: inline-block; background: var(--primary-soft); color: var(--primary-dark); font-size: 12.5px; font-weight: 700; padding: 5px 10px; border-radius: 999px; }
+    .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 8px 0 0; }
+    .cta-row .small { color: var(--muted); }
+    .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .shots figure { margin: 0; background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .shots img { display: block; width: 100%; height: auto; }
+    .shots figcaption { font-size: 12.5px; color: var(--muted); padding: 8px 12px; }
+    .tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .tool-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); }
+    .tool-card .tagline { display: inline-block; font-size: 11.5px; font-weight: 800; color: var(--primary); background: var(--primary-soft); border-radius: 999px; padding: 2px 9px; margin-bottom: 6px; }
+    .tool-card h3 { margin: 0 0 6px; font-size: 16px; }
+    .tool-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .faq details { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin-bottom: 8px; }
+    .faq summary { font-weight: 700; cursor: pointer; }
+    .faq details p { margin: 8px 0 0; font-size: 14px; color: #374151; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .dday { display: inline-block; font-size: 11.5px; font-weight: 800; border-radius: 7px; padding: 1px 6px; background: var(--primary-soft); color: var(--primary-dark); white-space: nowrap; }
+    .dday.hot { background: #fee2e2; color: #b91c1c; }
+    .dday.warm { background: #fef3c7; color: #92400e; }
+    .dday.past { background: #e5e7eb; color: #4b5563; }
+    .steps li { margin-bottom: 8px; }
+    .src-list a { word-break: break-all; }
+    .note strong { display: block; }
+    .calc { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin: 0 0 14px; }
+    .calc h3 { margin: 0 0 6px; font-size: 15px; }
+    .calc p { margin: 0 0 6px; font-size: 13.5px; }
+    .rel { display: grid; gap: 8px; margin: 0 0 14px; }
+    .rel a { display: block; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; }
+    .rel a strong { display: block; font-size: 14px; }
+    .rel a span { display: block; font-size: 12.5px; color: var(--muted); }
+    .books { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .book-card { display: block; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+    .book-card .tag { display: inline-block; font-size: 11.5px; font-weight: 800; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 9px; }
+    .book-card h3 { margin: 6px 0 4px; font-size: 15px; }
+    .book-card .book-meta { font-size: 12px; color: var(--muted); margin: 0 0 4px; }
+    .book-card p { font-size: 13px; margin: 0 0 6px; }
+    .affiliate-disclosure { font-size: 12px; color: var(--muted); margin-top: 8px; }
+    .ad-slot { margin: 18px 0; }
+    .status-confirmed { color: #166534; font-weight: 700; }
+    .status-pending { color: #b45309; font-weight: 700; }
+    @media (max-width: 720px) {
+      .shots, .tool-grid, .books { grid-template-columns: 1fr; }
+      .table-scroll table { min-width: 680px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>희철리서치랩</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/basic-livelihood-benefit-calculator/">기초생활보장 계산기</a>
+      <a href="/basic-pension-calculator/">기초연금 계산기</a>
+      <a href="/national-pension-calculator/">국민연금 계산기</a>
+      <a href="/basic-livelihood-dday-tracker-extension/" aria-current="page">기초생활보장 D-day 확장</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">Chrome 확장프로그램 · v1.0.0 · Manifest V3 · $5</span>
+    <h1>기초생활보장 신청·지급일·갱신을 D-day로 세고, 소득인정액·4대 급여를 바로 계산합니다</h1>
+    <p class="lead">
+      수급 단계와 신청일만 넣어 두면 <strong>신청 후 결정·통지 기한(신청일부터 30일·최대 60일)</strong>, <strong>매월 20일 생계·주거급여 지급일(토요일·공휴일이면 그 전날)</strong>,
+      <strong>변동사항 신고 30일 기준선</strong>, <strong>확인조사 안내 시기(매년 1회 이상)</strong>, <strong>교육급여 3월 집중신청·2027-03-01 교육활동지원비 인상 시행</strong>,
+      <strong>2027-01-21 법률 제22087호 시행</strong>, <strong>2028-01-01 차기 기준 변경</strong>, <strong>재신청 시기</strong>를 한 번에 계산합니다.
+      같은 엔진으로 <strong>소득인정액·4대 급여(생계·의료·주거·교육) 가능성·예상 급여액</strong>(2027년 확정 고시 — 기준 중위소득 4인 6,929,885원, 생계 32% 1인 875,533원)을 계산하고,
+      <strong>프리셋 8종</strong>·<strong>체크리스트 20항목</strong>·<strong>1차 출처 29건</strong>·<strong>툴바 배지</strong>·<strong>CSV 28열(UTF-8 BOM)</strong>·<strong>JSON 백업</strong>·<strong>한국어·영어</strong>를 담았습니다.
+      요청 권한은 <strong>storage 하나</strong>, 네트워크 요청은 <strong>0건</strong>입니다.
+    </p>
+    <div class="chips">
+      <span>신청 = 연중 상시 · 급여는 신청일부터(소급 없음) · 결정·통지 30일(최대 60일)</span>
+      <span>지급일 = 매월 20일(토·공휴일이면 전날) · 생계급여(시행령 제6조①)</span>
+      <span>변동 신고 = 법 제37조 '지체 없이' · 지자체 안내 30일 기준선</span>
+      <span>확인조사 = 매년 1회 이상(일부 분기) · 재신청 연중 가능</span>
+      <span>2027 확정: 기준 중위소득 4인 6,929,885원 · 생계 32% 1인 875,533원 · 교육급여 50% 1인 1,368,021원</span>
+      <span>2027-01-21 법률 제22087호 · 2027-03-01 교육활동지원비(초 513,000·중 714,000·고 945,000원) · 2028-01-01 차기 기준</span>
+      <span>프리셋 8종 · 체크리스트 20항목 · 1차 출처 29건 · CSV 28열 · 100% 로컬</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn" href="https://bunkerfree2.gumroad.com/l/basic-livelihood-dday-tracker-extension" target="_blank" rel="noopener">Gumroad에서 내려받기 ($5)</a>
+      <a class="btn secondary" href="#install">설치 방법 보기</a>
+      <span class="small">ZIP 14파일 · 한국어/영어 UI · 설치 후 계정 로그인 없음 · 참고용 모의 계산·일정 관리 도구</span>
+    </div>
+  </section>
+
+  <div class="note" role="note">
+    <strong>참고용 모의 계산·일정 관리 도구이며 실제 수급자격·지급액·지급일은 주소지 읍·면·동 행정복지센터(또는 복지로) 심사로 확정됩니다. 법률·복지·세무 자문이 아닙니다.</strong>
+    국민기초생활 보장법 [시행 2027.1.21.] [법률 제22087호, 2026.10.20. 일부개정] 제21조·제23조·제26조④·제27조①·제37조, 같은 법 시행령 [대통령령 제35948호, 시행 2026.1.2.] 제5조의2·제5조의4·제6조①,
+    보건복지부고시 제2026-157호(2027 기준 중위소득·생계 32%·의료 40%, 2027-01-01 시행), 국토교통부고시 제2026-455호(2027 주거급여 48%·기준임대료·수선유지급여), 교육부고시 제2026-21호(2027 교육급여 50%, 교육활동지원비 2027-03-01 시행),
+    2026년 고시(제2025-135호·제2025-506호), 「주거급여 실시에 관한 고시」 제7조, 2026년 국민기초생활보장 사업안내, 보건복지부·국토교통부·교육부 보도자료와 정책브리핑 카드뉴스를 2027-01-01 기준으로 확인했습니다.
+    변동 신고 30일은 지자체 안내 기준선이며 법 제37조는 '지체 없이' 신고하도록 정하고 있습니다.
+    소득인정액·급여액 계산은 허브의 웹도구 53호 「2026~2027 기준 중위소득 기초생활보장(생계·의료·주거·교육급여) 수급자격·예상 급여 계산기」와 같은 엔진을 사용합니다.
+  </div>
+
+  <div class="ad-slot">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6977259248859342" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+
+  <h2>화면 미리보기</h2>
+  <div class="shots">
+    <figure><img src="/basic-livelihood-dday-tracker-extension/img/cover-1280x720.png" alt="기초생활보장 신청·지급일·갱신 D-day 트래커 커버" width="1280" height="720" loading="lazy" /><figcaption>커버 — 예시 데이터(3인 가구 수급 중 · 2026-03-02 신청 · 변동 2026-12-20) 기준일 2027-01-01</figcaption></figure>
+    <figure><img src="/basic-livelihood-dday-tracker-extension/img/popup-dashboard.png" alt="D-day 추적 대시보드 — 다음 지급일·다음 할 일·결정 통지 기한·차기 기준 변경" width="780" height="600" loading="lazy" /><figcaption>① D-day 추적 — 다음 지급일 D-19 · 다음 할 일(변동 신고) D-18 · 차기 기준 변경 D-365</figcaption></figure>
+    <figure><img src="/basic-livelihood-dday-tracker-extension/img/popup-calc-result.png" alt="소득인정액·4대 급여 계산 상세 표" width="780" height="600" loading="lazy" /><figcaption>② 급여·소득인정액 — 소득평가액·재산 환산·생계·의료·주거·교육급여 상세</figcaption></figure>
+    <figure><img src="/basic-livelihood-dday-tracker-extension/img/popup-presets.png" alt="프리셋 8종 표" width="780" height="600" loading="lazy" /><figcaption>프리셋 8종 — 행을 누르면 프로필과 소득인정액 시나리오가 함께 바뀝니다</figcaption></figure>
+    <figure><img src="/basic-livelihood-dday-tracker-extension/img/popup-numbers.png" alt="한눈에 보는 숫자 8개" width="780" height="600" loading="lazy" /><figcaption>한눈에 보는 숫자 — 현재 단계·신청일·수급 개시일·다음 지급일·결정·통지 기한·변동 신고 기준선·확인조사 안내·차기 기준 변경</figcaption></figure>
+    <figure><img src="/basic-livelihood-dday-tracker-extension/img/popup-checklist.png" alt="기초생활보장 신청·심사·수급 관리 체크리스트 20항목" width="780" height="600" loading="lazy" /><figcaption>③ 체크리스트 20항목 — 신청 전 준비 / 신청·심사 / 수급 중 / 매년</figcaption></figure>
+    <figure><img src="/basic-livelihood-dday-tracker-extension/img/popup-rules.png" alt="기초생활보장 D-day 기준표 20행" width="780" height="600" loading="lazy" /><figcaption>④ 기준표 20행 — 기한·기준·근거</figcaption></figure>
+    <figure><img src="/basic-livelihood-dday-tracker-extension/img/popup-calc-top.png" alt="가구·소득·재산 입력 폼과 프리셋 칩" width="780" height="600" loading="lazy" /><figcaption>② 입력 폼 — 가구원 수·급지·주거형태·소득·재산·자동차와 프리셋 8종</figcaption></figure>
+  </div>
+
+  <h2>왜 만들었나 — 기초생활보장은 날짜가 네 갈래로 갈립니다</h2>
+  <p>
+    기초생활보장은 <strong>신청·심사</strong>(연중 상시 신청 → 신청일부터 30일 이내 결정·통지, 최대 60일), <strong>지급</strong>(매월 20일, 토·공휴일이면 전날),
+    <strong>수급 중 관리</strong>(변동사항 신고 30일 기준선, 확인조사 매년 1회 이상, 교육급여 3월 집중신청·바우처), <strong>기준 변경</strong>(매년 1월 1일 새로운 기준 중위소득·선정기준, 2027-01-21 법률 제22087호, 2027-03-01 교육활동지원비)이 따로 움직입니다.
+    신청이 늦으면 지난 기간은 소급되지 않고, 변동을 신고하지 않으면 급여가 환수될 수 있으며, 확인조사를 거부하면 급여가 정지될 수 있습니다.
+    이 확장은 그 날짜들을 한 화면에 D-day로 세우고, 같은 조건에서 소득인정액과 4대 급여를 계산합니다.
+  </p>
+  <div class="calc">
+    <h3>예시 데이터(가상) — 3인 가구 수급 중 · 2026-03-02 신청 · 변동 2026-12-20 · 서울 1급지 월세 55만·보증금 3,000만·근로 180만+국민연금 40만·초1 · 기준일 2027-01-01</h3>
+    <p>변동 신고 기준선 2027-01-19 (<strong>D-18</strong>) · 다음 지급일 2027-01-20 (D-19) · 2027-01-21 법률 제22087호 시행 (D-20)</p>
+    <p>교육급여 3월 집중신청·2027-03-01 교육활동지원비 인상 시행 (D-59) · 확인조사 안내 시기 2027-03-02 (D-60, 추정) · 차기 기준 변경 2028-01-01 (D-365)</p>
+    <p>소득인정액 1,660,000원 / 기준 중위소득 5,718,091원 (29.0%) → 4대 급여 모두 가능 · <strong>예상 월 급여 726,539원</strong>(생계 169,789 + 임차 514,000 + 교육 월환산 42,750) · 연간 8,718,468원 · 체크리스트 10/20 (50%) · 툴바 배지 D-18</p>
+  </div>
+
+  <h2>무엇을 할 수 있나 — 5탭</h2>
+  <div class="tool-grid">
+    <div class="tool-card"><span class="tagline">① D-day 추적</span><h3>지급일·결정 기한·변동 신고·확인조사·재신청 D-day</h3><p>다음 지급일·다음 할 일·결정·통지 기한·차기 기준 변경 요약 카드 4개, 경고·안내, 내 기초생활보장 요약, 한눈에 보는 숫자 8개, 입력 폼(프리셋 8종). 수급 단계는 신청 전·심사 중·수급 중·급여 중지·탈락 4가지입니다.</p></div>
+    <div class="tool-card"><span class="tagline">② 급여·소득인정액</span><h3>소득인정액·4대 급여 가능성·예상 급여액</h3><p>기준(2027·2026 확정 고시)·가구원 수·급지·주거형태·월차임·보증금·자가 주택·보수 범위·초·중·고 학생 수·근로·사업소득·추가공제·기타소득·일반재산·금융재산·부채·자동차 가액·환산 유형. 소득인정액·기준 중위소득·4대 급여 판정·예상 월 급여와 계산 상세 표 17행, 프리셋 8종 표(행 클릭 적용).</p></div>
+    <div class="tool-card"><span class="tagline">③ 체크리스트</span><h3>20항목 진행률</h3><p>신청 전 준비 — 자격·서류 5 · 신청·심사 — 어디서, 언제, 30일 5 · 수급 중 — 지급일·변동 신고·바우처 5 · 매년 — 확인조사·기준 변경·재신청 5 = 20항목. 체크한 날짜를 저장하고 진행률을 보여 주며, 모두 해제할 수 있습니다.</p></div>
+    <div class="tool-card"><span class="tagline">④ 1차 출처</span><h3>기준표 20행 · 1차 출처 29건</h3><p>D-day 기준표 20행(기한·기준·근거), 1차 출처 29건(원문 링크, 전부 HTTP 200 확인), 꼭 알아둘 점 10, 면책. 모든 표는 확장과 같은 데이터를 사용합니다.</p></div>
+    <div class="tool-card"><span class="tagline">⑤ 내보내기·설정</span><h3>CSV 28열 · JSON · 배지 · 한국어/English</h3><p>툴바 배지 기간(30·90·180일), CSV 28열(UTF-8 BOM) 내보내기, JSON 백업·복원, 메모, 2단계 전체 지우기, 한국어/English 전환.</p></div>
+    <div class="tool-card"><span class="tagline">툴바 배지</span><h3>가장 가까운 할 일을 D-일수로</h3><p>신청하기·결정·통지 기한·변동 신고 기준선·교육급여 3월 집중신청·재신청 가운데 기간(30·90·180일) 안에서 가장 가까운 일정을 표시합니다. 30일 이내 오렌지, 7일 이내 앰버, 당일 코랄, 기간 이내 블루, 100일 이상은 개월 수(예: 4M). 지급일·법령 시행일·기준 변경일·확인조사 추정일은 제외합니다.</p></div>
+  </div>
+
+  <h2>2027년 확정 vs 2028년 예정 — 이 확장이 쓰는 숫자</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>구분</th><th>금액·기준</th><th>상태</th></tr></thead>
+      <tbody>
+        <tr><td><strong>2027년 기준 중위소득</strong></td><td>1인 2,736,042 · 2인 4,480,645 · 3인 5,718,091 · 4인 6,929,885 · 5인 8,063,019 · 6인 9,129,201 · 7인 10,152,665원 (6.70% 인상)</td><td class="status-confirmed">확정 · 보건복지부고시 제2026-157호</td></tr>
+        <tr><td><strong>생계급여 32% · 의료급여 40%</strong></td><td>생계 1인 875,533·4인 2,217,563원 / 의료 1인 1,094,417·4인 2,771,954원</td><td class="status-confirmed">확정 · 고시 제2026-157호 (2027-01-01 시행)</td></tr>
+        <tr><td><strong>주거급여 48%</strong></td><td>1인 1,313,300~7인 4,873,279원 · 기준임대료 1급지 381,000~731,000원 · 4급지 234,000~452,000원</td><td class="status-confirmed">확정 · 국토교통부고시 제2026-455호</td></tr>
+        <tr><td><strong>수선유지급여(자가)</strong></td><td>경 5,900,000원(3년) · 중 10,950,000원(5년) · 대 16,010,000원(7년) · 지원율 100·90·80%</td><td class="status-confirmed">확정 · 고시 제2026-455호</td></tr>
+        <tr><td><strong>교육급여 50% · 교육활동지원비</strong></td><td>선정기준 1인 1,368,021~7인 5,076,333원 / 초 513,000 · 중 714,000 · 고 945,000원 (연 1회 바우처)</td><td class="status-confirmed">확정 · 교육부고시 제2026-21호 (지원액 2027-03-01 시행)</td></tr>
+        <tr><td><strong>2027-01-21 법률 제22087호</strong></td><td>사회복지 전담공무원이 심신미약·심신상실·위기상황 수급권자를 동의 없이 직권 신청 (제21조③)</td><td class="status-confirmed">확정 시행 2027-01-21</td></tr>
+        <tr><td><strong>2028-01-01 시행 예정</strong></td><td>차기 기준 중위소득·선정기준(매년 1월 1일) · 주거급여에 관리비 포함(법률 제22087호 제11조)</td><td class="status-pending">예정 · 매년 전년도 여름 고시</td></tr>
+        <tr><td><strong>제4차 기초생활보장 종합계획(2027~2029)</strong></td><td>생계급여 32→35%(2028년부터 매년 1%p) · 주거급여 48→50% · 중증장애인 가구 부양의무자 기준 폐지(2027년 하반기 예정)</td><td class="status-pending">계획 · 중앙생활보장위원회(2026-11)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>기초생활보장 D-day 기준표 20행 (2027-01-01)</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>항목</th><th>기한·기준</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td><strong>선정기준</strong></td><td>소득인정액이 급여별 선정기준(생계 32%·의료 40%·주거 48%·교육 50%) 이하</td><td class="small">국민기초생활 보장법 제6조·제7조</td></tr>
+        <tr><td><strong>2027년 기준 중위소득</strong></td><td>1인 2,736,042 · 2인 4,480,645 · 3인 5,718,091 · 4인 6,929,885 · 5인 8,063,019 · 6인 9,129,201 · 7인 10,152,665원 (2026년 대비 6.70% 인상)</td><td class="small">보건복지부고시 제2026-157호 (시행 2027-01-01)</td></tr>
+        <tr><td><strong>2027년 생계·의료급여 선정기준</strong></td><td>생계 32% — 1인 875,533 · 4인 2,217,563원 / 의료 40% — 1인 1,094,417 · 4인 2,771,954원</td><td class="small">보건복지부고시 제2026-157호</td></tr>
+        <tr><td><strong>2027년 주거급여 선정기준</strong></td><td>48% — 1인 1,313,300 · 4인 3,326,345 · 7인 4,873,279원 · 기준임대료 1급지 381,000~731,000원</td><td class="small">국토교통부고시 제2026-455호 (시행 2027-01-01)</td></tr>
+        <tr><td><strong>2027년 교육급여 선정기준</strong></td><td>50% — 1인 1,368,021 · 4인 3,464,943 · 7인 5,076,333원</td><td class="small">교육부고시 제2026-21호 (시행 2027-01-01)</td></tr>
+        <tr><td><strong>신청 장소·시기</strong></td><td>연중 상시 · 주소지 읍·면·동 행정복지센터 또는 복지로 · 친족·관계인은 위임장 · 사회복지 전담공무원 직권신청</td><td class="small">국민기초생활 보장법 제21조</td></tr>
+        <tr><td><strong>신청 후 처리 기한</strong></td><td>신청일부터 30일 이내 결정·통지 (부양의무자 조사 지연·조사 거부·방해 시 60일 이내, 사유 기재)</td><td class="small">국민기초생활 보장법 제26조④</td></tr>
+        <tr><td><strong>급여 개시</strong></td><td>신청일부터 개시 · 매년 1월 선정기준 변경으로 새로 수급자 결정되는 사람은 1월 1일부터 · 지난 기간 소급 없음</td><td class="small">국민기초생활 보장법 제27조①</td></tr>
+        <tr><td><strong>지급일</strong></td><td>생계급여 매월 20일(토요일·공휴일이면 그 전날) · 주거급여는 지자체 일정(통상 같은 날)</td><td class="small">국민기초생활 보장법 시행령 제6조①</td></tr>
+        <tr><td><strong>생계급여액</strong></td><td>생계급여 선정기준 − 소득인정액 (월)</td><td class="small">법 제8조 · 고시 제2026-157호</td></tr>
+        <tr><td><strong>임차급여</strong></td><td>min(기준임대료, 실제임차료[월차임 + 보증금×4%÷12]) − 자기부담분[(소득인정액 − 생계 선정기준)×30%] → 10원 올림 · 1만 원 하한 · 5배 초과 시 1만 원</td><td class="small">「주거급여 실시에 관한 고시」 제7조</td></tr>
+        <tr><td><strong>수선유지급여(자가)</strong></td><td>경보수 5,900,000원(3년) · 중보수 10,950,000원(5년) · 대보수 16,010,000원(7년) · 지원율 100% / 90% / 80%</td><td class="small">국토교통부고시 제2026-455호</td></tr>
+        <tr><td><strong>교육급여</strong></td><td>연 1회 바우처 — 초 513,000 · 중 714,000 · 고 945,000원 · 선정 후 한국장학재단 바우처 별도 신청 · 최저보장수준 2027-03-01 시행</td><td class="small">교육부고시 제2026-21호</td></tr>
+        <tr><td><strong>의료급여</strong></td><td>현금 급여가 아닌 의료비 본인부담 경감(1종·2종) · 근로·사업소득 30% 공제 미적용</td><td class="small">법 제10조 · 2026년 국민기초생활보장 사업안내</td></tr>
+        <tr><td><strong>변동 신고</strong></td><td>거주지역·세대 구성·임대차 계약·소득·재산 등 현저한 변동 시 지체 없이 신고 (지자체 통지서·안내는 30일 이내 신고 기준)</td><td class="small">국민기초생활 보장법 제37조</td></tr>
+        <tr><td><strong>확인조사</strong></td><td>매년 1회 이상 정기조사(보건복지부장관이 정하는 사항은 분기마다) → 결과에 따라 급여 변경·중지</td><td class="small">국민기초생활 보장법 제23조</td></tr>
+        <tr><td><strong>재신청</strong></td><td>수급권 상실·급여 중지·탈락 후 상황이 나아지면 연중 언제든 재신청 가능 · 차기 선정기준 인상 시 재검토</td><td class="small">국민기초생활 보장법 제21조·제29조</td></tr>
+        <tr><td><strong>부양의무자 기준</strong></td><td>생계·의료급여만 적용 — 1촌 직계혈족·배우자 연 소득 1.3억 원 또는 일반재산 12억 원 초과 시 제외 · 주거·교육급여는 미적용</td><td class="small">국민기초생활 보장법 제8조의2</td></tr>
+        <tr><td><strong>소득인정액</strong></td><td>근로·사업소득 30% 공제(청년 34세 이하·대학생 60만, 노인 65세 이상·장애인 등 20만 먼저) + 재산 환산(주거용 1.04%·일반 4.17%·금융 6.26%·자동차 100%/완화 4.17%)</td><td class="small">법 제6조의3 · 시행령 제5조의2·제5조의4 · 소득환산율 고시 제2019-188호</td></tr>
+        <tr><td><strong>제4차 기초생활보장 종합계획(2027~2029)</strong></td><td>생계급여 선정기준 2030년까지 35%(2028년부터 매년 1%p) · 주거급여 48→50% · 중증장애인 가구 부양의무자 기준 폐지(2027년 하반기 예정) · 청년 생계급여 분리지급</td><td class="small">제81차 중앙생활보장위원회(2026-11-23) · 정책브리핑</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>프리셋 8종 — 기준일 2027-01-01 (오늘 기준 D-day)</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>시나리오</th><th>단계</th><th>다음 할 일</th><th class="num">소득인정액</th><th>판정</th><th class="num">예상 월 급여</th></tr></thead>
+      <tbody>
+        <tr><td><strong>① 1인 월세 생계+주거+의료 — 서울 1급지 · 월세 40만·보증금 1,000만 · 소득 0 (신청 전)</strong></td><td>신청 전</td><td>신청하기 <span class="dday">D-DAY</span><br><span class="small">2027-01-01</span></td><td class="num">0</td><td>4대 급여 모두 가능</td><td class="num">1,256,533원</td></tr>
+        <tr><td><strong>② 4인 가구 교육급여 포함 — 경기 2급지 · 월세 55만·보증금 3,000만 · 근로 250만 · 초1·중1 (수급 중)</strong></td><td>수급 중</td><td>교육급여 3월 신청 <span class="dday">D-59</span><br><span class="small">2027-03-01</span></td><td class="num">175만</td><td>4대 급여 모두 가능</td><td class="num">1,057,813원</td></tr>
+        <tr><td><strong>③ 자가 수선유지급여 — 4인 경기 자가 1.5억 · 근로 250만 · 초1·중1 · 대보수 (수급 중)</strong></td><td>수급 중</td><td>교육급여 3월 신청 <span class="dday">D-59</span><br><span class="small">2027-03-01</span></td><td class="num">248만</td><td>의료·주거·교육 가능</td><td class="num">102,250원</td></tr>
+        <tr><td><strong>④ 청년 근로소득 공제 — 1인 서울 월세 30만·보증금 1,500만 · 근로 120만 · 34세 이하·대학생 60만 공제 (신청 전)</strong></td><td>신청 전</td><td>신청하기 <span class="dday">D-DAY</span><br><span class="small">2027-01-01</span></td><td class="num">42만</td><td>4대 급여 모두 가능</td><td class="num">805,533원</td></tr>
+        <tr><td><strong>⑤ 전세보증금 초과 탈락 — 1인 서울 전세 2억 · 근로 100만 · 금융 1,000만 (급여 중지·탈락 → 재신청)</strong></td><td>중지·탈락</td><td>재신청 검토 <span class="dday">D-DAY</span><br><span class="small">2027-01-01</span></td><td class="num">252만</td><td>4대 급여 모두 선정기준 초과(탈락)</td><td class="num">0원</td></tr>
+        <tr><td><strong>⑥ 자동차 100% 환산 — 1인 서울 월세 30만·보증금 500만 · 근로 100만 · 차량 600만 (신청 2026-12-15 · 심사 중)</strong></td><td>심사 중</td><td>결정·통지 기한 <span class="dday">D-13</span><br><span class="small">2027-01-14</span></td><td class="num">670만</td><td>4대 급여 모두 선정기준 초과(탈락)</td><td class="num">0원</td></tr>
+        <tr><td><strong>⑦ 신규 신청 30일 처리 기한 — 2027-01-01 신청 · 1인 서울 월세 40만·보증금 1,000만 (심사 중)</strong></td><td>심사 중</td><td>결정·통지 기한 <span class="dday">D-30</span><br><span class="small">2027-01-31</span></td><td class="num">0</td><td>4대 급여 모두 가능</td><td class="num">1,256,533원</td></tr>
+        <tr><td><strong>⑧ 교육활동지원비 2027-03-01 시행·3월 집중신청 — 3인 서울 월세 55만·보증금 3,000만 · 근로 180만+국민연금 40만 · 초1 (수급 중)</strong></td><td>수급 중</td><td>교육급여 3월 신청 <span class="dday">D-59</span><br><span class="small">2027-03-01</span></td><td class="num">166만</td><td>4대 급여 모두 가능</td><td class="num">726,539원</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">예시 데이터(⑧ + 변동 발생일 2026-12-20 + 체크리스트 10항목, 가상) — 변동 신고 기준선 2027-01-19(D-18) · 다음 지급일 2027-01-20(D-19) · 2027-01-21 법률 제22087호 시행(D-20) · 교육급여 3월 집중신청 2027-03-01(D-59) · 확인조사 안내 2027-03-02(D-60, 추정) · 차기 기준 변경 2028-01-01(D-365) · 소득인정액 1,660,000원 → 예상 월 급여 726,539원(연간 8,718,468원) · 체크리스트 10/20(50%). ①④는 신청하기 D-DAY, ⑤는 재신청 검토 D-DAY, ⑥은 결정·통지 기한 D-13(2027-01-14), ⑦은 신규 신청 후 30일 처리 기한 D-30(2027-01-31)으로 표시됩니다.</p>
+
+  <h2>소득인정액·4대 급여 — 무엇을 보여 주나</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>항목</th><th>산정</th></tr></thead>
+      <tbody>
+        <tr><td><strong>소득평가액</strong></td><td>0.7 × (근로·사업소득 − 추가공제) + 기타소득. 추가공제 없음 0 · 34세 이하·대학생 60만 원 · 65세 이상·장애인 등 20만 원을 먼저 공제</td></tr>
+        <tr><td><strong>재산의 월 소득환산액</strong></td><td>주거용재산(임차보증금 × 0.95, 한도 초과분은 일반재산) · 일반재산 · 금융재산(생활준비금 500만 원 공제)에서 기본재산액(서울 9,900만·경기 8,000만·광역세종창원 7,700만·그 외 5,300만)과 부채를 주거용→일반→금융 순으로 차감 → 주거용 1.04% · 일반 4.17% · 금융 6.26% · 자동차 100%(완화 4.17%·제외)</td></tr>
+        <tr><td><strong>생계급여</strong></td><td>생계급여 선정기준(32%) − 소득인정액 (월)</td></tr>
+        <tr><td><strong>의료급여</strong></td><td>현금 급여 없음 — 의료비 본인부담 경감(1종·2종). 근로·사업소득 30% 공제 미적용</td></tr>
+        <tr><td><strong>주거급여 — 임차</strong></td><td>min(기준임대료, 실제임차료[월차임 + 보증금×4%÷12]) − 자기부담분[(소득인정액 − 생계급여 선정기준)×30%] → 10원 올림 · 1만 원 하한 · 5배 초과 시 1만 원</td></tr>
+        <tr><td><strong>주거급여 — 자가 수선유지</strong></td><td>경 5,900,000원(주기 3년) · 중 10,950,000원(5년) · 대 16,010,000원(7년) × 지원율(생계 이하 100% · 40% 이하 90% · 48% 이하 80%) — 1회 지원, 월 합계 제외</td></tr>
+        <tr><td><strong>교육급여</strong></td><td>초 513,000 · 중 714,000 · 고 945,000원 × 인원, 연 1회 바우처(2027-03-01 시행) · 선정 후 한국장학재단 바우처 별도 신청</td></tr>
+        <tr><td><strong>예시(프리셋)</strong></td><td>① 0원 → 1,256,533원 / ② 1,750,000원 → 1,057,813원 / ③ 2,478,000원 → 수선유지 14,409,000원(1회) / ④ 420,000원 → 805,533원 / ⑤ 2,522,800원 → 탈락 / ⑥ 6,700,000원 → 탈락 / ⑧ 1,660,000원 → 726,539원</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>기초생활보장 신청·심사·수급 관리 체크리스트 20항목</h2>
+  <h3>① 신청 전 준비 — 자격·서류</h3>
+  <ol>
+    <li>가구원 수·주거형태(임차/자가)·급지(서울·경기·광역세종창원·그 외)를 확인했다</li>
+    <li>근로·사업소득, 국민연금·기타소득, 재산(주택·임차보증금·금융·자동차), 부채 자료를 정리했다</li>
+    <li>신분증·사회보장급여 신청서·금융정보 제공동의서(부양의무자 포함)를 준비했다</li>
+    <li>임대차계약서(임차), 소득·재산 확인서류(원천징수영수증 등)를 챙겼다</li>
+    <li>② 시뮬레이터로 소득인정액과 4대 급여(생계·의료·주거·교육) 가능성을 미리 확인했다</li>
+  </ol>
+  <h3>② 신청·심사 — 어디서, 언제, 30일</h3>
+  <ol>
+    <li>주소지 읍·면·동 행정복지센터 또는 복지로(온라인) 중 신청 경로를 정했다 — 연중 상시 신청</li>
+    <li>신청일을 기록했다 — 급여는 신청일부터 시작되고 지난 기간은 소급되지 않는다(법 제27조①)</li>
+    <li>신청 후 30일(최대 60일) 결정·통지 기한을 달력에 표시했다(법 제26조④)</li>
+    <li>조사와 자료제출 요구에 응할 준비를 했다 — 2회 이상 거부·방해·기피하면 급여신청이 각하될 수 있다</li>
+    <li>부양의무자(생계·의료급여만)의 연 소득 1.3억·일반재산 12억 기준을 확인했다 — 주거·교육급여는 부양의무자 기준 없음</li>
+  </ol>
+  <h3>③ 수급 중 — 지급일·변동 신고·바우처</h3>
+  <ol>
+    <li>소득·재산·가구원·임대차·거주지 변동이 생기면 지체 없이(지자체 안내 30일 이내) 신고해야 함을 안다(법 제37조)</li>
+    <li>변동 발생일을 앱에 넣어 30일 기준선을 D-day로 관리한다</li>
+    <li>생계급여는 매월 20일(토요일·공휴일이면 그 전날) 입금됨을 확인했다(시행령 제6조①)</li>
+    <li>교육급여는 선정 후 한국장학재단 교육급여 바우처를 별도로 신청(또는 자동신청 여부 확인)해야 한다</li>
+    <li>의료급여는 현금 급여가 아니라 의료비 본인부담 경감이며, 근로·사업소득 30% 공제가 적용되지 않음을 안다</li>
+  </ol>
+  <h3>④ 매년 — 확인조사·기준 변경·재신청</h3>
+  <ol>
+    <li>확인조사(매년 1회 이상·일부 분기)에 응하고 소득·재산 자료를 최신으로 유지한다(법 제23조)</li>
+    <li>매년 1월 1일 새 기준 중위소득·선정기준이 시행되면 수급자격과 급여액을 다시 확인한다</li>
+    <li>교육활동지원비 인상(2027-03-01 시행)과 3월 집중신청기간·바우처 신청을 챙긴다</li>
+    <li>급여가 중지·탈락되면 상황이 나아질 때 언제든 재신청할 수 있고, 차기 선정기준 인상 시 다시 검토한다(법 제21조)</li>
+    <li>제4차 기초생활보장 종합계획(생계 32→35%·주거 48→50%·중증장애인 부양의무자 기준 폐지 예정) 등 제도 변경을 확인한다</li>
+  </ol>
+
+  <div class="ad-slot">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6977259248859342" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+
+  <h2>1차 출처 29건 (2027-01-01 확인 · 전부 HTTP 200)</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>#</th><th>구분</th><th>자료</th><th>핵심 내용</th><th>원문</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td>고시</td><td><strong>보건복지부고시 제2026-157호 「기준 중위소득, 생계급여·의료급여의 수급자 선정기준 및 최저보장수준」(2026-07-29, 전부개정, 시행 2027-01-01)</strong></td><td class="small">2027년 기준 중위소득 1인 2,736,042~7인 10,152,665원, 생계급여 선정기준 1인 875,533·4인 2,217,563원, 의료급여 선정기준 1인 1,094,417·4인 2,771,954원, 8인 이상 증가 규칙</td><td class="small"><a href="https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000283464" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">2</td><td>고시</td><td><strong>보건복지부고시 제2025-135호 「2026년 기준 중위소득 및 생계·의료급여 선정기준과 최저보장수준」(시행 2026-01-01)</strong></td><td class="small">2026년 기준 중위소득 1인 2,564,238~7인 9,515,150원, 생계급여 선정기준 1인 820,556·7인 3,044,848원</td><td class="small"><a href="https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000262584" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">3</td><td>고시</td><td><strong>보건복지부 고시 게시글(2025-08-01) 「2026년 기준 중위소득 및 생계·의료급여 선정기준과 최저보장수준」</strong></td><td class="small">고시 원문·첨부파일 확인 — 2026년 기준 중위소득·선정기준·최저보장수준</td><td class="small"><a href="https://www.mohw.go.kr/board.es?act=view&amp;bid=0026&amp;list_no=1487112&amp;mid=a10409020000" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">4</td><td>보도</td><td><strong>보건복지부 보도자료(2025-07-31) 「2026년도 기준 중위소득 6.51% 역대 최대로 인상」</strong></td><td class="small">제77차 중앙생활보장위원회 — 2026년 기준 중위소득 1인 2,564,238원·4인 6,494,738원, 급여별 비율 생계 32·의료 40·주거 48·교육 50%</td><td class="small"><a href="https://www.mohw.go.kr/board.es?act=view&amp;bid=0027&amp;list_no=1487098&amp;mid=a10503000000" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">5</td><td>보도</td><td><strong>보건복지부 보도자료(2026-07-28) 「내년 기준 중위소득 6.70% 역대 최대 인상」(정책브리핑)</strong></td><td class="small">제80차 중앙생활보장위원회 — 2027년 기준 중위소득 4인 6,929,885원(6.70%), 생계급여 1인 875,533·4인 2,217,563원, 주거급여 기준임대료 인상, 교육활동지원비 평균 4.7% 인상</td><td class="small"><a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156772464" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">6</td><td>보도</td><td><strong>정책브리핑 카드뉴스(2026-07-29) 「2027년 기준 중위소득, 이렇게 달라집니다!」</strong></td><td class="small">2027년 기준 중위소득·4대 급여 선정기준 요약 — 1인 273만 6,042원, 4인 692만 9,885원</td><td class="small"><a href="https://www.korea.kr/multi/visualNewsView.do?newsId=148968971" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">7</td><td>안내</td><td><strong>보건복지부 「기준 중위소득」 (연도별 기준 중위소득 표)</strong></td><td class="small">2027년 1인 2,736,042 / 2인 4,480,645 / 3인 5,718,091 / 4인 6,929,885 / 5인 8,063,019 / 6인 9,129,201 / 7인 10,152,665원</td><td class="small"><a href="https://mohw.go.kr/menu.es?mid=a10708010900" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">8</td><td>안내</td><td><strong>보건복지부 「수급자선정기준」 (2026-06-30 최종수정)</strong></td><td class="small">2026년 급여종류별 선정기준표(생계·의료·주거·교육), 소득인정액 산정방식, 부양의무자 기준(생계·의료급여 1촌·배우자 연 소득 1.3억·일반재산 12억 초과 시 제외, 주거·교육급여 없음)</td><td class="small"><a href="https://www.mohw.go.kr/menu.es?mid=a10708010300" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">9</td><td>안내</td><td><strong>보건복지부 「조사내용」 (2026-09-23)</strong></td><td class="small">재산조사 — 주거용재산 한도(서울 1억 7,200만·경기 1억 5,100만·광역세종창원 1억 4,600만·그 외 1억 1,200만), 금융재산 생활준비금 500만 원, 기본재산액(서울 9,900만·경기 8,000만·광역세종창원 7,700만·그 외 5,300만), 소득환산율(주거용 1.04%·일반 4.17%·금융 6.26%·자동차 100%)</td><td class="small"><a href="https://mohw.go.kr/menu.es?mid=a10708010400" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">10</td><td>고시</td><td><strong>국토교통부고시 제2026-455호 「2027년 주거급여 선정기준 및 최저보장수준」(2026-08-31, 시행 2027-01-01)</strong></td><td class="small">2027년 주거급여 선정기준(48%) 1인 1,313,300~7인 4,873,279원, 급지별 기준임대료(1급지 381,000~731,000원 · 2급지 313,000~599,000 · 3급지 259,000~492,000 · 4급지 234,000~452,000), 수선유지급여 경 590만·중 1,095만·대 1,601만 원(주기 3·5·7년), 지원율 100·90·80%</td><td class="small"><a href="https://www.molit.go.kr/USR/I0204/m_45/dtl.jsp?idx=18946" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">11</td><td>고시</td><td><strong>국토교통부고시 제2025-506호 「2026년 주거급여 선정기준 및 최저보장수준」(시행 2026-01-01)</strong></td><td class="small">2026년 주거급여 선정기준·기준임대료(1급지 369,000~699,000원, 4급지 212,000~402,000원)·수선유지급여 기준</td><td class="small"><a href="https://www.molit.go.kr/USR/I0204/m_45/dtl.jsp?idx=18653&amp;lcmspage=1" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">12</td><td>고시</td><td><strong>「주거급여 실시에 관한 고시」 (국토교통부고시 제2026-379호, 시행 2026-07-16) 제7조</strong></td><td class="small">임차급여 지급기준 — 기준임대료·실제임차료 중 낮은 금액, 자기부담분 (소득인정액 − 생계급여 선정기준) × 30%, 실제임차료 = 월차임 + 보증금 × 연 4% 환산, 10원 단위 올림, 1만 원 하한, 실제임차료가 기준임대료의 5배 초과 시 1만 원</td><td class="small"><a href="https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000282666" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">13</td><td>고시</td><td><strong>교육부고시 제2026-21호 「2027년 교육급여의 선정기준 및 최저보장수준」(2026-09-18, 전부개정)</strong></td><td class="small">2027년 교육급여 선정기준(50%) 1인 1,368,021~7인 5,076,333원, 교육활동지원비 초 513,000·중 714,000·고 945,000원(연 1회), 선정기준 2027-01-01 시행 · 최저보장수준 2027-03-01 시행</td><td class="small"><a href="https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=141&amp;boardSeq=107233&amp;lev=0" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">14</td><td>안내</td><td><strong>교육부 「2026년 교육급여 및 교육비 운영방안 안내」(2026-03-31)</strong></td><td class="small">2026학년도 교육활동지원비 초 502,000·중 699,000·고 860,000원, 2026년 교육급여 선정기준(50%) 1~7인, 교과서대·입학금·수업료 지원</td><td class="small"><a href="https://www.moe.go.kr/boardCnts/view.do?boardID=316&amp;boardSeq=105760&amp;lev=0&amp;m=0302&amp;opType=N&amp;page=1&amp;s=moe&amp;searchType=null" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">15</td><td>보도</td><td><strong>교육부 보도자료(2026-03-02) 「3월! 2026년 초·중·고 학생 교육급여와 교육비 지원 신청하세요!」</strong></td><td class="small">2026년 교육활동지원비 인상(초 502,000·중 699,000·고 860,000원), 지원 대상 기준 중위소득 50% 이하, 신청 방법(읍면동·복지로·원클릭)</td><td class="small"><a href="https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&amp;boardSeq=105459&amp;lev=0&amp;m=020" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">16</td><td>법률</td><td><strong>국민기초생활 보장법 (국가법령정보센터)</strong></td><td class="small">제2조제9호 소득인정액, 제6조·제6조의3 소득인정액 산정, 제8조 생계급여·제8조의2 부양의무자 기준, 제11조 주거급여, 제12조 교육급여, 제21조 신청, 제23조 확인조사, 제26조④ 30·60일 통지, 제27조① 신청일부터 개시, 제37조 신고의무</td><td class="small"><a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EB%AF%BC%EA%B8%B0%EC%B4%88%EC%83%9D%ED%99%9C%EB%B3%B4%EC%9E%A5%EB%B2%95" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">17</td><td>법률</td><td><strong>국민기초생활 보장법 [시행 2027. 1. 21.] [법률 제22087호, 2026. 10. 20., 일부개정]</strong></td><td class="small">2027-01-21 시행 — 사회복지 전담공무원이 심신미약·심신상실 또는 위기상황의 수급권자를 동의 없이 직권 신청 가능(제21조③) · 제11조 주거급여에 관리비 추가는 2028-01-01 시행</td><td class="small"><a href="https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20270121&lsiSeq=291211" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">18</td><td>시행령</td><td><strong>국민기초생활 보장법 시행령 (대통령령 제35948호, 시행 2026-01-02)</strong></td><td class="small">제5조의2 실제소득·근로소득공제, 제5조의3 재산의 범위(임차보증금 포함), 제5조의4 재산의 소득환산액(기본재산액 공제 후 차액의 금융재산 차감), 제6조① 생계급여 매월 20일 지급</td><td class="small"><a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EB%AF%BC%EA%B8%B0%EC%B4%88%EC%83%9D%ED%99%9C%EB%B3%B4%EC%9E%A5%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">19</td><td>시행령</td><td><strong>국민기초생활 보장법 시행령 제6조(생계급여의 지급방법) 조문정보</strong></td><td class="small">매월 정기적으로 미리 지급하는 경우 매월 20일(토요일이거나 공휴일인 경우에는 그 전날)에 수급자 명의 지정 계좌에 입금</td><td class="small"><a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=900638915" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">20</td><td>시행령</td><td><strong>국민기초생활 보장법 시행령 제6조 (국가법령정보센터 조문)</strong></td><td class="small">제6조① 생계급여 지급방법 — 매월 20일(토요일·공휴일이면 그 전날) 입금</td><td class="small"><a href="https://law.go.kr/lsLinkCommonInfo.do?lspttninfSeq=70093" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">21</td><td>고시</td><td><strong>「국민기초생활 보장법상 재산의 소득환산율 고시」 (보건복지부고시 제2019-188호, 시행 2019-09-01)</strong></td><td class="small">제2조 재산의 소득환산율 — 수급(권)자 주거용재산 월 1.04%·일반재산 월 4.17%·금융재산 월 6.26%·승용차 월 100%, 주거용재산 범위(거주 주택·준주택 임차보증금 포함)</td><td class="small"><a href="https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000181823" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">22</td><td>고시</td><td><strong>「자동차의 재산가액 산정기준과 재산가액에서 차감하는 기본재산액 및 부채」 (보건복지부고시 제2025-204호, 시행 2026-01-01)</strong></td><td class="small">별표 1 재산 제외 자동차(생업용·장애인 사용 등), 별표 2 일반재산 환산율(4.17%) 자동차(2,000cc 미만·10년 이상·500만 원 미만 등), 별표 3 기본재산액(서울 9,900만·경기 8,000만·광역세종창원 7,700만·그 외 5,300만 원)</td><td class="small"><a href="https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000269244" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">23</td><td>안내</td><td><strong>「2026년 국민기초생활보장 사업안내」 (보건복지부, 2026-01-01 게시글)</strong></td><td class="small">소득평가액·근로소득 공제, 재산 계산 순서(기본재산액 주거용→일반→금융), 주택 임차보증금 × 0.95(p.140), 금융재산 생활준비금 500만 원(p.148), 자동차 반영 기준(p.152~155), 부채 차감 순서(p.163), 소득환산율(p.166)</td><td class="small"><a href="https://www.mohw.go.kr/board.es?mid=a10402000000&amp;bid=0009&amp;act=view&amp;list_no=1489764" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">24</td><td>보도</td><td><strong>보건복지부 보도자료(2026-01-01) 「2026년에도 두텁고 촘촘하게, 국민의 기초생활을 보장한다」</strong></td><td class="small">2026년 기준 중위소득·생계급여 선정기준 인상, 청년 근로·사업소득 추가공제 확대(29세 이하·40만 원 → 34세 이하·60만 원, 2026년부터)</td><td class="small"><a href="https://www.mohw.go.kr/board.es?act=view&amp;bid=0027&amp;list_no=1488477&amp;mid=a10503000000" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">25</td><td>안내</td><td><strong>정부24 보조금24 「생계급여」 (WII000001410)</strong></td><td class="small">2026년 생계급여 선정·급여기준, 생계급여액 = 선정기준 − 소득인정액, 부양의무자 연 소득 1.3억·일반재산 12억 초과 시 제외</td><td class="small"><a href="https://www.gov.kr/portal/rcvfvrSvc/dtlEx/WII000001410" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">26</td><td>보도</td><td><strong>정책브리핑 카드뉴스(2026-11-30) 「월세부터 집수리까지, 2027년 주거급여 혜택을 확인해보세요!」</strong></td><td class="small">2027년 주거급여 — 3인 선정기준 257만 2,337→274만 4,684원, 기준임대료 범위 2026년 21만 2,000~69만 9,000원 → 2027년 23만 4,000~73만 1,000원</td><td class="small"><a href="https://www.korea.kr/multi/visualNewsView.do?newsId=148976752" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">27</td><td>보도</td><td><strong>정책브리핑 카드뉴스(2026-12-01) 「초등학교 입학하면 교육급여 신청부터!」</strong></td><td class="small">2027년 교육급여 선정기준(2인 224만 323·3인 285만 9,046·4인 346만 4,943원), 2027년 교육활동지원비 초 51만 3,000·중 71만 4,000·고 94만 5,000원, 선정 후 반드시 온라인 바우처 신청(한국장학재단 1599-2000)</td><td class="small"><a href="https://www.korea.kr/multi/visualNewsView.do?newsId=148976887" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">28</td><td>보도</td><td><strong>정책브리핑 카드뉴스(2026-11-24) 「제4차 기초생활보장 종합계획(2027~2029)」</strong></td><td class="small">생계급여 선정기준 2030년 35%까지 인상, 주거급여 50% 상향, 중증장애인 가구 부양의무자 기준 폐지(2027년 하반기), 자동차·주택 소득환산 개선 검토, 청년 생계급여 분리지급</td><td class="small"><a href="https://www.korea.kr/multi/visualNewsView.do?newsId=148976354" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">29</td><td>보도</td><td><strong>정책브리핑 부처 브리핑(2026-11-23) 「제4차 기초생활보장 종합계획 발표」</strong></td><td class="small">제81차 중앙생활보장위원회 — 생계 32→35%(2028년부터 매년 1%p), 주거 48→50%, 부양의무자 기준 개선, 긴급복지 우선드림(30만 원)</td><td class="small"><a href="https://www.korea.kr/briefing/policyBriefingView.do?newsId=156790377" target="_blank" rel="noopener">원문</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>꼭 알아둘 점 10</h2>
+  <ol>
+    <li>기초생활보장은 연중 상시 신청할 수 있고 급여는 신청일부터 시작됩니다. 지난 기간은 소급되지 않으므로 상황이 어려워지면 바로 신청하세요(법 제27조①).</li>
+    <li>신청 후 수급자격 결정·통지는 신청일부터 30일 이내에 이뤄집니다. 부양의무자 소득·재산 조사에 시일이 걸리거나 조사·자료제출을 거부·방해·기피하면 60일 이내로 늘어나며, 통지서에 사유가 적힙니다(법 제26조④).</li>
+    <li>생계급여는 매월 20일(토요일·공휴일이면 그 전날)에 수급자 명의 계좌로 입금됩니다. 주거급여도 지자체에서 통상 같은 날 지급하며, 지급일·명절 조기 지급은 지자체 공고를 확인하세요.</li>
+    <li>2027년 기준 중위소득은 4인 6,929,885원(2026년 대비 6.70% 인상)이고, 생계 32%·의료 40%·주거 48%·교육 50% 선정기준이 2027-01-01 시행됐습니다(보건복지부고시 제2026-157호·국토교통부고시 제2026-455호·교육부고시 제2026-21호).</li>
+    <li>2027년 교육활동지원비는 초 513,000·중 714,000·고 945,000원으로(최저보장수준 2027-03-01 시행) 연 1회 바우처 지급입니다. 교육급여로 선정돼도 한국장학재단 교육급여 바우처를 별도로 신청해야 하며, 기존 수급자는 자동신청 여부를 확인하세요.</li>
+    <li>수급 중 소득·재산·가구원·임대차·거주지 변동이 있으면 지체 없이 신고해야 합니다(법 제37조). 지자체 통지서와 안내는 30일 이내 신고를 기준으로 안내하므로, 이 앱은 발생일부터 30일을 실무 기준선으로 D-day를 셉니다.</li>
+    <li>확인조사는 매년 1회 이상(보건복지부장관이 정하는 사항은 분기마다) 이뤄지며, 결과에 따라 급여가 변경되거나 중지될 수 있습니다. 조사·자료제출 요구를 2회 이상 거부·방해·기피하면 급여 결정이 취소되거나 정지될 수 있습니다.</li>
+    <li>부양의무자 기준은 생계·의료급여에만 적용됩니다. 1촌 직계혈족과 그 배우자의 연 소득이 1.3억 원을 넘거나 일반재산이 12억 원을 넘으면 제외되며, 주거·교육급여에는 부양의무자 기준이 없습니다.</li>
+    <li>소득인정액·예상 급여액은 허브의 웹도구 53호 「2026~2027 기준 중위소득 기초생활보장 수급자격·예상 급여 계산기」와 같은 엔진(blb-engine.js · BLB 1.0.0)으로 계산한 참고값입니다. 가구특성별 지출비용·장기금융저축 공제·공적 조사 결과에 따라 실제와 달라질 수 있습니다.</li>
+    <li>참고용 모의 계산·일정 관리 도구이며 법률·복지·세무 자문이 아닙니다. 실제 수급자격·지급액·지급일은 주소지 읍·면·동 행정복지센터(또는 복지로) 심사로 확정됩니다. 주민등록번호·계좌번호는 요청하거나 저장하지 않으며 모든 입력은 이 브라우저(chrome.storage.local)에만 남습니다.</li>
+  </ol>
+
+  <h2 id="install">설치 방법</h2>
+  <ol class="steps">
+    <li>Gumroad에서 구매한 ZIP을 내려받아 압축을 풉니다. <code>basic-livelihood-dday-tracker/</code> 폴더가 나옵니다.</li>
+    <li>크롬(엣지·브레이브·웨일 포함) 주소창에 <code>chrome://extensions</code> 입력 → 오른쪽 위 <strong>개발자 모드</strong> 켜기.</li>
+    <li><strong>압축해제된 확장 프로그램을 로드</strong> → <code>manifest.json</code>이 있는 <code>basic-livelihood-dday-tracker</code> 폴더 선택.</li>
+    <li>툴바 퍼즐 아이콘에서 압정을 눌러 고정한 뒤 클릭 → <strong>[내 정보 입력·수정]</strong>에서 수급 단계·신청일을 넣거나, <strong>[예시 데이터]</strong>로 가상의 샘플(3인 가구 수급 중 · 변동 2026-12-20)을 불러와 바로 확인합니다.</li>
+  </ol>
+  <h2>툴바 배지 · CSV/JSON · 개인정보</h2>
+  <p>
+    할 일(신청하기, 결정·통지 기한, 변동 신고 기준선, 교육급여 3월 집중신청, 재신청) 가운데 설정 기간(30·90·180일) 안에서 가장 가까운 일정을 D-일수로 표시합니다(100일 이상은 개월 수, 지급일·법령 시행일·기준 변경일·확인조사 추정일 제외).
+    ⑤탭에서 CSV 28열(UTF-8 BOM, 1행) 내보내기와 JSON 백업·복원, 메모(최대 500자), 2단계 전체 지우기를 쓸 수 있습니다.
+    요청 권한은 <code>storage</code> 하나뿐이고 host 권한·tabs·콘텐츠 스크립트·쿠키·북마크·파일 접근이 없습니다. 외부 네트워크 요청 0건 — 계정·서버·광고·분석·원격 설정이 없습니다.
+    수급 단계·신청일·수급 개시일·확인조사일·변동 발생일·소득·재산·체크 기록·메모만 이 브라우저의 <code>chrome.storage.local</code>(키 <code>basic-livelihood-dday-tracker-v1</code>)에 저장되며, 주민등록번호·계좌번호·증빙서류 원본은 요청하거나 저장하지 않습니다.
+  </p>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="faq">
+    <details><summary>이 확장은 무엇을 해 주나요?</summary><p>수급 단계(신청 전·심사 중·수급 중·급여 중지·탈락)와 신청일을 넣어 두면 ① 신청 후 결정·통지 기한(신청일부터 30일·최대 60일) ② 매월 20일 생계·주거급여 지급일(토요일·공휴일이면 그 전날) ③ 변동사항 신고 30일 기준선 ④ 확인조사 안내 시기(매년 1회 이상, 추정) ⑤ 교육급여 3월 집중신청·2027-03-01 교육활동지원비 인상 시행 ⑥ 2027-01-21 법률 제22087호 시행 ⑦ 2028-01-01 차기 기준 변경 ⑧ 재신청 시기를 D-day로 계산합니다. ②탭에서는 웹도구 53호와 같은 엔진으로 소득인정액과 4대 급여 가능성·예상 급여액을 계산하며, 체크리스트 20항목·1차 출처 29건·CSV 28열·JSON 백업·한국어·영어를 담았습니다.</p></details>
+    <details><summary>기초생활보장은 언제 신청하나요? 급여는 언제부터 받나요?</summary><p>연중 상시 신청할 수 있습니다(주소지 읍·면·동 행정복지센터 또는 복지로). 수급권자 본인·친족·관계인이 신청할 수 있고, 사회복지 전담공무원이 직권으로 신청할 수도 있습니다(법 제21조). 급여는 신청일부터 시작되며 지난 기간은 소급되지 않습니다(법 제27조①). 다만 매년 1월 선정기준 변경으로 새로 수급자로 결정되는 사람은 1월 1일부터 급여가 시작됩니다.</p></details>
+    <details><summary>신청 후 수급자격 결정은 언제 오나요?</summary><p>신청일부터 30일 이내에 결정하고 통지해야 합니다(법 제26조④). 부양의무자의 소득·재산 조사에 시일이 걸리는 특별한 사유가 있거나 조사·자료제출 요구를 거부·방해·기피하는 경우에는 사유를 적어 60일 이내까지 연장할 수 있습니다. 확장은 신청일을 넣으면 30일·60일 두 기한을 세고, 30일이 지나면 경고를 띄웁니다.</p></details>
+    <details><summary>생계급여 지급일은 언제인가요?</summary><p>생계급여는 매월 20일에 수급자 명의의 지정 계좌로 입금됩니다(시행령 제6조①). 20일이 토요일이거나 공휴일인 경우에는 그 전날 지급합니다. 주거급여도 지자체에서 통상 같은 날 지급하며, 명절 조기 지급·지급일은 지자체 공고를 확인하세요. 확장은 20일이 토·일이면 그 전 평일(금)로 보정합니다.</p></details>
+    <details><summary>변동사항은 언제까지 신고해야 하나요?</summary><p>법 제37조는 거주지역·세대 구성·임대차 계약내용·소득·재산 등이 현저하게 변동되면 &#x27;지체 없이&#x27; 신고하도록 정하고 있고, 지자체 통지서와 안내는 30일 이내 신고를 기준으로 안내합니다. 확장은 변동 발생일을 넣으면 그날부터 30일을 실무 기준선으로 D-day를 셉니다. 신고하지 않거나 허위로 신고하면 급여가 환수되거나 형사처벌을 받을 수 있습니다.</p></details>
+    <details><summary>확인조사는 얼마나 자주 있나요?</summary><p>지자체는 수급자와 급여의 적정성을 확인하기 위하여 매년 1회 이상 정기적으로 조사해야 하고, 보건복지부장관이 정하는 사항은 분기마다 조사합니다(법 제23조). 확장은 최근 확인조사일(또는 수급 개시일)부터 1년을 추정치로 보여 주며, 실제 시기는 지자체 연간조사계획에 따라 다릅니다.</p></details>
+    <details><summary>2027년 기준 중위소득과 선정기준은 얼마인가요?</summary><p>보건복지부고시 제2026-157호(2027-01-01 시행)에 따라 2027년 기준 중위소득은 1인 2,736,042 · 2인 4,480,645 · 3인 5,718,091 · 4인 6,929,885 · 5인 8,063,019 · 6인 9,129,201 · 7인 10,152,665원입니다(4인 기준 2026년 6,494,738원에서 6.70% 인상). 생계급여 32%는 1인 875,533·4인 2,217,563원, 의료급여 40%는 1인 1,094,417·4인 2,771,954원, 주거급여 48%는 1인 1,313,300·4인 3,326,345원(국토교통부고시 제2026-455호), 교육급여 50%는 1인 1,368,021·4인 3,464,943원(교육부고시 제2026-21호)입니다.</p></details>
+    <details><summary>소득인정액은 어떻게 계산하나요?</summary><p>소득인정액 = 소득평가액 + 재산의 월 소득환산액입니다. 근로·사업소득은 30%를 공제하고(34세 이하·대학생 60만 원, 65세 이상·장애인 등 20만 원을 먼저 공제), 기타소득은 그대로 반영합니다. 주거용재산(임차보증금 × 0.95)은 급지별 한도(서울 1억 7,200만·경기 1억 5,100만·광역세종창원 1억 4,600만·그 외 1억 1,200만)를 넘으면 일반재산으로 넘기고, 금융재산은 생활준비금 500만 원을 공제한 뒤 기본재산액(서울 9,900만·경기 8,000만·광역세종창원 7,700만·그 외 5,300만)을 주거용→일반→금융 순으로, 부채를 같은 순으로 차감해 주거용 1.04%·일반 4.17%·금융 6.26%·자동차 100%(완화 4.17%·제외)를 월 환산합니다.</p></details>
+    <details><summary>생계급여·임차급여·수선유지급여·교육급여는 각각 얼마인가요?</summary><p>생계급여 = 생계급여 선정기준 − 소득인정액입니다. 임차급여 = min(기준임대료, 실제임차료[월차임 + 보증금×4%÷12]) − 자기부담분[(소득인정액 − 생계급여 선정기준)×30%]이고 10원 단위로 올리며 1만 원 하한, 실제임차료가 기준임대료의 5배를 넘으면 1만 원입니다. 자가 수선유지급여는 경 590만(3년)·중 1,095만(5년)·대 1,601만 원(7년)에 지원율 100·90·80%입니다. 교육급여는 초 513,000·중 714,000·고 945,000원 연 1회 바우처입니다. 의료급여는 현금 급여가 아닌 본인부담 경감입니다.</p></details>
+    <details><summary>교육급여는 3월에 어떻게 신청하나요? 2027년 교육활동지원비는 얼마인가요?</summary><p>교육급여는 기준 중위소득 50% 이하 가구의 초·중·고 학생에게 지급하며, 선정된 뒤에도 한국장학재단 교육급여 바우처를 별도로 신청해야 합니다. 2027년 교육활동지원비는 초 513,000·중 714,000·고 945,000원으로, 선정기준은 2027-01-01 시행되고 인상된 최저보장수준은 2027-03-01 시행됩니다(교육부고시 제2026-21호). 집중신청기간은 통상 3월이며, 기존 수급자는 재신청 없이 유지되지만 바우처 자동신청 여부와 초등학교 1학년 신규 입학생의 별도 신청을 확인해야 합니다.</p></details>
+    <details><summary>부양의무자 기준은 어떻게 적용되나요?</summary><p>생계급여·의료급여에만 적용됩니다. 수급권자와 생계·주거를 달리하는 1촌 직계혈족 및 그 배우자의 연 소득이 1억 3,000만 원을 넘거나 일반재산이 12억 원을 넘으면 수급 대상에서 제외됩니다. 주거급여·교육급여에는 부양의무자 기준이 없습니다. 제4차 기초생활보장 종합계획에 따라 2027년 하반기부터 중증장애인이 포함된 가구의 생계·의료급여 부양의무자 기준을 전면 폐지할 예정입니다(시행 시기·세부 기준은 후속 안내 확인 필요).</p></details>
+    <details><summary>급여가 중지·탈락되면 다시 받을 수 있나요?</summary><p>네. 수급권이 상실되거나 급여가 중지·탈락된 뒤에도 소득·재산·가구 상황이 달라지면 연중 언제든 다시 신청할 수 있습니다(법 제21조·제29조). 매년 1월 1일 새 기준 중위소득·선정기준이 시행되므로 그때 다시 계산해 보는 것이 좋습니다. 제4차 종합계획에 따라 2028년부터 생계급여 선정기준이 매년 1%포인트씩(2030년 35%) 인상되고 주거급여는 50%로 오릅니다.</p></details>
+    <details><summary>툴바 배지는 무엇을 보여 주나요?</summary><p>할 일(신청하기, 결정·통지 기한, 변동 신고 기준선, 교육급여 3월 집중신청, 재신청) 가운데 설정한 기간(30·90·180일) 안에서 가장 가까운 일정을 D-일수로 보여 줍니다. 30일 이내 오렌지(#e98a3c), 7일 이내 앰버(#f0be46), 당일 코랄(#e4572e), 기간 이내 블루(#2f6fdf)이고 100일 이상은 개월 수(예: 4M)로 줄입니다. 지급일·법령 시행일·기준 변경일·확인조사 추정일은 배지에서 제외하고, 기간 안에 할 일이 없으면 비워 둡니다.</p></details>
+    <details><summary>내 정보는 어디에 저장되나요? CSV·JSON은 어떻게 쓰나요?</summary><p>요청 권한은 storage 하나뿐이고 host 권한·tabs·콘텐츠 스크립트·쿠키·북마크·파일 접근이 없습니다. 외부 네트워크 요청은 0건 — 계정·서버·광고·분석·원격 설정이 없습니다. 수급 단계·신청일·수급 개시일·확인조사일·변동 발생일·소득·재산·체크 기록·메모는 이 브라우저의 chrome.storage.local(키 basic-livelihood-dday-tracker-v1)에만 저장됩니다. ⑤탭에서 CSV 28열(UTF-8 BOM)로 내보내거나 JSON으로 백업·복원할 수 있고, 두 파일 모두 브라우저에서 만들어 내려받는 파일이라 어디에도 업로드되지 않습니다. &#x27;전체 지우기&#x27;는 두 번 눌러야 지워집니다.</p></details>
+    <details><summary>계산 결과와 실제 지급액이 다른 이유는 무엇인가요?</summary><p>이 확장은 2027-01-01 기준 확정 고시와 2026년 국민기초생활보장 사업안내를 반영한 참고용 모의 계산입니다. 가구특성별 지출비용(장애수당·아동양육비·만성질환 의료비 등)과 장기금융저축 공제, 공적 조사로 확인되는 재산의 시가표준액·부채·자동차 가액은 일부만 반영했습니다. 또한 의료급여는 근로·사업소득 30% 공제가 적용되지 않아 이 계산기의 소득인정액과 실제 의료급여 판정이 다를 수 있습니다. 실제 수급자격·지급액·지급일은 주소지 읍·면·동 행정복지센터(또는 복지로) 심사로 확정됩니다.</p></details>
+  </div>
+
+  <h2>함께 보면 좋은 것</h2>
+  <div class="rel">
+    <a href="/basic-livelihood-benefit-calculator/"><strong>2026~2027 기준 중위소득 기초생활보장(생계·의료·주거·교육급여) 수급자격·예상 급여 계산기 (무료 웹도구)</strong><span>이 확장의 ②탭과 같은 엔진 — 소득인정액 구성 막대 차트·기준 중위소득 게이지·4대 급여 선정기준 막대, 프리셋 8종, CSV·인쇄, FAQ 12문항.</span></a>
+    <a href="/basic-pension-calculator/"><strong>2026~2027 기초연금 수급자격·소득인정액·예상 월지급액 계산기</strong><span>기초생활보장과 별개인 기초연금(만 65세) 소득인정액을 함께 확인.</span></a>
+    <a href="/subsidy-check/"><strong>2026 정부지원금 자가진단</strong><span>기초생활보장 외에 받을 수 있는 복지·지원금을 함께 확인.</span></a>
+    <a href="/eitc-calculator/"><strong>2026~2027 근로장려금·자녀장려금 계산기</strong><span>근로소득이 있는 기초생활보장 수급(권)자 가구와 함께 검토.</span></a>
+    <a href="/energy-voucher-check/"><strong>2026~2027 에너지바우처 대상 확인</strong><span>생계·의료급여 수급 가구가 함께 받을 수 있는 에너지바우처.</span></a>
+    <a href="/basic-pension-dday-tracker-extension/"><strong>기초연금 신청·지급·변동신고 D-day 트래커 확장 ($5)</strong><span>만 65세 신청 개시·생일 달 마감·매월 25일 지급 — 기초연금 날짜를 함께 챙길 때.</span></a>
+    <a href="/"><strong>희철리서치랩 생활·재테크 계산기 허브</strong><span>기초생활보장·기초연금·국민연금·주택연금·전세대출·연말정산 등 계산기 53종과 확장프로그램 38종.</span></a>
+  </div>
+  <p class="small" style="color:var(--muted)">위 확장프로그램·계산기 링크는 이 사이트 운영자가 직접 제작·판매하는 자체 상품이며 제휴 링크가 아닙니다.</p>
+
+  <h2>함께 보면 좋은 디지털 상품</h2>
+  <div class="rel">
+    <a href="https://bunkerfree2.gumroad.com/l/2027-home-inventory-emergency-binder-kit" target="_blank" rel="noopener"><strong>2027 집안 물건·보증서·계약서 보관함 키트 (Gumroad · $9)</strong><span>임대차계약서·소득·재산 증빙을 한 곳에 정리 — 기초생활보장 신청 서류 준비에 함께 쓰는 직접 제작 상품.</span></a>
+    <a href="https://bunkerfree2.gumroad.com/l/2027-retirement-fire-planner-kit" target="_blank" rel="noopener"><strong>2027 은퇴·FIRE·자산 인출 플래너 키트 (Gumroad · $9)</strong><span>연금·생활비 현금흐름을 한 워크북에서 — 복지급여와 노후 소득 계획을 함께 세울 때.</span></a>
+  </div>
+
+  <h2>함께 많이 찾는 책</h2>
+  <div class="books">
+    <a class="book-card" href="https://link.coupang.com/a/jwFhJ48H1O" target="_blank" rel="noopener sponsored">
+      <span class="tag">복지·생활</span>
+      <h3>복지·기초생활보장 안내 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>기초생활보장·복지급여·사회보장 제도를 다룬 책을 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+    <a class="book-card" href="https://link.coupang.com/a/jwNBtv7N12" target="_blank" rel="noopener sponsored">
+      <span class="tag">절세·소비</span>
+      <h3>절세·가계부·소비 관리 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>생활비·세금·가계부 관리 도서를 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+  </div>
+  <p class="affiliate-disclosure">
+    이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    위 링크는 특정 상품이 아닌 쿠팡 검색 결과로 연결되며, 가격·재고·배송 조건은 쿠팡에서 확인하세요.
+  </p>
+
+  <section class="tool-grid" style="margin-top:18px">
+    <div class="tool-card">
+      <span class="tagline">v1.0.0 · 2027-01-01</span>
+      <h3>이 버전에서 확인한 것</h3>
+      <p>실제 크로미움에 확장을 로드해 팝업 자동 검사 174개 항목 + ZIP 패키지 44개 항목을 통과했습니다.
+      D-day 엔진은 8개 프리셋·경계일을 독립 파이썬 모델과 대조했고(30·60일 통지 기한, 20일 주말 보정, 변동 신고 30일, 확인조사 추정, 3월 집중신청, 재신청, 배지 색·기간),
+      소득인정액·급여액은 웹도구 53호의 같은 엔진(BLB 1.0.0)으로 76개 시나리오를 교차 대조해 불일치 0건을 확인했습니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">오프라인 · MV3</span>
+      <h3>개인정보·권한</h3>
+      <p>Manifest V3, <code>permissions: ["storage"]</code> 하나, host 권한·콘텐츠 스크립트 없음, 외부 네트워크 요청 0건, 100% <code>chrome.storage.local</code> 저장.
+      CSV 28열(UTF-8 BOM)·JSON 백업 파일은 브라우저에서 만들어 내려받을 뿐 어디에도 업로드하지 않습니다. 구매 후 30일 이내 Gumroad 영수증 이메일로 회신하면 환불합니다.</p>
+    </div>
+  </section>
+
+  <div class="ad-slot">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6977259248859342" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="푸터 메뉴">
+      <a href="/">홈</a>
+      <a href="/basic-livelihood-benefit-calculator/">기초생활보장 수급자격·급여 계산기</a>
+      <a href="/basic-pension-calculator/">기초연금 계산기</a>
+      <a href="/national-pension-calculator/">국민연금 계산기</a>
+      <a href="/basic-livelihood-dday-tracker-extension/">기초생활보장 D-day 확장</a>
+      <a href="/about.html">사이트 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </nav>
+    <p>© 2027 희철리서치랩 · 생활·재테크 계산기 허브</p>
+    <p class="disclaimer">
+      이 페이지의 계산 결과는 일반적인 정보 제공을 위한 참고용 모의 계산이며, 복지·법률·세무·금융 자문이 아닙니다.
+      실제 수급자격·지급액·지급일은 주소지 읍·면·동 행정복지센터(또는 복지로) 심사 결과 및 신청 시점의 고시·법령에 따라 달라지므로, 신청 전에 확인하세요.
+    </p>
+    <p class="disclaimer">
+      이 사이트의 글·계산기·화면은 100% 직접 작성·제작한 것이며, 다른 사이트의 코드나 문구를 복제하지 않았습니다.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
