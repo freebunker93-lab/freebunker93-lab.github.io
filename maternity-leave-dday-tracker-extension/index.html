@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>출산전후휴가 신청·지급 기한 D-day 트래커 — 크롬 확장프로그램 (휴가 시작·종료일 · 급여 신청 가능일 시작+1개월 · 신청 기한 종료+12개월 · 배우자 출산휴가 50일 전~120일·3회 분할 · 배우자 유산·사산 청구 20일 · 2027 확정 고시 제2026-118호 · 출산휴가 급여 계산)</title>
+  <meta name="description" content="휴가 시작일과 출산예정일을 넣으면 출산전후휴가·배우자 출산휴가·유산·사산휴가의 휴가 시작·종료일, 급여 신청 가능일(휴가 시작 후 1개월·대규모기업은 60·75일 경과 후 1개월), 급여 신청 기한(휴가 종료 후 12개월), 배우자 출산휴가 사용 기간(출산예정일 50일 전~출산일부터 120일·3회 분할), 배우자 유산·사산 청구 기한(20일), 2027-01-01 상한 고시 시행과 차기 상한 고시를 D-day로 세고, 웹도구 54호와 같은 엔진으로 출산전후휴가 급여(2027년 확정 고시 제2026-118호 — 90일 6,750,000원·미숙아 100일 7,500,000원·다태아 120일 9,000,000원·배우자 20일 1,722,400원·난임 최초 4일 344,480원·배우자 유산·사산 최초 3일 258,360원, 최저임금 하한 월 2,236,300원)를 사업주·고용보험 지급 주체별로 계산합니다. 프리셋 8종, 체크리스트 20항목, 1차 출처 27건, 툴바 배지, CSV 28열(UTF-8 BOM), JSON 백업, 한국어·영어. 5탭, 권한 storage 하나, 외부 네트워크 0건. 참고용 모의 계산·일정 관리 도구이며 실제 지급 여부·금액은 고용24 신청 및 관할 고용센터(1350) 심사로 확정됩니다." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/maternity-leave-dday-tracker-extension/" />
+  <meta property="og:title" content="출산전후휴가 신청·지급 기한 D-day 트래커 — 크롬 확장프로그램" />
+  <meta property="og:description" content="휴가 시작·종료일 · 급여 신청 가능일(시작+1개월) · 신청 기한(종료+12개월) · 배우자 출산휴가 50일 전~120일 · 배우자 유산·사산 청구 20일 D-day. 출산휴가 급여(웹도구 54호 엔진) · 체크리스트 20 · 1차 출처 27 · 100% 로컬." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freebunker93-lab.github.io/maternity-leave-dday-tracker-extension/" />
+  <meta property="og:image" content="https://freebunker93-lab.github.io/maternity-leave-dday-tracker-extension/img/cover-1280x720.png" />
+  <meta property="og:site_name" content="희철리서치랩 생활·재테크 계산기" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/maternity-leave-dday-tracker-extension/img/icon128.png" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6977259248859342" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "출산전후휴가 신청·지급 기한 D-day 트래커",
+ "alternateName": "Maternity & Paternity Leave D-day Tracker",
+ "operatingSystem": "Chrome (Manifest V3) · Edge · Brave · Whale",
+ "applicationCategory": "UtilitiesApplication",
+ "softwareVersion": "1.0.0",
+ "datePublished": "2027-01-01",
+ "inLanguage": [
+  "ko",
+  "en"
+ ],
+ "offers": {
+  "@type": "Offer",
+  "price": "5",
+  "priceCurrency": "USD",
+  "url": "https://bunkerfree2.gumroad.com/l/maternity-leave-dday-tracker-extension"
+ },
+ "description": "휴가 시작일과 출산예정일을 넣으면 출산전후휴가·배우자 출산휴가·유산·사산휴가의 휴가 시작·종료일, 급여 신청 가능일(휴가 시작 후 1개월·대규모기업은 60·75일 경과 후 1개월), 급여 신청 기한(휴가 종료 후 12개월), 배우자 출산휴가 사용 기간(출산예정일 50일 전~출산일부터 120일·3회 분할), 배우자 유산·사산 청구 기한(20일), 2027-01-01 상한 고시 시행과 차기 상한 고시를 D-day로 세고, 웹도구 54호와 같은 엔진으로 출산전후휴가 급여(2027년 확정 고시 제2026-118호 — 90일 6,750,000원·미숙아 100일 7,500,000원·다태아 120일 9,000,000원·배우자 20일 1,722,400원·난임 최초 4일 344,480원·배우자 유산·사산 최초 3일 258,360원, 최저임금 하한 월 2,236,300원)를 사업주·고용보험 지급 주체별로 계산합니다. 프리셋 8종, 체크리스트 20항목, 1차 출처 27건, 툴바 배지, CSV 28열(UTF-8 BOM), JSON 백업, 한국어·영어. 5탭, 권한 storage 하나, 외부 네트워크 0건. 참고용 모의 계산·일정 관리 도구이며 실제 지급 여부·금액은 고용24 신청 및 관할 고용센터(1350) 심사로 확정됩니다.",
+ "url": "https://freebunker93-lab.github.io/maternity-leave-dday-tracker-extension/"
+}
+  </script>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "이 확장은 무엇을 해 주나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "휴가 시작일과 출산예정일을 넣어 두면 ① 휴가 시작일·종료일(시작일 + 휴가 일수 − 1일) ② 급여 신청 가능일(휴가 시작 후 1개월, 대규모기업은 60·75일 경과 후 1개월) ③ 급여 신청 기한(휴가 종료 후 12개월) ④ 배우자 출산휴가 사용 기간(출산예정일 50일 전 ~ 출산일부터 120일, 3회 분할) ⑤ 배우자 유산·사산 청구 기한(유산·사산일부터 20일) ⑥ 2027-01-01 상한 고시 시행과 차기 상한 고시 시행일을 D-day로 계산합니다. ②탭에서는 웹도구 54호와 같은 엔진으로 출산전후휴가 급여를 사업주·고용보험 지급 주체별로 계산하며, 체크리스트 20항목·1차 출처 27건·CSV 28열·JSON 백업·한국어·영어를 담았습니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "출산전후휴가는 며칠이고 어떻게 쓰나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "단태아 90일, 미숙아 100일, 다태아 120일입니다(근로기준법 제74조①). 출산 후 45일(다태아 60일) 이상을 반드시 뒤에 붙여 배정해야 하고, 최초 60일(다태아 75일)은 사업주가 통상임금 100%로 유급 지급합니다. 유산 경험·만 40세 이상·유산 위험 진단서 등 사유가 있으면 출산 전에 나누어 쓸 수 있습니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "급여는 언제부터 언제까지 신청할 수 있나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "휴가를 시작한 날 이후 1개월부터 휴가가 끝난 날 이후 12개월 이내입니다(고용보험법 제75조②). 우선지원대상기업이 아닌 기업은 휴가 시작 후 60일(다태아 75일)이 지난 날 이후 1개월부터 신청할 수 있습니다. 천재지변·질병·병역 등 부득이한 사유가 있으면 사유가 끝난 후 30일 이내에 신청합니다(같은 조 ③). 휴가가 끝난 날 이전에 피보험단위기간이 합산 180일 이상이어야 합니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "2027년 상한액은 얼마인가요? 2026년과 어떻게 다른가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "2027년은 고용노동부고시 제2026-118호(2026-12-30 고시, 시행 2027-01-01, 유효 2027-12-31)로 90일 6,750,000원(30일 기준 225만 원), 미숙아 100일 7,500,000원, 다태아 120일 9,000,000원, 배우자 출산전후휴가 20일 1,722,400원, 난임치료휴가 최초 4일 344,480원, 배우자 유산·사산휴가 최초 3일 258,360원(1일 86,120원)입니다. 2026년은 제2026-78호로 90일 6,600,000원·미숙아 7,333,330원·다태아 8,800,000원·배우자 1,684,210원·난임 4일 336,840원·배우자 유산·사산 3일 252,630원이었습니다. ②탭의 기준을 2026년으로 바꾸면 2026년 고시로 다시 계산합니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "하한(최저임금)은 어떻게 적용되나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "하한은 고시가 아니라 휴가를 시작한 날의 시간급 최저임금입니다(고용보험법 시행령 제101조 제2호). 2027년은 시간급 10,700원·월 환산액 2,236,300원(고시 제2026-60호), 2026년은 10,320원·월 2,156,880원(제2025-47호)입니다. 월 통상임금이 최저임금 월 환산액보다 낮으면 최저임금을 통상임금으로 보아 계산하므로 통상임금 100%를 넘게 받을 수 있습니다. 단시간 근로자는 실제 소정근로시간에 맞춰 확인하세요."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "우선지원대상기업과 대규모기업은 어떻게 다른가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "우선지원대상기업은 고용보험이 출산전후·유산·사산휴가 전 기간에 상한 안에서 지급하고, 사업주는 법정 유급기간(최초 60일·다태아 75일)의 통상임금과 고용보험 급여의 차액을 지급합니다. 우선지원대상기업이 아닌 기업(대규모기업 등)은 법정 유급기간을 사업주가 통상임금 전액으로 지급하고, 60일(다태아 75일)을 초과한 일수만 고용보험이 상한 안에서 지급합니다(단태아 30일·미숙아 40일·다태아 45일 한도). 배우자 출산전휴가 20일·난임 최초 4일·배우자 유산·사산 최초 3일 급여는 우선지원대상기업만 받을 수 있습니다(고용보험법 제76조①). 우선지원대상기업 범위는 제조업 500명 이하, 건설·운수·정보통신·보건복지 등 300명 이하, 도소매·숙박음식·금융보험 200명 이하, 그 밖 100명 이하입니다(시행령 제12조·별표 1)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "배우자 출산전후휴가는 어떻게 되나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "2025년 2월 23일부터 20일 유급이고, 출산예정일 50일 전부터 출산일부터 120일 이내에 3회까지 나누어 사용할 수 있습니다(남녀고용평등법 제18조의2). 고용보험 급여는 우선지원대상기업 소속 근로자만 받고(2027년 상한 1,722,400원), 통상임금과의 차액은 사업주가 지급합니다. 확장은 출산예정일을 넣으면 사용 가능 시작일(예정일 −50일)과 사용 마감일(출산일 +120일)을 D-day로 세고, 실제 출산일을 넣으면 120일이 그 날 기준으로 정확해집니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "유산·사산휴가는 며칠인가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "임신 15주 이내 10일, 16~21주 30일, 22~27주 60일, 28주 이상 90일입니다(근로기준법 시행령 제43조, 2025-02-23 개정으로 15주 이내가 10일로 통합). 최초 60일은 유급이고, 청구 시 유산·사산 사실과 임신기간이 적힌 의료기관 진단서를 사업주에게 제출합니다. 고용보험 상한은 90일 6,750,000원을 일수로 일할 계산합니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "배우자 유산·사산휴가와 난임치료휴가는 어떻게 달라졌나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "배우자 유산·사산휴가는 2026년 9월 18일 신설로 5일 범위에서 최초 3일이 유급이고, 배우자가 유산·사산한 날부터 20일 이내에 청구합니다(남녀고용평등법 제18조의4). 난임치료휴가는 연 6일 이내로 2026년 11월 27일부터 최초 4일이 유급이며(제18조의3), 고용보험 급여도 우선지원대상기업 근로자의 최초 4일분까지 지급합니다(2027년 344,480원)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "미숙아 100일은 어떤 경우인가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "임신 37주 미만이거나 출생 시 체중 2,500그램 미만이면서 출생 후 24시간 이내 신생아중환자실(NICU)에 입원한 경우입니다(근로기준법 시행규칙 제12조의2). 출산전후휴가 종료예정일 7일 전까지 미숙아 출산 사실을 증명할 수 있는 서류를 사업주에게 제출해야 합니다. 2027년 상한은 100일 7,500,000원입니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "해를 넘기는 휴가는 어떻게 계산하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "2027년 1월 1일 당시 이미 지급기간 중이면 1월 1일 이후 지급기간분부터 2027년 상한을 일할 계산합니다(고시 제2026-118호 적용례). 이 확장은 선택한 한 해의 고시 하나로 휴가 전체를 계산하므로, 휴가 기간이 2026년과 2027년에 걸치면 경고를 띄우고 2027년 기준과 2026년 기준을 각각 확인하도록 안내합니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "휴가가 끝나고 급여 신청 기한을 넘겼는데 받을 수 있나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "원칙적으로 휴가가 끝난 날 이후 12개월이 지나면 급여를 받을 수 없습니다. 다만 천재지변, 본인·배우자·직계 존비속의 질병·부상, 병역 등 부득이한 사유가 있으면 그 사유가 끝난 후 30일 이내에 신청할 수 있습니다(고용보험법 제75조③). 확장은 기한이 30일 이내로 다가오거나 지나면 경고와 함께 이 안내를 보여 줍니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "툴바 배지는 무엇을 보여 주나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "할 일(휴가 시작일, 급여 신청 가능일, 급여 신청 기한, 배우자 출산휴가 사용 가능 시작·사용 마감, 배우자 유산·사산 청구 기한) 가운데 설정한 기간(30·90·180일) 안에서 가장 가까운 일정을 D-일수로 보여 줍니다. 30일 이내 오렌지(#e98a3c), 7일 이내 앰버(#f0be46), 당일 코랄(#e4572e), 기간 이내 블루(#2f6fdf)이고 100일 이상은 개월 수(예: 4M)로 줄입니다. 출산예정일·휴가 종료일·법령 시행일·차기 고시는 배지에서 제외하고, 기간 안에 할 일이 없으면 비워 둡니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "내 정보는 어디에 저장되나요? CSV·JSON은 어떻게 쓰나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "요청 권한은 storage 하나뿐이고 host 권한·tabs·콘텐츠 스크립트·쿠키·북마크·파일 접근이 없습니다. 외부 네트워크 요청은 0건 — 계정·서버·광고·분석·원격 설정이 없습니다. 단계·휴가 시작/종료일·출산예정일·실제 출산일·급여 신청일·배우자 유산·사산일·통상임금·체크 기록·메모는 이 브라우저의 chrome.storage.local(키 maternity-leave-dday-tracker-v1)에만 저장됩니다. ⑤탭에서 CSV 28열(UTF-8 BOM)로 내보내거나 JSON으로 백업·복원할 수 있고, 두 파일 모두 브라우저에서 만들어 내려받는 파일이라 어디에도 업로드되지 않습니다. '전체 지우기'는 두 번 눌러야 지워집니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "계산 결과와 실제 지급액이 다른 이유는 무엇인가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "이 확장은 2027-01-01 기준 확정 고시와 법령을 반영한 참고용 모의 계산입니다. 실제 통상임금은 임금 구성(수당·상여 등)과 휴가 시작일 기준으로 사업장에서 확인해야 하고, 피보험단위기간 180일 요건과 우선지원대상기업 해당 여부도 사업장에 따라 다릅니다. 해를 넘기는 휴가는 일할 계산이 필요하며, 2027년 6월 예정인 근로·자녀장려금 수급 가구 추가 지원은 세부 기준이 아직 공고되지 않았습니다. 실제 지급 여부·금액은 고용24 신청 및 관할 고용센터(1350) 심사로 확정됩니다."
+   }
+  }
+ ]
+}
+  </script>
+  <style>
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; padding: 0; list-style: none; }
+    .chips span { display: inline-block; background: var(--primary-soft); color: var(--primary-dark); font-size: 12.5px; font-weight: 700; padding: 5px 10px; border-radius: 999px; }
+    .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 8px 0 0; }
+    .cta-row .small { color: var(--muted); }
+    .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .shots figure { margin: 0; background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .shots img { display: block; width: 100%; height: auto; }
+    .shots figcaption { font-size: 12.5px; color: var(--muted); padding: 8px 12px; }
+    .tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .tool-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); }
+    .tool-card .tagline { display: inline-block; font-size: 11.5px; font-weight: 800; color: var(--primary); background: var(--primary-soft); border-radius: 999px; padding: 2px 9px; margin-bottom: 6px; }
+    .tool-card h3 { margin: 0 0 6px; font-size: 16px; }
+    .tool-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .faq details { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin-bottom: 8px; }
+    .faq summary { font-weight: 700; cursor: pointer; }
+    .faq details p { margin: 8px 0 0; font-size: 14px; color: #374151; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .dday { display: inline-block; font-size: 11.5px; font-weight: 800; border-radius: 7px; padding: 1px 6px; background: var(--primary-soft); color: var(--primary-dark); white-space: nowrap; }
+    .dday.hot { background: #fee2e2; color: #b91c1c; }
+    .dday.warm { background: #fef3c7; color: #92400e; }
+    .dday.past { background: #e5e7eb; color: #4b5563; }
+    .steps li { margin-bottom: 8px; }
+    .src-list a { word-break: break-all; }
+    .note strong { display: block; }
+    .calc { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin: 0 0 14px; }
+    .calc h3 { margin: 0 0 6px; font-size: 15px; }
+    .calc p { margin: 0 0 6px; font-size: 13.5px; }
+    .rel { display: grid; gap: 8px; margin: 0 0 14px; }
+    .rel a { display: block; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; }
+    .rel a strong { display: block; font-size: 14px; }
+    .rel a span { display: block; font-size: 12.5px; color: var(--muted); }
+    .books { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .book-card { display: block; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+    .book-card .tag { display: inline-block; font-size: 11.5px; font-weight: 800; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 9px; }
+    .book-card h3 { margin: 6px 0 4px; font-size: 15px; }
+    .book-card .book-meta { font-size: 12px; color: var(--muted); margin: 0 0 4px; }
+    .book-card p { font-size: 13px; margin: 0 0 6px; }
+    .affiliate-disclosure { font-size: 12px; color: var(--muted); margin-top: 8px; }
+    .ad-slot { margin: 18px 0; }
+    .status-confirmed { color: #166534; font-weight: 700; }
+    .status-pending { color: #b45309; font-weight: 700; }
+    @media (max-width: 720px) {
+      .shots, .tool-grid, .books { grid-template-columns: 1fr; }
+      .table-scroll table { min-width: 680px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>희철리서치랩</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/maternity-leave-pay-calculator/">출산휴가 급여 계산기</a>
+      <a href="/parental-leave-pay-calculator/">육아휴직 급여 계산기</a>
+      <a href="/childcare-benefit-calculator/">부모급여 계산기</a>
+      <a href="/maternity-leave-dday-tracker-extension/" aria-current="page">출산휴가 D-day 확장</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">Chrome 확장프로그램 · v1.0.0 · Manifest V3 · $5</span>
+    <h1>출산전후휴가 신청·지급 기한을 D-day로 세고, 출산휴가 급여를 바로 계산합니다</h1>
+    <p class="lead">
+      휴가 시작일과 출산예정일만 넣어 두면 <strong>휴가 시작일·종료일</strong>, <strong>급여 신청 가능일(휴가 시작 후 1개월 · 대규모기업은 60·75일 경과 후 1개월)</strong>,
+      <strong>급여 신청 기한(휴가 종료 후 12개월)</strong>, <strong>배우자 출산휴가 사용 기간(출산예정일 50일 전 ~ 출산일부터 120일 · 3회 분할)</strong>,
+      <strong>배우자 유산·사산 청구 기한(유산·사산일부터 20일)</strong>, <strong>2027-01-01 상한 고시 시행과 차기 상한 고시</strong>를 한 번에 계산합니다.
+      같은 엔진으로 <strong>출산전후휴가 급여</strong>(2027년 확정 고시 제2026-118호 — 90일 6,750,000원 · 미숙아 100일 7,500,000원 · 다태아 120일 9,000,000원 · 배우자 20일 1,722,400원)를
+      사업주·고용보험 지급 주체별로 계산하고, <strong>프리셋 8종</strong>·<strong>체크리스트 20항목</strong>·<strong>1차 출처 27건</strong>·<strong>툴바 배지</strong>·<strong>CSV 28열(UTF-8 BOM)</strong>·<strong>JSON 백업</strong>·<strong>한국어·영어</strong>를 담았습니다.
+      요청 권한은 <strong>storage 하나</strong>, 네트워크 요청은 <strong>0건</strong>입니다.
+    </p>
+    <div class="chips">
+      <span>휴가 = 단태아 90일 · 미숙아 100일 · 다태아 120일 · 출산 후 45일(다태아 60일) 이상 배정</span>
+      <span>신청 가능일 = 휴가 시작 후 1개월 (대규모기업은 60·75일 경과 후 1개월)</span>
+      <span>신청 기한 = 휴가 종료 후 12개월 · 부득이한 사유 시 사유 종료 후 30일</span>
+      <span>배우자 출산휴가 = 20일 · 출산예정일 50일 전~출산일부터 120일 · 3회 분할</span>
+      <span>배우자 유산·사산 휴가 = 5일 범위 · 최초 3일 유급 · 20일 이내 청구</span>
+      <span>2027 확정: 상한 90일 6,750,000원(30일 225만) · 최저임금 하한 월 2,236,300원(시간급 10,700원)</span>
+      <span>프리셋 8종 · 체크리스트 20항목 · 1차 출처 27건 · CSV 28열 · 100% 로컬</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn" href="https://bunkerfree2.gumroad.com/l/maternity-leave-dday-tracker-extension" target="_blank" rel="noopener">Gumroad에서 내려받기 ($5)</a>
+      <a class="btn secondary" href="#install">설치 방법 보기</a>
+      <span class="small">ZIP 14파일 · 한국어/영어 UI · 설치 후 계정 로그인 없음 · 참고용 모의 계산·일정 관리 도구</span>
+    </div>
+  </section>
+
+  <div class="note" role="note">
+    <strong>참고용 모의 계산·일정 관리 도구이며 실제 지급 여부·금액은 고용24 신청 및 관할 고용센터(1350) 심사로 확정됩니다. 법률·노무 자문이 아닙니다.</strong>
+    근로기준법 제74조(90일·미숙아 100일·다태아 120일, 출산 후 45·60일 이상, 최초 60일·다태아 75일 유급) · 시행령 제43조(유산·사산휴가 10·30·60·90일) · 시행규칙 제12조의2(미숙아),
+    남녀고용평등법 제18조의2(배우자 20일·50일 전~120일·3회 분할)·제18조의3(난임 6일·최초 4일 유급)·제18조의4(배우자 유산·사산 5일 범위·최초 3일 유급·20일 이내 청구),
+    고용보험법 제75조·제76조·시행령 제101조(상·하한)·제12조·별표 1(우선지원대상기업),
+    2027년 상한 고용노동부고시 제2026-118호(2026-12-30, 시행 2027-01-01) · 2026년 상한 제2026-78호 · 2027년 최저임금 고시 제2026-60호(10,700원·월 2,236,300원) · 2026년 제2025-47호,
+    정부24·고용노동부 1350 상담·고용보험 안내·정책브리핑·연합뉴스를 2027-01-01 기준으로 확인했습니다.
+    출산휴가 급여 계산은 허브의 웹도구 54호 「2026~2027 출산전후휴가·배우자 출산휴가·유산·사산휴가 급여 계산기」와 같은 엔진을 사용합니다.
+  </div>
+
+  <div class="ad-slot">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6977259248859342" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+
+  <h2>화면 미리보기</h2>
+  <div class="shots">
+    <figure><img src="/maternity-leave-dday-tracker-extension/img/cover-1280x720.png" alt="출산전후휴가 신청·지급 기한 D-day 트래커 커버" width="1280" height="720" loading="lazy" /><figcaption>커버 — 예시 데이터(단태아 출산전후휴가 사용 중 · 2026-12-21 시작 · 출산예정일 2026-12-28) 기준일 2027-01-01</figcaption></figure>
+    <figure><img src="/maternity-leave-dday-tracker-extension/img/popup-dashboard.png" alt="D-day 추적 대시보드 — 다음 할 일·급여 신청 가능일·신청 기한·차기 상한 고시" width="780" height="600" loading="lazy" /><figcaption>① D-day 추적 — 다음 할 일 D-20(급여 신청 가능일) · 신청 기한 D-444 · 차기 상한 고시 D-365</figcaption></figure>
+    <figure><img src="/maternity-leave-dday-tracker-extension/img/popup-calc-result.png" alt="출산휴가 급여 계산 상세 표" width="780" height="600" loading="lazy" /><figcaption>② 급여 계산 — 휴가 일수·상한·하한·지급 주체별 상세</figcaption></figure>
+    <figure><img src="/maternity-leave-dday-tracker-extension/img/popup-presets.png" alt="프리셋 8종 표" width="780" height="600" loading="lazy" /><figcaption>프리셋 8종 — 행을 누르면 휴가 일정과 급여 조건이 함께 바뀝니다</figcaption></figure>
+    <figure><img src="/maternity-leave-dday-tracker-extension/img/popup-numbers.png" alt="한눈에 보는 숫자 8개" width="780" height="600" loading="lazy" /><figcaption>한눈에 보는 숫자 — 현재 단계·휴가 시작일·휴가 종료일·신청 가능일·신청 기한·다음 할 일·총 수령액·차기 상한 고시</figcaption></figure>
+    <figure><img src="/maternity-leave-dday-tracker-extension/img/popup-checklist.png" alt="출산휴가 준비·사용·급여 신청 체크리스트 20항목" width="780" height="600" loading="lazy" /><figcaption>③ 체크리스트 20항목 — 휴가 전 준비 / 휴가 사용 / 급여 신청 / 신청 후</figcaption></figure>
+    <figure><img src="/maternity-leave-dday-tracker-extension/img/popup-rules.png" alt="출산휴가 D-day 기준표 23행" width="780" height="600" loading="lazy" /><figcaption>④ 기준표 23행 — 기한·기준·근거</figcaption></figure>
+    <figure><img src="/maternity-leave-dday-tracker-extension/img/popup-calc-top.png" alt="휴가 유형·기업 규모·월 통상임금 입력 폼과 프리셋 칩" width="780" height="600" loading="lazy" /><figcaption>② 입력 폼 — 휴가 유형 7종·기업 규모·월 통상임금·사용 일수와 프리셋 8종</figcaption></figure>
+  </div>
+
+  <h2>왜 만들었나 — 출산전후휴가는 날짜가 네 갈래로 갈립니다</h2>
+  <p>
+    출산전후휴가는 <strong>휴가 기간</strong>(90·100·120일, 출산 후 45·60일 이상), <strong>급여 신청 창</strong>(휴가 시작 후 1개월 ~ 휴가 종료 후 12개월),
+    <strong>배우자 출산휴가·유산·사산 청구 기한</strong>(출산예정일 50일 전~출산일부터 120일·3회 분할, 배우자 유산·사산일부터 20일), <strong>매년 바뀌는 상한 고시</strong>(2027-01-01 시행, 전년도 12월 말 고시)가 따로 움직입니다.
+    신청이 늦으면 지급기한을 놓치고, 출산 후 45일을 붙이지 않으면 법을 어기게 되며, 해를 넘긴 휴가는 일할 계산이 필요합니다.
+    이 확장은 그 날짜들을 한 화면에 D-day로 세우고, 같은 조건에서 사업주·고용보험이 각각 얼마를 내는지 계산합니다.
+  </p>
+  <div class="calc">
+    <h3>예시 데이터(가상) — 단태아 출산전후휴가 사용 중 · 2026-12-21 시작 · 출산예정일 2026-12-28 · 우선지원대상기업 · 월 통상임금 3,000,000원 · 기준일 2027-01-01</h3>
+    <p>휴가 2026-12-21 ~ 2027-03-20 (90일 · 법정 유급 60일 · 고용보험 90일) · 급여 신청 가능일 2027-01-21 (<strong>D-20</strong>) · 휴가 종료일 2027-03-20 (D-78)</p>
+    <p>급여 신청 기한 2028-03-20 (D-444) · 차기 상한 고시 2028-01-01 (D-365) · 2027 상한 고시 시행 2027-01-01 (D-DAY)</p>
+    <p>고용보험 6,750,000원 + 사업주 1,500,000원 = <strong>총 8,250,000원</strong> · 휴가 기간 통상임금 9,000,000원 대비 <strong>91.7%</strong> (부족 750,000원) · 체크리스트 10/20 (50%) · 툴바 배지 D-20</p>
+  </div>
+
+  <h2>무엇을 할 수 있나 — 5탭</h2>
+  <div class="tool-grid">
+    <div class="tool-card"><span class="tagline">① D-day 추적</span><h3>휴가 시작·종료·신청 가능일·신청 기한·배우자 사용 기간 D-day</h3><p>다음 할 일·급여 신청 가능일·급여 신청 기한·차기 상한 고시 요약 카드 4개, 경고·안내, 내 출산휴가 요약, 한눈에 보는 숫자 8개, 입력 폼(프리셋 8종). 단계는 휴가 시작 전·휴가 사용 중·급여 신청·지급 대기·휴가·급여 종료 4가지입니다.</p></div>
+    <div class="tool-card"><span class="tagline">② 급여 계산</span><h3>출산휴가 급여 — 사업주·고용보험 지급 주체별 계산</h3><p>기준(2027·2026 확정 고시)·휴가 유형 7종·기업 규모·월 통상임금(빠른 금액 칩)·임신 주수·배우자 사용 일수·배우자 유산·사산 사용 일수·난임 사용 일수 → 총 수령액·고용보험 급여·사업주 지급·통상임금 대비 보전율, 계산 상세 13행, 구간별 지급 주체, 우선지원대상기업 vs 대규모기업 등 vs 통상임금 100% 비교, 프리셋 8종 표.</p></div>
+    <div class="tool-card"><span class="tagline">③ 체크리스트</span><h3>20항목 진행률</h3><p>휴가 전 준비 — 유형·서류·요건 5 · 휴가 사용 — 기간·분할·기록 5 · 급여 신청 — 고용24·기한 5 · 신청 후 — 지급 확인·다음 휴가 5 = 20항목. 체크한 날짜를 저장하고 진행률을 보여 주며, 모두 해제할 수 있습니다.</p></div>
+    <div class="tool-card"><span class="tagline">④ 1차 출처</span><h3>기준표 23행 · 1차 출처 27건</h3><p>D-day 기준표 23행(기한·기준·근거), 1차 출처 27건(원문 링크, 전부 HTTP 200 확인), 꼭 알아둘 점 10, 면책. 모든 표는 확장과 같은 데이터를 사용합니다.</p></div>
+    <div class="tool-card"><span class="tagline">⑤ 내보내기·설정</span><h3>CSV 28열 · JSON · 배지 · 한국어/English</h3><p>툴바 배지 기간(30·90·180일), CSV 28열(UTF-8 BOM) 내보내기, JSON 백업·복원, 메모, 2단계 전체 지우기, 한국어/English 전환.</p></div>
+    <div class="tool-card"><span class="tagline">툴바 배지</span><h3>가장 가까운 할 일을 D-일수로</h3><p>휴가 시작일·급여 신청 가능일·급여 신청 기한·배우자 출산휴가 사용 가능 시작·사용 마감·배우자 유산·사산 청구 기한 가운데 기간(30·90·180일) 안에서 가장 가까운 일정을 표시합니다. 30일 이내 오렌지, 7일 이내 앰버, 당일 코랄, 기간 이내 블루, 100일 이상은 개월 수(예: 4M). 출산예정일·휴가 종료일·법령 시행일·차기 고시는 제외합니다.</p></div>
+  </div>
+
+  <h2>2027년 확정 vs 2026년 vs 2027년 6월 예정 — 이 확장이 쓰는 숫자</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>구분</th><th>금액·기준</th><th>상태</th></tr></thead>
+      <tbody>
+        <tr><td><strong>2027년 상한액</strong></td><td>90일 6,750,000원(30일 225만) · 미숙아 100일 7,500,000원 · 다태아 120일 9,000,000원 · 배우자 20일 1,722,400원 · 난임 최초 4일 344,480원 · 배우자 유산·사산 최초 3일 258,360원(1일 86,120원)</td><td class="status-confirmed">확정 · 고용노동부고시 제2026-118호 (시행 2027-01-01, 유효 2027-12-31)</td></tr>
+        <tr><td><strong>2027년 최저임금 (하한)</strong></td><td>시간급 10,700원 · 월 환산액 2,236,300원 (주 40시간·209시간)</td><td class="status-confirmed">확정 · 고시 제2026-60호 (시행 2027-01-01)</td></tr>
+        <tr><td><strong>2026년 상한액</strong></td><td>90일 6,600,000원 · 미숙아 7,333,330원 · 다태아 8,800,000원 · 배우자 1,684,210원 · 난임 4일 336,840원 · 배우자 유산·사산 3일 252,630원</td><td class="status-confirmed">확정 · 고용노동부고시 제2026-78호 (시행 2026-11-27~12-31)</td></tr>
+        <tr><td><strong>2026년 최저임금 (하한)</strong></td><td>시간급 10,320원 · 월 환산액 2,156,880원</td><td class="status-confirmed">확정 · 고시 제2025-47호</td></tr>
+        <tr><td><strong>난임치료휴가 최초 4일 유급</strong></td><td>연 6일 이내 · 최초 4일 유급(종전 2일) · 고용보험은 우선지원대상기업 최초 4일분</td><td class="status-confirmed">확정 시행 2026-11-27 · 남녀고용평등법 제18조의3</td></tr>
+        <tr><td><strong>배우자 유산·사산휴가</strong></td><td>5일 범위 · 최초 3일 유급 · 유산·사산일부터 20일 이내 청구</td><td class="status-confirmed">확정 시행 2026-09-18 · 남녀고용평등법 제18조의4</td></tr>
+        <tr><td><strong>근로·자녀장려금 가구 무급기간 추가 지원</strong></td><td>출산전후휴가 무급기간(단태아 30일·미숙아 40일·다태아 45일)에 상한 없이 통상임금 100% 추가 지원 — 대상 확인 기준·신청 방법 미공고</td><td class="status-pending">예정 2027년 6월 · 정책브리핑(2026-12-14)</td></tr>
+        <tr><td><strong>차기 상한액 고시</strong></td><td>매년 1월 1일 시행(전년도 12월 말 고시) · 2028-01-01</td><td class="status-pending">예정 · 매년 고시</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>출산휴가 D-day 기준표 23행 (2027-01-01)</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>항목</th><th>기한·기준</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td><strong>출산전후휴가 기간</strong></td><td>단태아 90일 · 미숙아 100일 · 다태아 120일 (출산 전후로 나누어 사용)</td><td class="small">근로기준법 제74조①</td></tr>
+        <tr><td><strong>출산 후 최소 사용</strong></td><td>출산 후 45일 이상(다태아 60일 이상)을 반드시 뒤에 붙여 배정</td><td class="small">근로기준법 제74조②</td></tr>
+        <tr><td><strong>법정 유급기간</strong></td><td>최초 60일(다태아 75일)은 사업주가 통상임금 100%로 유급 지급</td><td class="small">근로기준법 제74조③</td></tr>
+        <tr><td><strong>미숙아 100일 요건</strong></td><td>임신 37주 미만 또는 출생 시 체중 2,500g 미만 + 생후 24시간 이내 신생아중환자실(NICU) 입원 · 휴가 종료예정일 7일 전까지 증명서류 제출</td><td class="small">근로기준법 시행규칙 제12조의2</td></tr>
+        <tr><td><strong>유산·사산휴가 일수</strong></td><td>임신 15주 이내 10일 · 16~21주 30일 · 22~27주 60일 · 28주 이상 90일 · 최초 60일 유급 · 의료기관 진단서 첨부</td><td class="small">근로기준법 제74조④ · 시행령 제43조 (2025-02-23 개정)</td></tr>
+        <tr><td><strong>배우자 출산전후휴가</strong></td><td>20일 유급 · 출산예정일 50일 전 ~ 출산일부터 120일 이내 · 3회까지 나누어 사용</td><td class="small">남녀고용평등법 제18조의2 (2025-02-23~)</td></tr>
+        <tr><td><strong>난임치료휴가</strong></td><td>연 6일 이내 · 최초 4일 유급(2026-11-27~) · 나머지 일수 무급</td><td class="small">남녀고용평등법 제18조의3</td></tr>
+        <tr><td><strong>배우자 유산·사산휴가</strong></td><td>5일 범위 · 최초 3일 유급 · 유산·사산일부터 20일 이내 청구 · 고용보험은 우선지원대상기업 최초 3일만</td><td class="small">남녀고용평등법 제18조의4 (2026-09-18~)</td></tr>
+        <tr><td><strong>피보험단위기간 180일</strong></td><td>휴가가 끝난 날 이전에 고용보험 피보험단위기간이 합산하여 180일 이상</td><td class="small">고용보험법 제75조①</td></tr>
+        <tr><td><strong>급여 신청 기한</strong></td><td>휴가 시작일 이후 1개월 ~ 휴가 종료일 이후 12개월 이내 · 우선지원대상기업이 아닌 기업은 휴가 시작 후 60일(다태아 75일)이 지난 날 이후 1개월부터</td><td class="small">고용보험법 제75조② · 시행령</td></tr>
+        <tr><td><strong>고용보험 지급기간</strong></td><td>우선지원대상기업 = 출산전후·유산·사산휴가 전 기간 / 대규모기업 등 = 60일(다태아 75일) 초과 일수(단태아 30일·미숙아 40일·다태아 45일 한도)</td><td class="small">고용보험법 제76조①</td></tr>
+        <tr><td><strong>우선지원대상기업만 받는 급여</strong></td><td>배우자 출산전후휴가 20일 · 난임치료휴가 최초 4일 · 배우자 유산·사산휴가 최초 3일</td><td class="small">고용보험법 제76조①</td></tr>
+        <tr><td><strong>우선지원대상기업 범위</strong></td><td>제조업 500명 이하 · 광업·건설·운수창고·정보통신·사업시설관리·전문과학기술·보건복지 300명 이하 · 도소매·숙박음식·금융보험·예술스포츠 200명 이하 · 그 밖 100명 이하</td><td class="small">고용보험법 시행령 제12조·별표 1</td></tr>
+        <tr><td><strong>2027년 상한액</strong></td><td>90일 6,750,000원(30일 225만) · 미숙아 100일 7,500,000원 · 다태아 120일 9,000,000원 · 배우자 20일 1,722,400원 · 난임 최초 4일 344,480원 · 배우자 유산·사산 최초 3일 258,360원(1일 86,120원)</td><td class="small">고용노동부고시 제2026-118호 (시행 2027-01-01, 유효 2027-12-31)</td></tr>
+        <tr><td><strong>2026년 상한액</strong></td><td>90일 6,600,000원 · 미숙아 7,333,330원 · 다태아 8,800,000원 · 배우자 1,684,210원 · 난임 최초 4일 336,840원 · 배우자 유산·사산 3일 252,630원</td><td class="small">고용노동부고시 제2026-78호 (시행 2026-11-27~12-31)</td></tr>
+        <tr><td><strong>하한액</strong></td><td>휴가를 시작한 날의 시간급 최저임금 — 월 통상임금이 최저임금 월 환산액보다 낮으면 최저임금을 통상임금으로 보아 계산</td><td class="small">고용보험법 시행령 제101조 제2호</td></tr>
+        <tr><td><strong>2027년 최저임금</strong></td><td>시간급 10,700원 · 월 환산액 2,236,300원 (주 40시간·209시간)</td><td class="small">고용노동부고시 제2026-60호</td></tr>
+        <tr><td><strong>지급 구조 — 우선지원대상기업</strong></td><td>고용보험이 상한 안에서 지급하고, 사업주는 법정 유급기간의 통상임금과 급여의 차액을 지급</td><td class="small">고용보험법 제76조</td></tr>
+        <tr><td><strong>지급 구조 — 대규모기업 등</strong></td><td>법정 유급기간(최초 60일·다태아 75일)은 사업주가 통상임금 전액, 60·75일을 초과한 일수만 고용보험이 상한 안에서 지급</td><td class="small">고용보험법 제76조①</td></tr>
+        <tr><td><strong>신청 방법·단위</strong></td><td>고용24 온라인·모바일 또는 관할 고용센터 · 30일 단위 또는 일괄 신청 · 사업주가 급여를 미리 지급하면 사업주가 수급권을 대위</td><td class="small">고용보험법 제75조·제75조의2</td></tr>
+        <tr><td><strong>기한을 놓쳤을 때</strong></td><td>천재지변, 본인·배우자·직계 존비속의 질병·부상, 병역 등 부득이한 사유가 있으면 그 사유가 끝난 후 30일 이내 신청</td><td class="small">고용보험법 제75조③</td></tr>
+        <tr><td><strong>해를 넘기는 휴가</strong></td><td>2027-01-01 당시 이미 지급기간 중이면 1월 1일 이후분부터 2027년 상한을 일할 계산</td><td class="small">고시 제2026-118호 적용례</td></tr>
+        <tr><td><strong>2027년 6월 예정 제도</strong></td><td>근로장려금·자녀장려금을 받는 가구는 출산전후휴가 무급기간(30·40·45일)에 상한 없이 통상임금 100% 추가 지원 예정 — 세부 기준·신청 방법은 미공고</td><td class="small">2027년 예산 · 정책브리핑(2026-12-14)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>프리셋 8종 — 기준일 2027-01-01 (오늘 기준 D-day)</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>시나리오</th><th>단계</th><th>다음 할 일</th><th class="num">총 수령액</th><th class="num">보전율</th></tr></thead>
+      <tbody>
+        <tr><td><strong>① 단태아 · 우선지원대상기업 · 월 300만 — 휴가 2027-01-05 시작(90일 · 종료 2027-04-04) · 출산예정일 2027-01-12 (휴가 전)</strong></td><td>휴가 전</td><td>휴가 시작일 <span class="dday">D-4</span><br><span class="small">2027-01-05</span></td><td class="num">8,250,000원</td><td class="num">91.7%</td></tr>
+        <tr><td><strong>② 단태아 · 우선지원대상기업 · 월 200만(하한 적용) — 휴가 2026-12-21 시작(종료 2027-03-20) · 출산일 2026-12-28 (휴가 중)</strong></td><td>휴가 중</td><td>급여 신청 가능일 <span class="dday">D-20</span><br><span class="small">2027-01-21</span></td><td class="num">6,708,900원</td><td class="num">111.8%</td></tr>
+        <tr><td><strong>③ 다태아 · 우선지원대상기업 · 월 400만 — 휴가 2026-12-01 시작(120일 · 종료 2027-03-30) · 2027-01-01 급여 신청 완료 (신청·대기)</strong></td><td>신청·대기</td><td><span class="small">예정된 할 일 없음</span><br><span class="small"></span></td><td class="num">13,375,000원</td><td class="num">83.6%</td></tr>
+        <tr><td><strong>④ 미숙아 · 우선지원대상기업이 아닌 기업 · 월 350만 — 휴가 2026-12-10 시작(100일 · 종료 2027-03-19) · 신청 가능일 2027-03-08 (휴가 중)</strong></td><td>휴가 중</td><td>급여 신청 가능일 <span class="dday">D-66</span><br><span class="small">2027-03-08</span></td><td class="num">10,000,000원</td><td class="num">85.7%</td></tr>
+        <tr><td><strong>⑤ 배우자 출산전후휴가 20일 · 우선지원대상기업 · 월 300만 — 출산예정일 2027-02-01 · 사용 가능 2026-12-13~2027-06-01 (휴가 전)</strong></td><td>휴가 전</td><td>배우자 휴가 사용하기 <span class="dday">D-DAY</span><br><span class="small">2027-01-01</span></td><td class="num">2,000,000원</td><td class="num">100.0%</td></tr>
+        <tr><td><strong>⑥ 배우자 출산전후휴가 20일 · 대규모기업 · 월 300만(고용보험 0원) — 출산 2026-12-30 · 2026-12-28~2027-01-16 사용 · 사용 마감 2027-04-29 (휴가 중)</strong></td><td>휴가 중</td><td>배우자 휴가 사용 마감 <span class="dday">D-118</span><br><span class="small">2027-04-29</span></td><td class="num">2,000,000원</td><td class="num">100.0%</td></tr>
+        <tr><td><strong>⑦ 유산·사산휴가 30일(임신 16~21주) · 우선지원대상기업 · 월 300만 — 2026-12-28 시작(종료 2027-01-26) (휴가 중)</strong></td><td>휴가 중</td><td>급여 신청 가능일 <span class="dday">D-27</span><br><span class="small">2027-01-28</span></td><td class="num">3,000,000원</td><td class="num">100.0%</td></tr>
+        <tr><td><strong>⑧ 난임치료휴가 6일 · 우선지원대상기업 · 월 300만 — 2027-01-04~2027-01-09 사용 예정 · 최초 4일 유급·2일 무급 (휴가 전)</strong></td><td>휴가 전</td><td>휴가 시작일 <span class="dday">D-3</span><br><span class="small">2027-01-04</span></td><td class="num">400,000원</td><td class="num">66.7%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">예시 데이터(단태아 출산전후휴가 사용 중 · 2026-12-21 시작 · 출산예정일 2026-12-28 · 월 통상임금 300만 · 체크리스트 10항목, 가상) — 급여 신청 가능일 2027-01-21(D-20) · 휴가 종료일 2027-03-20(D-78) · 급여 신청 기한 2028-03-20(D-444) · 차기 상한 고시 2028-01-01(D-365) · 고용보험 6,750,000 + 사업주 1,500,000 = 8,250,000원(91.7%) · 체크리스트 10/20(50%) · 툴바 배지 D-20. ①⑧은 휴가 시작일 D-4/D-3, ②⑦은 급여 신청 가능일 D-20/D-27, ③은 신청 완료로 예정된 할 일 없음, ④는 D-66(2027-03-08), ⑤는 배우자 휴가 사용하기 D-DAY, ⑥은 배우자 휴가 사용 마감 D-118(2027-04-29)으로 표시됩니다.</p>
+
+  <h2>출산휴가 급여 — 어떻게 계산하나</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>항목</th><th>산정</th></tr></thead>
+      <tbody>
+        <tr><td><strong>출산전후휴가</strong></td><td>단태아 90일 · 미숙아 100일 · 다태아 120일(임신 37주 미만 또는 출생 시 2,500g 미만 + 생후 24시간 내 NICU 입원) · 출산 후 45일(다태아 60일) 이상 배정 · 최초 60일(다태아 75일) 유급(근로기준법 제74조)</td></tr>
+        <tr><td><strong>고용보험 급여</strong></td><td>min(적용 통상임금 × 지급일수 ÷ 30, 상한액 × 지급일수 ÷ 기준일수) — 지급일수는 우선지원대상기업이면 휴가 전 기간, 그 외 기업은 60일(다태아 75일) 초과 일수(단태아 30일·미숙아 40일·다태아 45일 한도)</td></tr>
+        <tr><td><strong>상한액 (2027)</strong></td><td>90일 6,750,000 · 미숙아 100일 7,500,000 · 다태아 120일 9,000,000 · 배우자 20일 1,722,400 · 난임 최초 4일 344,480 · 배우자 유산·사산 최초 3일 258,360원(고시 제2026-118호) — 지급기간이 짧으면 일수로 일할 계산</td></tr>
+        <tr><td><strong>하한 (최저임금)</strong></td><td>휴가 시작일 시간급 최저임금 — 2027년 10,700원·월 2,236,300원(고시 제2026-60호), 2026년 10,320원·월 2,156,880원(제2025-47호). 월 통상임금이 월 환산액보다 낮으면 최저임금을 통상임금으로 봅니다(시행령 제101조 제2호)</td></tr>
+        <tr><td><strong>사업주 지급 (우선지원대상기업)</strong></td><td>max(0, 통상임금 × 법정 유급일수 ÷ 30 − 고용보험 급여 일할분) — 법정 유급기간(최초 60일·다태아 75일)의 차액</td></tr>
+        <tr><td><strong>사업주 지급 (대규모기업 등)</strong></td><td>통상임금 × 법정 유급일수 ÷ 30 (통상임금 전액) + 그 초과 일수의 고용보험 급여(상한 안) — 배우자 출산휴가·난임 최초 4일·배우자 유산·사산 최초 3일은 고용보험 급여 없음</td></tr>
+        <tr><td><strong>배우자·유산·사산·난임</strong></td><td>배우자 20일(1~20일 사용)·출산예정일 50일 전~출산일부터 120일·3회 분할 / 유산·사산 10·30·60·90일(임신 주수) / 배우자 유산·사산 1~5일(최초 3일 유급) / 난임 1~6일(최초 4일 유급)</td></tr>
+        <tr><td><strong>보전율</strong></td><td>총 수령액 ÷ 휴가 기간 통상임금(월 통상임금 × 휴가 일수 ÷ 30) — 하한이 적용되면 100%를 넘을 수 있고, 상한에 걸리면 100% 아래로 내려갑니다. 예: ① 8,250,000원/9,000,000원 = 91.7% · ② 하한 적용 6,708,900원/6,000,000원 = 111.8% · ③ 13,375,000원/16,000,000원 = 83.6% · ④ 10,000,000원/11,666,666원 = 85.7% · ⑧ 400,000원/600,000원 = 66.7%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>출산휴가 준비·사용·급여 신청 체크리스트 20항목</h2>
+  <h3>① 휴가 전 준비 — 유형·서류·요건</h3>
+  <ol>
+    <li>휴가 유형과 일수를 확인했다 — 출산전후휴가 90일(미숙아 100일·다태아 120일), 유산·사산휴가 10·30·60·90일, 배우자 출산전후휴가 20일, 배우자 유산·사산휴가 5일 범위, 난임치료휴가 연 6일</li>
+    <li>출산전후휴가 확인서(또는 배우자 출산전후휴가 확인서)를 사업주에게 받았다 — 최초 1회, 시행규칙 별지 제107호·제107호의2</li>
+    <li>통상임금을 확인할 수 있는 자료(임금대장·근로계약서 사본)를 준비했다 — 휴가 시작일 기준</li>
+    <li>미숙아는 진단서(임신 37주 미만 또는 2,500g 미만 + 생후 24시간 내 NICU 입원), 유산·사산은 임신기간이 적힌 진단서를 준비했다</li>
+    <li>고용보험 피보험단위기간 180일 이상 요건을 확인했다 — 휴가가 끝난 날 이전까지 합산</li>
+  </ol>
+  <h3>② 휴가 사용 — 기간·분할·기록</h3>
+  <ol>
+    <li>출산전후휴가는 출산 후 45일(다태아 60일) 이상을 뒤에 붙여 배정했다 — 근로기준법 제74조②</li>
+    <li>배우자 출산전후휴가는 출산예정일 50일 전 ~ 출산일부터 120일 안에 사용한다 — 3회까지 분할</li>
+    <li>분할 사용 사유·횟수를 확인했다 — 배우자 3회, 출산전후휴가는 유산 경험·만 40세 이상·유산 위험 진단서 등</li>
+    <li>휴가 시작일·종료일을 앱에 넣어 D-day로 관리한다 — 종료일은 시작일 + 휴가 일수 − 1일</li>
+    <li>휴가 동안 사업주로부터 받은 금품을 확인할 수 있는 자료를 정리했다 — 사업주 대위 정산에 필요</li>
+  </ol>
+  <h3>③ 급여 신청 — 고용24·기한</h3>
+  <ol>
+    <li>신청 가능일을 확인했다 — 우선지원대상기업은 휴가 시작 후 1개월, 그 외 기업은 60일(다태아 75일)이 지난 날 이후 1개월부터</li>
+    <li>신청 기한을 달력에 표시했다 — 휴가 종료일 이후 12개월 이내</li>
+    <li>고용24(work24.go.kr) 또는 관할 고용센터에서 출산전후휴가 급여등 신청서(별지 제105호)를 준비했다</li>
+    <li>배우자 유산·사산휴가 급여는 유산·사산일부터 20일 이내에 청구한다 — 남녀고용평등법 제18조의4</li>
+    <li>30일 단위 신청과 일괄 신청 중 방법을 정했다 — 사업장 확인서가 온라인 제출되면 1회차부터 모바일 신청 가능</li>
+  </ol>
+  <h3>④ 신청 후 — 지급 확인·다음 휴가</h3>
+  <ol>
+    <li>급여 신청일과 신청 금액을 앱에 기록했다</li>
+    <li>우선지원대상기업 해당 여부를 확인했다 — 제조업 500명 이하, 건설·운수·정보통신·보건복지 등 300명 이하, 도소매·숙박음식·금융 200명 이하, 그 밖 100명 이하</li>
+    <li>상한을 넘는 차액은 사업주 의무가 법정 유급기간(최초 60일·다태아 75일)까지임을 확인했다</li>
+    <li>해를 넘기는 휴가는 1월 1일 이후 지급기간분부터 새 상한을 일할 계산함을 확인했다</li>
+    <li>급여 입금 내역을 확인하고, 이어서 쓸 육아휴직 등 다음 휴가 일정도 앱에 넣어 D-day를 관리한다</li>
+  </ol>
+
+  <div class="ad-slot">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6977259248859342" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+
+  <h2>1차 출처 27건 (2027-01-01 확인 · 전부 HTTP 200)</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>#</th><th>구분</th><th>자료</th><th>핵심 내용</th><th>원문</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td>법률</td><td><strong>근로기준법 제74조 (임산부의 보호) [시행 2027-01-01, 법률 제21533호]</strong></td><td class="small">출산전후휴가 90일(미숙아 100일, 다태아 120일), 출산 후 45일(다태아 60일) 이상 배정, 최초 60일(다태아 75일) 유급, 분할 사용 요건, 유산·사산휴가</td><td class="small"><a href="https://www.law.go.kr/LSW/lsLinkProc.do?chrClsCd=010202&datClsCd=010102&joNo=007400&lsNm=%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95&mode=10" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">2</td><td>법률</td><td><strong>근로기준법 시행령 제43조 (유산·사산휴가의 청구 등)</strong></td><td class="small">임신 15주 이내 10일 · 16~21주 30일 · 22~27주 60일 · 28주 이상 90일(2025-02-23 개정), 의료기관 진단서 첨부</td><td class="small"><a href="https://law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lspttninfSeq=70890" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">3</td><td>법률</td><td><strong>근로기준법 시행규칙 제12조의2 (미숙아의 범위 등)</strong></td><td class="small">미숙아 = 임신 37주 미만 또는 출생 시 체중 2,500g 미만 + 생후 24시간 이내 신생아중환자실 입원, 휴가 종료예정일 7일 전까지 서류 제출</td><td class="small"><a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lspttninfSeq=194031" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">4</td><td>법률</td><td><strong>남녀고용평등과 일·가정 양립 지원에 관한 법률 제18조의2·제18조의3·제18조의4 [시행 2026-11-27, 법률 제21700호]</strong></td><td class="small">배우자 출산전후휴가 20일 유급·출산예정일 50일 전~출산일부터 120일·3회 분할, 난임치료휴가 연 6일·최초 4일 유급, 배우자 유산·사산휴가 5일 범위·최초 3일 유급·20일 이내 청구</td><td class="small"><a href="https://www.law.go.kr/LSW/lsInfoR.do?efYd=20261127&lsiSeq=286255" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">5</td><td>법률</td><td><strong>고용보험법 제75조 (출산전후휴가 급여 등)·제75조의2 (수급권의 대위)</strong></td><td class="small">피보험단위기간 180일 이상, 휴가 시작 후 1개월 ~ 휴가 종료 후 12개월 이내 신청, 부득이한 사유 시 사유 종료 후 30일, 사업주 대위</td><td class="small"><a href="https://law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lspttninfSeq=147130" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">6</td><td>법률</td><td><strong>고용보험법 제76조 (지급 기간 등)</strong></td><td class="small">우선지원대상기업은 출산전후·유산·사산 전 기간, 그 외 기업은 60일(다태아 75일) 초과 일수(30일 한도, 미숙아 40일, 다태아 45일), 배우자·난임 최초 4일·배우자 유산·사산 최초 3일은 우선지원대상기업만</td><td class="small"><a href="https://law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1023601249" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">7</td><td>법률</td><td><strong>고용보험법 시행령 제101조 (출산전후휴가 급여등의 상·하한액)</strong></td><td class="small">상한액 = 매년 고용노동부장관이 고시하는 금액, 하한액 = 휴가를 시작한 날의 시간급 최저임금</td><td class="small"><a href="https://law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1031433999" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">8</td><td>법률</td><td><strong>고용보험법 시행령 제12조 (우선지원 대상기업의 범위)</strong></td><td class="small">산업별 상시 사용 근로자 수 별표 1 기준, 중소기업기본법상 중소기업 포함, 상호출자제한기업집단 제외</td><td class="small"><a href="https://www.law.go.kr/LSW/lsLinkProc.do?joLnkStr=%EC%A0%9C12%EC%A1%B0&lsNm=%EA%B3%A0%EC%9A%A9%EB%B3%B4%ED%97%98%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&mode=11" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">9</td><td>법률</td><td><strong>고용보험법 시행령 별표 1 (우선지원 대상기업의 상시 사용하는 근로자 기준)</strong></td><td class="small">제조업 500명 이하 · 광업·건설·운수창고·정보통신·사업시설관리·전문과학기술·보건복지 300명 이하 · 도소매·숙박음식·금융보험·예술스포츠 200명 이하 · 그 밖 100명 이하</td><td class="small"><a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=168251161" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">10</td><td>고시</td><td><strong>고용노동부고시 제2026-118호 「출산전후휴가 급여등 상한액 고시」(2026-12-30, 시행 2027-01-01, 유효 2027-12-31)</strong></td><td class="small">90일 6,750,000원 / 미숙아 100일 7,500,000원 / 다태아 120일 9,000,000원 / 배우자 20일 1,722,400원 / 배우자 유산·사산 최초 3일 258,360원(1일 86,120원) / 난임 최초 4일 344,480원</td><td class="small"><a href="https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20261201811" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">11</td><td>고시</td><td><strong>고용노동부고시 제2026-78호 「출산전후휴가 급여등 상한액 고시」(2026-11-25, 시행 2026-11-27~12-31)</strong></td><td class="small">90일 6,600,000원 / 미숙아 100일 7,333,330원 / 다태아 120일 8,800,000원 / 배우자 20일 1,684,210원 / 배우자 유산·사산 3일 252,630원 / 난임 최초 4일 336,840원</td><td class="small"><a href="https://moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20261100886" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">12</td><td>고시</td><td><strong>고용노동부고시 제2025-124호 「출산전후휴가 급여등 상한액 고시」(2025-12-30, 시행 2026-01-01)</strong></td><td class="small">2026년 상한 원문 — 90일 660만 원, 미숙아 100일 7,333,330원, 다태아 120일 880만 원, 배우자 20일 1,684,210원, 난임 최초 2일분 168,420원(1일 84,210원)</td><td class="small"><a href="https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000271634" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">13</td><td>고시</td><td><strong>2027년 적용 최저임금 고시 (고용노동부고시 제2026-60호, 2026-08-05)</strong></td><td class="small">시간급 10,700원, 월 환산액 2,236,300원(주 40시간·209시간 기준), 적용기간 2027-01-01~12-31</td><td class="small"><a href="https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000283564" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">14</td><td>안내</td><td><strong>최저임금위원회 「2027년 적용 최저임금 고시」 게시글</strong></td><td class="small">2027년 적용 최저임금 시간급 10,700원 고시 첨부파일 확인</td><td class="small"><a href="https://www.minimumwage.go.kr/customer/notice/view.do?bultnId=4774" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">15</td><td>고시</td><td><strong>고용노동부 「2026년 적용 최저임금 고시」 (고용노동부고시 제2025-47호, 2025-08-05)</strong></td><td class="small">시간급 10,320원, 월 환산액 2,156,880원(209시간 기준), 적용기간 2026-01-01~12-31</td><td class="small"><a href="https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20250800121" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">16</td><td>보도</td><td><strong>고용노동부 보도자료 (2026-08-05) 「2027년도 적용 최저임금 시간급 10,700원」</strong></td><td class="small">2026년 10,320원 대비 380원(3.7%) 인상, 월 환산액 2,236,300원</td><td class="small"><a href="https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19744" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">17</td><td>안내</td><td><strong>정부24 보조금24 「출산전후(유산·사산)휴가 급여」 (WII000001460)</strong></td><td class="small">지원대상·지급기간(우선지원대상기업 전 기간 / 대규모기업 60일 초과 30일 한도, 미숙아 40일, 다태아 45일)·상한·하한·신청기간·구비서류</td><td class="small"><a href="https://www.gov.kr/portal/rcvfvrSvc/dtlEx/WII000001460" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">18</td><td>안내</td><td><strong>정부24 보조금24 「배우자 출산휴가 급여」 (999000000004)</strong></td><td class="small">우선지원대상기업 소속 근로자, 20일, 피보험단위기간 180일 이상, 휴가 종료 후 12개월 이내 신청, 구비서류(배우자 출산휴가 확인서 등)</td><td class="small"><a href="https://www.gov.kr/portal/rcvfvrSvc/dtlEx/999000000004" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">19</td><td>안내</td><td><strong>정부24 민원안내 「출산전후휴가 급여등 신청」 (CappBizCD=14900000302)</strong></td><td class="small">출산전후휴가 급여등 신청서(시행규칙 별지 제105호), 출산전후휴가·배우자 출산휴가 확인서(별지 제107호·제107호의2), 통상임금 자료, 진단서</td><td class="small"><a href="https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=14900000302" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">20</td><td>안내</td><td><strong>고용노동부 「고용보험 안내」 (2026년 2월 기준) PDF</strong></td><td class="small">출산전후(유산·사산)휴가 급여 지급 구조 — 우선지원대상기업(정부 지급·상한 차액 사업주) / 대규모기업(최초 60일 사업주, 이후 정부), 기간제·파견 특례</td><td class="small"><a href="https://moel.go.kr/common/downloadFile.do?bbs_id=23&amp;bbs_seq=20260200945&amp;file_ext=pdf&amp;file_seq=20260201644" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">21</td><td>상담</td><td><strong>고용노동부 1350 상담 (2026-01-22) — 배우자 출산휴가 20일 분할·지원</strong></td><td class="small">배우자 출산휴가 20일 유급 원칙, 우선지원대상기업 20일분 정부 지원, 상한 1,684,210원(2026-01-01 이후 사용분), 통상임금과의 차액은 사업주 지급</td><td class="small"><a href="https://1350.moel.go.kr/rtmview.do?id=1000315161" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">22</td><td>상담</td><td><strong>고용노동부 1350 상담 (2026-01-14) — 미숙아 100일 기준</strong></td><td class="small">미숙아 = 임신 37주 미만 또는 출생 시 체중 2,500g 미만 + 출생 후 24시간 이내 신생아중환자실 입원(근로기준법 시행규칙 제12조의2)</td><td class="small"><a href="https://1350.moel.go.kr/rtmview.do?id=1000314298" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">23</td><td>상담</td><td><strong>고용노동부 1350 FAQ — 출산전후휴가급여 신청 시기</strong></td><td class="small">우선지원대상기업은 휴가 시작일 이후 1개월부터 30일 단위 신청, 대규모기업은 휴가 종료 후 12개월 이내, 부득이한 사유 시 사유 종료 후 30일 이내</td><td class="small"><a href="https://1350.moel.go.kr/home/hp/data/faqView.do?faq_idx=1000000758" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">24</td><td>상담</td><td><strong>고용노동부 1350 상담 (2025-06-23) — 출산전후휴가급여 신청기한·절차</strong></td><td class="small">휴가 시작 후 1개월부터 신청, 30일 단위 또는 일괄 신청, 고용24 온라인·모바일 신청 절차(사업장 확인서 제출 시 1회차부터)</td><td class="small"><a href="https://1350.moel.go.kr/rtmview.do?id=1000299135" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">25</td><td>보도</td><td><strong>정책브리핑 [2027 국민예산] (2026-12-14) 「근로·자녀장려금을 받는 가구라면? 출산전후휴가 급여」</strong></td><td class="small">2027년 6월 시행 예정 — 근로·자녀장려금 수급 가구 무급기간 30일 상한 없이 통상임금 100% 지원(통상임금 300만 원 → 225만 + 75만)</td><td class="small"><a href="https://www.korea.kr/news/policyFocusView.do?newsId=148977869&amp;pkgId=49500845" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">26</td><td>보도</td><td><strong>연합뉴스 (2026-12-31) 「[새해 달라지는 것] 출산전후휴가 급여 등 상한액 인상」</strong></td><td class="small">출산전후(유산·사산)휴가 급여 상한 220만 → 225만 원(30일 기준), 배우자 출산전후휴가 1,722,400원, 배우자 유산·사산 258,360원, 난임치료 344,480원</td><td class="small"><a href="https://www.yna.co.kr/view/AKR20261230126500530" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">27</td><td>안내</td><td><strong>고용24 — 출산휴가·육아휴직 급여 신청</strong></td><td class="small">출산전후휴가 급여등 온라인·모바일 신청 창구(개인 → 출산휴가·육아휴직)</td><td class="small"><a href="https://www.work24.go.kr" target="_blank" rel="noopener">원문</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>꼭 알아둘 점 10</h2>
+  <ol>
+    <li>출산전후휴가는 90일(미숙아 100일·다태아 120일)이고 출산 후 45일(다태아 60일) 이상을 반드시 뒤에 붙여야 합니다. 최초 60일(다태아 75일)은 사업주가 통상임금 100%로 유급 지급합니다(근로기준법 제74조).</li>
+    <li>급여는 휴가를 시작한 날 이후 1개월부터 휴가가 끝난 날 이후 12개월 이내에 고용24에서 신청합니다. 우선지원대상기업이 아닌 기업은 휴가 시작 후 60일(다태아 75일)이 지난 날 이후 1개월부터 신청할 수 있습니다(고용보험법 제75조).</li>
+    <li>2027년 상한은 고용노동부고시 제2026-118호(2026-12-30, 시행 2027-01-01)로 90일 6,750,000원 · 미숙아 100일 7,500,000원 · 다태아 120일 9,000,000원 · 배우자 20일 1,722,400원 · 난임 최초 4일 344,480원 · 배우자 유산·사산 최초 3일 258,360원입니다. 2026년은 제2026-78호(90일 6,600,000원)로 계산합니다.</li>
+    <li>하한은 휴가를 시작한 날의 시간급 최저임금(2027년 10,700원·월 2,236,300원)입니다. 월 통상임금이 최저임금 월 환산액보다 낮으면 최저임금을 통상임금으로 보아 계산하므로 통상임금 100%를 넘게 받을 수 있습니다(시행령 제101조 제2호).</li>
+    <li>배우자 출산전후휴가는 20일 유급이고 출산예정일 50일 전부터 출산일부터 120일 이내에 3회까지 나누어 쓸 수 있습니다. 고용보험 급여는 우선지원대상기업 소속 근로자만 받고, 차액은 사업주가 지급합니다(남녀고용평등법 제18조의2).</li>
+    <li>난임치료휴가는 연 6일 이내로 2026-11-27부터 최초 4일이 유급이며, 배우자 유산·사산휴가는 5일 범위에서 최초 3일이 유급이고 유산·사산일부터 20일 이내에 청구해야 합니다(제18조의3·제18조의4).</li>
+    <li>유산·사산휴가는 임신 15주 이내 10일 · 16~21주 30일 · 22~27주 60일 · 28주 이상 90일입니다(2025-02-23 개정). 유산·사산 사실과 임신기간이 적힌 의료기관 진단서를 사업주에게 제출합니다.</li>
+    <li>고용보험 급여는 우선지원대상기업이면 출산전후·유산·사산휴가 전 기간에 상한 안에서 지급되고, 그 외 기업은 60일(다태아 75일)을 초과한 일수만 지급합니다(단태아 30일·미숙아 40일·다태아 45일 한도). 상한을 넘는 차액은 사업주 의무가 법정 유급기간까지입니다.</li>
+    <li>해를 넘기는 휴가는 2027-01-01 당시 이미 지급기간 중이면 1월 1일 이후 지급기간분부터 2027년 상한을 일할 계산합니다(고시 적용례). 이 앱은 선택한 한 해의 고시 하나로 휴가 전체를 계산하므로, 휴가 시작일과 기준연도가 다르면 경고를 띄웁니다.</li>
+    <li>참고용 모의 계산·일정 관리 도구이며 법률·노무 자문이 아닙니다. 실제 지급 여부·금액은 고용24 신청 및 관할 고용센터(1350) 심사로 확정됩니다. 통상임금·피보험단위기간·우선지원대상기업 해당 여부는 사업장에서 확인하세요. 주민등록번호·계좌번호는 요청하거나 저장하지 않으며 모든 입력은 이 브라우저(chrome.storage.local)에만 남습니다.</li>
+  </ol>
+
+  <h2 id="install">설치 방법</h2>
+  <ol class="steps">
+    <li>Gumroad에서 구매한 ZIP을 내려받아 압축을 풉니다. <code>maternity-leave-dday-tracker/</code> 폴더가 나옵니다.</li>
+    <li>크롬(엣지·브레이브·웨일 포함) 주소창에 <code>chrome://extensions</code> 입력 → 오른쪽 위 <strong>개발자 모드</strong> 켜기.</li>
+    <li><strong>압축해제된 확장 프로그램을 로드</strong> → <code>manifest.json</code>이 있는 <code>maternity-leave-dday-tracker</code> 폴더 선택.</li>
+    <li>툴바 퍼즐 아이콘에서 압정을 눌러 고정한 뒤 클릭 → <strong>[내 정보 입력·수정]</strong>에서 단계·휴가 시작일·출산예정일을 넣거나, <strong>[예시 데이터]</strong>로 가상의 샘플(단태아 출산전후휴가 사용 중 · 2026-12-21 시작)을 불러와 바로 확인합니다.</li>
+  </ol>
+  <h2>툴바 배지 · CSV/JSON · 개인정보</h2>
+  <p>
+    할 일(휴가 시작일, 급여 신청 가능일, 급여 신청 기한, 배우자 출산휴가 사용 가능 시작·사용 마감, 배우자 유산·사산 청구 기한) 가운데 설정 기간(30·90·180일) 안에서 가장 가까운 일정을 D-일수로 표시합니다(100일 이상은 개월 수, 출산예정일·휴가 종료일·법령 시행일·차기 고시 제외).
+    ⑤탭에서 CSV 28열(UTF-8 BOM, 1행) 내보내기와 JSON 백업·복원, 메모(최대 500자), 2단계 전체 지우기를 쓸 수 있습니다.
+    요청 권한은 <code>storage</code> 하나뿐이고 host 권한·tabs·콘텐츠 스크립트·쿠키·북마크·파일 접근이 없습니다. 외부 네트워크 요청 0건 — 계정·서버·광고·분석·원격 설정이 없습니다.
+    단계·휴가 시작/종료일·출산예정일·실제 출산일·급여 신청일·배우자 유산·사산일·통상임금·체크 기록·메모만 이 브라우저의 <code>chrome.storage.local</code>(키 <code>maternity-leave-dday-tracker-v1</code>)에 저장되며, 주민등록번호·계좌번호·진단서 원본은 요청하거나 저장하지 않습니다.
+  </p>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="faq">
+    <details><summary>이 확장은 무엇을 해 주나요?</summary><p>휴가 시작일과 출산예정일을 넣어 두면 ① 휴가 시작일·종료일(시작일 + 휴가 일수 − 1일) ② 급여 신청 가능일(휴가 시작 후 1개월, 대규모기업은 60·75일 경과 후 1개월) ③ 급여 신청 기한(휴가 종료 후 12개월) ④ 배우자 출산휴가 사용 기간(출산예정일 50일 전 ~ 출산일부터 120일, 3회 분할) ⑤ 배우자 유산·사산 청구 기한(유산·사산일부터 20일) ⑥ 2027-01-01 상한 고시 시행과 차기 상한 고시 시행일을 D-day로 계산합니다. ②탭에서는 웹도구 54호와 같은 엔진으로 출산전후휴가 급여를 사업주·고용보험 지급 주체별로 계산하며, 체크리스트 20항목·1차 출처 27건·CSV 28열·JSON 백업·한국어·영어를 담았습니다.</p></details>
+    <details><summary>출산전후휴가는 며칠이고 어떻게 쓰나요?</summary><p>단태아 90일, 미숙아 100일, 다태아 120일입니다(근로기준법 제74조①). 출산 후 45일(다태아 60일) 이상을 반드시 뒤에 붙여 배정해야 하고, 최초 60일(다태아 75일)은 사업주가 통상임금 100%로 유급 지급합니다. 유산 경험·만 40세 이상·유산 위험 진단서 등 사유가 있으면 출산 전에 나누어 쓸 수 있습니다.</p></details>
+    <details><summary>급여는 언제부터 언제까지 신청할 수 있나요?</summary><p>휴가를 시작한 날 이후 1개월부터 휴가가 끝난 날 이후 12개월 이내입니다(고용보험법 제75조②). 우선지원대상기업이 아닌 기업은 휴가 시작 후 60일(다태아 75일)이 지난 날 이후 1개월부터 신청할 수 있습니다. 천재지변·질병·병역 등 부득이한 사유가 있으면 사유가 끝난 후 30일 이내에 신청합니다(같은 조 ③). 휴가가 끝난 날 이전에 피보험단위기간이 합산 180일 이상이어야 합니다.</p></details>
+    <details><summary>2027년 상한액은 얼마인가요? 2026년과 어떻게 다른가요?</summary><p>2027년은 고용노동부고시 제2026-118호(2026-12-30 고시, 시행 2027-01-01, 유효 2027-12-31)로 90일 6,750,000원(30일 기준 225만 원), 미숙아 100일 7,500,000원, 다태아 120일 9,000,000원, 배우자 출산전후휴가 20일 1,722,400원, 난임치료휴가 최초 4일 344,480원, 배우자 유산·사산휴가 최초 3일 258,360원(1일 86,120원)입니다. 2026년은 제2026-78호로 90일 6,600,000원·미숙아 7,333,330원·다태아 8,800,000원·배우자 1,684,210원·난임 4일 336,840원·배우자 유산·사산 3일 252,630원이었습니다. ②탭의 기준을 2026년으로 바꾸면 2026년 고시로 다시 계산합니다.</p></details>
+    <details><summary>하한(최저임금)은 어떻게 적용되나요?</summary><p>하한은 고시가 아니라 휴가를 시작한 날의 시간급 최저임금입니다(고용보험법 시행령 제101조 제2호). 2027년은 시간급 10,700원·월 환산액 2,236,300원(고시 제2026-60호), 2026년은 10,320원·월 2,156,880원(제2025-47호)입니다. 월 통상임금이 최저임금 월 환산액보다 낮으면 최저임금을 통상임금으로 보아 계산하므로 통상임금 100%를 넘게 받을 수 있습니다. 단시간 근로자는 실제 소정근로시간에 맞춰 확인하세요.</p></details>
+    <details><summary>우선지원대상기업과 대규모기업은 어떻게 다른가요?</summary><p>우선지원대상기업은 고용보험이 출산전후·유산·사산휴가 전 기간에 상한 안에서 지급하고, 사업주는 법정 유급기간(최초 60일·다태아 75일)의 통상임금과 고용보험 급여의 차액을 지급합니다. 우선지원대상기업이 아닌 기업(대규모기업 등)은 법정 유급기간을 사업주가 통상임금 전액으로 지급하고, 60일(다태아 75일)을 초과한 일수만 고용보험이 상한 안에서 지급합니다(단태아 30일·미숙아 40일·다태아 45일 한도). 배우자 출산전휴가 20일·난임 최초 4일·배우자 유산·사산 최초 3일 급여는 우선지원대상기업만 받을 수 있습니다(고용보험법 제76조①). 우선지원대상기업 범위는 제조업 500명 이하, 건설·운수·정보통신·보건복지 등 300명 이하, 도소매·숙박음식·금융보험 200명 이하, 그 밖 100명 이하입니다(시행령 제12조·별표 1).</p></details>
+    <details><summary>배우자 출산전후휴가는 어떻게 되나요?</summary><p>2025년 2월 23일부터 20일 유급이고, 출산예정일 50일 전부터 출산일부터 120일 이내에 3회까지 나누어 사용할 수 있습니다(남녀고용평등법 제18조의2). 고용보험 급여는 우선지원대상기업 소속 근로자만 받고(2027년 상한 1,722,400원), 통상임금과의 차액은 사업주가 지급합니다. 확장은 출산예정일을 넣으면 사용 가능 시작일(예정일 −50일)과 사용 마감일(출산일 +120일)을 D-day로 세고, 실제 출산일을 넣으면 120일이 그 날 기준으로 정확해집니다.</p></details>
+    <details><summary>유산·사산휴가는 며칠인가요?</summary><p>임신 15주 이내 10일, 16~21주 30일, 22~27주 60일, 28주 이상 90일입니다(근로기준법 시행령 제43조, 2025-02-23 개정으로 15주 이내가 10일로 통합). 최초 60일은 유급이고, 청구 시 유산·사산 사실과 임신기간이 적힌 의료기관 진단서를 사업주에게 제출합니다. 고용보험 상한은 90일 6,750,000원을 일수로 일할 계산합니다.</p></details>
+    <details><summary>배우자 유산·사산휴가와 난임치료휴가는 어떻게 달라졌나요?</summary><p>배우자 유산·사산휴가는 2026년 9월 18일 신설로 5일 범위에서 최초 3일이 유급이고, 배우자가 유산·사산한 날부터 20일 이내에 청구합니다(남녀고용평등법 제18조의4). 난임치료휴가는 연 6일 이내로 2026년 11월 27일부터 최초 4일이 유급이며(제18조의3), 고용보험 급여도 우선지원대상기업 근로자의 최초 4일분까지 지급합니다(2027년 344,480원).</p></details>
+    <details><summary>미숙아 100일은 어떤 경우인가요?</summary><p>임신 37주 미만이거나 출생 시 체중 2,500그램 미만이면서 출생 후 24시간 이내 신생아중환자실(NICU)에 입원한 경우입니다(근로기준법 시행규칙 제12조의2). 출산전후휴가 종료예정일 7일 전까지 미숙아 출산 사실을 증명할 수 있는 서류를 사업주에게 제출해야 합니다. 2027년 상한은 100일 7,500,000원입니다.</p></details>
+    <details><summary>해를 넘기는 휴가는 어떻게 계산하나요?</summary><p>2027년 1월 1일 당시 이미 지급기간 중이면 1월 1일 이후 지급기간분부터 2027년 상한을 일할 계산합니다(고시 제2026-118호 적용례). 이 확장은 선택한 한 해의 고시 하나로 휴가 전체를 계산하므로, 휴가 기간이 2026년과 2027년에 걸치면 경고를 띄우고 2027년 기준과 2026년 기준을 각각 확인하도록 안내합니다.</p></details>
+    <details><summary>휴가가 끝나고 급여 신청 기한을 넘겼는데 받을 수 있나요?</summary><p>원칙적으로 휴가가 끝난 날 이후 12개월이 지나면 급여를 받을 수 없습니다. 다만 천재지변, 본인·배우자·직계 존비속의 질병·부상, 병역 등 부득이한 사유가 있으면 그 사유가 끝난 후 30일 이내에 신청할 수 있습니다(고용보험법 제75조③). 확장은 기한이 30일 이내로 다가오거나 지나면 경고와 함께 이 안내를 보여 줍니다.</p></details>
+    <details><summary>툴바 배지는 무엇을 보여 주나요?</summary><p>할 일(휴가 시작일, 급여 신청 가능일, 급여 신청 기한, 배우자 출산휴가 사용 가능 시작·사용 마감, 배우자 유산·사산 청구 기한) 가운데 설정한 기간(30·90·180일) 안에서 가장 가까운 일정을 D-일수로 보여 줍니다. 30일 이내 오렌지(#e98a3c), 7일 이내 앰버(#f0be46), 당일 코랄(#e4572e), 기간 이내 블루(#2f6fdf)이고 100일 이상은 개월 수(예: 4M)로 줄입니다. 출산예정일·휴가 종료일·법령 시행일·차기 고시는 배지에서 제외하고, 기간 안에 할 일이 없으면 비워 둡니다.</p></details>
+    <details><summary>내 정보는 어디에 저장되나요? CSV·JSON은 어떻게 쓰나요?</summary><p>요청 권한은 storage 하나뿐이고 host 권한·tabs·콘텐츠 스크립트·쿠키·북마크·파일 접근이 없습니다. 외부 네트워크 요청은 0건 — 계정·서버·광고·분석·원격 설정이 없습니다. 단계·휴가 시작/종료일·출산예정일·실제 출산일·급여 신청일·배우자 유산·사산일·통상임금·체크 기록·메모는 이 브라우저의 chrome.storage.local(키 maternity-leave-dday-tracker-v1)에만 저장됩니다. ⑤탭에서 CSV 28열(UTF-8 BOM)로 내보내거나 JSON으로 백업·복원할 수 있고, 두 파일 모두 브라우저에서 만들어 내려받는 파일이라 어디에도 업로드되지 않습니다. &#x27;전체 지우기&#x27;는 두 번 눌러야 지워집니다.</p></details>
+    <details><summary>계산 결과와 실제 지급액이 다른 이유는 무엇인가요?</summary><p>이 확장은 2027-01-01 기준 확정 고시와 법령을 반영한 참고용 모의 계산입니다. 실제 통상임금은 임금 구성(수당·상여 등)과 휴가 시작일 기준으로 사업장에서 확인해야 하고, 피보험단위기간 180일 요건과 우선지원대상기업 해당 여부도 사업장에 따라 다릅니다. 해를 넘기는 휴가는 일할 계산이 필요하며, 2027년 6월 예정인 근로·자녀장려금 수급 가구 추가 지원은 세부 기준이 아직 공고되지 않았습니다. 실제 지급 여부·금액은 고용24 신청 및 관할 고용센터(1350) 심사로 확정됩니다.</p></details>
+  </div>
+
+  <h2>함께 보면 좋은 것</h2>
+  <div class="rel">
+    <a href="/maternity-leave-pay-calculator/"><strong>2026~2027 출산전후휴가·배우자 출산휴가·유산·사산휴가 급여 계산기 (무료 웹도구)</strong><span>이 확장의 ②탭과 같은 엔진 — 구간별 지급 주체 타임라인·보전율 게이지·2026→2027 상한 비교 차트, 프리셋 8종, CSV 25열·인쇄, FAQ.</span></a>
+    <a href="/parental-leave-pay-calculator/"><strong>2026~2027 육아휴직 급여·부모함께육아휴직제(6+6) 계산기</strong><span>출산전후휴가 뒤에 이어 쓰는 육아휴직 급여 — 월차별 상한과 6+6, 신청 기한.</span></a>
+    <a href="/childcare-benefit-calculator/"><strong>2026~2027 부모급여·아동수당·가정양육수당·보육료·유아학비 지원금 계산기</strong><span>출산 후 0세 100만·1세 50만 · 아동수당 · 어린이집 차액 — 출산휴가와 함께 챙기는 양육 지원.</span></a>
+    <a href="/basic-livelihood-benefit-calculator/"><strong>2026~2027 기준 중위소득 기초생활보장(생계·의료·주거·교육급여) 수급자격·예상 급여 계산기</strong><span>출산전후휴가 중 소득이 줄었을 때 함께 확인하는 복지급여.</span></a>
+    <a href="/unemployment-benefit-calculator/"><strong>2026~2027 실업급여(구직급여) 수급기간·예상 지급액 계산기</strong><span>휴가 뒤 퇴사·계약만료 시 함께 확인 — 피보험단위기간 180일.</span></a>
+    <a href="/parental-leave-benefit-dday-tracker-extension/"><strong>육아휴직·출산휴가·부모급여 신청 &amp; 급여 D-day 트래커 확장 ($5)</strong><span>출산휴가 뒤 이어지는 육아휴직·부모급여 날짜를 D-day로 — 크롬 확장, 100% 로컬.</span></a>
+    <a href="/"><strong>희철리서치랩 생활·재테크 계산기 허브</strong><span>출산휴가·육아휴직·부모급여·기초생활보장·실업급여 등 계산기 54종과 확장프로그램 39종.</span></a>
+  </div>
+  <p class="small" style="color:var(--muted)">위 확장프로그램·계산기 링크는 이 사이트 운영자가 직접 제작·판매하는 자체 상품이며 제휴 링크가 아닙니다.</p>
+
+  <h2>함께 보면 좋은 디지털 상품</h2>
+  <div class="rel">
+    <a href="https://bunkerfree2.gumroad.com/l/2027-baby-first-year-tracker-kit" target="_blank" rel="noopener"><strong>2027 베이비 첫해 수유·수면·비용 트래커 키트 (Gumroad · $9)</strong><span>출산 후 첫해 수유·수면·검진·지출을 한 워크북에 — 출산휴가 뒤 이어지는 육아 기록에 함께 쓰는 직접 제작 상품.</span></a>
+    <a href="https://bunkerfree2.gumroad.com/l/2027-home-inventory-emergency-binder-kit" target="_blank" rel="noopener"><strong>2027 집안 물건·보증서·계약서 보관함 키트 (Gumroad · $9)</strong><span>근로계약서·임금대장·진단서를 한 곳에 정리 — 급여 신청 서류 준비에 함께 쓰는 직접 제작 상품.</span></a>
+  </div>
+
+  <h2>함께 많이 찾는 책</h2>
+  <div class="books">
+    <a class="book-card" href="https://link.coupang.com/a/jwFhJ48H1O" target="_blank" rel="noopener sponsored">
+      <span class="tag">복지·생활</span>
+      <h3>복지·기초생활보장 안내 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>기초생활보장·복지급여·사회보장 제도를 다룬 책을 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+    <a class="book-card" href="https://link.coupang.com/a/jwNBtv7N12" target="_blank" rel="noopener sponsored">
+      <span class="tag">절세·소비</span>
+      <h3>절세·가계부·소비 관리 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>생활비·세금·가계부 관리 도서를 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+  </div>
+  <p class="affiliate-disclosure">
+    이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    위 링크는 특정 상품이 아닌 쿠팡 검색 결과로 연결되며, 가격·재고·배송 조건은 쿠팡에서 확인하세요.
+  </p>
+
+  <section class="tool-grid" style="margin-top:18px">
+    <div class="tool-card">
+      <span class="tagline">v1.0.0 · 2027-01-01</span>
+      <h3>이 버전에서 확인한 것</h3>
+      <p>실제 크로미움에 확장을 로드해 팝업 자동 검사 202개 항목 + ZIP 패키지 44개 항목을 통과했습니다.
+      D-day 엔진은 8개 프리셋·경계일 23가지를 독립 파이썬 모델과 대조했고(휴가 종료일 자동 계산, 신청 가능일 +1개월·대규모기업 60·75일, 신청 기한 +12개월, 배우자 사용 기간 −50일·+120일, 배우자 유산·사산 +20일, 배지 색·기간·개월 표시),
+      급여 계산은 웹도구 54호의 같은 엔진(MLP 1.0.0)으로 80개 시나리오를 교차 대조해 불일치 0건을 확인했습니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">오프라인 · MV3</span>
+      <h3>개인정보·권한</h3>
+      <p>Manifest V3, <code>permissions: ["storage"]</code> 하나, host 권한·콘텐츠 스크립트 없음, 외부 네트워크 요청 0건, 100% <code>chrome.storage.local</code> 저장.
+      CSV 28열(UTF-8 BOM)·JSON 백업 파일은 브라우저에서 만들어 내려받을 뿐 어디에도 업로드하지 않습니다. 구매 후 30일 이내 Gumroad 영수증 이메일로 회신하면 환불합니다.</p>
+    </div>
+  </section>
+
+  <div class="ad-slot">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6977259248859342" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="푸터 메뉴">
+      <a href="/">홈</a>
+      <a href="/maternity-leave-pay-calculator/">출산전후·배우자 출산휴가 급여 계산기</a>
+      <a href="/parental-leave-pay-calculator/">육아휴직 급여 계산기</a>
+      <a href="/childcare-benefit-calculator/">부모급여·아동수당 계산기</a>
+      <a href="/maternity-leave-dday-tracker-extension/">출산휴가 D-day 확장</a>
+      <a href="/about.html">사이트 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </nav>
+    <p>© 2027 희철리서치랩 · 생활·재테크 계산기 허브</p>
+    <p class="disclaimer">
+      이 페이지의 계산 결과는 일반적인 정보 제공을 위한 참고용 모의 계산이며, 법률·노무·세무·금융 자문이 아닙니다.
+      실제 지급 여부·금액은 고용24 신청 및 관할 고용센터(1350) 심사 결과와 신청 시점의 고시·법령에 따라 달라지므로, 신청 전에 확인하세요.
+    </p>
+    <p class="disclaimer">
+      이 사이트의 글·계산기·화면은 100% 직접 작성·제작한 것이며, 다른 사이트의 코드나 문구를 복제하지 않았습니다.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
