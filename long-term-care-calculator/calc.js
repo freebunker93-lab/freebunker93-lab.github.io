@@ -568,7 +568,7 @@
         ['재가급여 월 한도액 (' + d.short + ')', fmtWon(h.cap)],
         ['한도 소진율', fmtPct(h.usagePct, 1)],
         ['한도 전액 이용 시 본인부담', fmtWon(h.fullCopay)],
-        ['3시간 방문요양 최대 횟수', h.maxVisits + '회/월 (' + fmtWon(h.visit180) + '×' + h.maxVisits + ')']
+        ['3시간 방문요양 최대 횟수 (회당 ' + fmtWon(h.visit180) + ')', h.maxVisits + '회/월']
       ]));
       setHtml('homeBody', [
         row(['적용 기준', d.label + ' — ' + d.notice]),
