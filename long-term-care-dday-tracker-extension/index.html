@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>노인장기요양보험 월 한도·본인부담금·갱신 D-day 트래커 — 크롬 확장프로그램 (인정 유효기간 만료 · 갱신 신청 90~30일 전 · 복지용구 연 160만 원 초기화 · 심사청구 90일·180일 · 2027 확정 고시 제2026-310호)</title>
+  <meta name="description" content="인정일과 등급을 넣으면 장기요양인정 유효기간 만료일(최초 2년·갱신 1등급 5년·2~4등급 4년·5등급·인지지원 2년), 갱신 신청 기간(만료 90일 전~30일 전), 등급판정 기한(신청일 +30일·최장 +60일), 심사청구 기한(결과 통지일 +90일·최대 +180일), 복지용구 연 160만 원 초기화일(최초 인정일부터 매 1년), 본인부담 감경 기준 확정일(매년 1월 말)을 D-day로 세고, 웹도구 55호와 같은 엔진으로 재가급여 월 한도·본인부담(2027년 확정 고시 제2026-310호 — 1등급 2,891,400원~인지지원 700,200원)·시설급여 1일 수가(요양원 96,380원)·장기요양보험료(0.9994%·건보료 대비 13.90%)를 2026년과 비교 계산합니다. 나만의 D-day 등록·수정·삭제, 프리셋 8종, 체크리스트 20항목, 1차 출처 36건, 툴바 배지, CSV 28열(UTF-8 BOM), JSON 백업, 한국어·영어. 5탭, 권한 storage 하나, 외부 네트워크 0건. 참고용 모의 계산·일정 관리 도구이며 실제 수급·부담액은 국민건강보험공단(1577-1000) 확정 기준입니다." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/long-term-care-dday-tracker-extension/" />
+  <meta property="og:title" content="노인장기요양보험 월 한도·본인부담금·갱신 D-day 트래커 — 크롬 확장프로그램" />
+  <meta property="og:description" content="인정 유효기간 만료(최초 2년·갱신 5·4·2년) · 갱신 신청 90~30일 전 · 등급판정 30일 · 심사청구 90일/180일 · 복지용구 연 160만 원 초기화 · 감경 기준 매년 1월 말 D-day. 재가 월 한도·본인부담·시설 수가·장기요양보험료(웹도구 55호 엔진) · 체크리스트 20 · 1차 출처 36 · 100% 로컬." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freebunker93-lab.github.io/long-term-care-dday-tracker-extension/" />
+  <meta property="og:image" content="https://freebunker93-lab.github.io/long-term-care-dday-tracker-extension/img/cover-1280x720.png" />
+  <meta property="og:site_name" content="희철리서치랩 생활·재테크 계산기" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/long-term-care-dday-tracker-extension/img/icon128.png" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6977259248859342" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "장기요양인정 갱신·본인부담·복지용구 D-day 트래커",
+ "alternateName": "Long-Term Care D-day Tracker",
+ "operatingSystem": "Chrome (Manifest V3) · Edge · Brave · Whale",
+ "applicationCategory": "UtilitiesApplication",
+ "softwareVersion": "1.0.0",
+ "datePublished": "2027-01-01",
+ "inLanguage": [
+  "ko",
+  "en"
+ ],
+ "offers": {
+  "@type": "Offer",
+  "price": "5",
+  "priceCurrency": "USD",
+  "url": "https://bunkerfree2.gumroad.com/l/long-term-care-dday-tracker-extension"
+ },
+ "description": "인정일과 등급을 넣으면 장기요양인정 유효기간 만료일(최초 2년·갱신 1등급 5년·2~4등급 4년·5등급·인지지원 2년), 갱신 신청 기간(만료 90일 전~30일 전), 등급판정 기한(신청일 +30일·최장 +60일), 심사청구 기한(결과 통지일 +90일·최대 +180일), 복지용구 연 160만 원 초기화일(최초 인정일부터 매 1년), 본인부담 감경 기준 확정일(매년 1월 말)을 D-day로 세고, 웹도구 55호와 같은 엔진으로 재가급여 월 한도·본인부담(2027년 확정 고시 제2026-310호 — 1등급 2,891,400원~인지지원 700,200원)·시설급여 1일 수가(요양원 96,380원)·장기요양보험료(0.9994%·건보료 대비 13.90%)를 2026년과 비교 계산합니다. 나만의 D-day 등록·수정·삭제, 프리셋 8종, 체크리스트 20항목, 1차 출처 36건, 툴바 배지, CSV 28열(UTF-8 BOM), JSON 백업, 한국어·영어. 5탭, 권한 storage 하나, 외부 네트워크 0건. 참고용 모의 계산·일정 관리 도구이며 실제 수급·부담액은 국민건강보험공단(1577-1000) 확정 기준입니다.",
+ "url": "https://freebunker93-lab.github.io/long-term-care-dday-tracker-extension/"
+}
+  </script>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "이 확장은 무엇을 해 주나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "인정일(유효기간 시작일)과 등급을 넣어 두면 ① 인정 유효기간 만료일(최초 2년·갱신 1등급 5년·2~4등급 4년·5등급·인지지원 2년) ② 갱신 신청 기간(만료 90일 전~30일 전) ③ 등급판정 기한(신청일 +30일, 최장 +60일) ④ 심사청구 기한(결과 통지일 +90일, 최대 +180일) ⑤ 복지용구 연 160만 원 초기화일(최초 인정일부터 매 1년) ⑥ 본인부담 감경 기준 확정일(매년 1월 말)을 D-day로 계산합니다. ②탭에서는 웹도구 55호와 같은 엔진으로 재가급여 월 한도·본인부담, 시설급여 1일 수가·본인부담, 장기요양보험료를 2026년과 비교해 계산하며, 복지용구 구입일·계약 갱신일 같은 나만의 D-day를 등록·수정·삭제할 수 있습니다. 체크리스트 20항목·1차 출처 36건·CSV 28열·JSON 백업·한국어·영어를 담았습니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "장기요양인정 유효기간은 얼마나 되고, 갱신은 언제 하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "최초 인정은 2년이고, 갱신하면 1등급 5년·2~4등급 4년·5등급·인지지원등급 2년입니다(노인장기요양보험법 시행령 제8조①). 등급판정위원회가 심신상태를 고려해 6개월 범위에서 늘리거나 줄일 수 있으므로(같은 조 ②) 통지서에 적힌 만료일이 자동 계산과 다르면 '유효기간 만료일'에 직접 넣으세요. 확장은 인정일과 갱신 여부만 넣으면 만료일을 자동 계산합니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "갱신 신청 기간과 준비물은 무엇인가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "유효기간이 끝나기 90일 전부터 30일 전까지 갱신신청서(별지 제1호의2서식)와 의사소견서를 국민건강보험공단에 제출합니다(시행규칙 제8조①). 법 제20조②는 갱신 신청을 유효기간이 만료되기 전 30일까지 완료하도록 정하고 있습니다. 확장은 갱신 신청 시작일(만료 90일 전)과 마감일(만료 30일 전)을 각각 D-day로 세고, 기간이 열리면 알려 줍니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "등급판정은 얼마나 걸리나요? 결과에 이의가 있으면?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "등급판정위원회는 신청서를 제출한 날부터 30일 이내에 등급판정을 완료합니다. 정밀조사가 필요한 경우 등 부득이한 사유가 있으면 30일 범위에서 연장할 수 있습니다(법 제16조). 결과 통지서를 받은 날을 넣으면 심사청구 기한(처분을 안 날부터 90일, 처분이 있은 날부터 180일)을 계산합니다(법 제55조②)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "2027년 재가급여 월 한도액과 시설 1일 수가는 얼마인가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "2027년 재가급여 월 한도액은 1등급 2,891,400원·2등급 2,682,300원·3등급 1,586,300원·4등급 1,462,000원·5등급 1,254,900원·인지지원등급 700,200원입니다(보건복지부고시 제2026-310호 제13조, 2026-12-31 발령·2027-01-01 시행). 2026년은 2,512,900·2,331,200·1,528,200·1,409,700·1,208,900·676,320원(제2026-189호·제2025-247호)이었습니다. 시설 1일 수가는 2027년 노인요양시설 96,380/89,410/84,440원, 노인요양공동생활가정 77,260/71,690/66,080원입니다(고시 제44조)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "본인부담률과 감경은 어떻게 되나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "본인부담률은 재가 15%·시설 20%이고(시행령 제15조의8), 40% 감경이면 재가 9%·시설 12%, 60% 감경이면 재가 6%·시설 8%, 기초생활수급자(의료급여법 제3조제1항제1호)는 0%입니다(법 제40조·감경 고시 제2021-283호). 60% 감경은 의료급여법 제3조제1항제2~9호·건강보험 경감 인정자·보험료 순위 0~25% 등, 40% 감경은 보험료 순위 25~50% 등이 대상이며 직장가입자는 재산 기준도 함께 봅니다. 월 한도 초과분과 비급여(식사재료비·간식비·상급침실료·이·미용비)는 감경되지 않고 전액 본인부담입니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "복지용구 연 한도 160만 원은 언제 초기화되나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "복지용구 연 한도는 수급자 1인당 연간 160만 원이고, 적용기간은 최초 장기요양인정 유효기간 개시일부터 매 1년입니다(복지용구 고시 제2026-13호 제3조②). 달력상 1월 1일이 아니라 내 인정일 기준 1년마다 초기화되므로, 확장은 '최초 인정일'의 다음 기념일을 복지용구 한도 초기화일로 셉니다. 한도를 넘는 금액은 전액 본인부담입니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "본인부담금 감경은 언제 다시 확인하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "감경 적용기준(보험료 순위·직장가입자 재산 기준)은 보건복지부장관이 매년 1월 말까지 확정해 공단에 통보하고(감경 고시 제2조④), 공단이 매월 요건을 확인해 확인한 날이 속하는 달의 다음 달부터 적용합니다(제4조②). 감경 대상자가 기준에 해당하지 않음을 확인한 날이 속하는 달까지 적용되므로(제5조②), 보험료·재산이 바뀌면 감경률이 달라질 수 있습니다. 확장은 매년 1월 31일을 '감경 기준 확정일'로 표시합니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "장기요양보험료는 얼마나 오르나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "2027년 장기요양보험료율은 소득 대비 0.9994%(건강보험료 대비 13.90%)로 2026년(0.9448%·13.14%)보다 5.78% 올랐습니다(시행령 제4조·대통령령 제37003호, 2027-01-01 시행·2027년 1월분부터 적용). 건강보험료율은 7.19%로 동결되었고, 직장가입자는 가입자와 사업주가 각 50%씩 부담하며(국민건강보험법 제76조 준용) 지역가입자는 세대 전액 부담합니다. 세대당 월평균 보험료는 19,029원에서 20,129원으로 오릅니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "심사청구(옛 이의신청)와 재심사청구는 어떻게 하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "등급판정 결과나 공단의 처분에 이의가 있으면 처분이 있음을 안 날부터 90일 이내에 문서(전자문서 포함)로 공단에 심사청구를 합니다. 처분이 있은 날부터 180일이 지나면 제기하지 못하지만, 정당한 사유를 소명하면 기간이 지난 뒤에도 청구할 수 있습니다(법 제55조②). 공단은 심사청구를 받은 날부터 60일 이내(부득이한 사정 시 30일 연장) 결정하고(시행령 제22조), 결정에 불복하면 결정통지를 받은 날부터 90일 이내 장기요양재심사위원회에 재심사를 청구하며(법 제56조), 그 뒤 행정소송을 제기할 수 있습니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "시설급여의 요양보호사 2.1:1 배치 구분은 어떻게 되었나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "2026년에는 요양보호사를 입소자 2.1명당 1명 미만 배치한 노인요양시설에 더 낮은 수가(1·2·3~5등급 88,520/82,120/77,540원)가 적용됐습니다. 2027년부터는 이 배치 기준에 따른 수가 구분이 폐지되어 노인요양시설 96,380/89,410/84,440원, 공동생활가정 77,260/71,690/66,080원의 단일 수가가 적용됩니다(고시 제2026-310호 제44조). 확장의 ②탭에서 기준을 2026년으로 바꾸면 배치 구분(2.1:1 이상/미만)을 골라 2026년 수가로 계산할 수 있습니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "툴바 배지는 무엇을 보여 주나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "할 일(인정 신청일, 등급판정 기한, 갱신 신청 시작·마감, 감경·심사청구·계약·기타로 등록한 D-day) 가운데 설정한 기간(30·90·180일) 안에서 가장 가까운 일정을 D-일수로 보여 줍니다. 30일 이내 오렌지(#e98a3c), 7일 이내 앰버(#f0be46), 당일 코랄(#e4572e), 기간 이내 블루(#2f6fdf)이고 100일 이상은 개월 수(예: 6M)로 줄입니다. 유효기간 만료일·복지용구 초기화일·감경 기준 확정일·법령 시행일·차기 고시·'복지용구 한도' 항목은 배지에서 제외하고, 기간 안에 할 일이 없으면 비워 둡니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "내 정보는 어디에 저장되나요? CSV·JSON은 어떻게 쓰나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "요청 권한은 storage 하나뿐이고 host 권한·tabs·콘텐츠 스크립트·쿠키·북마크·파일 접근이 없습니다. 외부 네트워크 요청은 0건 — 계정·서버·광고·분석·원격 설정이 없습니다. 이름/구분·단계·등급·갱신 여부·인정일·신청일·통지일·계산 조건·등록 D-day·체크 기록·메모는 이 브라우저의 chrome.storage.local(키 long-term-care-dday-tracker-v1)에만 저장됩니다. ⑤탭에서 CSV 28열(UTF-8 BOM)로 내보내거나 JSON으로 백업·복원할 수 있고, 두 파일 모두 브라우저에서 만들어 내려받는 파일이라 어디에도 업로드되지 않습니다. '전체 지우기'는 두 번 눌러야 지워집니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "계산 결과와 실제 부담액이 다른 이유는 무엇인가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "이 확장은 2027-01-01 기준 확정 고시와 법령을 반영한 참고용 모의 계산입니다. 실제 부담액은 공단이 통지한 등급·유효기간·감경 결과, 기관과 맺은 계약, 실제 이용 일수·시간, 비급여 금액에 따라 달라집니다. 복지용구 한도는 재가 월 한도액과 별도이고, 지역가입자의 건강보험료에는 재산보험료가 더해지며, 직장가입자의 보수 외 소득이나 보험료 상·하한은 반영하지 않았습니다. 실제 수급·부담액·일정은 국민건강보험공단(1577-1000)의 확인·통지로 확정됩니다."
+   }
+  }
+ ]
+}
+  </script>
+  <style>
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; padding: 0; list-style: none; }
+    .chips span { display: inline-block; background: var(--primary-soft); color: var(--primary-dark); font-size: 12.5px; font-weight: 700; padding: 5px 10px; border-radius: 999px; }
+    .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 8px 0 0; }
+    .cta-row .small { color: var(--muted); }
+    .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .shots figure { margin: 0; background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .shots img { display: block; width: 100%; height: auto; }
+    .shots figcaption { font-size: 12.5px; color: var(--muted); padding: 8px 12px; }
+    .tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .tool-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); }
+    .tool-card .tagline { display: inline-block; font-size: 11.5px; font-weight: 800; color: var(--primary); background: var(--primary-soft); border-radius: 999px; padding: 2px 9px; margin-bottom: 6px; }
+    .tool-card h3 { margin: 0 0 6px; font-size: 16px; }
+    .tool-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .faq details { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin-bottom: 8px; }
+    .faq summary { font-weight: 700; cursor: pointer; }
+    .faq details p { margin: 8px 0 0; font-size: 14px; color: #374151; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .dday { display: inline-block; font-size: 11.5px; font-weight: 800; border-radius: 7px; padding: 1px 6px; background: var(--primary-soft); color: var(--primary-dark); white-space: nowrap; }
+    .dday.hot { background: #fee2e2; color: #b91c1c; }
+    .dday.warm { background: #fef3c7; color: #92400e; }
+    .dday.past { background: #e5e7eb; color: #4b5563; }
+    .steps li { margin-bottom: 8px; }
+    .src-list a { word-break: break-all; }
+    .note strong { display: block; }
+    .calc { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin: 0 0 14px; }
+    .calc h3 { margin: 0 0 6px; font-size: 15px; }
+    .calc p { margin: 0 0 6px; font-size: 13.5px; }
+    .rel { display: grid; gap: 8px; margin: 0 0 14px; }
+    .rel a { display: block; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; }
+    .rel a strong { display: block; font-size: 14px; }
+    .rel a span { display: block; font-size: 12.5px; color: var(--muted); }
+    .books { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .book-card { display: block; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+    .book-card .tag { display: inline-block; font-size: 11.5px; font-weight: 800; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 9px; }
+    .book-card h3 { margin: 6px 0 4px; font-size: 15px; }
+    .book-card .book-meta { font-size: 12px; color: var(--muted); margin: 0 0 4px; }
+    .book-card p { font-size: 13px; margin: 0 0 6px; }
+    .affiliate-disclosure { font-size: 12px; color: var(--muted); margin-top: 8px; }
+    .ad-slot { margin: 18px 0; }
+    .status-confirmed { color: #166534; font-weight: 700; }
+    .status-pending { color: #b45309; font-weight: 700; }
+    @media (max-width: 720px) {
+      .shots, .tool-grid, .books { grid-template-columns: 1fr; }
+      .table-scroll table { min-width: 680px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>희철리서치랩</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/long-term-care-calculator/">노인장기요양 계산기</a>
+      <a href="/basic-pension-calculator/">기초연금 계산기</a>
+      <a href="/health-insurance-calculator/">건강보험료 계산기</a>
+      <a href="/long-term-care-dday-tracker-extension/" aria-current="page">장기요양 D-day 확장</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">Chrome 확장프로그램 · v1.0.0 · Manifest V3 · $5</span>
+    <h1>장기요양인정 유효기간·갱신·본인부담·복지용구 날짜를 D-day로 세고, 월 한도·본인부담금을 바로 계산합니다</h1>
+    <p class="lead">
+      인정일(유효기간 시작일)과 등급만 넣어 두면 <strong>인정 유효기간 만료일(최초 2년 · 갱신 1등급 5년·2~4등급 4년·5등급·인지지원 2년)</strong>,
+      <strong>갱신 신청 기간(만료 90일 전 ~ 30일 전)</strong>, <strong>등급판정 기한(신청일 +30일 · 최장 +60일)</strong>,
+      <strong>심사청구 기한(결과 통지일 +90일 · 최대 +180일)</strong>, <strong>복지용구 연 160만 원 초기화일(최초 인정일부터 매 1년)</strong>,
+      <strong>본인부담 감경 기준 확정일(매년 1월 말)</strong>을 한 번에 계산합니다.
+      같은 엔진으로 <strong>재가급여 월 한도·본인부담</strong>(2027년 확정 고시 제2026-310호 — 1등급 2,891,400원 ~ 인지지원 700,200원),
+      <strong>시설급여 1일 수가·본인부담</strong>(요양원 96,380원), <strong>장기요양보험료</strong>(0.9994% · 건보료 대비 13.90%)를 2026년과 비교해 계산하고,
+      <strong>나만의 D-day 등록·수정·삭제</strong>·<strong>프리셋 8종</strong>·<strong>체크리스트 20항목</strong>·<strong>1차 출처 36건</strong>·<strong>툴바 배지</strong>·<strong>CSV 28열(UTF-8 BOM)</strong>·<strong>JSON 백업</strong>·<strong>한국어·영어</strong>를 담았습니다.
+      요청 권한은 <strong>storage 하나</strong>, 네트워크 요청은 <strong>0건</strong>입니다.
+    </p>
+    <div class="chips">
+      <span>유효기간 = 최초 2년 · 갱신 1등급 5년·2~4등급 4년·5등급·인지지원 2년 (6개월 범위 조정)</span>
+      <span>갱신 신청 = 유효기간이 끝나기 90일 전 ~ 30일 전 (갱신신청서 + 의사소견서)</span>
+      <span>등급판정 = 신청일부터 30일 이내 · 정밀조사 시 30일 연장 · 심사청구 90일/180일</span>
+      <span>2027 확정: 재가 월 한도 1등급 2,891,400원~인지지원 700,200원 · 요양원 1일 96,380원</span>
+      <span>본인부담 재가 15%·시설 20% · 40% 감경 9%/12% · 60% 감경 6%/8% · 기초수급 0%</span>
+      <span>복지용구 연 160만 원 (최초 인정일부터 매 1년) · 감경 기준 매년 1월 말 확정</span>
+      <span>프리셋 8종 · 체크리스트 20항목 · 1차 출처 36건 · CSV 28열 · 100% 로컬</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn" href="https://bunkerfree2.gumroad.com/l/long-term-care-dday-tracker-extension" target="_blank" rel="noopener">Gumroad에서 내려받기 ($5)</a>
+      <a class="btn secondary" href="#install">설치 방법 보기</a>
+      <span class="small">ZIP 14파일 · 한국어/영어 UI · 설치 후 계정 로그인 없음 · 참고용 모의 계산·일정 관리 도구</span>
+    </div>
+  </section>
+
+  <div class="note" role="note">
+    <strong>참고용 모의 계산·일정 관리 도구이며 실제 수급·부담액은 국민건강보험공단(1577-1000) 확정 기준입니다. 국민건강보험공단이나 정부기관의 공식 서비스가 아닙니다.</strong>
+    노인장기요양보험법 제16조(등급판정 30일·30일 연장) · 제19조·제20조(갱신, 만료 전 30일까지) · 제40조(본인부담) · 제55조(심사청구 — 안 날부터 90일·처분일부터 180일) · 제56조(재심사청구 — 결정통지 받은 날부터 90일),
+    시행령 제8조(유효기간 최초 2년, 갱신 5·4·2년, 6개월 범위 조정) · 제15조의8(재가 15%·시설 20%) · 제22조(심사청구 결정 60일) · 제4조(2027년 보험료율 0.9994%, 대통령령 제37003호),
+    시행규칙 제8조(갱신 신청 90~30일 전)·제14조(비급여),
+    보건복지부고시 제2026-310호(2026-12-31 발령, 2027-01-01 시행) · 제2026-189호·제2025-247호(2026) · 복지용구 고시 제2026-13호(연 160만 원, 최초 인정일부터 매 1년) · 감경 고시 제2021-283호(매년 1월 말 기준 확정·매월 확인),
+    국민건강보험공단 안내·보도자료·정책브리핑·뉴스핌·대한병원협회를 2027-01-01 기준으로 확인했습니다.
+    월 한도·본인부담·보험료 계산은 허브의 웹도구 55호 「2026~2027 노인장기요양보험 등급별 월 한도액·본인부담금·보험료 계산기」와 같은 엔진을 사용합니다.
+  </div>
+
+  <div class="ad-slot">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6977259248859342" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+
+  <h2>화면 미리보기</h2>
+  <div class="shots">
+    <figure><img src="/long-term-care-dday-tracker-extension/img/cover-1280x720.png" alt="장기요양인정 갱신·본인부담·복지용구 D-day 트래커 커버" width="1280" height="720" loading="lazy" /><figcaption>커버 — 예시 데이터(3등급 수급 중 · 최초 인정 2025-06-01 · 40% 감경 · 기준일 2027-01-02)</figcaption></figure>
+    <figure><img src="/long-term-care-dday-tracker-extension/img/popup-dashboard.png" alt="D-day 추적 대시보드 — 다음 할 일·인정 유효기간 만료·갱신 신청 마감·복지용구 한도 초기화" width="780" height="600" loading="lazy" /><figcaption>① D-day 추적 — 다음 할 일 D-13(방문요양 계약 갱신) · 유효기간 만료 · 갱신 신청 마감 · 복지용구 초기화</figcaption></figure>
+    <figure><img src="/long-term-care-dday-tracker-extension/img/popup-calc-result.png" alt="장기요양 한도·본인부담 계산 상세 표" width="780" height="600" loading="lazy" /><figcaption>② 한도·본인부담 계산 — 등급·한도·본인부담률·공단부담 상세</figcaption></figure>
+    <figure><img src="/long-term-care-dday-tracker-extension/img/popup-presets.png" alt="프리셋 8종 표" width="780" height="600" loading="lazy" /><figcaption>프리셋 8종 — 행을 누르면 인정 일정·등록 D-day·계산 조건이 함께 바뀝니다</figcaption></figure>
+    <figure><img src="/long-term-care-dday-tracker-extension/img/popup-items.png" alt="내 D-day 등록·수정·삭제 표" width="780" height="600" loading="lazy" /><figcaption>내 D-day 등록·수정·삭제 — 복지용구 구입일·계약 갱신일·심사청구서 제출일</figcaption></figure>
+    <figure><img src="/long-term-care-dday-tracker-extension/img/popup-checklist.png" alt="장기요양 인정 신청·판정·이용·갱신 체크리스트 20항목" width="780" height="600" loading="lazy" /><figcaption>③ 체크리스트 20항목 — 인정 신청 전 / 등급 판정·계획 / 급여 이용 / 유지·갱신</figcaption></figure>
+    <figure><img src="/long-term-care-dday-tracker-extension/img/popup-rules.png" alt="장기요양 D-day 기준표 24행" width="780" height="600" loading="lazy" /><figcaption>④ 기준표 24행 — 기한·기준·근거</figcaption></figure>
+    <figure><img src="/long-term-care-dday-tracker-extension/img/popup-calc-top.png" alt="등급·감경·이용 금액 입력 폼과 프리셋 칩" width="780" height="600" loading="lazy" /><figcaption>② 입력 폼 — 모드 3종(재가급여·시설급여·장기요양보험료) · 등급·감경·이용 금액과 프리셋 8종</figcaption></figure>
+  </div>
+
+  <h2>왜 만들었나 — 장기요양은 날짜가 다섯 갈래로 갈립니다</h2>
+  <p>
+    장기요양은 <strong>인정 유효기간</strong>(최초 2년, 갱신하면 등급별 5·4·2년, 위원회가 6개월 범위 조정),
+    <strong>갱신 신청 창</strong>(유효기간이 끝나기 90일 전부터 30일 전까지 — 만료 전 30일까지 완료),
+    <strong>등급판정 기한</strong>(신청일부터 30일, 정밀조사 시 30일 연장)과 <strong>심사청구 기한</strong>(처분을 안 날부터 90일, 처분일부터 180일),
+    <strong>복지용구 연 한도 160만 원의 1년 기간</strong>(최초 인정일부터 매 1년 — 달력상 1월 1일이 아님), <strong>본인부담 감경 기준</strong>(매년 1월 말 확정, 매월 확인)이 따로 움직입니다.
+    갱신 신청은 만료 30일 전에 끝나야 하고, 놓치면 유효기간이 끝난 뒤 급여가 끊깁니다. 복지용구 한도는 인정일 기준으로 초기화되며, 한도를 넘으면 전액 본인부담입니다.
+    이 확장은 그 날짜들을 한 화면에 D-day로 세우고, 같은 조건에서 월 한도·본인부담·보험료가 2026년과 어떻게 달라지는지 계산합니다.
+  </p>
+  <div class="calc">
+    <h3>예시 데이터(가상) — 3등급 수급 중 · 최초 인정 2025-06-01 · 40% 감경 · 월 이용 급여비용 한도 전액 1,586,300원 · 기준일 2027-01-02</h3>
+    <p>인정 유효기간 2025-06-01 ~ 2027-05-31 (최초 2년) · 갱신 신청 2027-03-02 (<strong>D-59</strong>) ~ 2027-05-01 (<strong>D-119</strong>) · 유효기간 만료 2027-05-31 (D-149)</p>
+    <p>복지용구 한도 초기화 2027-06-01 (D-150) · 감경 기준 확정 2027-01-31 (D-29) · 방문요양 계약 갱신 2027-01-15 (D-13) · 복지용구 욕창예방방석 구입 2027-02-10 (D-39)</p>
+    <p>월 예상 본인부담 <strong>142,767원</strong> (급여 본인부담 9% = 142,767원, 공단부담 1,443,533원) · 한도 1,586,300원 · 3시간 방문요양 최대 26회/월 · 2026년 대비 한도 전액 본인부담 +5,229원 (+3.8%) · 체크리스트 10/20 (50%) · 툴바 배지 D-13</p>
+  </div>
+
+  <h2>무엇을 할 수 있나 — 5탭</h2>
+  <div class="tool-grid">
+    <div class="tool-card"><span class="tagline">① D-day 추적</span><h3>유효기간·갱신·등급판정·심사청구·복지용구·감경 D-day</h3><p>다음 할 일·인정 유효기간 만료·갱신 신청 마감·복지용구 한도 초기화 요약 카드 4개, 경고·안내, 내 장기요양 요약, 한눈에 보는 숫자 8개, <strong>내 D-day 등록·수정·삭제</strong>(종류 6: 인정·갱신 / 본인부담 감경 / 복지용구 한도 / 심사청구·재심사 / 계획서·계약 / 기타), 전체 일정 표, 입력 폼(프리셋 8종). 단계는 인정 신청 전 · 신청·등급판정 중 · 수급 중 · 종료·만료 4가지입니다.</p></div>
+    <div class="tool-card"><span class="tagline">② 한도·본인부담 계산</span><h3>재가급여 · 시설급여 · 장기요양보험료 (2026 · 2027)</h3><p>기준(2027·2026 확정 고시)·등급(1~5·인지지원)·본인부담 구분(일반·40% 감경·60% 감경·기초수급)과 모드 3종 — 재가급여(월 이용 급여비용·빠른 칩), 시설급여(시설 유형·2026년 요양보호사 배치·이용 일수·1일 비급여), 장기요양보험료(직장·지역, 건강보험료 직접 입력·소득 추정) → 월 예상 본인부담·공단부담·한도 초과·2026년 대비, 계산 상세 표, 2026 vs 2027 비교 표·막대, 프리셋 8종 표.</p></div>
+    <div class="tool-card"><span class="tagline">③ 체크리스트</span><h3>20항목 진행률</h3><p>인정 신청 전 — 자격·서류·신청 5 · 등급 판정·계획 — 조사·통지·이용계획서 5 · 급여 이용 — 계약·한도·본인부담·복지용구 5 · 유지·갱신 — 유효기간·감경·심사청구 5 = 20항목. 체크한 날짜를 저장하고 진행률을 보여 주며, 모두 해제할 수 있습니다.</p></div>
+    <div class="tool-card"><span class="tagline">④ 1차 출처</span><h3>기준표 24행 · 1차 출처 36건</h3><p>장기요양 D-day 기준표 24행(기한·기준·근거), 1차 출처 36건(원문 링크), 꼭 알아둘 점 10, 면책. 모든 표는 확장과 같은 데이터를 사용합니다.</p></div>
+    <div class="tool-card"><span class="tagline">⑤ 내보내기·설정</span><h3>CSV 28열 · JSON · 배지 · 한국어/English</h3><p>툴바 배지 기간(30·90·180일), CSV 28열(UTF-8 BOM) 내보내기, JSON 백업·복원, 메모, 2단계 전체 지우기, 한국어/English 전환.</p></div>
+    <div class="tool-card"><span class="tagline">툴바 배지</span><h3>가장 가까운 할 일을 D-일수로</h3><p>인정 신청일·등급판정 기한·갱신 신청 시작·마감, 감경·심사청구·계약·기타로 등록한 D-day 가운데 기간(30·90·180일) 안에서 가장 가까운 일정을 표시합니다. 30일 이내 오렌지, 7일 이내 앰버, 당일 코랄, 기간 이내 블루, 100일 이상은 개월 수(예: 6M). 유효기간 만료일·복지용구 초기화일·감경 기준 확정일·법령 시행일·차기 고시·복지용구 한도 항목은 제외합니다.</p></div>
+  </div>
+
+  <h2>2027년 확정 vs 2026년 — 이 확장이 쓰는 숫자</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>구분</th><th>금액·기준</th><th>상태</th></tr></thead>
+      <tbody>
+        <tr><td><strong>2027 재가급여 월 한도액</strong></td><td>1등급 2,891,400 · 2등급 2,682,300 · 3등급 1,586,300 · 4등급 1,462,000 · 5등급 1,254,900 · 인지지원 700,200원</td><td class="status-confirmed">확정 · 보건복지부고시 제2026-310호 (2027-01-01 시행)</td></tr>
+        <tr><td><strong>2026 재가급여 월 한도액</strong></td><td>1등급 2,512,900 · 2등급 2,331,200 · 3등급 1,528,200 · 4등급 1,409,700 · 5등급 1,208,900 · 인지지원 676,320원</td><td class="status-confirmed">확정 · 고시 제2026-189호·제2025-247호</td></tr>
+        <tr><td><strong>2027 시설 1일 수가</strong></td><td>노인요양시설 96,380 / 89,410 / 84,440원 · 노인요양공동생활가정 77,260 / 71,690 / 66,080원 (요양보호사 2.1:1 배치 구분 폐지)</td><td class="status-confirmed">확정 · 고시 제2026-310호 제44조</td></tr>
+        <tr><td><strong>2026 시설 1일 수가</strong></td><td>요양원 93,070 / 86,340 / 81,540원(2.1:1 미만 88,520 / 82,120 / 77,540원) · 공동생활가정 74,590 / 69,210 / 63,800원</td><td class="status-confirmed">확정 · 고시 제2026-189호·제2025-247호</td></tr>
+        <tr><td><strong>본인부담률</strong></td><td>재가 15% · 시설 20% · 40% 감경 9%/12% · 60% 감경 6%/8% · 기초생활수급자 0%</td><td class="status-confirmed">확정 · 시행령 제15조의8·감경 고시 제2021-283호</td></tr>
+        <tr><td><strong>복지용구 연 한도</strong></td><td>1인당 연 160만 원 — 적용기간은 최초 장기요양인정 유효기간 개시일부터 매 1년, 초과분 전액 본인부담</td><td class="status-confirmed">확정 · 복지용구 고시 제2026-13호 제3조</td></tr>
+        <tr><td><strong>장기요양보험료율</strong></td><td>2027년 0.9994%(건강보험료 대비 13.90%) · 2026년 0.9448%(13.14%) · 건강보험료율 7.19% 동결</td><td class="status-confirmed">확정 · 대통령령 제37003호 (2027-01-01 시행, 2027년 1월분부터)</td></tr>
+        <tr><td><strong>가족요양비</strong></td><td>2027년 월 249,590원 (2026년 240,450원)</td><td class="status-confirmed">확정 · 고시·보도자료(2026-10-30)</td></tr>
+        <tr><td><strong>차기 수가·월 한도·보험료율</strong></td><td>매년 1월 1일 새로 적용(전년도 12월 말 고시·시행령) · 다음은 2028-01-01</td><td class="status-pending">예정 · 매년 고시</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>장기요양 D-day 기준표 24행 (2027-01-01)</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>항목</th><th>기한·기준</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td><strong>인정 신청 자격</strong></td><td>65세 이상이거나, 65세 미만으로 치매·뇌혈관성 질환 등 노인성 질병이 있는 사람</td><td class="small">법 제12조 · 시행령 제2조</td></tr>
+        <tr><td><strong>등급 판정기준 (장기요양인정 점수)</strong></td><td>1등급 95점 이상 · 2등급 75점 이상 95점 미만 · 3등급 60점 이상 75점 미만 · 4등급 51점 이상 60점 미만 · 5등급(치매) 45점 이상 51점 미만 · 인지지원등급(치매) 45점 미만</td><td class="small">법 제15조② · 시행령 제7조</td></tr>
+        <tr><td><strong>등급판정 기간</strong></td><td>신청서를 제출한 날부터 30일 이내 완료(정밀조사 등 부득이한 사유 시 30일 범위에서 연장 가능)</td><td class="small">법 제16조</td></tr>
+        <tr><td><strong>장기요양인정 유효기간</strong></td><td>최초 2년 · 갱신 시 1등급 5년, 2~4등급 4년, 5등급·인지지원등급 2년. 등급판정위원회가 심신상태를 고려해 6개월 범위에서 늘리거나 줄일 수 있음</td><td class="small">법 제19조 · 시행령 제8조</td></tr>
+        <tr><td><strong>갱신 신청 기간</strong></td><td>유효기간이 끝나기 90일 전부터 30일 전까지 갱신신청서(별지 제1호의2서식)와 의사소견서를 공단에 제출. 만료 전 30일까지 완료</td><td class="small">시행규칙 제8조① · 법 제20조②</td></tr>
+        <tr><td><strong>등급·급여 변경 신청</strong></td><td>등급이나 급여 종류·내용이 바뀌면 변경신청서 제출(등급 변경은 의사소견서 첨부)</td><td class="small">법 제21조 · 시행규칙 제9조</td></tr>
+        <tr><td><strong>신청 대리</strong></td><td>본인이 직접 하기 어려우면 가족·친족·이해관계인, 동의를 받은 관할 주민, 지방자치단체장이 지정한 자가 대리</td><td class="small">법 제22조</td></tr>
+        <tr><td><strong>재가급여 월 한도액 (2027)</strong></td><td>1등급 2,891,400 · 2등급 2,682,300 · 3등급 1,586,300 · 4등급 1,462,000 · 5등급 1,254,900 · 인지지원등급 700,200원</td><td class="small">고시 제2026-310호 제13조 (2027-01-01 시행)</td></tr>
+        <tr><td><strong>재가급여 월 한도액 (2026)</strong></td><td>1등급 2,512,900 · 2등급 2,331,200 · 3등급 1,528,200 · 4등급 1,409,700 · 5등급 1,208,900 · 인지지원등급 676,320원</td><td class="small">고시 제2026-189호 · 제2025-247호</td></tr>
+        <tr><td><strong>본인부담률</strong></td><td>재가급여 15% · 시설급여 20%</td><td class="small">법 제40조① · 시행령 제15조의8</td></tr>
+        <tr><td><strong>본인부담 감경</strong></td><td>60% 감경 → 재가 6%·시설 8% / 40% 감경 → 재가 9%·시설 12% / 기초생활수급자(의료급여법 제3조제1항제1호) 0%</td><td class="small">법 제40조③ · 감경 고시 제2021-283호 제2조</td></tr>
+        <tr><td><strong>감경 기준과 확인 시기</strong></td><td>60%: 의료급여법 제3조제1항제2~9호, 건강보험 경감 인정자, 보험료 순위 0~25% 등 / 40%: 보험료 순위 25~50% 등. 기준은 매년 1월 말까지 확정하고, 공단이 매월 요건을 확인해 확인한 날이 속하는 달의 다음 달부터 적용</td><td class="small">감경 고시 제2조④ · 제4조②</td></tr>
+        <tr><td><strong>감경 제외</strong></td><td>노인의료복지시설로 주민등록 주소지를 옮긴 지역가입자, 직장가입자 피부양자에서 단독세대 지역가입자로 바뀐 경우 등은 감경 제외(예외 있음)</td><td class="small">감경 고시 제2조의2</td></tr>
+        <tr><td><strong>시설급여 1일 수가 (2027)</strong></td><td>노인요양시설 1등급 96,380 · 2등급 89,410 · 3~5등급 84,440원 / 노인요양공동생활가정 77,260 · 71,690 · 66,080원 (요양보호사 2.1:1 배치 구분 폐지)</td><td class="small">고시 제2026-310호 제44조</td></tr>
+        <tr><td><strong>시설급여 1일 수가 (2026)</strong></td><td>노인요양시설 93,070 · 86,340 · 81,540원(요양보호사 2.1명당 1명 미만 배치 88,520 · 82,120 · 77,540원) / 공동생활가정 74,590 · 69,210 · 63,800원</td><td class="small">고시 제2026-189호 · 제2025-247호</td></tr>
+        <tr><td><strong>복지용구 연 한도</strong></td><td>수급자 1인당 연간 160만 원. 적용기간은 최초 장기요양인정 유효기간 개시일부터 매 1년, 한도를 넘는 금액은 전액 본인부담</td><td class="small">복지용구 고시 제2026-13호 제3조</td></tr>
+        <tr><td><strong>비급여(전액 본인부담)</strong></td><td>식사재료비, 상급침실 이용 추가비용, 이·미용비 등과 월 한도 초과분은 전액 수급자 본인부담(기초생활수급자 포함)</td><td class="small">시행규칙 제14조 · 법 제40조</td></tr>
+        <tr><td><strong>장기요양보험료율 (2027)</strong></td><td>소득 대비 0.9994%(건강보험료 대비 13.90%). 2027-01-01 시행, 2027년 1월분부터 적용</td><td class="small">시행령 제4조 · 대통령령 제37003호</td></tr>
+        <tr><td><strong>장기요양보험료율 (2026)</strong></td><td>소득 대비 0.9448%(건강보험료 대비 13.14%)</td><td class="small">대통령령 제35987호</td></tr>
+        <tr><td><strong>심사청구 (옛 이의신청) 기한</strong></td><td>처분이 있음을 안 날부터 90일 이내에 문서(전자문서 포함)로 공단에 청구. 처분이 있은 날부터 180일이 지나면 제기하지 못함(정당한 사유 소명 시 예외)</td><td class="small">법 제55조②</td></tr>
+        <tr><td><strong>심사청구 결정기간</strong></td><td>심사청구를 받은 날부터 60일 이내 결정(부득이한 사정 시 30일 범위에서 연장)</td><td class="small">시행령 제22조</td></tr>
+        <tr><td><strong>재심사청구·행정소송</strong></td><td>심사청구 결정에 불복하면 결정통지를 받은 날부터 90일 이내 장기요양재심사위원회에 재심사 청구, 그 결정에도 불복하면 행정소송</td><td class="small">법 제56조 · 제57조</td></tr>
+        <tr><td><strong>가족요양비</strong></td><td>2027년 월 249,590원(2026년 240,450원) — 도서·벽지 등 기관이 부족한 지역, 천재지변, 감염병·정신장애·신체적 변형 등 사유로 가족이 방문요양에 상당한 급여를 제공한 경우</td><td class="small">법 제24조 · 시행령 제12조 · 고시</td></tr>
+        <tr><td><strong>차기 수가·월 한도·보험료율</strong></td><td>매년 1월 1일 새로 적용(전년도 12월 말 고시·시행령) — 다음은 2028-01-01</td><td class="small">고시·시행령 연례 개정</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>프리셋 8종 — 오늘(2027-01-02) 기준 D-day</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>시나리오</th><th>단계</th><th>다음 할 일</th><th class="num">월 예상 본인부담</th></tr></thead>
+      <tbody>
+        <tr><td><strong>① 인정 신청 전 · 1등급 희망 · 2027-01-06 신청 예정 (의사소견서 2027-01-05)</strong></td><td>신청 전</td><td>[계획서·계약] 의사소견서 발급 받기 (신청서에 첨부) <span class="dday hot">D-3</span><br><span class="small">2027-01-05</span></td><td class="num">433,710원</td></tr>
+        <tr><td><strong>② 신청·등급판정 중 · 2026-12-21 신청 (판정 기한 2027-01-20 · 최장 2027-02-19)</strong></td><td>판정 중</td><td>등급판정 완료 기한 (신청일 +30일) <span class="dday warm">D-18</span><br><span class="small">2027-01-20</span></td><td class="num">433,710원</td></tr>
+        <tr><td><strong>③ 1등급 수급 중 · 최초 인정 2025-07-01 (만료 2027-06-30 · 갱신 신청 2027-04-01~2027-05-31) · 일반</strong></td><td>수급 중</td><td>갱신 신청 시작 (만료 90일 전) <span class="dday">D-89</span><br><span class="small">2027-04-01</span></td><td class="num">433,710원</td></tr>
+        <tr><td><strong>④ 3등급 수급 중 · 최초 인정 2025-09-15 · 60% 감경 (만료 2027-09-14 · 감경 기준 확정 2027-01-31)</strong></td><td>수급 중</td><td>갱신 신청 시작 (만료 90일 전) <span class="dday">D-165</span><br><span class="small">2027-06-16</span></td><td class="num">95,178원</td></tr>
+        <tr><td><strong>⑤ 2등급 갱신 1회차 · 2027-01-01 인정 시작(갱신 4년 → 만료 2030-12-31) · 40% 감경 · 최초 인정 2025-01-01</strong></td><td>수급 중</td><td>갱신 신청 시작 (만료 90일 전) <span class="dday">D-1369</span><br><span class="small">2030-10-02</span></td><td class="num">241,407원</td></tr>
+        <tr><td><strong>⑥ 5등급(치매) 수급 중 · 갱신 2년(2027-01-01 갱신 → 만료 2028-12-31) · 일반 · 주야간보호 계약 갱신</strong></td><td>수급 중</td><td>[계획서·계약] 주야간보호 이용 계약 갱신 <span class="dday warm">D-8</span><br><span class="small">2027-01-10</span></td><td class="num">188,235원</td></tr>
+        <tr><td><strong>⑦ 인지지원등급 · 최초 인정 2026-12-01 (만료 2028-11-30 · 시설급여 불가) · 치매전담실 이용 신청 2027-01-05</strong></td><td>수급 중</td><td>[계획서·계약] 치매전담형 주야간보호 이용 신청 <span class="dday hot">D-3</span><br><span class="small">2027-01-05</span></td><td class="num">105,030원</td></tr>
+        <tr><td><strong>⑧ 1등급 · 노인요양시설 입소 · 40% 감경 · 판정 통지 2026-12-15(심사청구 2027-03-15) · 심사청구서 제출 2027-01-20</strong></td><td>수급 중</td><td>[심사청구·재심사] 심사청구서·소견서 제출 (공단) <span class="dday warm">D-18</span><br><span class="small">2027-01-20</span></td><td class="num">586,968원</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">예시 데이터(3등급 수급 중 · 최초 인정 2025-06-01 · 40% 감경 · 월 이용 급여비용 한도 전액 1,586,300원 · 등록 D-day 2건 · 체크리스트 10항목, 가상 · 기준일 2027-01-02) — 인정 유효기간 만료 2027-05-31(D-149) · 갱신 신청 2027-03-02(D-59)~2027-05-01(D-119) · 복지용구 초기화 2027-06-01(D-150) · 감경 기준 확정 2027-01-31(D-29) · 방문요양 계약 갱신 D-13(2027-01-15) · 월 예상 본인부담 142,767원(공단부담 1,443,533원) · 체크리스트 10/20(50%) · 툴바 배지 D-13. ①은 의사소견서 D-3, ②는 등급판정 기한 D-18, ③은 갱신 신청 시작 D-89, ④는 갱신 신청 시작 D-165, ⑤는 갱신 신청 시작 D-1369, ⑥은 주야간보호 계약 갱신 D-8, ⑦은 치매전담실 신청 D-3, ⑧은 심사청구서 제출 D-18로 표시됩니다.</p>
+
+  <h2>장기요양 월 한도·본인부담·보험료 — 어떻게 계산하나</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>항목</th><th>산정</th></tr></thead>
+      <tbody>
+        <tr><td><strong>인정 유효기간</strong></td><td>최초 2년 · 갱신 시 1등급 5년, 2~4등급 4년, 5등급·인지지원등급 2년 · 등급판정위원회가 6개월 범위에서 늘리거나 줄임(시행령 제8조) — 만료일 = 시작일 + 유효연수 − 1일, 조정 시 통지서 날짜 직접 입력</td></tr>
+        <tr><td><strong>갱신 신청 기간</strong></td><td>유효기간이 끝나기 90일 전 ~ 30일 전(갱신신청서 별지 제1호의2서식 + 의사소견서) · 만료 전 30일까지 완료(시행규칙 제8조①·법 제20조②)</td></tr>
+        <tr><td><strong>등급판정 기한</strong></td><td>신청서 제출일 + 30일 이내 · 정밀조사 등 부득이한 사유 시 30일 범위 연장(법 제16조) — 최장 신청일 + 60일</td></tr>
+        <tr><td><strong>심사청구·재심사</strong></td><td>처분을 안 날부터 90일 이내, 처분이 있은 날부터 180일 경과하면 제기 불가(법 제55조②) · 결정 60일(30일 연장, 시행령 제22조) · 재심사청구는 결정통지 받은 날부터 90일(법 제56조)</td></tr>
+        <tr><td><strong>재가급여 본인부담</strong></td><td>급여비용 중 월 한도액 안의 금액 × 본인부담률(15%·40% 감경 9%·60% 감경 6%·기초수급 0%) + 한도 초과분(전액 본인). 원 단위 반올림은 정수 연산 half-up</td></tr>
+        <tr><td><strong>시설급여 본인부담</strong></td><td>1일 수가 × 이용 일수 × 본인부담률(20%·40% 감경 12%·60% 감경 8%·기초수급 0%) + 1일 비급여 × 이용 일수. 인지지원등급은 시설급여 대상 아님</td></tr>
+        <tr><td><strong>장기요양보험료</strong></td><td>건강보험료 × 장기요양보험료율 ÷ 건강보험료율(2027 0.9994%/7.19% = 13.90%, 2026 0.9448%/7.19% = 13.14%) · 직장가입자 가입자·사업주 각 50%, 지역가입자 세대 전액(법 제9조·국민건강보험법 제76조)</td></tr>
+        <tr><td><strong>복지용구·감경</strong></td><td>복지용구 연 160만 원(공단부담+본인부담), 최초 인정일부터 매 1년, 초과분 전액 본인부담(고시 제2026-13호 제3조) · 감경 기준 매년 1월 말 확정, 매월 확인 후 확인한 달의 다음 달부터 적용(감경 고시 제2조④·제4조②)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>장기요양 인정 신청·판정·이용·갱신 체크리스트 20항목</h2>
+  <h3>① 인정 신청 전 — 자격·서류·신청</h3>
+  <ol>
+    <li>65세 이상이거나 65세 미만으로 치매·뇌혈관성 질환 등 노인성 질병이 있어 6개월 이상 혼자 일상생활을 하기 어렵다고 판단했다 — 법 제12조·시행령 제2조</li>
+    <li>장기요양인정신청서(별지 제1호의2서식)를 준비했다 — 공단 지사 방문·우편 또는 모바일(더편한요양/The건강보험) 신청</li>
+    <li>의사 또는 한의사의 소견서(별지 제2호서식)를 준비했다 — 등급판정위원회 자료 제출 전까지 내도 됨(시행규칙 제2조②)</li>
+    <li>본인이 직접 신청하기 어려우면 가족·친족·이해관계인, 동의를 받은 관할 주민, 지자체 지정 대리인이 신청할 수 있음을 확인했다 — 법 제22조</li>
+    <li>65세 미만이면 노인성 질병을 확인할 수 있는 진단서 등 증명서류를 신청서에 첨부했다 — 시행규칙 제2조②</li>
+  </ol>
+  <h3>② 등급 판정·계획 — 조사·통지·이용계획서</h3>
+  <ol>
+    <li>공단의 방문조사(장기요양인정조사)를 받고 조사표 내용을 확인했다 — 법 제14조</li>
+    <li>신청서 제출일부터 30일 이내 등급판정이 완료(정밀조사 시 30일 범위 연장)됨을 알고 기다린다 — 법 제16조</li>
+    <li>등급판정 결과 통지서(장기요양인정서)를 받고 등급·유효기간 시작일·만료일을 확인했다 — 법 제17조·시행령 제8조</li>
+    <li>표준장기요양이용계획서(개인별장기요양이용계획서)와 복지용구 급여확인서를 받았다 — 시행규칙 제6조·복지용구 고시 제4조</li>
+    <li>결과에 이의가 있으면 처분을 안 날부터 90일(처분일부터 180일) 이내에 심사청구를 할 수 있음을 확인했다 — 법 제55조②</li>
+  </ol>
+  <h3>③ 급여 이용 — 계약·한도·본인부담·복지용구</h3>
+  <ol>
+    <li>이용할 장기요양기관(재가·시설)을 정하고 표준계약서로 계약했다 — 법 제30조·시행규칙 제10조</li>
+    <li>등급별 재가급여 월 한도액(2027년 1등급 2,891,400원 ~ 인지지원 700,200원)을 확인했다 — 고시 제2026-310호 제13조</li>
+    <li>본인부담률이 재가 15%·시설 20%이고, 40%·60% 감경과 기초생활수급자 0%가 있음을 확인했다 — 시행령 제15조의8·감경 고시 제2021-283호</li>
+    <li>식사재료비·간식비·상급침실료·이·미용비 등 비급여와 월 한도 초과분은 전액 본인부담임을 확인했다 — 법 제40조·시행규칙 제14조</li>
+    <li>복지용구 연 한도 160만 원(최초 인정 유효기간 개시일부터 매 1년)을 확인하고 구입·대여 품목을 정했다 — 복지용구 고시 제2026-13호 제3조</li>
+  </ol>
+  <h3>④ 유지·갱신 — 유효기간·감경·심사청구</h3>
+  <ol>
+    <li>유효기간(최초 2년, 갱신 1등급 5년·2~4등급 4년·5등급·인지지원 2년, 6개월 범위 조정)을 확인하고 만료일을 달력에 표시했다 — 시행령 제8조</li>
+    <li>갱신 신청 기간이 유효기간이 끝나기 90일 전부터 30일 전까지임을 확인했다 — 시행규칙 제8조①·법 제20조②</li>
+    <li>갱신신청서(별지 제1호의2서식)와 의사소견서를 준비해 공단에 제출했다 — 시행규칙 제8조①</li>
+    <li>등급이나 급여 종류·내용이 바뀌면 변경신청서(등급 변경은 의사소견서 첨부)를 낸다 — 법 제21조·시행규칙 제9조</li>
+    <li>매년 1월 말 확정되는 감경 기준(보험료 순위·재산)과 공단의 매월 확인·통지 내용을 점검한다 — 감경 고시 제2조④·제4조②</li>
+  </ol>
+
+  <div class="ad-slot">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6977259248859342" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+
+  <h2>1차 출처 36건 (2027-01-01 확인 · 원문 링크)</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>#</th><th>구분</th><th>자료</th><th>핵심 내용</th><th>원문</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td>법률</td><td><strong>노인장기요양보험법 (법률 제21690호, 2026-05-26 일부개정, 시행 2026-11-27)</strong></td><td class="small">제9조(보험료 산정), 제16조(등급판정 30일·30일 연장), 제19조(인정 유효기간), 제20조(갱신 — 만료 전 30일까지), 제40조(본인부담 — 재가 15%·시설 20% 위임, 기초수급자 0%, 60% 범위 감경, 한도 초과·비급여 전액 본인), 제55조(심사청구 — 안 날부터 90일·처분일부터 180일), 제56조(재심사청구 — 결정통지 받은 날부터 90일)</td><td class="small"><a href="https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&efYd=20261127&lsiSeq=286217" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">2</td><td>법률</td><td><strong>노인장기요양보험법 시행령 (대통령령 제37003호, 2026-12-29, 시행 2027-01-01)</strong></td><td class="small">제4조 장기요양보험료율 100만분의 9,994(0.9994%) · 제8조 인정 유효기간(최초 2년, 갱신 1등급 5년·2~4등급 4년·5등급·인지지원 2년, 6개월 범위 조정) · 제15조의8 본인부담 재가 15%·시설 20% · 제22조 심사청구 결정 60일·30일 연장</td><td class="small"><a href="https://www.law.go.kr/LSW/lsInfoR.do?efYd=20270101&lsiSeq=293457" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">3</td><td>법률</td><td><strong>노인장기요양보험법 시행령 개정문 (2026-12-29 공포)</strong></td><td class="small">제4조 100만분의 9,448 → 100만분의 9,994, 2027-01-01 시행·2027년 1월분부터 적용</td><td class="small"><a href="https://www.law.go.kr/LSW/lsRvsDocInfoR.do?lsiSeq=293457" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">4</td><td>법률</td><td><strong>노인장기요양보험법 시행령 개정 연혁 (대통령령 제35987호, 2025-12-30, 시행 2026-01-01)</strong></td><td class="small">제4조 100만분의 9,182 → 100만분의 9,448(0.9448%), 2026년 1월분부터 적용</td><td class="small"><a href="https://www.law.go.kr/LSW/lsRvsDocListP.do?chrClsCd=010202&lsId=010526" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">5</td><td>법률</td><td><strong>노인장기요양보험법 시행령 제15조의8 (본인부담금)</strong></td><td class="small">재가급여 100분의 15, 시설급여 100분의 20</td><td class="small"><a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=001508&lsNm=%EB%85%B8%EC%9D%B8%EC%9E%A5%EA%B8%B0%EC%9A%94%EC%96%91%EB%B3%B4%ED%97%98%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9&mode=11" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">6</td><td>법률</td><td><strong>노인장기요양보험법 제9조 (장기요양보험료의 산정)</strong></td><td class="small">경감·면제 공제 후 건강보험료액 × (장기요양보험료율 ÷ 건강보험료율, 소수점 이하 다섯째자리 반올림)</td><td class="small"><a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=000900&lsNm=%EB%85%B8%EC%9D%B8%EC%9E%A5%EA%B8%B0%EC%9A%94%EC%96%91%EB%B3%B4%ED%97%98%EB%B2%95&mode=11" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">7</td><td>법률</td><td><strong>노인장기요양보험법 제40조 (본인부담금)</strong></td><td class="small">의료급여법 제3조제1항제1호 수급자 0%, 한도 초과·급여범위 외·비급여 전액 본인, 60% 범위 감경</td><td class="small"><a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=004000&lsNm=%EB%85%B8%EC%9D%B8%EC%9E%A5%EA%B8%B0%EC%9A%94%EC%96%91%EB%B3%B4%ED%97%98%EB%B2%95&mode=11" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">8</td><td>고시</td><td><strong>보건복지부고시 제2026-310호 「장기요양급여 제공기준 및 급여비용 산정방법 등에 관한 고시」 (2026-12-31 발령, 2027-01-01 시행)</strong></td><td class="small">제13조 2027 재가 월 한도액(2,891,400 / 2,682,300 / 1,586,300 / 1,462,000 / 1,254,900 / 700,200원), 제18조 방문요양(18,110~72,740원), 제20조 유급휴일 가산 60%, 제31조 주야간보호, 제37조 단기보호, 제44조 시설 수가(96,380 / 89,410 / 84,440 · 77,260 / 71,690 / 66,080원)</td><td class="small"><a href="https://www.mohw.go.kr/board.es?mid=a10409020000&amp;bid=0026&amp;act=view&amp;list_no=1493449" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">9</td><td>고시</td><td><strong>보건복지부고시 제2026-189호 (시행 2026-10-01) — 2026년 현행 고시</strong></td><td class="small">2026년 재가 월 한도액(2,512,900 / 2,331,200 / 1,528,200 / 1,409,700 / 1,208,900 / 676,320원)과 급여비용</td><td class="small"><a href="https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000285470" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">10</td><td>고시</td><td><strong>보건복지부고시 제2025-247호 (2025-12-30 발령, 2026-01-01 시행)</strong></td><td class="small">2026년 장기요양급여 제공기준·급여비용 개정 — 2026년 월 한도액·수가</td><td class="small"><a href="https://www.mohw.go.kr/board.es?act=view&amp;bid=0026&amp;list_no=1488433&amp;mid=a10409020000" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">11</td><td>고시</td><td><strong>복지용구 급여범위 및 급여기준 등에 관한 고시 (제2026-13호, 2026-01-20)</strong></td><td class="small">제3조 연 한도액 수급자 1인당 연간 160만 원, 적용기간은 최초 장기요양인정 유효기간 개시일부터 매 1년, 초과분 전액 본인부담</td><td class="small"><a href="https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000273384" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">12</td><td>고시</td><td><strong>장기요양 본인부담금 감경에 관한 고시 (제2021-283호)</strong></td><td class="small">제2조 감경대상·감경률 — 60% 감경(의료급여법 제3조제1항제2~9호, 건강보험 본인부담 경감자, 보험료 순위 0~25% 등), 40% 감경(보험료 순위 25~50%, 직장가입자 재산 기준). 제2조의2 감경제외, 제3조 절차·증명서, 제4조 적용시기(매월 확인 → 다음 달), 제5조 적용기간</td><td class="small"><a href="https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000206468" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">13</td><td>보도</td><td><strong>보건복지부 보도자료(2026-10-30) 「중증 어르신 재가 돌봄 월 이용 한도액 최대 37만 원 인상…」</strong></td><td class="small">2027년 장기요양보험료율 0.9994%·건강보험료 대비 13.90%, 1·2등급 월 한도 인상(2,512,900→2,891,400 · 2,331,200→2,682,300), 3시간 방문요양 1등급 44→48회·2등급 40→45회, 세대당 월평균 19,029→20,129원, 가족요양비 240,450→249,590원</td><td class="small"><a href="https://www.mohw.go.kr/board.es?mid=a10503010100&amp;bid=0027&amp;act=view&amp;list_no=1492396" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">14</td><td>보도</td><td><strong>보건복지부 「2026년 제5차 장기요양위원회」(2026-10-30)</strong></td><td class="small">2027년 장기요양보험료율 결정(0.9448%→0.9994%, 5.78% 인상), 최근 보험료율 추이, 등급별 재가 월 한도액 인상</td><td class="small"><a href="https://mohw.go.kr/gallery.es?act=view&amp;b_list=12&amp;bid=0003&amp;list_no=380579&amp;mid=a10607030000" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">15</td><td>보도</td><td><strong>보건복지부 보도자료(2025-11-04) 「2026년도 장기요양보험료율 0.9448%」</strong></td><td class="small">2026년 소득 대비 0.9448%·건강보험료 대비 13.14%, 1등급 월 한도 2,512,900원·2등급 2,331,200원, 요양원 1등급 수가 93,070원 등 2026년 수가</td><td class="small"><a href="https://www.mohw.go.kr/board.es?act=view&amp;bid=0027&amp;list_no=1487817&amp;mid=a10503010100" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">16</td><td>안내</td><td><strong>국민건강보험공단 「2026년도 보험료율 인상 안내」</strong></td><td class="small">직장·지역 건강보험료율 7.19%, 장기요양보험료율 0.9448%, 장기요양보험료 = 건강보험료 × 0.9448%/7.19%</td><td class="small"><a href="https://www.nhis.or.kr/nhis/etc/20251204_banner_pop01.do" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">17</td><td>보도</td><td><strong>정책브리핑 보도자료(2026-09-08) 「내년 건강보험료율 7.19%로 동결」</strong></td><td class="small">2027년 건강보험료율 7.19% 동결, 지역가입자 재산보험료부과점수당 금액 211.5원 유지</td><td class="small"><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148971474" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">18</td><td>보도</td><td><strong>정책브리핑 뉴스(2026-11-02) 「내년 장기요양 재가서비스 확대…1등급 방문요양 월 최대 48회」</strong></td><td class="small">2027년 재가급여 월 한도액 2만 3,880~37만 8,500원 인상, 1·2등급 15.1%, 보험료율 0.9994%·건강보험료 대비 13.90%</td><td class="small"><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148974757" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">19</td><td>안내</td><td><strong>국민건강보험공단 장기요양보험 「본인일부부담금」 안내</strong></td><td class="small">재가 15%·시설 20%, 의료급여법 제3조제1항제1호 0%, 60% 감경, 전액 본인부담(급여범위 외·한도 초과·비급여 식사재료비·상급침실·이·미용비)</td><td class="small"><a href="https://www.nhis.or.kr/static/html/wbda/c/wbdac05.html" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">20</td><td>안내</td><td><strong>국민건강보험공단 장기요양 「월 한도액 및 급여비용(2027.1.1. 기준)」</strong></td><td class="small">2027년 재가 월 한도액, 방문요양·방문목욕·방문간호·주야간보호·단기보호·시설급여·치매전담형 시설급여 수가</td><td class="small"><a href="https://www.longtermcare.or.kr/npbs/e/b/502/npeb502m01.web?menuId=npe0000002742" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">21</td><td>법률</td><td><strong>국민건강보험법 제76조(보험료의 부담)</strong></td><td class="small">직장가입자 보수월액보험료는 가입자와 사용자가 각각 50% 부담, 지역가입자는 세대 전원 연대 부담</td><td class="small"><a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=007600&lsClsCd=L&lsNm=%EA%B5%AD%EB%AF%BC%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98%EB%B2%95&mode=11" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">22</td><td>법률</td><td><strong>국민건강보험법 시행령 제44조(보험료율 및 재산보험료부과점수당 금액, 2027-01-01 시행 대통령령 제37051호)</strong></td><td class="small">직장가입자·지역가입자 보험료율 각각 1만분의 719(7.19%), 지역가입자 재산보험료부과점수당 금액 211.5원</td><td class="small"><a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20270101&joNo=004400000&lsNm=%EA%B5%AD%EB%AF%BC%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&mode=2" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">23</td><td>안내</td><td><strong>국민건강보험공단 「노인장기요양보험법 시행령 제4조」(2027년 현행)</strong></td><td class="small">장기요양보험료율 100만분의 9,994(2027-01-01 시행)</td><td class="small"><a href="https://www.nhis.or.kr/lm/lmxsrv/law/lawLinkContentView.do?LINKCODE=c000400000&amp;SEQ=31" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">24</td><td>안내</td><td><strong>국민건강보험공단 「노인장기요양보험법 시행령 제4조」(2026년 · 대통령령 제35987호)</strong></td><td class="small">장기요양보험료율 100만분의 9,448(2026-01-01 시행)</td><td class="small"><a href="https://www.nhis.or.kr/lm/lmxsrv/law/lawFullContent.do?SEQ=31&amp;SEQ_HISTORY=593926" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">25</td><td>법률</td><td><strong>노인장기요양보험법 시행규칙 제14조(비급여)</strong></td><td class="small">식사재료비, 상급침실 이용에 따른 추가비용, 이·미용비 등 수급자 전액 부담 항목</td><td class="small"><a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=001400&lsNm=%EB%85%B8%EC%9D%B8%EC%9E%A5%EA%B8%B0%EC%9A%94%EC%96%91%EB%B3%B4%ED%97%98%EB%B2%95%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99&mode=11" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">26</td><td>보도</td><td><strong>정책브리핑 보도자료 게재본(2026-10-30) 「중증 어르신 재가 돌봄 월 이용 한도액 최대 37만 원 인상…」</strong></td><td class="small">2027년 장기요양위원회 의결 내용 — 보험료율·재가 월 한도액·수가 인상</td><td class="small"><a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156787374" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">27</td><td>보도</td><td><strong>뉴스핌(2026-10-30) 「내년 장기요양보험료율 5.78% 인상…세대당 월평균 &#x27;2만129원&#x27;」</strong></td><td class="small">2027년 장기요양보험료율 0.9994%·건강보험료 대비 13.90%, 세대당 월평균 20,129원 보도</td><td class="small"><a href="https://ir.newspim.com/news/view/20261030001234" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">28</td><td>안내</td><td><strong>대한병원협회 「[보험 2026-450] 장기요양급여 제공기준 및 급여비용 산정방법 등에 관한 고시 개정 안내」(2026-12-31)</strong></td><td class="small">보건복지부고시 제2026-310호(2026-12-31) 개정 안내 — 2027년 급여유형별 급여비용·중증 수급자 재가급여 월 한도액 인상</td><td class="small"><a href="https://www.kha.or.kr/kha_home/notice_view.do?articleNo=47991&amp;mode=view" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">29</td><td>법률</td><td><strong>노인장기요양보험법 제20조~제22조 (갱신·변경·대리)</strong></td><td class="small">제20조 갱신(유효기간 만료 후 계속 받으려면 신청, 만료되기 전 30일까지 완료), 제21조 등급·급여의 변경, 제22조 신청 대리(가족·친족·이해관계인, 동의받은 관할 주민, 지자체 지정자)</td><td class="small"><a href="https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1019402589" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">30</td><td>법률</td><td><strong>노인장기요양보험법 제55조 (심사청구)</strong></td><td class="small">처분이 있음을 안 날부터 90일 이내 문서(전자문서 포함), 처분이 있은 날부터 180일을 경과하면 제기하지 못함(정당한 사유 소명 시 예외)</td><td class="small"><a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1030736139" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">31</td><td>법률</td><td><strong>노인장기요양보험법 시행령 제8조 (장기요양인정 유효기간)</strong></td><td class="small">최초 2년, 갱신 시 1등급 5년·2~4등급 4년·5등급·인지지원등급 2년, 등급판정위원회가 6개월의 범위에서 늘리거나 줄일 수 있음</td><td class="small"><a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1031056353" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">32</td><td>안내</td><td><strong>국민건강보험공단 「노인장기요양보험법 시행령 제8조」 (유효기간)</strong></td><td class="small">제8조① 유효기간 2년·갱신 5/4/2년, ② 등급판정위원회 6개월 범위 조정 (2025-07-01 개정 반영)</td><td class="small"><a href="https://www.nhis.or.kr/lm/lmxsrv/law/lawFullContent.do?SEQ=31&amp;SEQ_HISTORY=594036" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">33</td><td>법률</td><td><strong>노인장기요양보험법 시행규칙 (보건복지부령 제1138호, 시행 2025-12-12)</strong></td><td class="small">제2조 인정신청서(별지 제1호의2서식)·의사소견서(별지 제2호서식), 제6조 장기요양인정서·개인별장기요양이용계획서, 제8조 갱신절차(유효기간이 끝나기 90일 전부터 30일 전까지 갱신신청서+의사소견서), 제9조 변경절차</td><td class="small"><a href="https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&efYd=20251212&lsiSeq=280315" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">34</td><td>법률</td><td><strong>노인장기요양보험법 시행령 제22조 (심사청구 결정기간)</strong></td><td class="small">심사청구를 받은 날부터 60일 이내 결정, 부득이한 사정이 있으면 30일의 범위에서 연장(연장 시 사유·기간 통보)</td><td class="small"><a href="https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lspttninfSeq=72016" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">35</td><td>안내</td><td><strong>찾기 쉬운 생활법령 — 장기요양등급판정 기준과 이의신청(심사청구)</strong></td><td class="small">등급별 장기요양인정 점수 기준(1등급 95점 이상 ~ 인지지원 45점 미만), 심사청구 90일·180일, 재심사청구 90일, 행정소송</td><td class="small"><a href="https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=1963&amp;itrfldNo=3&amp;itritmNo=1&amp;itrrlNo=2" target="_blank" rel="noopener">원문</a></td></tr>
+        <tr><td class="num">36</td><td>법률</td><td><strong>노인장기요양보험법 시행규칙 개정 연혁 (2025-12-12)</strong></td><td class="small">제8조 갱신절차 — 유효기간이 끝나기 90일 전부터 30일 전까지 갱신신청서 제출, 공단이 갱신 의사를 확인한 경우 신청한 것으로 봄</td><td class="small"><a href="https://www.law.go.kr/LSW/lsRvsDocListP.do?chrClsCd=010102&lsId=010537" target="_blank" rel="noopener">원문</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>꼭 알아둘 점 10</h2>
+  <ol>
+    <li>장기요양인정 유효기간은 최초 2년이고, 갱신하면 1등급 5년·2~4등급 4년·5등급·인지지원등급 2년입니다(시행령 제8조). 등급판정위원회가 심신상태를 고려해 6개월 범위에서 늘리거나 줄일 수 있으므로, 통지서에 적힌 만료일이 자동 계산과 다르면 &#x27;유효기간 만료일&#x27;에 직접 넣어 주세요.</li>
+    <li>갱신 신청은 유효기간이 끝나기 90일 전부터 30일 전까지 갱신신청서(별지 제1호의2서식)와 의사소견서를 공단에 제출합니다(시행규칙 제8조①). 만료 전 30일이 남으면 신청이 끝나야 하므로(법 제20조②) 이 기간을 놓치면 급여가 끊길 수 있습니다.</li>
+    <li>신청서를 제출한 날부터 30일 이내에 등급판정이 끝나고(정밀조사 등 부득이한 사유 시 30일 범위 연장, 법 제16조), 결과 통지서를 받은 날이 심사청구 기한의 출발점입니다.</li>
+    <li>2027년 재가급여 월 한도액은 1등급 2,891,400 · 2등급 2,682,300 · 3등급 1,586,300 · 4등급 1,462,000 · 5등급 1,254,900 · 인지지원등급 700,200원이고(고시 제2026-310호 제13조), 1·2등급은 요양원 30일 수가의 100% 수준입니다.</li>
+    <li>본인부담률은 재가 15%·시설 20%이고(시행령 제15조의8), 감경되면 40% 감경은 재가 9%·시설 12%, 60% 감경은 재가 6%·시설 8%, 기초생활수급자(의료급여법 제3조제1항제1호)는 0%입니다. 다만 한도 초과분과 비급여는 감경되지 않고 전액 본인부담입니다.</li>
+    <li>복지용구 연 한도는 160만 원이고, 적용기간은 최초 장기요양인정 유효기간 개시일부터 매 1년입니다(고시 제2026-13호 제3조②). 달력상 1월 1일이 아니라 내 인정일 기준 1년마다 초기화되므로, 확장은 최초 인정일의 기념일을 &#x27;복지용구 한도 초기화일&#x27;로 셉니다.</li>
+    <li>감경 기준(보험료 순위 0~25%·25~50%, 직장가입자 재산 기준)은 매년 1월 말까지 확정되고(감경 고시 제2조④), 공단이 매월 요건을 확인해 확인한 날이 속하는 달의 다음 달부터 적용합니다(제4조②). 그래서 확장은 매년 1월 31일을 &#x27;감경 기준 확정일&#x27;로 표시하고, 감경률이 바뀔 수 있음을 알려 줍니다.</li>
+    <li>등급판정 결과나 처분에 이의가 있으면 처분이 있음을 안 날부터 90일 이내에 문서(전자문서 포함)로 심사청구하고, 처분이 있은 날부터 180일이 지나면 제기하지 못합니다(법 제55조②). 공단은 받은 날부터 60일 이내(30일 연장 가능) 결정하고(시행령 제22조), 결정에 불복하면 통지 받은 날부터 90일 이내 재심사청구, 그 뒤 행정소송입니다.</li>
+    <li>시설급여 1일 수가는 2027년부터 요양보호사 2.1:1 배치 구분이 폐지되어 노인요양시설 96,380 / 89,410 / 84,440원, 노인요양공동생활가정 77,260 / 71,690 / 66,080원의 단일 수가입니다(고시 제2026-310호 제44조). 식사재료비·간식비·상급침실료는 별도이며 전액 본인부담입니다.</li>
+    <li>이 확장은 참고용 모의 계산·일정 관리 도구이며 국민건강보험공단이나 정부기관의 공식 서비스가 아닙니다. 실제 수급·부담액·일정은 국민건강보험공단(1577-1000)의 확인·통지로 확정됩니다. 주민등록번호·계좌번호는 요청하거나 저장하지 않으며 모든 입력은 이 브라우저(chrome.storage.local)에만 남습니다.</li>
+
+  </ol>
+
+  <h2 id="install">설치 방법</h2>
+  <ol class="steps">
+    <li>Gumroad에서 구매한 ZIP을 내려받아 압축을 풉니다. <code>long-term-care-dday-tracker/</code> 폴더가 나옵니다.</li>
+    <li>크롬(엣지·브레이브·웨일 포함) 주소창에 <code>chrome://extensions</code> 입력 → 오른쪽 위 <strong>개발자 모드</strong> 켜기.</li>
+    <li><strong>압축해제된 확장 프로그램을 로드</strong> → <code>manifest.json</code>이 있는 <code>long-term-care-dday-tracker</code> 폴더 선택.</li>
+    <li>툴바 퍼즐 아이콘에서 압정을 눌러 고정한 뒤 클릭 → <strong>[내 정보 입력·수정]</strong>에서 단계·등급·인정일을 넣거나, <strong>[예시 데이터]</strong>로 가상의 샘플(3등급 수급 중 · 최초 인정 2025-06-01 · 40% 감경)을 불러와 바로 확인합니다.</li>
+  </ol>
+  <h2>툴바 배지 · CSV/JSON · 개인정보</h2>
+  <p>
+    할 일(인정 신청일, 등급판정 기한, 갱신 신청 시작·마감, 감경·심사청구·계약·기타로 등록한 D-day) 가운데 설정 기간(30·90·180일) 안에서 가장 가까운 일정을 D-일수로 표시합니다(100일 이상은 개월 수, 유효기간 만료일·복지용구 초기화일·감경 기준 확정일·법령 시행일·차기 고시·복지용구 한도 항목 제외).
+    ⑤탭에서 CSV 28열(UTF-8 BOM, 1행) 내보내기와 JSON 백업·복원, 메모(최대 500자), 2단계 전체 지우기를 쓸 수 있습니다.
+    요청 권한은 <code>storage</code> 하나뿐이고 host 권한·tabs·콘텐츠 스크립트·쿠키·북마크·파일 접근이 없습니다. 외부 네트워크 요청 0건 — 계정·서버·광고·분석·원격 설정이 없습니다.
+    이름/구분·단계·등급·갱신 여부·인정일·만료일·최초 인정일·신청일·통지일·계산 조건·등록 D-day·체크 기록·메모만 이 브라우저의 <code>chrome.storage.local</code>(키 <code>long-term-care-dday-tracker-v1</code>)에 저장되며, 주민등록번호·계좌번호·진단서 원본은 요청하거나 저장하지 않습니다.
+  </p>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="faq">
+    <details><summary>이 확장은 무엇을 해 주나요?</summary><p>인정일(유효기간 시작일)과 등급을 넣어 두면 ① 인정 유효기간 만료일(최초 2년·갱신 1등급 5년·2~4등급 4년·5등급·인지지원 2년) ② 갱신 신청 기간(만료 90일 전~30일 전) ③ 등급판정 기한(신청일 +30일, 최장 +60일) ④ 심사청구 기한(결과 통지일 +90일, 최대 +180일) ⑤ 복지용구 연 160만 원 초기화일(최초 인정일부터 매 1년) ⑥ 본인부담 감경 기준 확정일(매년 1월 말)을 D-day로 계산합니다. ②탭에서는 웹도구 55호와 같은 엔진으로 재가급여 월 한도·본인부담, 시설급여 1일 수가·본인부담, 장기요양보험료를 2026년과 비교해 계산하며, 복지용구 구입일·계약 갱신일 같은 나만의 D-day를 등록·수정·삭제할 수 있습니다. 체크리스트 20항목·1차 출처 36건·CSV 28열·JSON 백업·한국어·영어를 담았습니다.</p></details>
+    <details><summary>장기요양인정 유효기간은 얼마나 되고, 갱신은 언제 하나요?</summary><p>최초 인정은 2년이고, 갱신하면 1등급 5년·2~4등급 4년·5등급·인지지원등급 2년입니다(노인장기요양보험법 시행령 제8조①). 등급판정위원회가 심신상태를 고려해 6개월 범위에서 늘리거나 줄일 수 있으므로(같은 조 ②) 통지서에 적힌 만료일이 자동 계산과 다르면 &#x27;유효기간 만료일&#x27;에 직접 넣으세요. 확장은 인정일과 갱신 여부만 넣으면 만료일을 자동 계산합니다.</p></details>
+    <details><summary>갱신 신청 기간과 준비물은 무엇인가요?</summary><p>유효기간이 끝나기 90일 전부터 30일 전까지 갱신신청서(별지 제1호의2서식)와 의사소견서를 국민건강보험공단에 제출합니다(시행규칙 제8조①). 법 제20조②는 갱신 신청을 유효기간이 만료되기 전 30일까지 완료하도록 정하고 있습니다. 확장은 갱신 신청 시작일(만료 90일 전)과 마감일(만료 30일 전)을 각각 D-day로 세고, 기간이 열리면 알려 줍니다.</p></details>
+    <details><summary>등급판정은 얼마나 걸리나요? 결과에 이의가 있으면?</summary><p>등급판정위원회는 신청서를 제출한 날부터 30일 이내에 등급판정을 완료합니다. 정밀조사가 필요한 경우 등 부득이한 사유가 있으면 30일 범위에서 연장할 수 있습니다(법 제16조). 결과 통지서를 받은 날을 넣으면 심사청구 기한(처분을 안 날부터 90일, 처분이 있은 날부터 180일)을 계산합니다(법 제55조②).</p></details>
+    <details><summary>2027년 재가급여 월 한도액과 시설 1일 수가는 얼마인가요?</summary><p>2027년 재가급여 월 한도액은 1등급 2,891,400원·2등급 2,682,300원·3등급 1,586,300원·4등급 1,462,000원·5등급 1,254,900원·인지지원등급 700,200원입니다(보건복지부고시 제2026-310호 제13조, 2026-12-31 발령·2027-01-01 시행). 2026년은 2,512,900·2,331,200·1,528,200·1,409,700·1,208,900·676,320원(제2026-189호·제2025-247호)이었습니다. 시설 1일 수가는 2027년 노인요양시설 96,380/89,410/84,440원, 노인요양공동생활가정 77,260/71,690/66,080원입니다(고시 제44조).</p></details>
+    <details><summary>본인부담률과 감경은 어떻게 되나요?</summary><p>본인부담률은 재가 15%·시설 20%이고(시행령 제15조의8), 40% 감경이면 재가 9%·시설 12%, 60% 감경이면 재가 6%·시설 8%, 기초생활수급자(의료급여법 제3조제1항제1호)는 0%입니다(법 제40조·감경 고시 제2021-283호). 60% 감경은 의료급여법 제3조제1항제2~9호·건강보험 경감 인정자·보험료 순위 0~25% 등, 40% 감경은 보험료 순위 25~50% 등이 대상이며 직장가입자는 재산 기준도 함께 봅니다. 월 한도 초과분과 비급여(식사재료비·간식비·상급침실료·이·미용비)는 감경되지 않고 전액 본인부담입니다.</p></details>
+    <details><summary>복지용구 연 한도 160만 원은 언제 초기화되나요?</summary><p>복지용구 연 한도는 수급자 1인당 연간 160만 원이고, 적용기간은 최초 장기요양인정 유효기간 개시일부터 매 1년입니다(복지용구 고시 제2026-13호 제3조②). 달력상 1월 1일이 아니라 내 인정일 기준 1년마다 초기화되므로, 확장은 &#x27;최초 인정일&#x27;의 다음 기념일을 복지용구 한도 초기화일로 셉니다. 한도를 넘는 금액은 전액 본인부담입니다.</p></details>
+    <details><summary>본인부담금 감경은 언제 다시 확인하나요?</summary><p>감경 적용기준(보험료 순위·직장가입자 재산 기준)은 보건복지부장관이 매년 1월 말까지 확정해 공단에 통보하고(감경 고시 제2조④), 공단이 매월 요건을 확인해 확인한 날이 속하는 달의 다음 달부터 적용합니다(제4조②). 감경 대상자가 기준에 해당하지 않음을 확인한 날이 속하는 달까지 적용되므로(제5조②), 보험료·재산이 바뀌면 감경률이 달라질 수 있습니다. 확장은 매년 1월 31일을 &#x27;감경 기준 확정일&#x27;로 표시합니다.</p></details>
+    <details><summary>장기요양보험료는 얼마나 오르나요?</summary><p>2027년 장기요양보험료율은 소득 대비 0.9994%(건강보험료 대비 13.90%)로 2026년(0.9448%·13.14%)보다 5.78% 올랐습니다(시행령 제4조·대통령령 제37003호, 2027-01-01 시행·2027년 1월분부터 적용). 건강보험료율은 7.19%로 동결되었고, 직장가입자는 가입자와 사업주가 각 50%씩 부담하며(국민건강보험법 제76조 준용) 지역가입자는 세대 전액 부담합니다. 세대당 월평균 보험료는 19,029원에서 20,129원으로 오릅니다.</p></details>
+    <details><summary>심사청구(옛 이의신청)와 재심사청구는 어떻게 하나요?</summary><p>등급판정 결과나 공단의 처분에 이의가 있으면 처분이 있음을 안 날부터 90일 이내에 문서(전자문서 포함)로 공단에 심사청구를 합니다. 처분이 있은 날부터 180일이 지나면 제기하지 못하지만, 정당한 사유를 소명하면 기간이 지난 뒤에도 청구할 수 있습니다(법 제55조②). 공단은 심사청구를 받은 날부터 60일 이내(부득이한 사정 시 30일 연장) 결정하고(시행령 제22조), 결정에 불복하면 결정통지를 받은 날부터 90일 이내 장기요양재심사위원회에 재심사를 청구하며(법 제56조), 그 뒤 행정소송을 제기할 수 있습니다.</p></details>
+    <details><summary>시설급여의 요양보호사 2.1:1 배치 구분은 어떻게 되었나요?</summary><p>2026년에는 요양보호사를 입소자 2.1명당 1명 미만 배치한 노인요양시설에 더 낮은 수가(1·2·3~5등급 88,520/82,120/77,540원)가 적용됐습니다. 2027년부터는 이 배치 기준에 따른 수가 구분이 폐지되어 노인요양시설 96,380/89,410/84,440원, 공동생활가정 77,260/71,690/66,080원의 단일 수가가 적용됩니다(고시 제2026-310호 제44조). 확장의 ②탭에서 기준을 2026년으로 바꾸면 배치 구분(2.1:1 이상/미만)을 골라 2026년 수가로 계산할 수 있습니다.</p></details>
+    <details><summary>툴바 배지는 무엇을 보여 주나요?</summary><p>할 일(인정 신청일, 등급판정 기한, 갱신 신청 시작·마감, 감경·심사청구·계약·기타로 등록한 D-day) 가운데 설정한 기간(30·90·180일) 안에서 가장 가까운 일정을 D-일수로 보여 줍니다. 30일 이내 오렌지(#e98a3c), 7일 이내 앰버(#f0be46), 당일 코랄(#e4572e), 기간 이내 블루(#2f6fdf)이고 100일 이상은 개월 수(예: 6M)로 줄입니다. 유효기간 만료일·복지용구 초기화일·감경 기준 확정일·법령 시행일·차기 고시·&#x27;복지용구 한도&#x27; 항목은 배지에서 제외하고, 기간 안에 할 일이 없으면 비워 둡니다.</p></details>
+    <details><summary>내 정보는 어디에 저장되나요? CSV·JSON은 어떻게 쓰나요?</summary><p>요청 권한은 storage 하나뿐이고 host 권한·tabs·콘텐츠 스크립트·쿠키·북마크·파일 접근이 없습니다. 외부 네트워크 요청은 0건 — 계정·서버·광고·분석·원격 설정이 없습니다. 이름/구분·단계·등급·갱신 여부·인정일·신청일·통지일·계산 조건·등록 D-day·체크 기록·메모는 이 브라우저의 chrome.storage.local(키 long-term-care-dday-tracker-v1)에만 저장됩니다. ⑤탭에서 CSV 28열(UTF-8 BOM)로 내보내거나 JSON으로 백업·복원할 수 있고, 두 파일 모두 브라우저에서 만들어 내려받는 파일이라 어디에도 업로드되지 않습니다. &#x27;전체 지우기&#x27;는 두 번 눌러야 지워집니다.</p></details>
+    <details><summary>계산 결과와 실제 부담액이 다른 이유는 무엇인가요?</summary><p>이 확장은 2027-01-01 기준 확정 고시와 법령을 반영한 참고용 모의 계산입니다. 실제 부담액은 공단이 통지한 등급·유효기간·감경 결과, 기관과 맺은 계약, 실제 이용 일수·시간, 비급여 금액에 따라 달라집니다. 복지용구 한도는 재가 월 한도액과 별도이고, 지역가입자의 건강보험료에는 재산보험료가 더해지며, 직장가입자의 보수 외 소득이나 보험료 상·하한은 반영하지 않았습니다. 실제 수급·부담액·일정은 국민건강보험공단(1577-1000)의 확인·통지로 확정됩니다.</p></details>
+  </div>
+
+  <h2>함께 보면 좋은 것</h2>
+  <div class="rel">
+    <a href="/long-term-care-calculator/"><strong>2026~2027 노인장기요양보험 등급별 월 한도액·본인부담금·보험료 계산기 (무료 웹도구)</strong><span>이 확장의 ②탭과 같은 엔진 — 재가·시설·보험료 3모드, SVG 차트 3종, 프리셋 8종, 2026 vs 2027 비교, CSV 23열·FAQ.</span></a>
+    <a href="/basic-pension-calculator/"><strong>2026~2027 기초연금 수급자격·소득인정액·예상 월지급액 계산기</strong><span>장기요양 인정 어르신의 가구 소득·재산과 함께 확인하는 기초연금.</span></a>
+    <a href="/health-insurance-calculator/"><strong>2026 건강보험료·피부양자 판정 계산기</strong><span>장기요양보험료는 건강보험료에 13.90%(2027)를 곱해 산정 — 직장·지역 건강보험료를 함께 확인.</span></a>
+    <a href="/basic-livelihood-benefit-calculator/"><strong>2026~2027 기준 중위소득 기초생활보장(생계·의료·주거·교육급여) 수급자격·예상 급여 계산기</strong><span>기초생활수급자(의료급여법 제3조제1항제1호)는 장기요양 본인부담 0% — 수급 자격과 4대 급여를 함께 확인.</span></a>
+    <a href="/housing-pension-calculator/"><strong>2026~2027 주택연금 예상 월지급금 계산기</strong><span>노후 현금흐름과 함께 보는 장기요양 비용.</span></a>
+    <a href="/national-pension-calculator/"><strong>국민연금 조기·연기 수령액 계산기</strong><span>노후 소득과 장기요양보험료(지역가입자)를 함께 확인.</span></a>
+    <a href="/"><strong>희철리서치랩 생활·재테크 계산기 허브</strong><span>장기요양·기초연금·건강보험료·주택연금 등 계산기 55종과 확장프로그램 40종.</span></a>
+  </div>
+  <p class="small" style="color:var(--muted)">위 확장프로그램·계산기 링크는 이 사이트 운영자가 직접 제작·판매하는 자체 상품이며 제휴 링크가 아닙니다.</p>
+
+  <h2>함께 보면 좋은 디지털 상품</h2>
+  <div class="rel">
+    <a href="https://bunkerfree2.gumroad.com/l/2027-retirement-fire-planner-kit" target="_blank" rel="noopener"><strong>2027 은퇴·파이어 플래너 키트 (Gumroad · $9)</strong><span>노후 현금흐름과 의료·돌봄 비용을 한 워크북에 — 장기요양 비용 계획에 함께 쓰는 직접 제작 상품.</span></a>
+    <a href="https://bunkerfree2.gumroad.com/l/2027-home-inventory-emergency-binder-kit" target="_blank" rel="noopener"><strong>2027 집안 물건·보증서·계약서 보관함 키트 (Gumroad · $9)</strong><span>장기요양기관 계약서·통지서·영수증을 한 곳에 정리 — 직접 제작 상품.</span></a>
+  </div>
+
+  <h2>함께 많이 찾는 책</h2>
+  <div class="books">
+    <a class="book-card" href="https://link.coupang.com/a/jwFhJ48H1O" target="_blank" rel="noopener sponsored">
+      <span class="tag">복지·돌봄</span>
+      <h3>노인 돌봄·복지 안내 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>노인 장기요양·돌봄·복지 제도를 다룬 책을 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+    <a class="book-card" href="https://link.coupang.com/a/jwNBtv7N12" target="_blank" rel="noopener sponsored">
+      <span class="tag">절세·은퇴</span>
+      <h3>절세·연금·노후 준비 도서</h3>
+      <p class="book-meta">쿠팡 검색 결과</p>
+      <p>노후 생활비·연금·절세 관리 도서를 쿠팡 검색 결과로 모았습니다.</p>
+      <span class="more">쿠팡에서 보기 →</span>
+    </a>
+  </div>
+  <p class="affiliate-disclosure">
+    이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    위 링크는 특정 상품이 아닌 쿠팡 검색 결과로 연결되며, 가격·재고·배송 조건은 쿠팡에서 확인하세요.
+  </p>
+
+  <section class="tool-grid" style="margin-top:18px">
+    <div class="tool-card">
+      <span class="tagline">v1.0.0 · 2027-01-01 기준</span>
+      <h3>이 버전에서 확인한 것</h3>
+      <p>실제 크로미움에 확장을 로드해 팝업 자동 검사 179개 항목 + ZIP 패키지 검사를 통과했습니다.
+      D-day 엔진은 8개 프리셋·경계 사례 26가지를 독립 파이썬 모델과 대조했고(유효기간 최초 2년·갱신 5/4/2년, 갱신 90~30일 전, 등급판정 +30/+60일, 심사청구 +90/+180일, 복지용구 기념일, 감경 기준 1월 31일, 배지 색·기간·개월 표시),
+      월 한도·본인부담·보험료는 웹도구 55호의 같은 엔진(LTC 1.0.0)으로 240개 시나리오를 교차 대조해 불일치 0건을 확인했습니다.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tagline">오프라인 · MV3</span>
+      <h3>개인정보·권한</h3>
+      <p>Manifest V3, <code>permissions: ["storage"]</code> 하나, host 권한·콘텐츠 스크립트 없음, 외부 네트워크 요청 0건, 100% <code>chrome.storage.local</code> 저장.
+      CSV 28열(UTF-8 BOM)·JSON 백업 파일은 브라우저에서 만들어 내려받을 뿐 어디에도 업로드하지 않습니다. 구매 후 30일 이내 Gumroad 영수증 이메일로 회신하면 환불합니다.</p>
+    </div>
+  </section>
+
+  <div class="ad-slot">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6977259248859342" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="푸터 메뉴">
+      <a href="/">홈</a>
+      <a href="/long-term-care-calculator/">노인장기요양보험 계산기</a>
+      <a href="/basic-pension-calculator/">기초연금 계산기</a>
+      <a href="/health-insurance-calculator/">건강보험료 계산기</a>
+      <a href="/long-term-care-dday-tracker-extension/">장기요양 D-day 확장</a>
+      <a href="/about.html">사이트 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </nav>
+    <p>© 2027 희철리서치랩 · 생활·재테크 계산기 허브</p>
+    <p class="disclaimer">
+      이 페이지의 계산 결과는 일반적인 정보 제공을 위한 참고용 모의 계산이며, 의료·법률·세무·금융 자문이 아닙니다.
+      실제 수급·부담액·일정은 국민건강보험공단(1577-1000)의 확인·통지와 기관 계약, 신청 시점의 고시·법령에 따라 달라지므로, 신청 전에 확인하세요.
+    </p>
+    <p class="disclaimer">
+      이 사이트의 글·계산기·화면은 100% 직접 작성·제작한 것이며, 다른 사이트의 코드나 문구를 복제하지 않았습니다.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
