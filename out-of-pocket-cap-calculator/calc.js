@@ -267,7 +267,7 @@
     L.push('연간 발생 본인부담금: ' + fmtWon(r.incurred) + ' − 사전급여 기적용액 ' + fmtWon(r.prepaidApplied) + ' = 산정 대상 ' + fmtWon(r.eligibleBase));
     L.push('예상 사후환급금: ' + fmtWon(r.refund));
     L.push('최종 본인부담액: ' + fmtWon(r.finalBurden) + ' · 공단 총부담(사전+사후): ' + fmtWon(r.publicBudget));
-    L.push('일반 상한만 적용 시 환급금 ' + fmtWon(r.refundIfGeneral) + ' 대비 ' + fmtSignedWon(r.refundDiff) + '원');
+    L.push('일반 상한만 적용 시 환급금 ' + fmtWon(r.refundIfGeneral) + ' 대비 ' + fmtSignedWon(r.refundDiff));
     L.push('지급 시기: ' + r.settle);
     L.push('※ 참고용 모의 계산 — 개인별 분위·환급액은 국민건강보험공단(1577-1000) 확정값이 우선합니다.');
     return L.join('\n');
@@ -431,7 +431,7 @@
     // gap label (between the two columns, above the stack tops)
     out.push('<line x1="' + (leftX + colW + 8) + '" y1="' + (topY + 16) + '" x2="' + (rightX - 8) + '" y2="' + (topY + 16) + '" stroke="#9ca3af" stroke-width="1" stroke-dasharray="3 3"/>');
     out.push(svgText(centerX, topY + 10, '상한 차이 +' + fmtWon(r.capDiff), { size: 10, anchor: 'middle', fill: '#4b5563', weight: 700 }));
-    out.push(svgText(14, H - 38, '요양병원 120일 초과 상한이 일반 상한보다 ' + fmtWon(r.capDiff) + ' 높아, 같은 지출이면 환급금은 ' + fmtSignedWon(r.refundDiff) + '원 달라집니다.', { size: 10.5, fill: '#374151' }));
+    out.push(svgText(14, H - 38, '요양병원 120일 초과 상한이 일반 상한보다 ' + fmtWon(r.capDiff) + ' 높아, 같은 지출이면 환급금은 ' + fmtSignedWon(r.refundDiff) + ' 달라집니다.', { size: 10.5, fill: '#374151' }));
     out.push(svgText(14, H - 18, '초과 입원 적용 시 최종 본인부담 ' + fmtWon(r.finalBurden) + ' · 일반 적용 시 최종 본인부담 ' + fmtWon(burdenGeneral) + ' (산정 대상 ' + fmtWon(r.eligibleBase) + ')', { size: 9.5, fill: '#6b7280' }));
     out.push('</svg>');
     return out.join('');
@@ -520,7 +520,7 @@
       { k: '연간 발생 본인부담금', v: fmtWon(r.incurred) + ' (일반 ' + fmtWon(r.general) + ' + 요양병원 ' + fmtWon(r.nursing) + ')' },
       { k: '사전급여 기적용액 (공단 선지급)', v: fmtWon(r.prepaidApplied) },
       { k: '일반 상한 대비 120일 초과 상한', v: '+' + fmtWon(r.capDiff) + ' (내 구간 ' + r.bandLabel + ')' },
-      { k: '일반 상한만 적용 시 환급금', v: fmtWon(r.refundIfGeneral) + ' → 차이 ' + fmtSignedWon(r.refundDiff) + '원' }
+      { k: '일반 상한만 적용 시 환급금', v: fmtWon(r.refundIfGeneral) + ' → 차이 ' + fmtSignedWon(r.refundDiff) }
     ].map(function (it) { return '<div class="stat"><div class="k">' + it.k + '</div><div class="v sm">' + it.v + '</div></div>'; }).join(''));
 
     var wb = $('warnBox'), wl = $('warnList');
@@ -546,7 +546,7 @@
       ['예상 사후환급금', 'max(0, ' + fmtWon(r.eligibleBase) + ' − ' + fmtWon(r.capApplied) + ') = ' + fmtWon(r.refund)],
       ['최종 본인부담액', fmtWon(r.finalBurden) + ' (산정 대상 − 예상 환급금)'],
       ['공단 총부담 (사전급여 + 사후환급)', fmtWon(r.publicBudget) + ' (사전 ' + fmtWon(r.prepaidApplied) + ' + 사후 ' + fmtWon(r.refund) + ')'],
-      ['120일 초과 상한 비교', '일반 상한만 적용 시 환급 ' + fmtWon(r.refundIfGeneral) + ' → 현재 적용 ' + fmtWon(r.refund) + ' (' + fmtSignedWon(r.refundDiff) + '원), 상한 차이 +' + fmtWon(r.capDiff)],
+      ['120일 초과 상한 비교', '일반 상한만 적용 시 환급 ' + fmtWon(r.refundIfGeneral) + ' → 현재 적용 ' + fmtWon(r.refund) + ' (' + fmtSignedWon(r.refundDiff) + '), 상한 차이 +' + fmtWon(r.capDiff)],
       ['예상 지급 시기', d.settle],
       ['실손보험·연말정산', '실손보험은 상한제 환급금을 보상하지 않음 · 의료비 세액공제에서 환급금 차감(지출 연도의 수정신고·경정청구)']
     ];
