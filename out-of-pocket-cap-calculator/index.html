@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026~2027 국민건강보험 본인부담상한제 소득분위별 상한액·환급금 계산기 | 2026 확정 90만~843만 원 · 요양병원 120일 초과 · 2027 미확정</title>
+  <meta name="description" content="2026~2027 국민건강보험 본인부담상한제 소득분위별 상한액(2026년 확정: 1분위 900,000원·2~3분위 1,120,000원·4~5분위 1,730,000원·6~7분위 3,260,000원·8분위 4,460,000원·9분위 5,360,000원·10분위 8,430,000원, 요양병원 120일 초과 입원 1,430,000~10,960,000원, 2025년 890,000~8,260,000원)과 일반·요양병원 연간 본인부담금, 사전급여 기적용액으로 예상 사후환급금·최종 본인부담액을 계산합니다. 2027년 상한액은 2027-01-02 기준 미확정·발표 대기로 구분하고, 사전급여 최고상한액 8,430,000원·사후 조기지급 기준 10,960,000원, 실손보험 보상 제외·연말정산 의료비 세액공제 차감·사후환급 신청 절차까지 1차 출처로 정리했습니다. 프리셋 8종·SVG 차트 3종·CSV·FAQ 12문항·1차 출처 28행." />
+  <link rel="canonical" href="https://freebunker93-lab.github.io/out-of-pocket-cap-calculator/" />
+  <meta property="og:title" content="2026~2027 국민건강보험 본인부담상한제 소득분위별 상한액·환급금 계산기 — 2026 확정 90만~843만 원 · 요양병원 120일 초과" />
+  <meta property="og:description" content="2026년 확정 상한액 1분위 900,000원~10분위 8,430,000원 · 요양병원 120일 초과 1,430,000~10,960,000원 · 사전급여 최고상한액 8,430,000원 · 사후환급 매년 8월경 · 2027년 상한액은 미확정·발표 대기." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freebunker93-lab.github.io/out-of-pocket-cap-calculator/" />
+  <meta property="og:site_name" content="희철리서치랩 생활·재테크 계산기" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Cpath d='M16 6l9 5v7c0 5-4 8-9 9-5-1-9-4-9-9v-7l9-5zm-1 13l6-6-1.6-1.6L15 15.8l-2.4-2.4L11 15l4 4z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6977259248859342" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2026~2027 국민건강보험 본인부담상한제 소득분위별 상한액·환급금 계산기",
+  "url": "https://freebunker93-lab.github.io/out-of-pocket-cap-calculator/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko",
+  "description": "국민건강보험공단 「본인부담상한제」 진료연도별 상한액(2026년 확정 1분위 900,000원~10분위 8,430,000원, 요양병원 120일 초과 입원 1,430,000~10,960,000원, 2025년 890,000~8,260,000원, 2024년 870,000~8,080,000원)과 보건복지부 필수의료총괄과-9(2026-01-02)·공단 재난상한제운영부-82(2026-01-06) 안내, 국민건강보험법 제44조·시행령 제19조·별표 3을 기준으로 소득분위별 상한액, 요양병원 120일 초과 입원 상한, 사전급여 기적용액을 반영한 예상 사후환급금·최종 본인부담액을 계산합니다. 2027년 상한액은 2027-01-02 기준 미확정·발표 대기로 표시하며 추정값을 넣지 않습니다. 프리셋 8종, SVG 차트 3종, CSV·복사·인쇄, 실손보험·연말정산 연동 안내, 1차 출처 28행, FAQ 12문항.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "희철리서치랩"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "2026년 본인부담상한제 소득분위별 상한액은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026년 진료분(2026.1.1.~12.31. 진료일 기준) 확정 상한액은 1분위 900,000원, 2~3분위 1,120,000원, 4~5분위 1,730,000원, 6~7분위 3,260,000원, 8분위 4,460,000원, 9분위 5,360,000원, 10분위 8,430,000원입니다. 같은 해 요양병원 입원일수가 120일을 초과하면 1분위 1,430,000원, 2~3분위 1,810,000원, 4~5분위 2,450,000원, 6~7분위 4,040,000원, 8분위 5,800,000원, 9분위 6,980,000원, 10분위 10,960,000원이 적용됩니다. 2025년 전국소비자물가변동률 2.1%를 반영해 2026-01-02 보건복지부 공문과 2026-01-06 공단 안내로 확정된 금액입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2027년 본인부담상한액은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2027-01-02 기준으로 2027년 진료분 상한액은 확정·발표되지 않았습니다(미확정·발표 대기). 2026년 전국소비자물가변동률 2.7%가 2026-12-31 확정되어 시행령 별표 3 산식(전년도 상한액 × (1 + 물가변동률), 5% 초과 시 5%, 1만 원 미만 절사)의 재료는 갖춰졌지만 보건복지부 고시와 공단 안내 전입니다. 이 계산기는 2027년 금액을 추정값으로 채우지 않으며, 확정되면 2027년 1월 1일 이후 진료분부터 적용됩니다. 2026년에 진료받은 건은 2027년 상한액이 아니라 2026년 상한액으로 2027년 8월경 정산합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "내 소득분위는 어떻게 정해지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "소득금액이 아니라 그해 낸 건강보험료 수준으로 정합니다. 직장가입자와 피부양자는 진료연도 다음 해 연말정산으로 확정된 평균 직장보험료(회사 부담분을 뺀 가입자 부담분), 지역가입자는 그 세대가 그해 낸 지역보험료 평균으로 구분합니다. 직장가입자 연말정산(4월), 개인사업장 종합소득 반영(6월), 성실신고 사업장 부과(7월)를 거쳐 매년 8월경 기준보험료와 개인별 상한액이 확정됩니다. 2026년 진료분 기준보험료 구간은 2027년 고시 예정이며, 가장 최근 공표된 2025년 진료분 구간(고시 제2026-126호)은 직장 1분위 57,790원 이하·10분위 282,570원 초과, 지역 1분위 13,850원 이하·10분위 217,540원 초과입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "예상 사후환급금은 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "일반 의료기관 본인부담금과 요양병원 입원 본인부담금을 더한 연간 발생 본인부담금에서 사전급여 기적용액을 뺀 금액이 산정 대상 본인부담금이고, 여기서 적용 상한액을 뺀 초과분이 예상 사후환급금입니다. 예를 들어 2026년 6~7분위(일반 상한 3,260,000원)로 급여 본인부담금이 5,000,000원이면 1,740,000원이 환급 대상이고 최종 본인부담은 3,260,000원입니다. 산정 대상 본인부담금이 상한액 이하면 환급금은 0원이며, 비급여·선별급여·전액본인부담금 등 제외 항목은 입력 전에 빼야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "요양병원 120일 초과 입원은 어떻게 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "같은 연도에 요양병원 입원일수가 120일을 초과하면 더 높은 별도 상한액이 연간 본인부담금 전체에 적용됩니다(국민건강보험법 시행령 별표 3). 2026년 기준 일반 상한보다 1분위 530,000원, 10분위 2,530,000원 높습니다. 예를 들어 4~5분위가 일반 2,000,000원과 요양병원 3,000,000원을 냈다면 상한 2,450,000원을 넘는 2,550,000원이 환급 대상입니다. 장애인 의료재활시설 요건을 갖춘 요양병원은 이 기준에서 빠지고, 일반 병원 입원일수는 세지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "사전급여와 사후환급은 어떻게 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "사전급여는 같은 요양기관에서 연간 본인부담금이 최고상한액(2026년 8,430,000원)을 넘을 때 환자는 최고상한액까지만 내고 초과분을 요양기관이 공단에 청구하는 제도입니다. 2020년 1월 1일부터 요양병원은 사전급여 대상에서 빠집니다. 사후환급은 여러 병·의원과 약국에 낸 연간 본인부담금을 합쳐 개인별 상한액(2026년 900,000~8,430,000원)을 넘으면 그 초과분을 공단이 환자에게 직접 지급하는 제도이며, 사전급여로 이미 지급된 금액은 제외합니다. 기준보험료 확정 전에도 누적액이 최고상한액 10,960,000원(2026년)을 넘으면 매월 초과액을 지급할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "환급금은 언제, 어떻게 신청하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "매년 8월경 개인별 상한액이 확정된 뒤 공단이 지급 안내문(지급신청서 포함)을 보내고, 대상자가 공단 누리집(nhis.or.kr), 건강보험25시 앱, 유선(1577-1000), 지사 방문·팩스·우편, 정부24에서 본인 명의 계좌로 신청합니다. 지급동의계좌를 미리 등록하면 별도 신청 없이 자동 지급됩니다. 2025년 진료분은 2026-08-31부터 안내문이 발송됐고 226만 2,605명에게 3조 760억 원(1인당 평균 약 136만 원)이 지급됐으며, 지급동의계좌 등록자 131만 2,819명(58%)은 2026-09-02부터 자동 지급됐습니다. 2026년 진료분은 2027년 8월경 확정·안내가 예상됩니다. 3년의 소멸시효가 지나면 받을 수 없고, 2026-10-08부터는 체납 보험료·징수금을 공제하고 지급할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "실손보험에서 환급금을 받을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 본인부담상한제 환급금은 최종적으로 환자가 부담한 금액이 아니므로 실손의료보험 보상 대상에서 제외됩니다(대법원 2024. 1. 25. 선고 2023다283913, 금융감독원 2025-03-10 보도자료). 2009년 10월 표준약관 이전에 가입한 실손보험도 가입 시기와 무관하게 같습니다. 실손보험금을 먼저 받은 뒤 공단 환급금이 나오면 중복 보상이 될 수 있으므로 보험사에 알리고 정산·환수 절차를 확인하세요. 비급여나 2·3인실 입원료처럼 상한제 계산에서 빠지는 항목은 실손 약관대로 청구합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "본인부담상한제 환급금을 받으면 연말정산 의료비 세액공제는 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "공단에서 돌려받은 사후환급금은 실제로 부담한 의료비가 아니므로 의료비 세액공제 대상에서 제외합니다(국세청 안내, 소득세법 시행령 제118조의5). 차감 시점은 환급금을 받은 해가 아니라 그 의료비를 지출한 연도이므로(국세청 서면-2021-원천-7291), 이미 연말정산한 연도의 의료비에 포함됐다면 그 귀속연도에 수정신고해야 합니다. 예를 들어 총급여 5,000만 원, 의료비 250만 원, 환급금 30만 원이면 세액공제 대상은 (250만 − 150만) − 30만 = 70만 원입니다. 환급금을 뒤늦게 받아 몰랐던 경우 가산세가 면제되고, 이미 낸 가산세는 경정청구(신고기한 후 5년)로 감면받을 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "상한제 계산에서 빠지는 항목은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "비급여, 선별급여, 전액본인부담금, 임플란트, 상급병실(2~3인실) 입원료, 추나요법 본인부담금, 상급종합병원 외래 경증질환 진료분, 국가·지자체 의료비 지원금은 제외됩니다. 경증응급·비응급환자가 응급실에서 90%를 부담한 진료건과 과다의료이용자(2026년 연간 외래 365회 초과, 2027년 1월 1일부터 300회 초과)의 90% 부담분도 빠집니다. 다만 2·3인실 입원료는 장애인 의료재활시설 요건을 갖춘 요양병원만 제외되므로, 그 밖의 요양병원에서 낸 2·3인실 입원료는 총액에 포함됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2027년에 달라지는 점은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2027년 1월 1일부터 연간 외래진료 횟수 90% 본인부담 기준이 365회 초과에서 300회 초과로 낮아지고(301회째부터, 대통령령 제37051호·보건복지부고시 제2026-259호), 18세 미만·임산부·출산 후 6개월 예외가 확대됩니다. 2027년 진료분 상한액은 2027-01-02 기준 미확정·발표 대기이며 2026년 물가 2.7%를 반영해 1월 초 고시될 예정이므로, 확정 전에는 2026년 금액을 2027년 값으로 단정하지 않습니다. 2026년 10월 8일부터는 체납 보험료·징수금을 환급금에서 공제할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이 계산 결과와 실제 환급금이 다른 이유는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이 계산기는 2026-01-02 보건복지부 공문·2026-01-06 공단 안내로 확정된 2026년 상한액(2025·2024년 확정치 선택 가능)을 반영한 참고용 모의 계산입니다. 실제 환급금은 그해 건강보험료로 정해지는 개인별 분위(다음 해 8월경 확정), 비급여·선별급여 등 제외 항목, 국가·지자체 지원금과 사전급여, 요양병원 입원일수 120일 초과 여부, 체납 보험료 공제, 기준보험료 재산정에 따른 추가 지급·환입에 따라 달라집니다. 정확한 금액은 국민건강보험공단(1577-1000)에서 확인하세요."
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+    .tool, .card { word-break: keep-all; }
+    .disclaimer-box { word-break: keep-all; border:1px solid #f3d9a4; border-left:5px solid var(--warn); background:var(--warn-soft); border-radius:0 12px 12px 0; padding:14px 16px; margin:0 0 18px; font-size:13.5px; color:#5b4a20; }
+    .disclaimer-box strong { display:block; color:#8a5a06; font-size:14px; margin-bottom:3px; }
+    .disclaimer-box span { display:block; margin-top:6px; font-size:12.5px; color:#7a6a45; }
+    .badge { display:inline-block; font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:999px; background:#eef2ff; color:#3730a3; margin-left:6px; vertical-align:middle; }
+    .stat-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:16px; }
+    .stat { background:#fff; border:1px solid var(--border); border-radius:12px; padding:12px 14px; min-width:0; }
+    .stat .k { font-size:11.5px; color:var(--muted); font-weight:700; }
+    .stat .v { font-size:16.5px; font-weight:800; margin-top:3px; letter-spacing:-0.02em; }
+    .stat .v.sm { font-size:13px; line-height:1.5; }
+    @media (max-width:620px){ .stat-row { grid-template-columns:1fr 1fr; } }
+    .rel { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    @media (max-width:620px){ .rel { grid-template-columns:1fr; } }
+    .rel a { display:block; background:#fff; border:1px solid var(--border); border-radius:14px; padding:16px; }
+    .rel a:hover { border-color:#c7d5ee; text-decoration:none; }
+    .rel strong { display:block; font-size:15px; margin-bottom:3px; }
+    .rel span { font-size:13px; color:var(--muted); }
+    .faq h3 { font-size:15.5px; margin:18px 0 5px; }
+    .faq p { font-size:14px; color:#4b5563; margin:0; }
+    h1, h2, h3, .hero .lead, .faq p, .card li, .card p { word-break: keep-all; overflow-wrap: break-word; }
+    [hidden] { display: none !important; }
+    .tool { background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow); margin-bottom:18px; }
+    .tool h2 { margin-top:0; }
+    .field { margin-bottom:16px; }
+    .field label.lbl { display:block; font-size:13px; font-weight:700; color:#374151; margin-bottom:6px; }
+    .hint { font-size:12px; color:var(--muted); margin-top:5px; line-height:1.55; }
+    input[type="text"], input[type="number"], input[type="date"], input[type="month"], select { width:100%; padding:11px 12px; border:1px solid #d1d5db; border-radius:11px; font-size:15px; background:#fff; color:var(--text); }
+    input:focus, select:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(29,78,216,.12); }
+    .chips { display:flex; gap:8px; flex-wrap:wrap; margin-top:9px; }
+    .hero .chips { margin-top:14px; }
+    .hero .chips span { background:#fff; border:1px solid #c7d5ee; color:#1d4ed8; font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:999px; }
+    .chip { border:1px solid #c7d5ee; background:#fff; color:var(--primary); font-size:12.5px; font-weight:700; padding:7px 12px; border-radius:999px; cursor:pointer; font-family:inherit; }
+    .chip:hover { background:var(--primary-soft); }
+    .chip.active, .mode-btn.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+    .chip.ghost { color:#6b7280; border-color:#d1d5db; }
+    .chip.ghost:hover { background:#f3f4f6; }
+    .grid2 { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; }
+    .grid3 { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; }
+    .grid2-tight { display:grid; grid-template-columns:1.35fr 1fr; gap:8px; }
+    @media (max-width:720px){ .grid2, .grid3 { grid-template-columns:1fr; } }
+    @media (max-width:420px){ .grid2-tight { grid-template-columns:1fr; } }
+    .grid2 > *, .grid3 > * { min-width: 0; }
+    .card, .tool { min-width: 0; max-width: 100%; }
+    .hero, .disclaimer-box, .result-hero { overflow-wrap: break-word; }
+    .hero h1 { font-size: clamp(20px, 5.2vw, 32px); line-height: 1.25; }
+    .est-box { background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:12px 14px; }
+    .est-box #estResult { color:#1e3a8a; font-weight:600; }
+    .preset-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+    .btn-row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:8px; margin-bottom:8px; }
+    .result-hero { background:linear-gradient(135deg,#1e3a8a,#2563eb); color:#fff; border-radius:16px; padding:24px; margin-bottom:16px; }
+    .result-hero .cap { font-size:13px; opacity:.85; }
+    .result-hero .big { font-size:34px; font-weight:800; letter-spacing:-0.035em; line-height:1.15; margin:2px 0 6px; }
+    .result-hero .sub { font-size:13.5px; opacity:.92; }
+    .result-hero .mini { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-top:18px; }
+    .result-hero .mini div { background:rgba(255,255,255,.13); border-radius:11px; padding:10px 12px; }
+    .result-hero .mini .k { font-size:11.5px; opacity:.85; }
+    .result-hero .mini .v { font-size:15.5px; font-weight:800; margin-top:2px; }
+    @media (max-width:620px){
+      .result-hero { padding:18px; }
+      .result-hero .big { font-size:24px; }
+      .result-hero .mini { grid-template-columns:1fr 1fr; }
+      .result-hero .mini .v { font-size:14px; }
+    }
+    .chart-wrap { border:1px solid var(--border); border-radius:12px; padding:12px 14px; background:#fff; margin-top:10px; }
+    .chart-wrap svg { width:100%; height:auto; display:block; }
+    .t-detail { min-width:620px; }
+    .t-detail td.rk { width:45%; color:#374151; }
+    .t-detail td.rv { text-align:right; font-variant-numeric:tabular-nums; word-break:keep-all; overflow-wrap:anywhere; }
+    @media (max-width:620px){ .t-detail td.rk { width:50%; } }
+    .t-decile { min-width:620px; }
+    .t-year { min-width:760px; }
+    .t-cap { min-width:760px; }
+    .t-band { min-width:640px; }
+    .t-inc { min-width:760px; }
+    .t-compare { min-width:720px; }
+    .t-2027 { min-width:760px; }
+    .t-src { min-width:780px; }
+    table th, table td { vertical-align:top; }
+    .num { text-align:right; white-space:nowrap; font-variant-numeric: tabular-nums; }
+    th.num { white-space:normal; word-break:keep-all; }
+    .status-fixed { display:inline-block; font-size:11px; font-weight:800; border-radius:999px; padding:2px 8px; background:#dcfce7; color:#166534; white-space:nowrap; }
+    .status-pending { display:inline-block; font-size:11px; font-weight:800; border-radius:999px; padding:2px 8px; background:#fef3c7; color:#92400e; white-space:nowrap; }
+    .copy-msg { font-size:12.5px; color:#047857; margin-left:8px; font-weight:700; }
+    .warn-box { border:1px solid #fcd34d; background:#fffbeb; border-radius:12px; padding:12px 14px; font-size:13px; color:#78350f; margin-bottom:12px; }
+    .warn-box ul { margin:6px 0 0; padding-left:18px; }
+    .note-mini { font-size:11.5px; color:var(--muted); line-height:1.6; }
+    .sub-title { margin:22px 0 8px; font-size:15px; font-weight:800; color:#1e3a8a; }
+    .ex-card { border:1px solid var(--border); border-radius:12px; padding:12px 14px; margin:10px 0; background:#fff; }
+    .ex-card h3 { margin:0 0 4px; font-size:14.5px; }
+    .ex-card p { margin:4px 0; font-size:13px; color:#374151; }
+    .checklist { list-style:none; padding:0; margin:0; }
+    .checklist li { display:flex; gap:10px; align-items:flex-start; padding:8px 0; border-bottom:1px dashed #e5e7eb; font-size:13.5px; }
+    .checklist li:last-child { border-bottom:0; }
+    .checklist .n { flex:0 0 26px; height:26px; border-radius:50%; background:#eef2ff; color:#3730a3; font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+    .checklist .g { font-size:11.5px; font-weight:800; color:#1d4ed8; display:block; margin-bottom:2px; }
+    ul.tick, ul.cross { margin:0; padding-left:18px; }
+    ul.tick li, ul.cross li { font-size:13.5px; line-height:1.65; margin:5px 0; }
+    ul.tick li::marker { color:#047857; }
+    ul.cross li::marker { color:#b91c1c; }
+    ol.steps { margin:0; padding-left:20px; }
+    ol.steps li { font-size:13.5px; line-height:1.7; margin:8px 0; }
+    @media (max-width:620px){
+      table th, table td { padding:8px 6px; font-size:12.5px; }
+      .tool { padding:16px; }
+    }
+    @media print {
+      .site-header, .site-footer, .ad-slot, .rel, .affiliate-disclosure, .preset-row, #resetBtn, .copy-msg, .btn-row, .chips, #estBtn { display:none !important; }
+      body { background:#fff; }
+      .wrap { max-width:none; padding:0; }
+      .tool, .card { box-shadow:none; break-inside:avoid; }
+      .result-hero { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    }
+
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><span class="dot"></span>희철리서치랩</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/health-insurance-calculator/">건강보험료</a>
+      <a href="/long-term-care-calculator/">노인장기요양보험</a>
+      <a href="/out-of-pocket-cap-calculator/" aria-current="page">본인부담상한제</a>
+      <a href="/yearend-medical-edu-calculator/">의료비·교육비 공제</a>
+      <a href="/medical-claim-tracker-extension/">실손 청구 트래커</a>
+      <a href="/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">2027-01-02 기준 · 2026년 확정 상한액(공단 안내 · 보건복지부 2026-01-02 공문) · 2027년 상한액 미확정·발표 대기 · 100% 브라우저 로컬 계산 · 무료</span>
+    <h1>2026~2027 국민건강보험 본인부담상한제 소득분위별 상한액·환급금 계산기</h1>
+    <p class="lead">
+      소득분위(1~10분위)를 직접 고르거나 <strong>월 건강보험료(본인 부담 기준)</strong>로 구간을 추정한 뒤, <strong>일반 의료기관 연간 본인부담금(비급여 제외)</strong>과 <strong>요양병원 120일 초과 입원 본인부담금</strong>, <strong>사전급여 기적용액</strong>을 넣으면
+      <strong>적용 상한액</strong>, <strong>예상 사후환급금</strong>, <strong>최종 본인부담액</strong>, <strong>120일 초과 상한 비교</strong>를 계산합니다.
+      2026년 확정 상한액은 <strong>1분위 900,000원 ~ 10분위 8,430,000원</strong>(요양병원 120일 초과 입원 1,430,000원 ~ 10,960,000원)이고, <strong>2027년 진료분 상한액은 2027-01-02 기준 미확정·발표 대기</strong>로 추정값 없이 구분해 표시합니다.
+      실손보험 보상 제외, 연말정산 의료비 세액공제 차감, 매년 8월경 사후환급 신청 절차까지 1차 출처로 정리했습니다.
+    </p>
+    <div class="chips">
+      <span>2026 확정 · 1분위 900,000원</span>
+      <span>2~3분위 1,120,000원 · 4~5분위 1,730,000원</span>
+      <span>6~7분위 3,260,000원 · 8분위 4,460,000원</span>
+      <span>9분위 5,360,000원 · 10분위 8,430,000원</span>
+      <span>요양병원 120일 초과 1,430,000 ~ 10,960,000원</span>
+      <span>2025 확정 890,000 ~ 8,260,000원</span>
+      <span>사전급여 최고상한액 8,430,000원 (2026)</span>
+      <span>사후 조기지급 기준 10,960,000원 (2026)</span>
+      <span>2027년 상한액 미확정 · 발표 대기</span>
+      <span>2027년 물가 2.7% 확정 (2026-12-31)</span>
+      <span>실손보험 보상 제외 · 의료비 세액공제 차감</span>
+      <span>프리셋 8종 · SVG 차트 3종 · CSV · FAQ 12</span>
+    </div>
+  </section>
+
+  <div class="disclaimer-box" role="note">
+    <strong>⚠ 참고용 모의 계산기입니다 · 실제 환급액 확정이 아닙니다</strong>
+    이 계산기는 <strong style="display:inline">2027-01-02</strong> 기준으로 확인한 1차 자료 — <strong style="display:inline">국민건강보험공단 「본인부담상한제」 안내(진료연도별 상한액 2023~2026년 확정)</strong>, <strong style="display:inline">보건복지부 필수의료총괄과-9(2026-01-02) / 공단 재난상한제운영부-82(2026-01-06) 「2026년도 본인부담상한액 변경 안내」</strong>, <strong style="display:inline">국민건강보험법 제44조·시행령 제19조·별표 3·별표 2</strong>, <strong style="display:inline">보건복지부·공단 보도자료(2026-08-30)</strong> — 를 반영한 <strong style="display:inline">참고용 추정치</strong>입니다.
+    <strong style="display:inline">2027년 진료분 상한액은 2027-01-02 기준 확정·발표되지 않아(미확정·발표 대기) 이 계산기는 2027년 금액을 2026년 값이나 추정값으로 채우지 않았습니다.</strong>
+    개인별 소득분위·기준보험료는 진료연도 다음 해 8월경 확정되므로, 실제 환급금은 국민건강보험공단(1577-1000)의 확정값이 우선합니다. 이 계산기는 정부·공공기관 공식 사이트가 아닙니다.
+    <span>기준일 2027-01-02 · 2026년 상한액 확정 2026-01-02(보건복지부 공문) · 2027년 상한액 미확정 · 개인정보 수집·외부 전송 0건.</span>
+  </div>
+
+  <div class="ad-slot">광고 영역 (상단)</div>
+
+  <div class="stat-row">
+    <div class="stat"><div class="k">2026년 상한액 (일반)</div><div class="v sm">900,000원 (1분위) ~ 8,430,000원 (10분위)</div></div>
+    <div class="stat"><div class="k">2026년 요양병원 120일 초과 입원</div><div class="v sm">1,430,000원 (1분위) ~ 10,960,000원 (10분위)</div></div>
+    <div class="stat"><div class="k">2026년 최고상한액</div><div class="v sm">사전급여 8,430,000원 · 사후 조기지급 10,960,000원</div></div>
+    <div class="stat"><div class="k">2027년 상한액</div><div class="v sm">미확정 · 발표 대기 (2026년 물가 2.7% 확정)</div></div>
+  </div>
+
+  <!-- ① 입력 -->
+  <section class="tool" id="calcTool">
+    <h2 style="margin-top:0"><span class="badge">①</span> 계산 조건 입력 — 소득분위 · 연간 본인부담금 · 사전급여</h2>
+
+    <div class="preset-row" id="presetRow">
+      <button type="button" class="chip btn-preset" data-preset="p1">① 2026 6분위 · 일반 500만 원</button>
+      <button type="button" class="chip btn-preset" data-preset="p2">② 2026 1분위 · 사전급여 57만 원</button>
+      <button type="button" class="chip btn-preset" data-preset="p3">③ 2026 4~5분위 · 요양병원 120일 초과 300만 원</button>
+      <button type="button" class="chip btn-preset" data-preset="p4">④ 2026 10분위 · 1,000만 원(사전급여 157만 원)</button>
+      <button type="button" class="chip btn-preset" data-preset="p5">⑤ 2026 8분위 · 요양병원 120일 초과 600만 원</button>
+      <button type="button" class="chip btn-preset" data-preset="p6">⑥ 2026 2~3분위 · 일반 150만 원</button>
+      <button type="button" class="chip btn-preset" data-preset="p7">⑦ 2026 9분위 · 일반 200만 원(환급 없음)</button>
+      <button type="button" class="chip btn-preset" data-preset="p8">⑧ 2025 4~5분위 · 일반 300만 원</button>
+      <button type="button" class="chip ghost" id="resetBtn">초기 예시로 되돌리기</button>
+    </div>
+
+    <div class="field">
+      <label class="lbl" for="basis">계산 기준 (진료연도 — 2026·2025·2024 모두 확정 상한액)</label>
+      <select id="basis">
+        <option value="y2026">2026년 진료분 (확정) — 1분위 900,000원 ~ 10분위 8,430,000원 · 요양병원 120일 초과 1,430,000 ~ 10,960,000원 · 2027년 8월경 정산</option>
+        <option value="y2025">2025년 진료분 (확정) — 1분위 890,000원 ~ 10분위 8,260,000원 · 요양병원 120일 초과 1,410,000 ~ 10,740,000원 · 2026-08-31 안내 시작</option>
+        <option value="y2024">2024년 진료분 (확정) — 1분위 870,000원 ~ 10분위 8,080,000원 · 요양병원 120일 초과 1,380,000 ~ 10,500,000원</option>
+      </select>
+      <div class="hint" id="basisNote">2027년 진료분 상한액은 2027-01-02 기준 <strong>미확정·발표 대기</strong>입니다(2026년 물가 2.7% 확정, 2027년 1월 초 고시 예정). 확정 전에는 2027년 금액을 추정값으로 표시하지 않습니다.</div>
+    </div>
+
+    <div class="grid2">
+      <div class="field">
+        <label class="lbl" for="decile">소득분위 직접 선택 (1~10분위 — 7개 상한 구간)</label>
+        <select id="decile">
+          <option value="1">1분위</option>
+          <option value="2">2분위</option>
+          <option value="3">3분위</option>
+          <option value="4">4분위</option>
+          <option value="5">5분위</option>
+          <option value="6">6분위</option>
+          <option value="7">7분위</option>
+          <option value="8">8분위</option>
+          <option value="9">9분위</option>
+          <option value="10">10분위</option>
+        </select>
+        <div class="hint">상한액은 1분위 · 2~3분위 · 4~5분위 · 6~7분위 · 8분위 · 9분위 · 10분위 7개 구간으로 적용됩니다. 내 분위는 그해 낸 건강보험료로 정해지고 진료연도 다음 해 8월경 확정됩니다.</div>
+      </div>
+      <div class="field est-box">
+        <label class="lbl" for="monthlyPremium">소득분위 추정 도우미 — 월 건강보험료 (본인 부담 기준, 원)</label>
+        <div class="grid2-tight">
+          <select id="insured" aria-label="가입자 유형">
+            <option value="employee">직장가입자·피부양자 — 급여명세서 본인 부담 보험료</option>
+            <option value="regional">지역가입자 — 세대 보험료 전액</option>
+          </select>
+          <input id="monthlyPremium" type="number" min="0" step="1000" value="120000" inputmode="numeric" aria-label="월 건강보험료" />
+        </div>
+        <div class="chips">
+          <button type="button" class="chip qchip" data-target="monthlyPremium" data-val="13850">13,850원</button>
+          <button type="button" class="chip qchip" data-target="monthlyPremium" data-val="57790">57,790원</button>
+          <button type="button" class="chip qchip" data-target="monthlyPremium" data-val="114100">114,100원</button>
+          <button type="button" class="chip qchip" data-target="monthlyPremium" data-val="163860">163,860원</button>
+          <button type="button" class="chip qchip" data-target="monthlyPremium" data-val="282570">282,570원</button>
+          <button type="button" class="chip" id="estBtn">이 보험료로 분위 추정</button>
+        </div>
+        <div class="hint" id="estResult"></div>
+      </div>
+    </div>
+
+    <div class="grid3">
+      <div class="field">
+        <label class="lbl" for="general">일반 의료기관 연간 본인부담금 (비급여 제외, 원)</label>
+        <input id="general" type="number" min="0" step="10000" value="5000000" inputmode="numeric" />
+        <div class="chips">
+          <button type="button" class="chip qchip" data-target="general" data-val="1000000">100만</button>
+          <button type="button" class="chip qchip" data-target="general" data-val="3000000">300만</button>
+          <button type="button" class="chip qchip" data-target="general" data-val="5000000">500만</button>
+          <button type="button" class="chip qchip" data-target="general" data-val="8000000">800만</button>
+          <button type="button" class="chip qchip" data-target="general" data-val="10000000">1,000만</button>
+        </div>
+        <div class="hint">병원·의원·치과·한의원·약국에 낸 건강보험 <strong>급여</strong> 본인일부부담금의 연간 합계(진료일 1.1.~12.31. 기준). 비급여·선별급여·전액본인부담·임플란트·추나요법·상급병실(2~3인실)·상급종합병원 외래 경증질환 등은 제외합니다. 요양병원 입원일수가 120일 이하인 경우의 요양병원 본인부담금은 여기에 합산하세요.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="nursing">요양병원 입원 본인부담금 (같은 해 120일 초과 입원 시, 원)</label>
+        <input id="nursing" type="number" min="0" step="10000" value="0" inputmode="numeric" />
+        <div class="chips">
+          <button type="button" class="chip qchip" data-target="nursing" data-val="0">0원</button>
+          <button type="button" class="chip qchip" data-target="nursing" data-val="3000000">300만</button>
+          <button type="button" class="chip qchip" data-target="nursing" data-val="5000000">500만</button>
+          <button type="button" class="chip qchip" data-target="nursing" data-val="7000000">700만</button>
+        </div>
+        <div class="hint">같은 해 요양병원 입원일수가 120일을 <strong>초과</strong>한 경우에만 입력하세요(그 해 요양병원 급여 본인부담금 전체). 입력하면 일반 상한 대신 '요양병원 120일 초과 입원' 상한액이 연간 합계에 적용됩니다. 장애인 의료재활시설 요건을 갖춘 요양병원은 제외이며, 일반 병원 입원일수는 세지 않습니다.</div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="prepaid">사전급여 기적용액 — 공단이 이미 부담한 금액 (원)</label>
+        <input id="prepaid" type="number" min="0" step="10000" value="0" inputmode="numeric" />
+        <div class="chips">
+          <button type="button" class="chip qchip" data-target="prepaid" data-val="0">0원</button>
+          <button type="button" class="chip qchip" data-target="prepaid" data-val="570000">57만</button>
+          <button type="button" class="chip qchip" data-target="prepaid" data-val="1570000">157만</button>
+        </div>
+        <div class="hint">같은 요양기관에서 연간 본인부담금이 최고상한액(2026년 8,430,000원)을 넘어 사전급여로 공단이 대신 지급한 금액입니다. 사후환급 산정에서는 이 금액을 뺍니다. 요양병원은 사전급여 대상이 아닙니다(2020-01-01부터).</div>
+      </div>
+    </div>
+
+    <p class="note-mini" style="margin-top:4px">※ 모든 계산은 이 브라우저 안에서만 이루어집니다. 입력값은 외부로 전송되지 않고, 이 기기의 브라우저 저장소(localStorage)에만 남습니다.</p>
+  </section>
+
+  <!-- ② 결과 -->
+  <section class="tool" id="resultTool">
+    <h2 style="margin-top:0"><span class="badge">②</span> 계산 결과 — 예상 사후환급금 · 최종 본인부담액 · 120일 초과 상한 비교</h2>
+
+    <div class="result-hero">
+      <div class="cap" id="resCap">예상 사후환급금 · 결과</div>
+      <div class="big" id="resBig">—</div>
+      <div id="resBadge" style="font-weight:800;font-size:14px;margin-bottom:2px">—</div>
+      <div class="sub" id="resSub">—</div>
+      <div class="mini" id="resMini"></div>
+    </div>
+
+    <div class="warn-box" id="warnBox" hidden><strong>⚠ 확인이 필요한 사항</strong><ul id="warnList"></ul></div>
+
+    <div class="stat-row" id="statRow"></div>
+
+    <div class="btn-row">
+      <button type="button" class="chip" id="csvBtn">CSV 저장</button>
+      <button type="button" class="chip" id="copyBtn">결과 복사</button>
+      <button type="button" class="chip" id="printBtn">인쇄 / PDF</button>
+      <span class="copy-msg" id="copyMsg"></span>
+    </div>
+
+    <h3 class="sub-title">상한제 환급금 산정 내역</h3>
+    <div class="table-scroll">
+      <table class="t-detail">
+        <thead><tr><th>항목</th><th class="num">금액 · 내용</th></tr></thead>
+        <tbody id="detailBody"></tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-title">2026년 소득분위별 확정 상한액 — 내 구간 비교</h3>
+    <div class="table-scroll">
+      <table class="t-decile">
+        <thead><tr><th>상한 구간 (분위)</th><th class="num">2026년 일반</th><th class="num">2026년 요양병원 120일 초과</th><th class="num">2025년 일반</th></tr></thead>
+        <tbody id="decileBody"></tbody>
+      </table>
+    </div>
+    <p class="note-mini">※ 2026년 상한액은 2025년 전국소비자물가변동률 2.1%를 반영해 2026-01-02 보건복지부 공문·2026-01-06 공단 안내로 확정된 금액입니다. 2027년 진료분 상한액은 2027-01-02 기준 미확정·발표 대기입니다.</p>
+
+    <h3 class="sub-title">차트 — 소득분위별 상한액 · 내 지출 vs 상한선 · 일반 vs 요양병원 120일 초과</h3>
+    <div class="chart-wrap" id="chartDecile"></div>
+    <div class="chart-wrap" id="chartBreak"></div>
+    <div class="chart-wrap" id="chartNursing"></div>
+    <p class="note-mini">※ 첫 차트는 선택한 진료연도(확정)의 7개 구간별 일반·요양병원 120일 초과 상한액과 내 구간을, 둘째 차트는 연간 발생 본인부담금(사전급여 + 최종 본인부담 + 예상 환급금)과 적용 상한선을, 셋째 차트는 일반 상한과 요양병원 120일 초과 상한을 각각 적용했을 때의 환급금을 비교합니다.</p>
+  </section>
+
+  <div class="ad-slot">광고 영역 (중단)</div>
+
+  <h2>2026년 소득분위별 본인부담상한액 — 확정 금액 (2023~2026)</h2>
+  <div class="card">
+    <h3 class="sub-title" style="margin-top:4px">① 일반 (그 밖의 경우) — 1분위 900,000원 ~ 10분위 8,430,000원</h3>
+    <div class="table-scroll">
+      <table class="t-year">
+        <thead><tr><th>진료연도</th><th class="num">1분위</th><th class="num">2~3분위</th><th class="num">4~5분위</th><th class="num">6~7분위</th><th class="num">8분위</th><th class="num">9분위</th><th class="num">10분위</th></tr></thead>
+        <tbody>
+          <tr><td><strong>2023년</strong> <span class="status-fixed">확정</span></td><td class="num">870,000원</td><td class="num">1,080,000원</td><td class="num">1,620,000원</td><td class="num">3,030,000원</td><td class="num">4,140,000원</td><td class="num">4,970,000원</td><td class="num">7,800,000원</td></tr>
+          <tr><td><strong>2024년</strong> <span class="status-fixed">확정</span></td><td class="num">870,000원</td><td class="num">1,080,000원</td><td class="num">1,670,000원</td><td class="num">3,130,000원</td><td class="num">4,280,000원</td><td class="num">5,140,000원</td><td class="num">8,080,000원</td></tr>
+          <tr><td><strong>2025년</strong> <span class="status-fixed">확정</span></td><td class="num">890,000원</td><td class="num">1,100,000원</td><td class="num">1,700,000원</td><td class="num">3,200,000원</td><td class="num">4,370,000원</td><td class="num">5,250,000원</td><td class="num">8,260,000원</td></tr>
+          <tr><td><strong>2026년</strong> <span class="status-fixed">확정</span></td><td class="num">900,000원</td><td class="num">1,120,000원</td><td class="num">1,730,000원</td><td class="num">3,260,000원</td><td class="num">4,460,000원</td><td class="num">5,360,000원</td><td class="num">8,430,000원</td></tr>
+          <tr><td><strong>2027년</strong> <span class="status-pending">미확정</span></td><td colspan="7" style="text-align:center;color:#92400e;font-weight:700">미확정 · 발표 대기 — 2026년 물가 2.7% 확정, 2027년 1월 초 보건복지부 고시 예정 (추정값으로 채우지 않음)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 class="sub-title">② 요양병원 120일 초과 입원 — 1분위 1,430,000원 ~ 10분위 10,960,000원</h3>
+    <div class="table-scroll">
+      <table class="t-year">
+        <thead><tr><th>진료연도</th><th class="num">1분위</th><th class="num">2~3분위</th><th class="num">4~5분위</th><th class="num">6~7분위</th><th class="num">8분위</th><th class="num">9분위</th><th class="num">10분위</th></tr></thead>
+        <tbody>
+          <tr><td><strong>2023년</strong> <span class="status-fixed">확정</span></td><td class="num">1,340,000원</td><td class="num">1,680,000원</td><td class="num">2,270,000원</td><td class="num">3,750,000원</td><td class="num">5,380,000원</td><td class="num">6,460,000원</td><td class="num">10,140,000원</td></tr>
+          <tr><td><strong>2024년</strong> <span class="status-fixed">확정</span></td><td class="num">1,380,000원</td><td class="num">1,740,000원</td><td class="num">2,350,000원</td><td class="num">3,880,000원</td><td class="num">5,570,000원</td><td class="num">6,690,000원</td><td class="num">10,500,000원</td></tr>
+          <tr><td><strong>2025년</strong> <span class="status-fixed">확정</span></td><td class="num">1,410,000원</td><td class="num">1,780,000원</td><td class="num">2,400,000원</td><td class="num">3,960,000원</td><td class="num">5,690,000원</td><td class="num">6,840,000원</td><td class="num">10,740,000원</td></tr>
+          <tr><td><strong>2026년</strong> <span class="status-fixed">확정</span></td><td class="num">1,430,000원</td><td class="num">1,810,000원</td><td class="num">2,450,000원</td><td class="num">4,040,000원</td><td class="num">5,800,000원</td><td class="num">6,980,000원</td><td class="num">10,960,000원</td></tr>
+          <tr><td><strong>2027년</strong> <span class="status-pending">미확정</span></td><td colspan="7" style="text-align:center;color:#92400e;font-weight:700">미확정 · 발표 대기 — 2027년 1월 초 고시 예정</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">※ 출처: 국민건강보험공단 「본인부담상한제」 진료연도별 본인부담상한액(2023~2026년)·보건복지부 필수의료총괄과-9(2026-01-02)·공단 재난상한제운영부-82(2026-01-06). 상한액은 매년 1월 경 전년도 전국소비자물가변동률을 반영해 정합니다(국민건강보험법 시행령 별표 3: 전년도 상한액 × (1 + 물가변동률), 5% 초과 시 5%, 1만 원 미만 절사). 2027년 진료분 상한액은 2027-01-02 기준 <strong>미확정·발표 대기</strong>로, 2026년 전국소비자물가변동률 2.7%(국가데이터처 2026-12-31)만 확정됐습니다. 산식에 2.7%를 대입한 값은 공식 고시 전이므로 이 표에 넣지 않았습니다.</p>
+  </div>
+
+  <h2>사전급여 최고상한액 · 사후환급 조기지급 기준 (2026년 확정)</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table class="t-cap">
+        <thead><tr><th>구분</th><th class="num">2025년</th><th class="num">2026년</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td><strong>사전급여 최고상한액</strong></td><td class="num">8,260,000원</td><td class="num">8,430,000원</td><td>같은 요양기관에서 연간 본인일부부담금이 최고상한액을 초과하면 환자는 최고상한액까지만 부담하고, 초과분은 요양기관이 공단에 청구해 지급받습니다. <strong>2020-01-01부터 요양병원은 사전급여에서 제외</strong>됩니다.</td></tr>
+          <tr><td><strong>사후환급 최고상한액 (조기지급 기준)</strong></td><td class="num">10,740,000원</td><td class="num">10,960,000원</td><td>기준보험료 결정 전이라도 개인별 연간 본인부담금 누적액이 이 금액을 초과해 공단이 확인하면, 매월 그 초과액을 계산해 지급합니다.</td></tr>
+          <tr><td><strong>사후환급 개인별 상한액</strong></td><td class="num">890,000 ~ 8,260,000원</td><td class="num">900,000 ~ 8,430,000원</td><td>여러 병·의원(약국 포함)에 낸 연간 본인부담금 합계가 개인별 상한액을 넘으면 초과분을 환자에게 직접 지급합니다(사전급여 적용 금액 제외). 요양병원 120일 초과 입원자는 2026년 1,430,000 ~ 10,960,000원.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">※ 사전급여를 받은 뒤 요양병원 120일 초과 입원으로 개인별 상한액이 1,096만 원(2026년)으로 변동되면 차액을 공단이 환수할 수 있습니다. 지역·소득월액 보험료 사후 정산으로 상한액 초과금이 재산정되면 추가 지급·환입이 발생할 수 있습니다(공단 안내).</p>
+  </div>
+
+  <h2>상한액 기준보험료 구간 — 2025년 진료분 (고시 제2026-126호) · 2026년 진료분 구간은 2027년 고시 예정</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table class="t-band">
+        <thead><tr><th>상한 구간 (분위)</th><th class="num">지역가입자 (세대 월평균 보험료)</th><th class="num">직장가입자·피부양자 (본인 부담 월평균 보험료)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1분위</strong> (하위 10%)</td><td class="num">13,850원 이하</td><td class="num">57,790원 이하</td></tr>
+          <tr><td><strong>2~3분위</strong> (10~30%)</td><td class="num">13,850원 초과 ~ 19,780원 이하</td><td class="num">57,790원 초과 ~ 86,290원 이하</td></tr>
+          <tr><td><strong>4~5분위</strong> (30~50%)</td><td class="num">19,780원 초과 ~ 34,520원 이하</td><td class="num">86,290원 초과 ~ 114,100원 이하</td></tr>
+          <tr><td><strong>6~7분위</strong> (50~70%)</td><td class="num">34,520원 초과 ~ 93,970원 이하</td><td class="num">114,100원 초과 ~ 163,860원 이하</td></tr>
+          <tr><td><strong>8분위</strong> (70~80%)</td><td class="num">93,970원 초과 ~ 135,360원 이하</td><td class="num">163,860원 초과 ~ 206,620원 이하</td></tr>
+          <tr><td><strong>9분위</strong> (80~90%)</td><td class="num">135,360원 초과 ~ 217,540원 이하</td><td class="num">206,620원 초과 ~ 282,570원 이하</td></tr>
+          <tr><td><strong>10분위</strong> (상위 10%)</td><td class="num">217,540원 초과</td><td class="num">282,570원 초과</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">※ 직장가입자(피부양자 포함)는 진료연도 다음 해 연말정산으로 확정된 평균 직장보험료(회사 부담분 제외, 가입자 부담분)를, 지역가입자는 그 세대가 그해 부담한 월별 보험료의 평균을 기준으로 합니다. 2024년 진료분 구간은 고시 제2025-90호(직장 1분위 57,070원 이하·10분위 273,380원 초과, 지역 1분위 13,850원 이하·10분위 209,970원 초과)입니다. <strong>2026년 진료분 기준보험료 구간은 2027년 고시 예정(미확정)</strong>이므로, 이 계산기의 보험료 추정 도우미는 2026년 선택 시 가장 최근 공표된 2025년 진료분 구간으로 추정하고 참고값임을 표시합니다.</p>
+  </div>
+
+  <h2>본인부담상한제 합산 포함 · 제외 항목 비교</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table class="t-inc">
+        <thead><tr><th>합산에 포함 (환급 대상)</th><th>합산에서 제외 (환급 대상 아님)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>
+              <ul class="tick">
+                <li>건강보험이 적용되는 급여의 <strong>본인일부부담금</strong> — 입원·외래·약국 조제 포함, 진료일 기준 1.1.~12.31.</li>
+                <li>상급종합병원 외래 중 경증질환 이외(중증·희귀질환 등)의 본인부담금.</li>
+                <li>일반 요양병원의 일반입원실 2·3인실 입원료 — 시행령 제19조 제3항 제1호는 장애인 의료재활시설 요양병원만 제외하므로, 그 밖의 요양병원 2·3인실 입원료는 총액에 포함됩니다.</li>
+                <li>응급실 진료 중 경증·비응급 90% 부과분을 제외한 급여 본인부담금.</li>
+                <li>요양병원 입원일수가 같은 해 120일을 초과한 경우 그 해 요양병원 급여 본인부담금.</li>
+              </ul>
+            </td>
+            <td>
+              <ul class="cross">
+                <li><strong>비급여</strong>, <strong>선별급여</strong>, <strong>전액본인부담금</strong></li>
+                <li><strong>임플란트</strong>, <strong>추나요법</strong> 본인부담금</li>
+                <li><strong>상급병실(2~3인실) 입원료</strong> — 장애인 의료재활시설 요건을 갖춘 요양병원으로 한정</li>
+                <li><strong>상급종합병원 외래 경증질환</strong> 진료분(임신부·6세 미만·의약분업 예외환자·난임진료·의료지원대상자 등은 제외)</li>
+                <li><strong>국가·지자체 의료비 지원금</strong>을 받은 금액</li>
+                <li>경증응급·비응급환자가 응급실에서 <strong>90% 본인부담</strong>한 진료건</li>
+                <li>과다의료이용자 90% 부담분 — 2026년 연간 외래 <strong>365회 초과</strong>, 2027-01-01부터 <strong>300회 초과</strong>(301회째부터)</li>
+              </ul>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">※ 근거: 국민건강보험법 시행령 제19조 제3항·별표 2, 국민건강보험공단 「본인부담상한제」 안내. 진료비 영수증상 본인일부부담금과 공단이 산정한 금액은 제외 항목·국가기관 지원금 등에 따라 다를 수 있습니다.</p>
+  </div>
+
+  <h2>사전급여 vs 사후환급 — 차이와 지급 일정</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table class="t-compare">
+        <thead><tr><th>구분</th><th>사전급여</th><th>사후환급</th></tr></thead>
+        <tbody>
+          <tr><td><strong>대상</strong></td><td>같은 요양기관에서 연간 본인부담금이 최고상한액(2026년 8,430,000원) 초과</td><td>여러 병·의원·약국 합산 연간 본인부담금이 개인별 상한액(2026년 900,000~8,430,000원) 초과</td></tr>
+          <tr><td><strong>지급 방식</strong></td><td>환자는 최고상한액까지만 부담, 초과분은 요양기관이 공단에 청구</td><td>공단이 환자 본인 명의 계좌로 직접 지급</td></tr>
+          <tr><td><strong>요양병원</strong></td><td>2020-01-01부터 사전급여 제외</td><td>요양병원 120일 초과 입원 상한(1,430,000~10,960,000원)으로 사후 정산</td></tr>
+          <tr><td><strong>사전급여 기적용액</strong></td><td>—</td><td>사후환급 산정에서 제외(이미 공단이 부담)</td></tr>
+          <tr><td><strong>시기</strong></td><td>진료 중 요양기관 청구 시</td><td>진료연도 다음 해 8월경 개인별 상한액 확정 → 안내문 발송 → 신청·지급</td></tr>
+          <tr><td><strong>유의사항</strong></td><td>사전급여 후 120일 초과 입원으로 상한액이 1,096만 원(2026년)으로 변동되면 차액 환수 가능</td><td>3년 소멸시효, 지급동의계좌 사전등록 시 자동지급, 2026-10-08부터 체납 보험료·징수금 공제 가능</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2>사후환급 신청 절차 · 지급 시기 (2026년 진료분 → 2027년 8월경)</h2>
+  <div class="card">
+    <ol class="steps">
+      <li><strong>① 개인별 상한액 확정 (매년 8월경)</strong> — 직장가입자 연말정산(4월), 개인사업장 대표 종합소득 신고 반영(6월), 성실신고 사업장 부과(7월)를 거쳐 그해 평균 보험료로 분위와 개인별 상한액을 확정합니다. 2026년 진료분은 2027년 8월경 확정이 예상됩니다.</li>
+      <li><strong>② 안내문 발송</strong> — 2025년 진료분은 2026-08-31부터 지급신청서를 포함한 안내문을 전자문서(네이버·PASS·카카오톡) 우선으로 보내고, 열람하지 않으면 우편으로 발송했습니다.</li>
+      <li><strong>③ 신청</strong> — 공단 누리집(nhis.or.kr), 건강보험25시 앱, 유선(1577-1000, 본인 명의 계좌), 지사 방문·팩스·우편, 정부24. <strong>지급동의계좌</strong>를 미리 등록하면 별도 신청 없이 자동 지급됩니다. 가족·제3자 계좌는 지사에 위임장·가족관계증명서 등을 제출해야 합니다.</li>
+      <li><strong>④ 지급 실적(2025년 진료분)</strong> — 대상 226만 2,605명(2024년 213만 5,776명 대비 +5.9%), 지급액 3조 760억 원(2024년 2조 7,920억 원 대비 +10.2%), 1인당 평균 약 136만 원. 지급동의계좌 등록자 131만 2,819명(58%)은 2026-09-02부터 순차 자동 지급됐습니다.</li>
+      <li><strong>⑤ 꼭 확인할 사항</strong> — ① 3년 소멸시효(미신청으로 소멸된 환급금 378억 원, 2026-07 기준) ② 2026-10-08부터 시행된 국민건강보험법 제44조 제3항에 따라 체납 보험료·징수금은 공제 후 지급 ③ 기준보험료 재산정 시 추가 지급·환입 가능 ④ 망인의 환급금은 상속인이 신청(상속 포기 시 불이익 가능).</li>
+    </ol>
+  </div>
+
+  <h2>실손보험 · 연말정산 의료비 세액공제 연동 안내</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3 class="sub-title" style="margin-top:0">① 실손보험 — 상한제 환급금은 보상 대상이 아닙니다</h3>
+      <ul class="tick">
+        <li>본인부담상한제 환급금은 <strong>최종적으로 환자가 부담한 금액이 아니므로</strong> 실손의료보험 보상 대상에서 제외됩니다(대법원 2024. 1. 25. 선고 2023다283913, 금융감독원 2025-03-10 보도자료).</li>
+        <li>2009년 10월 실손 표준약관 시행 <strong>이전에 가입한 1세대 실손</strong>도 가입 시기와 무관하게 같은 기준이 적용됩니다(대법원 판단, 금감원 안내).</li>
+        <li>실손보험금을 <strong>먼저 전액 받은 뒤</strong> 공단 환급금이 나오면 같은 돈을 두 번 받은 셈이 될 수 있으므로, 보험사에 알리고 정산·환수 절차를 확인하세요(보험사별 절차 상이).</li>
+        <li>비급여·2·3인실 입원료처럼 상한제 계산에서 빠지는 항목은 이와 별개로 실손 약관에 따라 청구합니다.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 class="sub-title" style="margin-top:0">② 연말정산 의료비 세액공제 — 환급금은 빼고 공제</h3>
+      <ul class="tick">
+        <li>국민건강보험공단에서 받은 본인부담상한제 사후환급금은 <strong>의료비 세액공제 대상에서 제외</strong>됩니다(국세청 안내, 소득세법 시행령 제118조의5).</li>
+        <li>차감 귀속연도는 <strong>환급금을 받은 해가 아니라 의료비를 지출한 연도</strong>입니다(국세청 서면-2021-원천-7291, 2023-03-08 → 지출 연도 수정신고).</li>
+        <li>계산 사례: 총급여 5,000만 원, 의료비 250만 원, 환급금 30만 원 → (250만 − 150만) − 30만 = <strong>세액공제 대상 70만 원</strong>.</li>
+        <li>수진자(예: 아버지)가 환급금을 받은 경우에도 아들이 공제받은 의료비에서는 제외됩니다.</li>
+        <li>환급금을 뒤늦게 받아 몰랐던 과다공제는 가산세가 면제되고, 이미 낸 가산세는 경정청구(신고기한 후 5년)로 감면받을 수 있습니다.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>2027년 달라지는 점 · 확정 / 미확정 구분 (기준일 2027-01-02)</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table class="t-2027">
+        <thead><tr><th>항목</th><th>2026년 (확정)</th><th>2027년</th><th>상태</th></tr></thead>
+        <tbody>
+          <tr><td><strong>본인부담상한액 (일반)</strong></td><td>1분위 900,000원 ~ 10분위 8,430,000원</td><td>미확정 · 발표 대기 — 2026년 물가 2.7% 반영, 2027년 1월 초 보건복지부 고시 예정</td><td><span class="status-pending">미확정</span></td></tr>
+          <tr><td><strong>요양병원 120일 초과 입원</strong></td><td>1분위 1,430,000원 ~ 10분위 10,960,000원</td><td>미확정 · 발표 대기 — 상한액 고시와 함께 확정 예정</td><td><span class="status-pending">미확정</span></td></tr>
+          <tr><td><strong>전국소비자물가변동률 (산식 재료)</strong></td><td>2025년 2.1% 반영</td><td>2026년 연간 2.7% (국가데이터처 2026-12-31 발표)</td><td><span class="status-fixed">확정</span></td></tr>
+          <tr><td><strong>상한액 산식</strong></td><td colspan="2">전년도 상한액 × (1 + 전국소비자물가변동률), 물가변동률 5% 초과 시 5%, 1만 원 미만 절사 (시행령 별표 3). 2.7%를 대입한 산식 계산값은 공식 고시 전이므로 이 계산기의 2027년 값으로 사용하지 않음.</td><td><span class="status-fixed">확정</span></td></tr>
+          <tr><td><strong>외래 과다이용 90% 본인부담</strong></td><td>연간 외래 365회 초과</td><td>2027-01-01부터 연간 <strong>300회 초과</strong>(301회째부터) 90% 부담, 18세 미만·임산부·출산 후 6개월 예외 확대 (대통령령 제37051호, 고시 제2026-259호)</td><td><span class="status-fixed">확정</span></td></tr>
+          <tr><td><strong>환급금 체납액 공제</strong></td><td colspan="2">2026-10-08 시행 — 공단이 초과금 지급 시 체납 보험료·징수금을 공제하고 지급할 수 있음 (국민건강보험법 제44조 제3항)</td><td><span class="status-fixed">확정</span></td></tr>
+          <tr><td><strong>2026년 진료분 사후환급</strong></td><td colspan="2">2026년 진료분 개인별 상한액은 2027년 8월경 확정, 안내문도 2027년 8월 말~9월경 발송 예상(2025년 진료분은 2026-08-31 시작) — 공단 확인 필요</td><td><span class="status-pending">예정</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2>본인부담상한제 계산 예시 8가지 (2026·2025 확정 기준)</h2>
+  <div class="card">
+    <div class="ex-card"><h3>① 2026년 · 6분위(6~7분위) · 일반 의료기관 5,000,000원 (프리셋 1)</h3><p>급여 본인부담금 5,000,000원, 요양병원·사전급여 없음. 일반 상한 3,260,000원을 초과하는 1,740,000원이 예상 사후환급금이고 최종 본인부담은 3,260,000원입니다.</p></div>
+    <div class="ex-card"><h3>② 2026년 · 1분위 · 일반 9,000,000원 · 사전급여 570,000원 기적용 (프리셋 2)</h3><p>같은 병원에서 최고상한액(8,430,000원)을 넘어 사전급여 570,000원이 먼저 지급된 경우입니다. 산정 대상 8,430,000원 − 1분위 상한 900,000원 = 7,530,000원이 사후환급금, 최종 본인부담은 900,000원, 공단 총부담은 8,100,000원입니다.</p></div>
+    <div class="ex-card"><h3>③ 2026년 · 4~5분위 · 일반 2,000,000원 + 요양병원 3,000,000원 = 5,000,000원 (프리셋 3)</h3><p>요양병원 입원일수 120일 초과로 상한 2,450,000원이 연간 합계에 적용됩니다. 예상 사후환급금 2,550,000원, 최종 본인부담 2,450,000원. 일반 상한 1,730,000원만 적용하면 환급금이 3,270,000원이므로 120일 초과 상한 적용으로 환급이 720,000원 줄어듭니다.</p></div>
+    <div class="ex-card"><h3>④ 2026년 · 10분위 · 일반 10,000,000원 · 사전급여 1,570,000원 기적용 (프리셋 4)</h3><p>최고상한액 8,430,000원을 넘는 1,570,000원이 사전급여로 지급된 경우입니다. 산정 대상 8,430,000원이 10분위 상한 8,430,000원과 같아 예상 사후환급금은 0원, 최종 본인부담은 8,430,000원입니다.</p></div>
+    <div class="ex-card"><h3>⑤ 2026년 · 8분위 · 일반 4,500,000원 + 요양병원 6,000,000원 = 10,500,000원 (프리셋 5)</h3><p>요양병원 120일 초과 상한 5,800,000원 적용 → 예상 사후환급금 4,700,000원, 최종 본인부담 5,800,000원. 일반 상한 4,460,000원만 적용하면 환급금 6,040,000원이므로 차이 −1,340,000원입니다. 연간 발생액이 사전급여 최고상한액(8,430,000원)을 넘어 사전급여 여부 확인 안내가 함께 표시됩니다.</p></div>
+    <div class="ex-card"><h3>⑥ 2026년 · 2~3분위 · 일반 의료기관 1,500,000원 (프리셋 6)</h3><p>일반 상한 1,120,000원 초과분 380,000원이 예상 사후환급금, 최종 본인부담 1,120,000원입니다.</p></div>
+    <div class="ex-card"><h3>⑦ 2026년 · 9분위 · 일반 의료기관 2,000,000원 — 상한 이하 (프리셋 7)</h3><p>9분위 일반 상한 5,360,000원보다 지출이 적어 예상 사후환급금은 0원, 최종 본인부담은 2,000,000원 그대로입니다.</p></div>
+    <div class="ex-card"><h3>⑧ 2025년 진료분 · 4~5분위 · 일반 의료기관 3,000,000원 (프리셋 8)</h3><p>2025년 확정 상한 1,700,000원을 초과하는 1,300,000원이 예상 사후환급금, 최종 본인부담 1,700,000원입니다. 2025년 진료분은 2026-08-31부터 안내문이 발송됐습니다.</p></div>
+    <p class="note-mini">※ 위 8가지는 계산기 프리셋 ①~⑧과 같은 조건이며, 모두 확정 상한액으로 검산한 값입니다. 실제 환급금은 개인별 분위·제외 항목·사전급여·체납액에 따라 달라집니다.</p>
+  </div>
+
+  <h2>환급금 받기 전 확인 체크리스트 14</h2>
+  <div class="card">
+    <ul class="checklist">
+      <li><span class="n">1</span><div><span class="g">진료 전·중</span>비급여·선별급여·전액본인부담·임플란트·추나요법·상급병실(2~3인실) 등 제외 항목은 환급 대상에서 빠짐을 확인합니다.</div></li>
+      <li><span class="n">2</span><div><span class="g">진료 전·중</span>같은 해 요양병원 입원일수가 120일을 넘는지 연도별로 기록합니다(장애인 의료재활시설 요양병원은 제외, 일반 병원 입원일수는 세지 않음).</div></li>
+      <li><span class="n">3</span><div><span class="g">진료 전·중</span>요양병원에 120일 초과 입원했다면 그 해 요양병원 본인부담금 전체를 계산기에 입력합니다.</div></li>
+      <li><span class="n">4</span><div><span class="g">진료 전·중</span>상급종합병원 외래 경증질환 진료분과 경증응급·비응급 응급실 90% 부담분은 제외됨을 확인합니다.</div></li>
+      <li><span class="n">5</span><div><span class="g">청구·기록</span>급여 본인부담금 영수증·진료비 계산서·약국 영수증을 진료일(1.1.~12.31.) 기준 연도별로 합산합니다.</div></li>
+      <li><span class="n">6</span><div><span class="g">청구·기록</span>같은 요양기관에서 최고상한액(2026년 8,430,000원)을 넘어 사전급여로 처리된 금액이 있는지 확인합니다(요양병원은 사전급여 제외).</div></li>
+      <li><span class="n">7</span><div><span class="g">청구·기록</span>국가·지자체 의료비 지원금을 받은 금액은 산정 대상에서 뺍니다.</div></li>
+      <li><span class="n">8</span><div><span class="g">청구·기록</span>외래 365회 초과(2027년 1월 1일부터 300회 초과) 90% 부담분은 제외 대상임을 확인합니다.</div></li>
+      <li><span class="n">9</span><div><span class="g">확정·신청</span>진료연도 다음 해 8월경 개인별 상한액·기준보험료가 확정되는 일정을 확인합니다.</div></li>
+      <li><span class="n">10</span><div><span class="g">확정·신청</span>본인 명의 계좌로 지급동의계좌를 미리 등록합니다(공단 1577-1000 또는 신청서).</div></li>
+      <li><span class="n">11</span><div><span class="g">확정·신청</span>안내문을 받으면 공단 누리집·건강보험25시 앱·유선·방문·팩스·우편·정부24에서 신청합니다.</div></li>
+      <li><span class="n">12</span><div><span class="g">확정·신청</span>3년 소멸시효를 확인합니다 — 미신청으로 소멸된 환급금이 378억 원(2026-07 기준)에 달합니다.</div></li>
+      <li><span class="n">13</span><div><span class="g">실손·세금</span>실손보험으로 이미 보상받은 건이 있으면 보험사에 상한제 환급금 정산·환수 여부를 확인합니다.</div></li>
+      <li><span class="n">14</span><div><span class="g">실손·세금</span>연말정산 의료비 세액공제에 상한제 환급금을 뺐는지 확인하고, 이미 공제받았다면 의료비 지출 연도 귀속으로 수정신고·경정청구를 검토합니다.</div></li>
+    </ul>
+  </div>
+
+  <h2>본인부담상한제 꼭 알아둘 점 10</h2>
+  <div class="card">
+    <ul class="tick">
+      <li>2026년 본인부담상한액은 1분위 900,000원 ~ 10분위 8,430,000원, 요양병원 120일 초과 입원은 1분위 1,430,000원 ~ 10분위 10,960,000원입니다(2025년 물가 2.1% 반영, 2026-01-02 보건복지부 공문·2026-01-06 공단 안내 확정).</li>
+      <li>2026년 상한액은 2026-01-01~12-31 진료일 기준입니다. 2025년 진료분(890,000~8,260,000원)은 2026-08-31부터 안내·지급 절차가 시작됐습니다.</li>
+      <li>2027년 진료분 상한액은 2027-01-02 기준 미확정·발표 대기입니다. 2026년 전국소비자물가변동률 2.7%만 확정됐고, 확정 전에는 2026년 금액을 2027년 값으로 단정하지 않습니다.</li>
+      <li>상한액 구간은 소득금액이 아니라 그해 낸 건강보험료(직장은 본인 부담분 평균, 지역은 세대 평균)로 7개 구간(1~10분위)으로 나뉩니다. 내 분위는 다음 해 8월경 확정됩니다.</li>
+      <li>최고상한액은 사전급여 8,430,000원(2026년), 사후환급 조기지급 기준 10,960,000원(2026년)입니다. 사전급여는 요양병원에 적용되지 않습니다(2020-01-01부터).</li>
+      <li>요양병원 120일 초과 입원은 같은 연도 요양병원 입원기간이 120일을 넘는 경우이며, 장애인 의료재활시설 요양병원은 제외됩니다. 일반 병원 입원일수는 세지 않습니다.</li>
+      <li>비급여·선별급여·전액본인부담·임플란트·추나요법·상급병실(2~3인실)·상급종합병원 외래 경증질환·의료비 지원금·경증응급 90%·과다외래 90% 부담분은 제외됩니다.</li>
+      <li>사후환급은 매년 8월경 확정·안내 후 신청합니다. 2025년 진료분은 226만 2,605명에게 3조 760억 원(1인당 평균 약 136만 원)이 지급됐고, 지급동의계좌 등록자는 별도 신청 없이 자동 지급됩니다.</li>
+      <li>실손보험은 본인부담상한제 환급금을 보상하지 않습니다(대법원 2024. 1. 25. 선고 2023다283913, 금감원 2025-03-10). 실손을 먼저 받았다면 보험사에 정산·환수 여부를 확인하세요.</li>
+      <li>연말정산 의료비 세액공제는 환급금을 뺀 금액으로 받아야 하며, 차감 귀속연도는 환급금 수령 연도가 아니라 의료비 지출 연도입니다(국세청 서면-2021-원천-7291). 환급금 미신청 3년 소멸시효도 확인하세요.</li>
+    </ul>
+  </div>
+
+  <h2>근거 자료 (1차 출처 · 기준일 2027-01-02)</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table class="t-src">
+        <thead><tr><th>#</th><th>자료</th><th>확인 내용</th><th>원문</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><strong>국민건강보험법 제44조(비용의 일부부담)</strong></td><td>제2항(연간 본인일부부담금 총액이 대통령령으로 정한 본인부담상한액을 초과하면 공단이 초과 금액 부담·통보·지급), 제3항(2026-04-07 개정, 체납 보험료·징수금 공제 후 지급), 제4항(상한액은 소득수준 등에 따라 정함)</td><td><a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=004400&amp;lsClsCd=L&amp;lsNm=%EA%B5%AD%EB%AF%BC%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">원문</a></td></tr>
+          <tr><td>2</td><td><strong>국민건강보험법 시행령 제19조(비용의 본인부담)</strong></td><td>제3항 합산에서 빼는 본인부담금(2·3인실 입원료 — 장애인 의료재활시설 요양병원만 제외, 상급종합병원 외래 경증질환, 선별급여 등), 제4항 본인부담상한액은 별표 3에 따름</td><td><a href="https://www.law.go.kr/lsLinkProc.do?joNo=001900&amp;lsClsCd=L&amp;lsNm=%EA%B5%AD%EB%AF%BC%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=11" target="_blank" rel="noopener">원문</a></td></tr>
+          <tr><td>3</td><td><strong>국민건강보험법 시행령 [별표 3] 본인부담상한액의 산정방법</strong></td><td>2025년 이후 상한액 = 전년도 상한액 × (1 + 전국소비자물가변동률), 물가변동률 5% 초과 시 5%, 1만 원 미만 절사. 7개 구간, 120일 초과 입원 정의(요양병원 입원기간이 같은 연도에 120일 초과, 장애인 의료재활 요양병원 제외)</td><td><a href="https://www.law.go.kr/LSW/flDownload.do?flNm=%5B%EB%B3%84%ED%91%9C+3%5D+%EB%B3%B8%EC%9D%B8%EB%B6%80%EB%8B%B4%EC%83%81%ED%95%9C%EC%95%A1%EC%9D%98+%EC%82%B0%EC%A0%95%EB%B0%A9%EB%B2%95%28%EC%A0%9C19%EC%A1%B0%EC%A0%9C4%ED%95%AD+%EA%B4%80%EB%A0%A8%29%0A&amp;flSeq=75588559" target="_blank" rel="noopener">원문</a></td></tr>
+          <tr><td>4</td><td><strong>국민건강보험법 시행령 일부개정령 (대통령령 제37051호, 2026-12-31 공포, 시행 2027-01-01)</strong></td><td>별표 2 제5호의2 연간 외래진료 300회 초과 시 요양급여비용 총액의 100분의 90 본인부담, 18세 미만·임산부·출산 후 6개월 예외 확대</td><td><a href="https://www.law.go.kr/LSW/lsRvsDocInfoR.do?lsiSeq=293993" target="_blank" rel="noopener">원문</a></td></tr>
+          <tr><td>5</td><td><strong>국민건강보험법 시행령 [시행 2027-01-01] 본문 (별표 2)</strong></td><td>제19조 제3항 제외 항목, 별표 2 요양급여 본인부담률 및 제5호의2(외래 300회 초과 90%)</td><td><a href="https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=293993" target="_blank" rel="noopener">원문</a></td></tr>
+          <tr><td>6</td><td><strong>국민건강보험공단 「본인부담상한제」 안내</strong></td><td>진료연도별 본인부담상한액 2023~2026년(확정), 제외 항목(비급여·선별급여·전액본인부담·임플란트·2~3인실·추나요법·상급종합병원 경증질환·경증응급 90%·과다외래 90%), 사전급여 최고상한액 843만 원(2026)·사후 조기지급 기준 1,096만 원(2026), 기준보험료 구간(고시 제2026-126호·제2025-90호·제2024-90호), 신청 방법·유의사항</td><td><a href="https://www.nhis.or.kr/nhis/minwon/wbhapa01000m01.do?articleNo=10946900&amp;mode=view" target="_blank" rel="noopener">원문</a></td></tr>
+          <tr><td>7</td><td><strong>국민건강보험공단 「제도개요 — 본인부담액상한제」</strong></td><td>제도 목적·연간(1.1.~12.31.) 기준·제외 항목·계산 예시(770만 원 − 227만 원)</td><td><a href="https://www.nhis.or.kr/nhis/policy/wbhada14200m01.do" target="_blank" rel="noopener">원문</a></td></tr>
+          <tr><td>8</td><td><strong>국민건강보험공단 「본인부담상한액 초과금 조회/신청」</strong></td><td>신청 방법(홈페이지·건강보험25시·지사·팩스·우편·정부24·유선 1577-1000), 유의사항(상한기준금액 변동·재산정 시 환수, 지급내역 국세청 통보)</td><td><a href="https://www.nhis.or.kr/nhis/minwon/minwonServiceBoard.do?articleNo=10945830&amp;mode=view" target="_blank" rel="noopener">원문</a></td></tr>
+          <tr><td>9</td><td><strong>보건복지부 고시 「본인부담상한액 기준보험료의 산정기준 등에 관한 고시」 (국가법령정보센터 행정규칙)</strong></td><td>상한액기준보험료 산정 방법 — 지역가입자는 세대의 연간 월별 지역보험료 총액을 부과월수로 나눈 금액, 직장가입자·피부양자는 사용자 부담분을 제외한 월별 직장보험료 총액을 보수월액 보험료 부과월수로 나눈 금액, 산정 시기는 보수월액이 확정되는 다음 연도 4월 이후</td><td><a href="https://www.law.go.kr/%ED%96%89%EC%A0%95%EA%B7%9C%EC%B9%99/%EB%B3%B8%EC%9D%B8%EB%B6%80%EB%8B%B4%EC%83%81%ED%95%9C%EC%95%A1%EA%B8%B0%EC%A4%80%EB%B3%B4%ED%97%98%EB%A3%8C%EC%9D%98%EC%82%B0%EC%A0%95%EA%B8%B0%EC%A4%80%EB%93%B1%EC%97%90%EA%B4%80%ED%95%9C%EA%B3%A0%EC%8B%9C" target="_blank" rel="noopener">원문</a></td></tr>
+          <tr><td>10</td><td><strong>국가데이터처 「2025년 12월 및 연간 소비자물가동향」(2025-12-31)</strong></td><td>2025년 연간 소비자물가지수 전년 대비 2.1% 상승 — 2026년 본인부담상한액 산정에 반영된 물가변동률(고시 전년도 상한액 × 1.021)</td><td><a href="https://www.mods.go.kr/board.es?act=view&amp;bid=213&amp;list_no=442792&amp;mid=a10301010000" target="_blank" rel="noopener">원문</a></td></tr>
+          <tr><td>11</td><td><strong>보건복지부·국민건강보험공단 보도자료(2026-08-30) 「의료비 부담 완화 위해 226만 명에게 본인부담상한액 초과금 3조 760억 원 환급」</strong></td><td>2025년 진료분 226만 2,605명·3조 760억 원·1인당 평균 약 136만 원, 2026-08-31 안내문 발송, 지급동의계좌 131만 2,819명(58%) 2026-09-02 자동지급, 2026-10-08 체납액 공제 시행, 전자문서 우선 발송</td><td><a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156775992" target="_blank" rel="noopener">원문</a></td></tr>
+          <tr><td>12</td><td><strong>국민건강보험법 제91조(시효)</strong></td><td>보험급여를 받을 권리는 3년간 행사하지 않으면 소멸시효 완성</td><td><a href="https://www.nhis.or.kr/lm/lmxsrv/law/lawLinkContentView.do?LINKCODE=c009100000&amp;SEQ=27" target="_blank" rel="noopener">원문</a></td></tr>
+          <tr><td>13</td><td><strong>연합뉴스(2026-08-03) 「의료비 본인부담상한 초과액, 환급 신청 안 해 378억원 소멸」</strong></td><td>소멸시효 3년, 최근 5년 6개월 미지급 42만 4,727건·3,617억 원, 소멸 5만 4,002건·378억 원, 매년 8월께 안내 후 지급 절차</td><td><a href="https://www.yna.co.kr/view/AKR20260731150600530" target="_blank" rel="noopener">원문</a></td></tr>
+          <tr><td>14</td><td><strong>국가데이터처 「2026년 12월 및 연간 소비자물가동향」(2026-12-31)</strong></td><td>2026년 연간 소비자물가지수 전년 대비 2.7% 상승(12월 전년동월비 2.9%) — 2027년 상한액 산식에 들어가는 물가변동률</td><td><a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156796155" target="_blank" rel="noopener">원문</a></td></tr>
+          <tr><td>15</td><td><strong>국가데이터처 보도자료 원문(2026-12-31)</strong></td><td>2026년 12월 및 연간 소비자물가동향 — 연간 2.7% 상승</td><td><a href="https://mods.go.kr/board.es?act=view&amp;bid=213&amp;list_no=448762&amp;mid=a10301010000" target="_blank" rel="noopener">원문</a></td></tr>
+          <tr><td>16</td><td><strong>연합뉴스(2026-12-31) 「올해 물가 2.7%↑ 3년 만에 최고…석유최고가격제 없었다면 3.2%」</strong></td><td>2026년 소비자물가지수 102.74(2025년=100), 전년 대비 2.7% 상승</td><td><a href="https://www.yna.co.kr/view/AKR20261231017353002" target="_blank" rel="noopener">원문</a></td></tr>
+          <tr><td>17</td><td><strong>보건복지부고시 제2026-259호 「외래진료 본인부담차등 기준 등에 관한 고시」 일부개정 (2026-12-15 발령, 2027-01-01 시행)</strong></td><td>제2조제2호·제3호 &#x27;365회&#x27;를 &#x27;300회&#x27;로 변경 — 2027-01-01부터 연 300회 초과 외래 90% 본인부담</td><td><a href="https://sasilman.com/notice/2026-12-15-d16" target="_blank" rel="noopener">원문</a></td></tr>
+          <tr><td>18</td><td><strong>국민건강보험공단 입법동향 행정예고 「외래진료 본인부담차등 기준 등에 관한 고시 일부개정안」(보건복지부공고 제2026-869호, 2026-11-19)</strong></td><td>과다 외래이용 본인부담 90% 기준 연 365회 → 300회 초과 하향(2027-01-01 시행)</td><td><a href="https://www.nhis.or.kr/lm/lmxsrv/data/ptcpadmppView.do?seqn=47730" target="_blank" rel="noopener">원문</a></td></tr>
+          <tr><td>19</td><td><strong>정부24 「건강보험 본인부담상한액 초과금」 민원 안내</strong></td><td>사전급여 최고상한액(2025년 826만 원·2026년 843만 원), 사후환급 대상·절차·구비서류, 접수기관 국민건강보험공단(1577-1000)</td><td><a href="https://www.gov.kr/portal/service/serviceInfo/PTR000050350" target="_blank" rel="noopener">원문</a></td></tr>
+          <tr><td>20</td><td><strong>국세청 「의료비 세액공제」 안내</strong></td><td>의료비로 공제되지 않는 비용 — 실비보험 등으로 보전받은 금액, 국민건강보험공단으로부터 받은 본인부담금상한제 사후환급금, 외국 의료기관, 간병인, 미용·성형 등</td><td><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7874" target="_blank" rel="noopener">원문</a></td></tr>
+          <tr><td>21</td><td><strong>세정일보(2024-11-11) 「[FAQ] 의료비 본인부담 상한제 환급금관련 자주 묻는 질문들」 (국세청 FAQ)</strong></td><td>환급금을 세액공제 대상 의료비에서 차감하는 이유와 계산 사례(총급여 5,000만 원·의료비 250만 원·환급금 30만 원 → 70만 원), 수진자가 환급받아도 공제 제외, 가산세 경정청구 5년</td><td><a href="https://www.sejungilbo.com/news/articleView.html?idxno=50649" target="_blank" rel="noopener">원문</a></td></tr>
+          <tr><td>22</td><td><strong>택스넷 세무상담(2025-10-31) 「본인부담 상한제 초과환급금으로 인한 연말정산 수정신고」</strong></td><td>국세청 서면-2021-원천-7291 — 환급금 차감 귀속연도는 의료비 지출 연도, 국세청·감사원 적극행정으로 납부지연가산세 면제</td><td><a href="https://www.taxnet.co.kr/counsel/counsel/counsel-detail?counselFieldLarge=12&amp;id=152" target="_blank" rel="noopener">원문</a></td></tr>
+          <tr><td>23</td><td><strong>대법원 2024. 1. 25. 선고 2023다283913 판결(주요판결)</strong></td><td>국민건강보험법상 본인부담상한액을 초과하는 금액은 피보험자가 부담하는 것이 아니라 공단이 부담하는 비용 → 공단에서 환급받은 부분은 실손의료보험 보상 대상이 아니라고 일의적으로 해석</td><td><a href="https://www.scourt.go.kr/supreme/news/NewsViewAction2.work?gubun=4&amp;seqnum=9719" target="_blank" rel="noopener">원문</a></td></tr>
+          <tr><td>24</td><td><strong>금융감독원 보도자료(2025-03-10) 「최근 판례로 알아보는 실손보험 등 관련 소비자 유의사항」</strong></td><td>본인부담상한제 환급금은 최종적으로 환자가 부담한 금액이 아니기 때문에 실손보험 보상대상에서 제외(대법원 2024.1.25. 선고 2023다283913 등)</td><td><a href="https://www.fss.or.kr/fss/bbs/B0000188/view.do?menuNo=200218&amp;nttId=191817" target="_blank" rel="noopener">원문</a></td></tr>
+          <tr><td>25</td><td><strong>연합뉴스(2024-02-18) 「대법 &quot;건보료 본인부담 상한 초과분, 보험사가 줄 필요 없어&quot;」</strong></td><td>2009년 10월 실손 표준약관 시행 전 가입 계약에도 본인부담상한액 초과 환급분은 보상 대상 아님</td><td><a href="https://www.yna.co.kr/view/AKR20240217038500004" target="_blank" rel="noopener">원문</a></td></tr>
+          <tr><td>26</td><td><strong>디지털타임스(2025-03-15) 「과거 실손도 본인부담 초과액 보상 못 받는다」</strong></td><td>1세대 실손도 가입 시기와 무관하게 상한제 환급금 미보상 — 금감원 &quot;동일하게 보상 기준 적용&quot;</td><td><a href="https://www.dt.co.kr/article/11651378" target="_blank" rel="noopener">원문</a></td></tr>
+          <tr><td>27</td><td><strong>연합뉴스(2026-05-24) 「내 병원비 마지노선 바뀐다…건보 본인부담상한제 기준 조정」</strong></td><td>2025년 진료분 기준보험료 구간 행정예고 — 지역 1분위 13,850원 이하·10분위 217,540원 초과, 직장 1분위 57,790원 이하·10분위 282,570원 초과</td><td><a href="https://www.yna.co.kr/view/AKR20260522122600530" target="_blank" rel="noopener">원문</a></td></tr>
+          <tr><td>28</td><td><strong>금융감독원 공식블로그(2025-03-11) 「최근 판례로 알아보는 실손보험 등 관련 소비자 유의사항」</strong></td><td>본인부담상한제 환급금은 실손보험 보상대상에서 제외 — 2009년 10월 표준약관 이전 가입자도 가입 시기와 무관하게 동일 적용(대법원 2024.1.25. 선고 2023다283913)</td><td><a href="https://m.blog.naver.com/fss2009/223791520760" target="_blank" rel="noopener">원문</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-mini">※ 모든 원문 링크는 2027-01-02 확인 시 HTTP 200입니다. 1~5·9는 법령·고시 원문(국가법령정보센터), 6~8·12는 국민건강보험공단 안내, 10·14·15는 국가데이터처 물가 발표, 11은 보건복지부·공단 보도자료(2026-08-30), 13·16·25·27은 언론 보도, 17·18은 2027년 외래 300회 개정 고시·행정예고, 19는 정부24 민원 안내, 20~22는 국세청·세무 해석, 23·24·28은 대법원 판결·금융감독원 안내입니다. 2027년 진료분 본인부담상한액은 2027-01-02 기준 확정 고시가 없어 "미확정·발표 대기"로 표기했고, 2026년 전국소비자물가변동률 2.7%(국가데이터처 2026-12-31)만 확정 사실로 반영했습니다. 보험료 추정 도우미의 기준보험료 구간은 가장 최근 공표된 2025년 진료분 구간(고시 제2026-126호)이며 2026년 진료분 구간은 2027년 고시 예정입니다.</p>
+  </div>
+
+  <div class="ad-slot">광고 영역 (하단)</div>
+
+  <h2>함께 보면 좋은 계산기</h2>
+  <div class="rel">
+    <a href="/health-insurance-calculator/"><strong>2026 건강보험료·피부양자 판정 계산기</strong><span>본인부담상한제 분위는 그해 낸 건강보험료로 정해집니다 — 직장·지역 건강보험료와 피부양자 자격을 함께 확인하세요.</span></a>
+    <a href="/long-term-care-calculator/"><strong>2026~2027 노인장기요양보험 등급별 월 한도액·본인부담금·보험료 계산기</strong><span>요양병원 입원이 길어지면 장기요양 인정과 월 한도가 함께 문제됩니다 — 2027 확정 고시 기준 재가·시설 본인부담과 보험료.</span></a>
+    <a href="/yearend-medical-edu-calculator/"><strong>연말정산 의료비·교육비 세액공제 계산기</strong><span>본인부담상한제 환급금은 의료비 세액공제에서 빼야 합니다 — 의료비 공제 대상금액과 세액공제액을 계산해 보세요.</span></a>
+    <a href="/medical-claim-tracker-extension/"><strong>실손의료비 청구 트래커 확장</strong><span>상한제 환급금과 실손보험금 중복 보상·환수 여부를 청구 건별로 기록 — 100% 로컬 저장.</span></a>
+    <a href="/long-term-care-dday-tracker-extension/"><strong>장기요양인정 갱신·본인부담·복지용구 D-day 트래커 확장</strong><span>요양병원 장기입원·장기요양 인정 만료·갱신 신청 기간을 D-day로 관리.</span></a>
+    <a href="/yearend-tax-calculator/"><strong>연말정산 환급액 계산기</strong><span>의료비 세액공제·경정청구를 포함한 연말정산 환급액을 미리 확인.</span></a>
+    <a href="/basic-pension-calculator/"><strong>2026~2027 기초연금 수급자격·소득인정액·예상 월지급액 계산기</strong><span>고령층 의료비 부담과 함께 보는 노후 소득 — 기초연금 수급자격을 확인.</span></a>
+    <a href="/basic-livelihood-benefit-calculator/"><strong>2026~2027 기초생활보장 수급자격·예상 급여 계산기</strong><span>의료급여 수급권자 의료비 지원과 함께 확인.</span></a>
+    <a href="/"><strong>희철리서치랩 생활·재테크 계산기 허브</strong><span>건강보험료·장기요양·연말정산 의료비 등 계산기 56종을 한곳에서.</span></a>
+  </div>
+
+  <h2>함께 보면 좋은 것 — 직접 만든 디지털 상품</h2>
+  <div class="rel">
+    <a href="https://bunkerfree2.gumroad.com/l/2027-home-inventory-emergency-binder-kit" target="_blank" rel="noopener"><strong>2027 Home Inventory, Important Documents &amp; Emergency Binder Kit ($9)</strong><span>병원비 영수증·보험 서류·계약서 보관 — 이 사이트 운영자 직접 제작(검로드).</span></a>
+    <a href="https://bunkerfree2.gumroad.com/l/2027-retirement-fire-planner-kit" target="_blank" rel="noopener"><strong>2027 Retirement &amp; FIRE Withdrawal Planner Kit ($9)</strong><span>은퇴 후 의료비·현금흐름 계획 — 이 사이트 운영자 직접 제작(검로드).</span></a>
+  </div>
+  <p class="affiliate-disclosure" style="margin-top:10px">
+    위 검로드 상품은 이 사이트 운영자가 직접 제작·판매하는 상품이며 제휴 링크가 아닙니다. 가격·구성·환불 조건은 각 판매 페이지의 최신 안내를 확인하세요.
+  </p>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="card faq" id="faq">
+    <h3>2026년 본인부담상한제 소득분위별 상한액은 얼마인가요?</h3>
+    <p>2026년 진료분(2026.1.1.~12.31. 진료일 기준) 확정 상한액은 1분위 900,000원, 2~3분위 1,120,000원, 4~5분위 1,730,000원, 6~7분위 3,260,000원, 8분위 4,460,000원, 9분위 5,360,000원, 10분위 8,430,000원입니다. 같은 해 요양병원 입원일수가 120일을 초과하면 1분위 1,430,000원, 2~3분위 1,810,000원, 4~5분위 2,450,000원, 6~7분위 4,040,000원, 8분위 5,800,000원, 9분위 6,980,000원, 10분위 10,960,000원이 적용됩니다. 2025년 전국소비자물가변동률 2.1%를 반영해 2026-01-02 보건복지부 공문과 2026-01-06 공단 안내로 확정된 금액입니다.</p>
+
+    <h3>2027년 본인부담상한액은 얼마인가요?</h3>
+    <p>2027-01-02 기준으로 2027년 진료분 상한액은 확정·발표되지 않았습니다(미확정·발표 대기). 2026년 전국소비자물가변동률 2.7%가 2026-12-31 확정되어 시행령 별표 3 산식(전년도 상한액 × (1 + 물가변동률), 5% 초과 시 5%, 1만 원 미만 절사)의 재료는 갖춰졌지만 보건복지부 고시와 공단 안내 전입니다. 이 계산기는 2027년 금액을 추정값으로 채우지 않으며, 확정되면 2027년 1월 1일 이후 진료분부터 적용됩니다. 2026년에 진료받은 건은 2027년 상한액이 아니라 2026년 상한액으로 2027년 8월경 정산합니다.</p>
+
+    <h3>내 소득분위는 어떻게 정해지나요?</h3>
+    <p>소득금액이 아니라 그해 낸 건강보험료 수준으로 정합니다. 직장가입자와 피부양자는 진료연도 다음 해 연말정산으로 확정된 평균 직장보험료(회사 부담분을 뺀 가입자 부담분), 지역가입자는 그 세대가 그해 낸 지역보험료 평균으로 구분합니다. 직장가입자 연말정산(4월), 개인사업장 종합소득 반영(6월), 성실신고 사업장 부과(7월)를 거쳐 매년 8월경 기준보험료와 개인별 상한액이 확정됩니다. 2026년 진료분 기준보험료 구간은 2027년 고시 예정이며, 가장 최근 공표된 2025년 진료분 구간(고시 제2026-126호)은 직장 1분위 57,790원 이하·10분위 282,570원 초과, 지역 1분위 13,850원 이하·10분위 217,540원 초과입니다.</p>
+
+    <h3>예상 사후환급금은 어떻게 계산하나요?</h3>
+    <p>일반 의료기관 본인부담금과 요양병원 입원 본인부담금을 더한 연간 발생 본인부담금에서 사전급여 기적용액을 뺀 금액이 산정 대상 본인부담금이고, 여기서 적용 상한액을 뺀 초과분이 예상 사후환급금입니다. 예를 들어 2026년 6~7분위(일반 상한 3,260,000원)로 급여 본인부담금이 5,000,000원이면 1,740,000원이 환급 대상이고 최종 본인부담은 3,260,000원입니다. 산정 대상 본인부담금이 상한액 이하면 환급금은 0원이며, 비급여·선별급여·전액본인부담금 등 제외 항목은 입력 전에 빼야 합니다.</p>
+
+    <h3>요양병원 120일 초과 입원은 어떻게 다른가요?</h3>
+    <p>같은 연도에 요양병원 입원일수가 120일을 초과하면 더 높은 별도 상한액이 연간 본인부담금 전체에 적용됩니다(국민건강보험법 시행령 별표 3). 2026년 기준 일반 상한보다 1분위 530,000원, 10분위 2,530,000원 높습니다. 예를 들어 4~5분위가 일반 2,000,000원과 요양병원 3,000,000원을 냈다면 상한 2,450,000원을 넘는 2,550,000원이 환급 대상입니다. 장애인 의료재활시설 요건을 갖춘 요양병원은 이 기준에서 빠지고, 일반 병원 입원일수는 세지 않습니다.</p>
+
+    <h3>사전급여와 사후환급은 어떻게 다른가요?</h3>
+    <p>사전급여는 같은 요양기관에서 연간 본인부담금이 최고상한액(2026년 8,430,000원)을 넘을 때 환자는 최고상한액까지만 내고 초과분을 요양기관이 공단에 청구하는 제도입니다. 2020년 1월 1일부터 요양병원은 사전급여 대상에서 빠집니다. 사후환급은 여러 병·의원과 약국에 낸 연간 본인부담금을 합쳐 개인별 상한액(2026년 900,000~8,430,000원)을 넘으면 그 초과분을 공단이 환자에게 직접 지급하는 제도이며, 사전급여로 이미 지급된 금액은 제외합니다. 기준보험료 확정 전에도 누적액이 최고상한액 10,960,000원(2026년)을 넘으면 매월 초과액을 지급할 수 있습니다.</p>
+
+    <h3>환급금은 언제, 어떻게 신청하나요?</h3>
+    <p>매년 8월경 개인별 상한액이 확정된 뒤 공단이 지급 안내문(지급신청서 포함)을 보내고, 대상자가 공단 누리집(nhis.or.kr), 건강보험25시 앱, 유선(1577-1000), 지사 방문·팩스·우편, 정부24에서 본인 명의 계좌로 신청합니다. 지급동의계좌를 미리 등록하면 별도 신청 없이 자동 지급됩니다. 2025년 진료분은 2026-08-31부터 안내문이 발송됐고 226만 2,605명에게 3조 760억 원(1인당 평균 약 136만 원)이 지급됐으며, 지급동의계좌 등록자 131만 2,819명(58%)은 2026-09-02부터 자동 지급됐습니다. 2026년 진료분은 2027년 8월경 확정·안내가 예상됩니다. 3년의 소멸시효가 지나면 받을 수 없고, 2026-10-08부터는 체납 보험료·징수금을 공제하고 지급할 수 있습니다.</p>
+
+    <h3>실손보험에서 환급금을 받을 수 있나요?</h3>
+    <p>아니요. 본인부담상한제 환급금은 최종적으로 환자가 부담한 금액이 아니므로 실손의료보험 보상 대상에서 제외됩니다(대법원 2024. 1. 25. 선고 2023다283913, 금융감독원 2025-03-10 보도자료). 2009년 10월 표준약관 이전에 가입한 실손보험도 가입 시기와 무관하게 같습니다. 실손보험금을 먼저 받은 뒤 공단 환급금이 나오면 중복 보상이 될 수 있으므로 보험사에 알리고 정산·환수 절차를 확인하세요. 비급여나 2·3인실 입원료처럼 상한제 계산에서 빠지는 항목은 실손 약관대로 청구합니다.</p>
+
+    <h3>본인부담상한제 환급금을 받으면 연말정산 의료비 세액공제는 어떻게 되나요?</h3>
+    <p>공단에서 돌려받은 사후환급금은 실제로 부담한 의료비가 아니므로 의료비 세액공제 대상에서 제외합니다(국세청 안내, 소득세법 시행령 제118조의5). 차감 시점은 환급금을 받은 해가 아니라 그 의료비를 지출한 연도이므로(국세청 서면-2021-원천-7291), 이미 연말정산한 연도의 의료비에 포함됐다면 그 귀속연도에 수정신고해야 합니다. 예를 들어 총급여 5,000만 원, 의료비 250만 원, 환급금 30만 원이면 세액공제 대상은 (250만 − 150만) − 30만 = 70만 원입니다. 환급금을 뒤늦게 받아 몰랐던 경우 가산세가 면제되고, 이미 낸 가산세는 경정청구(신고기한 후 5년)로 감면받을 수 있습니다.</p>
+
+    <h3>상한제 계산에서 빠지는 항목은 무엇인가요?</h3>
+    <p>비급여, 선별급여, 전액본인부담금, 임플란트, 상급병실(2~3인실) 입원료, 추나요법 본인부담금, 상급종합병원 외래 경증질환 진료분, 국가·지자체 의료비 지원금은 제외됩니다. 경증응급·비응급환자가 응급실에서 90%를 부담한 진료건과 과다의료이용자(2026년 연간 외래 365회 초과, 2027년 1월 1일부터 300회 초과)의 90% 부담분도 빠집니다. 다만 2·3인실 입원료는 장애인 의료재활시설 요건을 갖춘 요양병원만 제외되므로, 그 밖의 요양병원에서 낸 2·3인실 입원료는 총액에 포함됩니다.</p>
+
+    <h3>2027년에 달라지는 점은 무엇인가요?</h3>
+    <p>2027년 1월 1일부터 연간 외래진료 횟수 90% 본인부담 기준이 365회 초과에서 300회 초과로 낮아지고(301회째부터, 대통령령 제37051호·보건복지부고시 제2026-259호), 18세 미만·임산부·출산 후 6개월 예외가 확대됩니다. 2027년 진료분 상한액은 2027-01-02 기준 미확정·발표 대기이며 2026년 물가 2.7%를 반영해 1월 초 고시될 예정이므로, 확정 전에는 2026년 금액을 2027년 값으로 단정하지 않습니다. 2026년 10월 8일부터는 체납 보험료·징수금을 환급금에서 공제할 수 있습니다.</p>
+
+    <h3>이 계산 결과와 실제 환급금이 다른 이유는 무엇인가요?</h3>
+    <p>이 계산기는 2026-01-02 보건복지부 공문·2026-01-06 공단 안내로 확정된 2026년 상한액(2025·2024년 확정치 선택 가능)을 반영한 참고용 모의 계산입니다. 실제 환급금은 그해 건강보험료로 정해지는 개인별 분위(다음 해 8월경 확정), 비급여·선별급여 등 제외 항목, 국가·지자체 지원금과 사전급여, 요양병원 입원일수 120일 초과 여부, 체납 보험료 공제, 기준보험료 재산정에 따른 추가 지급·환입에 따라 달라집니다. 정확한 금액은 국민건강보험공단(1577-1000)에서 확인하세요.</p>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="푸터 메뉴">
+      <a href="/">홈</a>
+      <a href="/out-of-pocket-cap-calculator/">본인부담상한제 계산기</a>
+      <a href="/health-insurance-calculator/">건강보험료 계산기</a>
+      <a href="/long-term-care-calculator/">노인장기요양보험 계산기</a>
+      <a href="/yearend-medical-edu-calculator/">의료비·교육비 세액공제 계산기</a>
+      <a href="/medical-claim-tracker-extension/">실손 청구 트래커</a>
+      <a href="/about.html">사이트 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </nav>
+    <p>© 2026 희철리서치랩 · 생활·재테크 계산기 허브</p>
+    <p class="disclaimer">
+      이 페이지의 계산 결과는 일반적인 정보 제공을 위한 참고용 모의 계산이며, 공적 심사 결과나 법률·세무·의료 자문이 아닙니다.
+      실제 본인부담상한액·환급금은 국민건강보험공단(1577-1000)의 확정값이 우선합니다.
+      2027년 진료분 상한액은 2027-01-02 기준 미확정이며, 고시·법 개정 결과에 따라 달라질 수 있습니다.
+    </p>
+    <p class="disclaimer">
+      이 사이트의 글·계산기·화면은 100% 직접 작성·제작한 것이며, 다른 사이트의 코드나 문구를 복제하지 않았습니다. 정부·공공기관 공식 사이트가 아닙니다.
+    </p>
+  </div>
+</footer>
+
+<script src="/out-of-pocket-cap-calculator/calc.js"></script>
+</body>
+</html>
